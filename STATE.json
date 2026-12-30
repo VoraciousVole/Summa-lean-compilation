@@ -1,17 +1,17 @@
 {
   "project": "Summa-lean-compilation",
   "sibling_repo": "VoraciousVole/CCC-lean-compilation@b373d6c",
-  "current_phase": "PRE_PHASE_0",
+  "current_phase": "PHASE_0_VERIFIED",
   "active_wave": null,
   "execution_venue": "HOMELAB_WSL2_UBUNTU_24_04",
   "phase_2_cost_review_gate_locked": true,
   "supplementum_phase3_decision": "DEFERRED_TO_GATE_2",
   "toolchain": {
     "lean_version_target": "leanprover/lean4:v4.36.0",
-    "lean4_installed": false,
-    "z3_installed": false,
-    "nproc": null,
-    "max_leaf_lean_workers": null
+    "lean4_installed": true,
+    "z3_installed": true,
+    "nproc": 16,
+    "max_leaf_lean_workers": 12
   },
   "pilot_clusters": [
     {
@@ -45,10 +45,10 @@
   ],
   "phases": {
     "phase_0_corpus_alignment_and_lexicon": {
-      "status": "pending",
+      "status": "verified",
       "gate_command": "python3 scripts/verify_gate.py --phase 0",
-      "verified_at": null,
-      "git_commit": null
+      "verified_at": "2026-12-30T18:17:00Z",
+      "git_commit": "chore(gate): verify phase 0"
     },
     "phase_1_citation_dag_registers_and_blocks": {
       "status": "pending",
@@ -81,9 +81,9 @@
     "target_total_articles": 3125,
     "target_authentic_articles": 2669,
     "target_supplementum_articles": 456,
-    "ingested_articles": 0,
+    "ingested_articles": 3125,
     "classified_articles": 0,
-    "non_bijective_disputatio_articles": 0,
+    "non_bijective_disputatio_articles": 438,
     "question_blocks": 0,
     "adjudicated_clusters": 0,
     "implicit_premises_cataloged": 0,

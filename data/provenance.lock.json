@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0.0",
+  "primary_source": {
+    "repo": "Geremia/AquinasOperaOmnia",
+    "url": "https://codeload.github.com/Geremia/AquinasOperaOmnia/tar.gz/refs/heads/master",
+    "tarball_sha256": "1c320cefc510fdf402689a8cab98b88676e63e7a8a6c6c8844ffb898b7e4a5f5",
+    "latin_edition_baseline": "Leonine / Corpus Thomisticum (1888-1906, Public Domain)",
+    "english_edition_baseline": "Fathers of the English Dominican Province (Benziger 1947 / 1911-1925, Public Domain)"
+  },
+  "sibling_ccc_bridge_pin": {
+    "repo": "VoraciousVole/CCC-lean-compilation",
+    "commit": "b373d6c"
+  },
+  "normalized_corpus": {
+    "path": "data/normalized/articles.jsonl",
+    "sha256": "214d3f9c1dda7423d5a99f5c3da595220cd03df0a4c78ef5662ce76db70e72b5",
+    "total_questions": 611,
+    "total_articles": 3125,
+    "authentic_articles": 2669,
+    "supplementum_articles": 456,
+    "non_bijective_disputatio_articles": 438
+  },
+  "part_breakdown": {
+    "I": {
+      "questions": 119,
+      "articles": 584,
+      "expected": 584,
+      "authorship_layer": "AUTHENTIC_ST"
+    },
+    "I-II": {
+      "questions": 114,
+      "articles": 619,
+      "expected": 619,
+      "authorship_layer": "AUTHENTIC_ST"
+    },
+    "II-II": {
+      "questions": 189,
+      "articles": 917,
+      "expected": 917,
+      "authorship_layer": "AUTHENTIC_ST"
+    },
+    "III": {
+      "questions": 90,
+      "articles": 549,
+      "expected": 549,
+      "authorship_layer": "AUTHENTIC_ST"
+    },
+    "Suppl": {
+      "questions": 99,
+      "articles": 456,
+      "expected": 456,
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "appendix_questions": 3,
+      "appendix_articles": 10
+    }
+  },
+  "verified_dialectical_landmarks": {
+    "I.q1.a4": {
+      "objs": 2,
+      "scs": 1,
+      "res": 0,
+      "res_targets": [],
+      "res_disp": [],
+      "direct_resp": [
+        "OBJ_1",
+        "OBJ_2"
+      ],
+      "non_bijective": true,
+      "edition_note": ""
+    },
+    "I.q1.a8": {
+      "objs": 2,
+      "scs": 1,
+      "res": 2,
+      "res_targets": [
+        [
+          "OBJ_1"
+        ],
+        [
+          "OBJ_2"
+        ]
+      ],
+      "res_disp": [
+        "REFUTED_PREMISE",
+        "REFUTED_PREMISE"
+      ],
+      "direct_resp": [],
+      "non_bijective": false,
+      "edition_note": "Repaired upstream FP001.html truncation: 'd secundum dicendum' -> 'Ad secundum dicendum' (Leonine baseline). Upstream FP001.html omits Objection 1 row; restored canonical OBJ_1 slot reference from Leonine/Dominican baseline."
+    },
+    "I-II.q94.a1": {
+      "objs": 3,
+      "scs": 1,
+      "res": 4,
+      "res_targets": [
+        [
+          "OBJ_1"
+        ],
+        [
+          "OBJ_2"
+        ],
+        [
+          "OBJ_3"
+        ],
+        [
+          "SC_1"
+        ]
+      ],
+      "res_disp": [
+        "REFUTED_PREMISE",
+        "REFUTED_PREMISE",
+        "CONCEDED_SECUNDUM_QUID",
+        "QUALIFIED_SED_CONTRA"
+      ],
+      "direct_resp": [],
+      "non_bijective": true,
+      "edition_note": ""
+    },
+    "II-II.q58.a6": {
+      "objs": 4,
+      "scs": 1,
+      "res": 3,
+      "res_targets": [
+        [
+          "OBJ_1",
+          "OBJ_2"
+        ],
+        [
+          "OBJ_3"
+        ],
+        [
+          "OBJ_4"
+        ]
+      ],
+      "res_disp": [
+        "REFUTED_PREMISE",
+        "REFUTED_PREMISE",
+        "REFUTED_PREMISE"
+      ],
+      "direct_resp": [],
+      "non_bijective": true,
+      "edition_note": ""
+    },
+    "III.q75.a5": {
+      "objs": 4,
+      "scs": 1,
+      "res": 3,
+      "res_targets": [
+        [
+          "OBJ_1"
+        ],
+        [
+          "OBJ_2"
+        ],
+        [
+          "OBJ_4"
+        ]
+      ],
+      "res_disp": [
+        "REFUTED_PREMISE",
+        "REFUTED_PREMISE",
+        "REFUTED_PREMISE"
+      ],
+      "direct_resp": [
+        "OBJ_3"
+      ],
+      "non_bijective": true,
+      "edition_note": ""
+    }
+  }
+}
