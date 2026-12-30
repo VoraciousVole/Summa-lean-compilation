@@ -1,0 +1,86 @@
+import FormalSumma.Kernel.Lexicon
+import FormalSumma.Kernel.Distinctions
+import FormalSumma.Kernel.ActionLaw
+import FormalSumma.Kernel.Modality
+import FormalSumma.Kernel.PhysicalCosmology
+
+/-!
+@provenance st_id="II-II.q59.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["Iustitia", "Vitium", "BonumCommune", "Ius", "IusNaturale", "IusPositivum", "Lex", "IustitiaParticularis", "IustitiaDistributiva", "Persona", "Ratio", "Simpliciter", "Voluntarium", "Participatio", "Consilium", "Consensus", "Virtus", "Habitus", "Accidens", "PerSe", "PerAccidens", "SecundumSe", "PeccatumMortale", "Determinatio"]
+@english_summary "Isolated Scholastic, Aristotelian, and Patristic implicit bridge premises (IP-0591 through IP-0595) and PhysicalCosmology invariance interface (IP-PHYS-0591) for ST II-II qq. 59-63 (De Iustitia: Injustice, Judgment, Parts of Justice, Restitution, and Respect of Persons). No PhysicalCosmology articles are flagged in this cluster."
+-/
+
+namespace FormalSumma.ImplicitPremises.II_II_Q59_Q63_DeIustitia
+
+open FormalSumma.Kernel
+
+/-- Unstated Scholastic, Aristotelian, and Patristic bridge premises supporting `ST II-II, qq. 59-63`.
+    Each field isolates a single substantive presupposition as a `Prop` with a trackable `IP-*` ID
+    so downstream adjudication can test theorems under or without each bridge premise. -/
+structure ImplicitPremisesII_II_Q59_Q63_DeIustitia where
+  /-- `IP-0591` (Aristotle, *Nicomachean Ethics* V.1, 1129a-1130a; `II-II.q59.a1`):
+      Law ordered to the common good defines general (legal) justice, so transgression of
+      law (*illegalitas*) is distinct *ratione* from particular injustice even when both
+      coincide in the same external act. -/
+  ip0591_illegalitas_bonum_commune : Prop
+
+  /-- `IP-0592` (Aristotle, *Nicomachean Ethics* V.9, 1136a-b; `II-II.q59.a3`):
+      *Volenti non fit iniuria*: formal suffering of injustice *simpliciter* requires
+      contrariety to the sufferer's rational will; willingly endured harm counts as
+      suffering injustice only *per accidens* or *secundum quid*. -/
+  ip0592_volenti_non_fit_iniuria : Prop
+
+  /-- `IP-0593` (Aristotle, *Nicomachean Ethics* V.10, 1137b; `II-II.q60.a5`):
+      *Epikeia* (equity): because human written statutes are framed universally for what
+      holds *ut in pluribus*, a valid positive law can fail in a particular case where
+      natural right (`SpeciesIuris.iusNaturale`) must govern over the rigid letter. -/
+  ip0593_epikeia_defectus_legis_universalis : Prop
+
+  /-- `IP-0594` (Aristotle, *Nicomachean Ethics* V.3-5, 1131a-1133b; `II-II.q61.a1-a4`):
+      External goods, burdens, and actions admit objective commensurability sufficient to
+      establish `MediumVirtutis.mediumRei` under arithmetical equality in commutations and
+      geometrical proportionality in distributions. -/
+  ip0594_commensurabilitas_medii_rei : Prop
+
+  /-- `IP-0595` (Augustine, *Epistula 153* ad Macedonium; `II-II.q62.a1-a2, a6, a8`):
+      *Non remittitur peccatum nisi restituatur ablatum*: restitution presupposes stable
+      moral *dominium* over external goods, so retaining another's unremitted property
+      induces a suppositional necessity (`necessariumExSuppositione`) of restoration for
+      salvation, rather than absolute necessity (since the owner may remit the debt). -/
+  ip0595_restitutio_dominium_salus : Prop
+
+/-- Physical-cosmology isolation structure for `ST II-II, qq. 59-63`.
+    PhysicalCosmology flagged `st_id`s: none (0 of 26 articles). -/
+structure PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia [C : PhysicalCosmology] where
+  /-- `IP-PHYS-0591`: No 13th-century Aristotelian/Ptolemaic cosmology hypothesis is required
+      by `II-II, qq. 59-63`. Any moral or juridical proposition established for justice,
+      judgment, proportionality, restitution, or respect of persons remains valid whether
+      celestial incorruptibility or related physical hypotheses hold or fail. -/
+  ip_phys_0591_invarians_cosmologia :
+    ∀ (normaIustitiae : Prop),
+      normaIustitiae →
+      (C.corpusCaelesteIncorruptibile → normaIustitiae) ∧
+      (¬ C.corpusCaelesteIncorruptibile → normaIustitiae) ∧
+      (C.motusOrbiumCaelestium → normaIustitiae) ∧
+      (¬ C.motusOrbiumCaelestium → normaIustitiae) ∧
+      (C.elementaQuattuorLocusNat → normaIustitiae) ∧
+      (¬ C.elementaQuattuorLocusNat → normaIustitiae)
+
+/-- Constructive witness that `PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia` holds
+    under any `PhysicalCosmology` instance without relying on medieval physics. -/
+def invarians_cosmologia_de_iustitia [C : PhysicalCosmology] :
+    @PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia C where
+  ip_phys_0591_invarians_cosmologia := fun _ h =>
+    ⟨fun _ => h, fun _ => h, fun _ => h, fun _ => h, fun _ => h, fun _ => h⟩
+
+/-- Instantiation check under the historical 13th-century cosmology baseline (`IP-PHYS-0591`). -/
+def witness_aristotelica :
+    @PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia AristotelianPtolemaicCosmology :=
+  @invarians_cosmologia_de_iustitia AristotelianPtolemaicCosmology
+
+/-- Instantiation check under the detached modern cosmology baseline (`IP-PHYS-0591`). -/
+def witness_moderna :
+    @PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia ModernDetachedCosmology :=
+  @invarians_cosmologia_de_iustitia ModernDetachedCosmology
+
+end FormalSumma.ImplicitPremises.II_II_Q59_Q63_DeIustitia

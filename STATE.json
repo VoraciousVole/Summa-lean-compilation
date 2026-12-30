@@ -2,7 +2,7 @@
   "project": "Summa-lean-compilation",
   "sibling_repo": "VoraciousVole/CCC-lean-compilation@b373d6c",
   "current_phase": "PHASE_3_IN_PROGRESS",
-  "active_wave": "M3.3a_VERIFIED",
+  "active_wave": "M3.3b_VERIFIED",
   "execution_venue": "HOMELAB_WSL2_UBUNTU_24_04",
   "phase_2_cost_review_gate_locked": false,
   "supplementum_phase3_decision": "AUTHENTIC_ST_ONLY_2669_ARTICLES",
@@ -99,9 +99,9 @@
     "classified_articles": 3125,
     "non_bijective_disputatio_articles": 438,
     "question_blocks": 155,
-    "adjudicated_clusters": 77,
-    "implicit_premises_cataloged": 285,
-    "physical_cosmology_premises": 56,
-    "mutants_refuted": 477
+    "adjudicated_clusters": 91,
+    "implicit_premises_cataloged": 331,
+    "physical_cosmology_premises": 65,
+    "mutants_refuted": 568
   }
 }
