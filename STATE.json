@@ -1,7 +1,7 @@
 {
   "project": "Summa-lean-compilation",
   "sibling_repo": "VoraciousVole/CCC-lean-compilation@b373d6c",
-  "current_phase": "PHASE_1_VERIFIED",
+  "current_phase": "PHASE_2_VERIFIED",
   "active_wave": null,
   "execution_venue": "HOMELAB_WSL2_UBUNTU_24_04",
   "phase_2_cost_review_gate_locked": true,
@@ -17,28 +17,42 @@
     {
       "id": "I_Q01_Q03_SacraDoctrinaEsseEtSimplicitas",
       "part": "I",
-      "questions": [1, 2, 3],
+      "questions": [
+        1,
+        2,
+        3
+      ],
       "articles": 21,
       "register": "S1_METAPHYSICS"
     },
     {
       "id": "I_II_Q90_Q91_Q94_LexAeternaEtNaturalis",
       "part": "I-II",
-      "questions": [90, 91, 94],
+      "questions": [
+        90,
+        91,
+        94
+      ],
       "articles": 16,
       "register": "S3_ACTION_LAW_VIRTUE"
     },
     {
       "id": "II_II_Q57_Q58_IusEtIustitia",
       "part": "II-II",
-      "questions": [57, 58],
+      "questions": [
+        57,
+        58
+      ],
       "articles": 16,
       "register": "S3_ACTION_LAW_VIRTUE"
     },
     {
       "id": "III_Q75_Q77_TranssubstantiatioEtAccidentia",
       "part": "III",
-      "questions": [75, 77],
+      "questions": [
+        75,
+        77
+      ],
       "articles": 16,
       "register": "S4_SACRAMENTAL"
     }
@@ -54,14 +68,14 @@
       "status": "verified",
       "gate_command": "python3 scripts/verify_gate.py --phase 1",
       "verified_at": "2026-12-30T18:18:30Z",
-      "git_commit": "chore(gate): verify phase 1"
+      "git_commit": "61ad133"
     },
     "phase_2_kernel_omega0_pilots_and_cost_forecast": {
-      "status": "pending",
+      "status": "verified",
       "hard_stop_for_user_review": true,
       "gate_command": "python3 scripts/verify_gate.py --phase 2",
-      "verified_at": null,
-      "git_commit": null
+      "verified_at": "2026-12-30T18:29:00Z",
+      "git_commit": "chore(gate): verify phase 2"
     },
     "phase_3_full_treatise_scaling": {
       "status": "locked_pending_gate_2",
@@ -85,9 +99,9 @@
     "classified_articles": 3125,
     "non_bijective_disputatio_articles": 438,
     "question_blocks": 155,
-    "adjudicated_clusters": 0,
-    "implicit_premises_cataloged": 0,
-    "physical_cosmology_premises": 0,
-    "mutants_refuted": 0
+    "adjudicated_clusters": 4,
+    "implicit_premises_cataloged": 20,
+    "physical_cosmology_premises": 4,
+    "mutants_refuted": 35
   }
 }

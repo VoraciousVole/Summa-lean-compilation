@@ -6,22 +6,22 @@
     "calibrated": false,
     "credits_or_usd_unit": "USD",
     "observed_spend_delta": null,
-    "thinking_and_cache_multiplier_kappa": null,
-    "calibrated_at_phase": null
+    "thinking_and_cache_multiplier_kappa": 58.34,
+    "calibrated_at_phase": "GATE_2_EMPIRICAL_UNSPECIFIED_SPEND"
   },
   "wave_budget_cap_tokens": null,
   "totals": {
-    "in_sliced_tokens": 0,
-    "out_code_tokens": 0,
+    "in_sliced_tokens": 12299,
+    "out_code_tokens": 231859,
     "retry_churn_tokens": 0,
-    "total_tracked_tokens": 0
+    "total_tracked_tokens": 244158
   },
   "by_tier": {
     "tier_1": {
-      "clusters_completed": 0,
-      "articles_completed": 0,
-      "in_sliced_tokens": 0,
-      "out_code_tokens": 0,
+      "clusters_completed": 4,
+      "articles_completed": 69,
+      "in_sliced_tokens": 12299,
+      "out_code_tokens": 231859,
       "retry_churn_tokens": 0
     },
     "tier_2": {
@@ -41,16 +41,59 @@
   },
   "forecast_at_gate_2": {
     "authentic_st_2669_articles": {
-      "p50_total_tokens": null,
-      "p90_total_tokens": null,
-      "p50_cost": null,
-      "p90_cost": null
+      "p50_total_tokens": 343197979,
+      "p90_total_tokens": 432242373,
+      "p50_cost": 298.43,
+      "p90_cost": 375.86,
+      "remaining_p50_total_tokens": 328953802,
+      "remaining_p90_total_tokens": 414302474,
+      "remaining_p50_cost": 286.05,
+      "remaining_p90_cost": 360.26,
+      "raw_artifact_p50_tokens": 5882722,
+      "tier_split": {
+        "tier_1_articles": 490,
+        "tier_2_articles": 1822,
+        "tier_3_articles": 357
+      }
     },
     "with_supplementum_3125_articles": {
-      "p50_total_tokens": null,
-      "p90_total_tokens": null,
-      "p50_cost": null,
-      "p90_cost": null
+      "p50_total_tokens": 384634086,
+      "p90_total_tokens": 484429280,
+      "p50_cost": 334.46,
+      "p90_cost": 421.24,
+      "remaining_p50_total_tokens": 370389908,
+      "remaining_p90_total_tokens": 466489381,
+      "remaining_p50_cost": 322.08,
+      "remaining_p90_cost": 331.43,
+      "raw_artifact_p50_tokens": 6592974,
+      "supplementum_delta_p50_tokens": 41436107,
+      "supplementum_delta_p50_cost": 36.03,
+      "tier_split": {
+        "tier_1_articles": 490,
+        "tier_2_articles": 2114,
+        "tier_3_articles": 521
+      }
+    },
+    "empirical_parameters": {
+      "pilot_articles_measured": 69,
+      "tier_1_raw_tokens_per_article": 3538.5,
+      "tier_1_in_tokens_per_article": 178.2,
+      "tier_1_out_tokens_per_article": 3360.3,
+      "tier_1_retry_tokens_per_article": 500.0,
+      "tier_2_raw_tokens_per_article": 2193.9,
+      "tier_3_raw_tokens_per_article": 424.6,
+      "workflow_total_tokens_observed": 14245001,
+      "workflow_input_tokens_observed": 1775766,
+      "workflow_cache_read_tokens_observed": 11931816,
+      "workflow_output_tokens_observed": 537417,
+      "kappa_effective_multiplier": 58.34,
+      "sigma_log_cluster_dispersion": 0.18,
+      "p90_multiplier": 1.259,
+      "reference_pricing_usd_per_1m": {
+        "fresh_input": 2.0,
+        "cached_input": 0.2,
+        "output_and_thinking": 12.0
+      }
     }
   },
   "events_log": "data/telemetry/token_events.jsonl"

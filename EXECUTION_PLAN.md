@@ -2,7 +2,7 @@
 
 ## 1. Current Checkpoint Status
 
-- **Current Phase:** `PHASE_1_VERIFIED` (Citation DAG [4,089 edges], 155 QuestionBlocks [132 Auth + 23 Suppl], 12,770 authority citations, CCC@b373d6c bridge [46 edges], and pure-`rfl` `Structure/*.lean` compiled; proceeding to Phase 2)
+- **Current Phase:** `PHASE_2_VERIFIED` (**MANDATORY HARD STOP** — Kernel, orthogonal Ω₀, 4 cross-Part pilots [69 articles], 34 counterfeit-satisfiable mutants, live `Lean.collectAxioms` audit, and Gate 2 p50/p90 cost forecast verified; awaiting explicit user approval before starting any Phase 3 wave)
 - **Active Wave:** `null`
 - **Target Corpus:** All **`3,125` articles / `611` questions** ingested deterministically in Phases 0–1:
   - **Authentic *Summa* (`AUTHENTIC_ST`):** `2,669` articles / `512` questions (`I`, `I-II`, `II-II`, `III qq. 1–90`)
