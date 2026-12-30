@@ -521,6 +521,8 @@ import FormalSumma.Models.Spine.TertiaPars.III_T04_DeBaptismoEtConfirmatione_Sha
 import FormalSumma.Models.Spine.TertiaPars.III_T05_DeEucharistia_Shard1
 import FormalSumma.Models.Spine.TertiaPars.III_T06_DePaenitentia_Shard1
 import FormalSumma.Models.Spine.TertiaParsCoherence
+import FormalSumma.GlobalCoherence
+import FormalSumma.PhysicsInvariance
 
 /-!
 @provenance st_id="I.q1.a1" locus="prooemium" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
