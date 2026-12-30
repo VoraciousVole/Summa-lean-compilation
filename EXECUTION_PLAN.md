@@ -2,12 +2,12 @@
 
 ## 1. Current Checkpoint Status
 
-- **Current Phase:** `PHASE_2_VERIFIED` (**MANDATORY HARD STOP** — Kernel, orthogonal Ω₀, 4 cross-Part pilots [69 articles], 34 counterfeit-satisfiable mutants, live `Lean.collectAxioms` audit, and Gate 2 p50/p90 cost forecast verified; awaiting explicit user approval before starting any Phase 3 wave)
+- **Current Phase:** `PHASE_3_VERIFIED` (All `132/132` Authentic ST `QuestionBlock`s / `2,669/2,669` articles formalized, adversarially verified with `750` dual-proven mutants, `421` `IP-*` + `82` `IP-PHYS-*` cataloged, all 4 `PartCoherence` spine hubs unified over `Ω₀`, `93,086` declarations passing live `Lean.collectAxioms`; proceeding to Phase 4 global integration & physics-invariance audit)
 - **Active Wave:** `null`
 - **Target Corpus:** All **`3,125` articles / `611` questions** ingested deterministically in Phases 0–1:
-  - **Authentic *Summa* (`AUTHENTIC_ST`):** `2,669` articles / `512` questions (`I`, `I-II`, `II-II`, `III qq. 1–90`)
-  - **Posthumous *Supplementum* (`SUPPLEMENTUM_SENT_IV`):** `456` articles / `99` questions (`Suppl. qq. 1–99`) — **Phase 3 formalization decision deferred to Gate 2 Hard Stop**
-- **Mandatory Gate 2 Cost-Review Hard Stop:** `true` (DO NOT launch Phase 3 until the user reviews `token_tracker.py --report` and explicitly approves Phase 3 scope + optional wave budget cap).
+  - **Authentic *Summa* (`AUTHENTIC_ST`):** `2,669` articles / `512` questions (`I`, `I-II`, `II-II`, `III qq. 1–90`) — **APPROVED & VERIFIED (`AUTHENTIC_ST_ONLY_2669_ARTICLES`)**
+  - **Posthumous *Supplementum* (`SUPPLEMENTUM_SENT_IV`):** `456` articles / `99` questions (`Suppl. qq. 1–99` + Appendices `qq. 100–102`) — **structurally indexed only; excluded from Phase 3 formalization by Gate-2 decision**
+- **Mandatory Gate 2 Cost-Review Hard Stop:** `false` (resolved: Option A — Authentic ST only, `2,669` articles)
 
 ---
 
