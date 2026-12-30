@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VoraciousVole/Summa-lean-compilation/schemas/summa_corpus.schema.json",
+  "title": "Summa Theologiae Formal Coherence Audit — Bilingual Provenance & Many-to-Many Disputatio Schema",
+  "description": "Closed Draft 2020-12 schema for data/graph/structural_index.json across all 3,125 articles (2,669 Authentic ST + 456 Supplementum). Bulk aligned Latin/English body text resides in gitignored data/normalized/articles.jsonl.",
+  "$defs": {
+    "SummaPart": {
+      "type": "string",
+      "enum": ["I", "I-II", "II-II", "III", "Suppl"]
+    },
+    "AuthorshipLayer": {
+      "type": "string",
+      "enum": ["AUTHENTIC_ST", "SUPPLEMENTUM_SENT_IV"]
+    },
+    "SummaRegister": {
+      "type": "string",
+      "enum": [
+        "S1_METAPHYSICS",
+        "S2_TRINITARIAN",
+        "S3_ACTION_LAW_VIRTUE",
+        "S4_SACRAMENTAL",
+        "S5_EXEGETICAL_HISTORICAL"
+      ]
+    },
+    "AuthorityCategory": {
+      "type": "string",
+      "enum": [
+        "SCRIPTURE",
+        "ARISTOTLE",
+        "AUGUSTINE",
+        "DIONYSIUS",
+        "BOETHIUS",
+        "DAMASCENE",
+        "LOMBARD",
+        "PATRISTIC_OTHER",
+        "COUNCIL",
+        "CANON_LAW",
+        "PHILOSOPHER_OTHER"
+      ]
+    },
+    "AuthorityCitation": {
+      "type": "object",
+      "required": ["raw_ref", "category", "locus"],
+      "properties": {
+        "raw_ref": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "#/$defs/AuthorityCategory" },
+        "locus": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "ObjectionNode": {
+      "type": "object",
+      "required": ["node_id", "index", "latin_sha256", "english_sha256", "latin_chars", "english_chars"],
+      "properties": {
+        "node_id": { "type": "string", "pattern": "^OBJ_[1-9][0-9]*$" },
+        "index": { "type": "integer", "minimum": 1 },
+        "latin_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "english_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "latin_chars": { "type": "integer", "minimum": 1 },
+        "english_chars": { "type": "integer", "minimum": 1 },
+        "mutant_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "SedContraNode": {
+      "type": "object",
+      "required": ["node_id", "role", "latin_sha256", "english_sha256", "latin_chars", "english_chars"],
+      "properties": {
+        "node_id": { "type": "string", "pattern": "^SC_[1-9][0-9]*$" },
+        "role": {
+          "type": "string",
+          "enum": ["AUTHORITATIVE_WITNESS", "PRIMARY_SYLLOGISM", "DIALECTICAL_COUNTERPOISE"]
+        },
+        "latin_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "english_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "latin_chars": { "type": "integer", "minimum": 1 },
+        "english_chars": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "RespondeoNode": {
+      "type": "object",
+      "required": [
+        "latin_sha256",
+        "english_sha256",
+        "latin_chars",
+        "english_chars",
+        "directly_resolves_targets",
+        "detected_lexicon_lemmas"
+      ],
+      "properties": {
+        "latin_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "english_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "latin_chars": { "type": "integer", "minimum": 1 },
+        "english_chars": { "type": "integer", "minimum": 1 },
+        "directly_resolves_targets": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^(OBJ|SC)_[1-9][0-9]*$" }
+        },
+        "detected_lexicon_lemmas": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResolutionNode": {
+      "type": "object",
+      "required": [
+        "node_id",
+        "targets",
+        "disposition",
+        "latin_sha256",
+        "english_sha256",
+        "latin_chars",
+        "english_chars"
+      ],
+      "properties": {
+        "node_id": { "type": "string", "pattern": "^RES_[1-9][0-9]*$" },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^(OBJ|SC)_[1-9][0-9]*$" }
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "REFUTED_PREMISE",
+            "DISTINGUISHED_SECUNDUM_QUID",
+            "CONCEDED_SECUNDUM_QUID",
+            "QUALIFIED_SED_CONTRA"
+          ]
+        },
+        "latin_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "english_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "latin_chars": { "type": "integer", "minimum": 1 },
+        "english_chars": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "ArticleStructuralNode": {
+      "type": "object",
+      "required": [
+        "st_id",
+        "part",
+        "question",
+        "article",
+        "authorship_layer",
+        "treatise_id",
+        "question_block_id",
+        "primary_register",
+        "title_en",
+        "objections",
+        "sed_contra",
+        "respondeo",
+        "resolutions",
+        "is_non_bijective_disputatio",
+        "internal_st_refs",
+        "authorities",
+        "requires_physical_cosmology"
+      ],
+      "properties": {
+        "st_id": {
+          "type": "string",
+          "pattern": "^(I|I-II|II-II|III|Suppl)\\.q[1-9][0-9]*\\.a[1-9][0-9]*$"
+        },
+        "part": { "$ref": "#/$defs/SummaPart" },
+        "question": { "type": "integer", "minimum": 1 },
+        "article": { "type": "integer", "minimum": 1 },
+        "authorship_layer": { "$ref": "#/$defs/AuthorshipLayer" },
+        "treatise_id": { "type": "string", "minLength": 1 },
+        "question_block_id": { "type": "string", "minLength": 1 },
+        "primary_register": { "$ref": "#/$defs/SummaRegister" },
+        "secondary_registers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SummaRegister" }
+        },
+        "register_rationale": { "type": "string" },
+        "title_la": { "type": "string" },
+        "title_en": { "type": "string", "minLength": 1 },
+        "objections": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ObjectionNode" }
+        },
+        "sed_contra": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SedContraNode" }
+        },
+        "respondeo": { "$ref": "#/$defs/RespondeoNode" },
+        "resolutions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ResolutionNode" }
+        },
+        "is_non_bijective_disputatio": { "type": "boolean" },
+        "internal_st_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(I|I-II|II-II|III|Suppl)\\.q[1-9][0-9]*(\\.a[1-9][0-9]*)?$"
+          }
+        },
+        "authorities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AuthorityCitation" }
+        },
+        "requires_physical_cosmology": { "type": "boolean" },
+        "formal_module": { "type": "string" },
+        "edition_note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "expected_total_articles",
+    "authentic_articles",
+    "supplementum_articles",
+    "articles"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "expected_total_articles": { "type": "integer", "const": 3125 },
+    "authentic_articles": { "type": "integer", "const": 2669 },
+    "supplementum_articles": { "type": "integer", "const": 456 },
+    "ccc_bridge_ref": { "type": "string" },
+    "articles": {
+      "type": "array",
+      "minItems": 3125,
+      "maxItems": 3125,
+      "items": { "$ref": "#/$defs/ArticleStructuralNode" }
+    }
+  },
+  "additionalProperties": false
+}

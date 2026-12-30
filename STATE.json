@@ -1,0 +1,93 @@
+{
+  "project": "Summa-lean-compilation",
+  "sibling_repo": "VoraciousVole/CCC-lean-compilation@b373d6c",
+  "current_phase": "PRE_PHASE_0",
+  "active_wave": null,
+  "execution_venue": "HOMELAB_WSL2_UBUNTU_24_04",
+  "phase_2_cost_review_gate_locked": true,
+  "supplementum_phase3_decision": "DEFERRED_TO_GATE_2",
+  "toolchain": {
+    "lean_version_target": "leanprover/lean4:v4.36.0",
+    "lean4_installed": false,
+    "z3_installed": false,
+    "nproc": null,
+    "max_leaf_lean_workers": null
+  },
+  "pilot_clusters": [
+    {
+      "id": "I_Q01_Q03_SacraDoctrinaEsseEtSimplicitas",
+      "part": "I",
+      "questions": [1, 2, 3],
+      "articles": 21,
+      "register": "S1_METAPHYSICS"
+    },
+    {
+      "id": "I_II_Q90_Q91_Q94_LexAeternaEtNaturalis",
+      "part": "I-II",
+      "questions": [90, 91, 94],
+      "articles": 16,
+      "register": "S3_ACTION_LAW_VIRTUE"
+    },
+    {
+      "id": "II_II_Q57_Q58_IusEtIustitia",
+      "part": "II-II",
+      "questions": [57, 58],
+      "articles": 16,
+      "register": "S3_ACTION_LAW_VIRTUE"
+    },
+    {
+      "id": "III_Q75_Q77_TranssubstantiatioEtAccidentia",
+      "part": "III",
+      "questions": [75, 77],
+      "articles": 16,
+      "register": "S4_SACRAMENTAL"
+    }
+  ],
+  "phases": {
+    "phase_0_corpus_alignment_and_lexicon": {
+      "status": "pending",
+      "gate_command": "python3 scripts/verify_gate.py --phase 0",
+      "verified_at": null,
+      "git_commit": null
+    },
+    "phase_1_citation_dag_registers_and_blocks": {
+      "status": "pending",
+      "gate_command": "python3 scripts/verify_gate.py --phase 1",
+      "verified_at": null,
+      "git_commit": null
+    },
+    "phase_2_kernel_omega0_pilots_and_cost_forecast": {
+      "status": "pending",
+      "hard_stop_for_user_review": true,
+      "gate_command": "python3 scripts/verify_gate.py --phase 2",
+      "verified_at": null,
+      "git_commit": null
+    },
+    "phase_3_full_treatise_scaling": {
+      "status": "locked_pending_gate_2",
+      "gate_command": "python3 scripts/verify_gate.py --phase 3",
+      "verified_at": null,
+      "git_commit": null
+    },
+    "phase_4_global_coherence_physics_invariance_and_report": {
+      "status": "pending",
+      "gate_command": "python3 scripts/verify_gate.py --phase 4",
+      "verified_at": null,
+      "git_commit": null
+    }
+  },
+  "metrics": {
+    "target_total_questions": 611,
+    "target_total_articles": 3125,
+    "target_authentic_articles": 2669,
+    "target_supplementum_articles": 456,
+    "ingested_articles": 0,
+    "classified_articles": 0,
+    "non_bijective_disputatio_articles": 0,
+    "question_blocks": 0,
+    "adjudicated_clusters": 0,
+    "implicit_premises_cataloged": 0,
+    "physical_cosmology_premises": 0,
+    "mutants_refuted": 0
+  }
+}
