@@ -481,16 +481,27 @@ end FormalSumma.Structure
             lines.append("]")
             lines.append("")
             lines.append(f"theorem {cname}_covered : {cname}.all allObjectionsCovered = true := rfl")
+            lines.append(f"theorem {cname}_len : {cname}.length = {len(chunk)} := rfl")
+            if p_key == "Suppl":
+                lines.append(f"theorem {cname}_auth : {cname}.all (fun a => a.authorship == AuthorshipLayer.SUPPLEMENTUM_SENT_IV) = true := rfl")
+            else:
+                lines.append(f"theorem {cname}_auth : {cname}.all (fun a => a.authorship == AuthorshipLayer.AUTHENTIC_ST) = true := rfl")
             lines.append("")
 
         concat_expr = " ++ ".join(chunk_names)
         lines.append(f"def articles : List ArticleRecord := {concat_expr}")
         lines.append("def articleCount : Nat := articles.length")
-        lines.append(f"theorem articleCount_eq : articleCount = {len(p_arts)} := rfl")
-        if p_key == "Suppl":
-            lines.append("theorem all_supplementum_tagged : articles.all (fun a => a.authorship == AuthorshipLayer.SUPPLEMENTUM_SENT_IV) = true := rfl")
-        else:
-            lines.append("theorem all_authentic_tagged : articles.all (fun a => a.authorship == AuthorshipLayer.AUTHENTIC_ST) = true := rfl")
+        lines.append("theorem articleCount_eq : articleCount = " + str(len(p_arts)) + " := by")
+        lines.append("  unfold articleCount articles")
+        lines.append("  simp only [List.length_append, " + ", ".join(f"{c}_len" for c in chunk_names) + "]")
+        tag_name = "all_supplementum_tagged" if p_key == "Suppl" else "all_authentic_tagged"
+        tag_ctor = "AuthorshipLayer.SUPPLEMENTUM_SENT_IV" if p_key == "Suppl" else "AuthorshipLayer.AUTHENTIC_ST"
+        lines.append(f"theorem {tag_name} : articles.all (fun a => a.authorship == {tag_ctor}) = true := by")
+        lines.append("  unfold articles")
+        lines.append("  simp only [List.all_append, Bool.and_eq_true, " + ", ".join(f"{c}_auth" for c in chunk_names) + ", and_self]")
+        lines.append("theorem all_chunks_covered : articles.all allObjectionsCovered = true := by")
+        lines.append("  unfold articles")
+        lines.append("  simp only [List.all_append, Bool.and_eq_true, " + ", ".join(f"{c}_covered" for c in chunk_names) + ", and_self]")
         lines.append("")
         lines.append(f"end FormalSumma.Structure.{mod_name}")
         (STRUCTURE_LEAN_DIR / f"{mod_name}.lean").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -659,7 +670,23 @@ def main() -> int:
         for dst in n["internal_st_refs"]:
             if dst in valid_st_ids:
                 G.add_edge(src, dst)
-    pr = nx.pagerank(G, alpha=0.85)
+    # Pure-Python PageRank (avoids optional numpy/scipy dependency)
+    nodes_list = list(G.nodes())
+    N = len(nodes_list)
+    pr = {u: 1.0 / N for u in nodes_list}
+    damping = 0.85
+    out_deg = {u: G.out_degree(u) for u in nodes_list}
+    dangling = [u for u in nodes_list if out_deg[u] == 0]
+    for _ in range(40):
+        dsum = damping * sum(pr[u] for u in dangling) / N
+        new_pr = {u: (1.0 - damping) / N + dsum for u in nodes_list}
+        for u in nodes_list:
+            d = out_deg[u]
+            if d > 0:
+                share = damping * pr[u] / d
+                for v in G.successors(u):
+                    new_pr[v] += share
+        pr = new_pr
     top_hubs = [{"st_id": k, "pagerank": round(v, 6), "in_degree": G.in_degree(k)} for k, v in sorted(pr.items(), key=lambda kv: -kv[1])[:25]]
     sccs = [c for c in nx.strongly_connected_components(G) if len(c) > 1]
     reg_counts = Counter(n["primary_register"] for n in schema_articles)

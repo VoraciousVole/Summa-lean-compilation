@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0.0",
+  "ccc_repo": "VoraciousVole/CCC-lean-compilation",
+  "ccc_commit": "b373d6c",
+  "ccc_structural_index_sha256": "3bcb36d71d1ae7c07c9c39d39908ab29f54756377d0877ab5c03abe3bab62b76",
+  "ccc_paragraphs_citing_summa": 46,
+  "resolved_edge_count": 46,
+  "edges": [
+    {
+      "ccc_id": 34,
+      "st_id": "I.q2.a1",
+      "exact_article": false,
+      "footnote_num": 10,
+      "raw_ref": "St. Thomas Aquinas, STh I,2,3."
+    },
+    {
+      "ccc_id": 38,
+      "st_id": "I.q1.a1",
+      "exact_article": false,
+      "footnote_num": 14,
+      "raw_ref": "Pius XII, Humani generis, 561:DS 3876; cf. Dei Filius 2:DS 3005; DV 6; St. Thomas Aquinas, STh I,1,1."
+    },
+    {
+      "ccc_id": 116,
+      "st_id": "I.q1.a1",
+      "exact_article": false,
+      "footnote_num": 83,
+      "raw_ref": "St. Thomas Aquinas, STh I, 1, 10, ad I."
+    },
+    {
+      "ccc_id": 155,
+      "st_id": "II-II.q2.a1",
+      "exact_article": false,
+      "footnote_num": 27,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,2,9; cf. Dei Filius 3:DS 3010."
+    },
+    {
+      "ccc_id": 157,
+      "st_id": "II-II.q171.a1",
+      "exact_article": false,
+      "footnote_num": 31,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,171,5,obj.3."
+    },
+    {
+      "ccc_id": 163,
+      "st_id": "II-II.q4.a1",
+      "exact_article": false,
+      "footnote_num": 48,
+      "raw_ref": "St. Basil, De Spiritu Sancto, 15,36:PG 32,132; cf. St. Thomas Aquinas, STh II-II,4,1."
+    },
+    {
+      "ccc_id": 170,
+      "st_id": "II-II.q1.a1",
+      "exact_article": false,
+      "footnote_num": 56,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,1,2, ad 2."
+    },
+    {
+      "ccc_id": 271,
+      "st_id": "I.q25.a1",
+      "exact_article": false,
+      "footnote_num": 110,
+      "raw_ref": "St. Thomas Aquinas, STh I,25,5, ad I."
+    },
+    {
+      "ccc_id": 310,
+      "st_id": "I.q25.a1",
+      "exact_article": false,
+      "footnote_num": 174,
+      "raw_ref": "Cf. St. Thomas Aquinas, STh I,25,6."
+    },
+    {
+      "ccc_id": 311,
+      "st_id": "I-II.q79.a1",
+      "exact_article": false,
+      "footnote_num": 176,
+      "raw_ref": "Cf. St. Augustine, De libero arbitrio 1,1,2: PL 32,1221-1223; St. Thomas Aquinas, STh I-II,79,1."
+    },
+    {
+      "ccc_id": 350,
+      "st_id": "I.q114.a1",
+      "exact_article": false,
+      "footnote_num": 1,
+      "raw_ref": "St. Thomas Aquinas, STh I, 114, 3, ad 3"
+    },
+    {
+      "ccc_id": 412,
+      "st_id": "III.q1.a1",
+      "exact_article": false,
+      "footnote_num": 308,
+      "raw_ref": "St. Thomas Aquinas, STh III,1,3, ad 3; cf. Rom 5:20."
+    },
+    {
+      "ccc_id": 511,
+      "st_id": "III.q30.a1",
+      "exact_article": false,
+      "footnote_num": 2,
+      "raw_ref": "St. Thomas Aquinas, STh III, 30, 1"
+    },
+    {
+      "ccc_id": 555,
+      "st_id": "III.q45.a1",
+      "exact_article": false,
+      "footnote_num": 298,
+      "raw_ref": "St. Thomas Aquinas, STh III, 45, 4, ad 2."
+    },
+    {
+      "ccc_id": 556,
+      "st_id": "III.q45.a1",
+      "exact_article": false,
+      "footnote_num": 300,
+      "raw_ref": "St. Thomas Aquinas, STh III, 45, 4, ad 2."
+    },
+    {
+      "ccc_id": 627,
+      "st_id": "III.q51.a1",
+      "exact_article": false,
+      "footnote_num": 471,
+      "raw_ref": "St. Thomas Aquinas, STh III, 51, 3."
+    },
+    {
+      "ccc_id": 795,
+      "st_id": "III.q48.a1",
+      "exact_article": false,
+      "footnote_num": 232,
+      "raw_ref": "St. Thomas Aquinas, STh III,48,2."
+    },
+    {
+      "ccc_id": 904,
+      "st_id": "III.q71.a1",
+      "exact_article": false,
+      "footnote_num": 439,
+      "raw_ref": "St. Thomas Aquinas, STh. III,71,4 ad 3."
+    },
+    {
+      "ccc_id": 1118,
+      "st_id": "III.q64.a1",
+      "exact_article": false,
+      "footnote_num": 35,
+      "raw_ref": "St. Augustine, De civ. Dei, 22,17:PL 41,779; cf. St. Thomas Aquinas, STh III,64,2 ad 3."
+    },
+    {
+      "ccc_id": 1128,
+      "st_id": "III.q68.a1",
+      "exact_article": false,
+      "footnote_num": 50,
+      "raw_ref": "St. Thomas Aquinas, STh III, 68,8."
+    },
+    {
+      "ccc_id": 1130,
+      "st_id": "III.q60.a1",
+      "exact_article": false,
+      "footnote_num": 58,
+      "raw_ref": "St. Thomas Aquinas, STh III,60,3."
+    },
+    {
+      "ccc_id": 1210,
+      "st_id": "III.q65.a1",
+      "exact_article": false,
+      "footnote_num": 1,
+      "raw_ref": "Cf. St. Thomas Aquinas, STh III,65,1."
+    },
+    {
+      "ccc_id": 1211,
+      "st_id": "III.q65.a1",
+      "exact_article": false,
+      "footnote_num": 2,
+      "raw_ref": "St. Thomas Aquinas, STh III,65,3."
+    },
+    {
+      "ccc_id": 1305,
+      "st_id": "III.q72.a1",
+      "exact_article": false,
+      "footnote_num": 122,
+      "raw_ref": "St. Thomas Aquinas, STh III,72,5, ad 2."
+    },
+    {
+      "ccc_id": 1308,
+      "st_id": "III.q72.a1",
+      "exact_article": false,
+      "footnote_num": 126,
+      "raw_ref": "St. Thomas Aquinas, STh III,72,8, ad 2; Cf. Wis 4:8."
+    },
+    {
+      "ccc_id": 1374,
+      "st_id": "III.q73.a1",
+      "exact_article": false,
+      "footnote_num": 201,
+      "raw_ref": "St. Thomas Aquinas, STh III,73,3c."
+    },
+    {
+      "ccc_id": 1381,
+      "st_id": "III.q75.a1",
+      "exact_article": false,
+      "footnote_num": 212,
+      "raw_ref": "St. Thomas Aquinas, STh III,75,1; cf. Paul VI, MF 18; St. Cyril of Alexandria, In Luc. 22,19:PG 72,912; cf. Paul VI, MF 18."
+    },
+    {
+      "ccc_id": 1548,
+      "st_id": "III.q22.a1",
+      "exact_article": false,
+      "footnote_num": 25,
+      "raw_ref": "St. Thomas Aquinas, STh III,22,4c."
+    },
+    {
+      "ccc_id": 1766,
+      "st_id": "I-II.q26.a1",
+      "exact_article": false,
+      "footnote_num": 41,
+      "raw_ref": "St. Thomas Aquinas, STh I-II,26 4, corp. art."
+    },
+    {
+      "ccc_id": 1767,
+      "st_id": "I-II.q24.a1",
+      "exact_article": false,
+      "footnote_num": 44,
+      "raw_ref": "St. Thomas Aquinas, STh I-II,24,1 corp. art."
+    },
+    {
+      "ccc_id": 1806,
+      "st_id": "II-II.q47.a1",
+      "exact_article": false,
+      "footnote_num": 67,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,47,2."
+    },
+    {
+      "ccc_id": 1849,
+      "st_id": "I-II.q71.a1",
+      "exact_article": false,
+      "footnote_num": 121,
+      "raw_ref": "St. Augustine, Contra Faustum 22:PL 42,418; St. Thomas Aquinas, STh I-II,71,6."
+    },
+    {
+      "ccc_id": 1856,
+      "st_id": "I-II.q88.a1",
+      "exact_article": false,
+      "footnote_num": 130,
+      "raw_ref": "St. Thomas Aquinas, STh I-II,88,2, corp. art."
+    },
+    {
+      "ccc_id": 1902,
+      "st_id": "I-II.q93.a1",
+      "exact_article": false,
+      "footnote_num": 22,
+      "raw_ref": "St. Thomas Aquinas, STh I-II,93 3, ad 2."
+    },
+    {
+      "ccc_id": 1951,
+      "st_id": "I-II.q90.a1",
+      "exact_article": false,
+      "footnote_num": 2,
+      "raw_ref": "Leo XIII, Libertas pr\u00e6stantissimum: AAS 20 (1887/88),597; cf. St. Thomas Aquinas, STh I-II,90,1."
+    },
+    {
+      "ccc_id": 1964,
+      "st_id": "I-II.q107.a1",
+      "exact_article": false,
+      "footnote_num": 18,
+      "raw_ref": "St. Thomas Aquinas, STh I-II,107,1 ad 2; cf. Rom 5:5."
+    },
+    {
+      "ccc_id": 1973,
+      "st_id": "II-II.q184.a1",
+      "exact_article": false,
+      "footnote_num": 32,
+      "raw_ref": "Cf. St. Thomas Aquinas, STh II-II,184,3."
+    },
+    {
+      "ccc_id": 1976,
+      "st_id": "I-II.q90.a1",
+      "exact_article": false,
+      "footnote_num": 1,
+      "raw_ref": "St. Thomas Aquinas, STh I-II, 90, 4"
+    },
+    {
+      "ccc_id": 2132,
+      "st_id": "II-II.q81.a1",
+      "exact_article": false,
+      "footnote_num": 71,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,81,3 ad 3."
+    },
+    {
+      "ccc_id": 2176,
+      "st_id": "II-II.q122.a1",
+      "exact_article": false,
+      "footnote_num": 109,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,122,4."
+    },
+    {
+      "ccc_id": 2263,
+      "st_id": "II-II.q64.a1",
+      "exact_article": false,
+      "footnote_num": 65,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,64,7, corp. art."
+    },
+    {
+      "ccc_id": 2264,
+      "st_id": "II-II.q64.a1",
+      "exact_article": false,
+      "footnote_num": 66,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,64,7, corp. art."
+    },
+    {
+      "ccc_id": 2302,
+      "st_id": "II-II.q158.a1",
+      "exact_article": false,
+      "footnote_num": 95,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,158,1 ad 3."
+    },
+    {
+      "ccc_id": 2469,
+      "st_id": "II-II.q109.a1",
+      "exact_article": false,
+      "footnote_num": 263,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,109,3 ad 1."
+    },
+    {
+      "ccc_id": 2763,
+      "st_id": "II-II.q83.a1",
+      "exact_article": false,
+      "footnote_num": 12,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,83,9."
+    },
+    {
+      "ccc_id": 2774,
+      "st_id": "II-II.q83.a1",
+      "exact_article": false,
+      "footnote_num": 25,
+      "raw_ref": "St. Thomas Aquinas, STh II-II,83,9."
+    }
+  ]
+}

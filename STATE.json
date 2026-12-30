@@ -1,7 +1,7 @@
 {
   "project": "Summa-lean-compilation",
   "sibling_repo": "VoraciousVole/CCC-lean-compilation@b373d6c",
-  "current_phase": "PHASE_0_VERIFIED",
+  "current_phase": "PHASE_1_VERIFIED",
   "active_wave": null,
   "execution_venue": "HOMELAB_WSL2_UBUNTU_24_04",
   "phase_2_cost_review_gate_locked": true,
@@ -48,13 +48,13 @@
       "status": "verified",
       "gate_command": "python3 scripts/verify_gate.py --phase 0",
       "verified_at": "2026-12-30T18:17:00Z",
-      "git_commit": "chore(gate): verify phase 0"
+      "git_commit": "4c4de69"
     },
     "phase_1_citation_dag_registers_and_blocks": {
-      "status": "pending",
+      "status": "verified",
       "gate_command": "python3 scripts/verify_gate.py --phase 1",
-      "verified_at": null,
-      "git_commit": null
+      "verified_at": "2026-12-30T18:18:30Z",
+      "git_commit": "chore(gate): verify phase 1"
     },
     "phase_2_kernel_omega0_pilots_and_cost_forecast": {
       "status": "pending",
@@ -82,9 +82,9 @@
     "target_authentic_articles": 2669,
     "target_supplementum_articles": 456,
     "ingested_articles": 3125,
-    "classified_articles": 0,
+    "classified_articles": 3125,
     "non_bijective_disputatio_articles": 438,
-    "question_blocks": 0,
+    "question_blocks": 155,
     "adjudicated_clusters": 0,
     "implicit_premises_cataloged": 0,
     "physical_cosmology_premises": 0,

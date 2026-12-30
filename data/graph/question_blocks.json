@@ -1,0 +1,2634 @@
+{
+  "total_blocks": 155,
+  "blocks": [
+    {
+      "question_block_id": "I_Q01_Q03_SacraDoctrinaEsseEtSimplicitas",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T01_SacraDoctrina",
+      "questions": [
+        1,
+        2,
+        3
+      ],
+      "articles": 21,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": true,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q04_Q08_DeDeoUno",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T02_DeDeoUno",
+      "questions": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "articles": 21,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q09_Q12_DeDeoUno",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T02_DeDeoUno",
+      "questions": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "articles": 25,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 3
+    },
+    {
+      "question_block_id": "I_Q13_Q14_DeDeoUno",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T02_DeDeoUno",
+      "questions": [
+        13,
+        14
+      ],
+      "articles": 28,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q15_Q18_DeDeoUno",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T02_DeDeoUno",
+      "questions": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "articles": 19,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q19_Q22_DeDeoUno",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T02_DeDeoUno",
+      "questions": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "articles": 24,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_Q23_Q26_DeDeoUno",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T02_DeDeoUno",
+      "questions": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "articles": 21,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q27_Q31_DeDeoTrino",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T03_DeDeoTrino",
+      "questions": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "articles": 21,
+      "primary_register": "S2_TRINITARIAN",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q32_Q36_DeDeoTrino",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T03_DeDeoTrino",
+      "questions": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "articles": 17,
+      "primary_register": "S2_TRINITARIAN",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q37_Q41_DeDeoTrino",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T03_DeDeoTrino",
+      "questions": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "articles": 22,
+      "primary_register": "S2_TRINITARIAN",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q42_Q43_DeDeoTrino",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T03_DeDeoTrino",
+      "questions": [
+        42,
+        43
+      ],
+      "articles": 14,
+      "primary_register": "S2_TRINITARIAN",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q44_Q48_DeCreatio",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T04_DeCreatio",
+      "questions": [
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "articles": 24,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_Q49_DeCreatio",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T04_DeCreatio",
+      "questions": [
+        49
+      ],
+      "articles": 3,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q50_Q54_DeAngelis",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T05_DeAngelis",
+      "questions": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "articles": 19,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_Q55_Q59_DeAngelis",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T05_DeAngelis",
+      "questions": [
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "articles": 22,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 2
+    },
+    {
+      "question_block_id": "I_Q60_Q63_DeAngelis",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T05_DeAngelis",
+      "questions": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "articles": 27,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_Q64_DeAngelis",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T05_DeAngelis",
+      "questions": [
+        64
+      ],
+      "articles": 4,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q65_Q69_Hexaemeron",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T06_Hexaemeron",
+      "questions": [
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "articles": 18,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 4
+    },
+    {
+      "question_block_id": "I_Q70_Q74_Hexaemeron",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T06_Hexaemeron",
+      "questions": [
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "articles": 11,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 3
+    },
+    {
+      "question_block_id": "I_Q75_Q78_DeHomine",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T07_DeHomine",
+      "questions": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "articles": 27,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_Q79_Q83_DeHomine",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T07_DeHomine",
+      "questions": [
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "articles": 27,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_Q84_Q88_DeHomine",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T07_DeHomine",
+      "questions": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "articles": 27,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q89_Q92_DeHomine",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T07_DeHomine",
+      "questions": [
+        89,
+        90,
+        91,
+        92
+      ],
+      "articles": 20,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 2
+    },
+    {
+      "question_block_id": "I_Q93_Q97_DeHomine",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T07_DeHomine",
+      "questions": [
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "articles": 25,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 8,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_Q98_Q102_DeHomine",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T07_DeHomine",
+      "questions": [
+        98,
+        99,
+        100,
+        101,
+        102
+      ],
+      "articles": 12,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_Q103_Q106_DeGubernatione",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T08_DeGubernatione",
+      "questions": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "articles": 24,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_Q107_Q111_DeGubernatione",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T08_DeGubernatione",
+      "questions": [
+        107,
+        108,
+        109,
+        110,
+        111
+      ],
+      "articles": 25,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 2
+    },
+    {
+      "question_block_id": "I_Q112_Q116_DeGubernatione",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T08_DeGubernatione",
+      "questions": [
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "articles": 27,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 9,
+      "phys_cosmology_articles": 5
+    },
+    {
+      "question_block_id": "I_Q117_Q119_DeGubernatione",
+      "part": "I",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_T08_DeGubernatione",
+      "questions": [
+        117,
+        118,
+        119
+      ],
+      "articles": 9,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q01_Q03_DeBeatitudine",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T01_DeBeatitudine",
+      "questions": [
+        1,
+        2,
+        3
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q04_Q05_DeBeatitudine",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T01_DeBeatitudine",
+      "questions": [
+        4,
+        5
+      ],
+      "articles": 16,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q06_Q10_DeActibusHumanis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T02_DeActibusHumanis",
+      "questions": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_II_Q11_Q15_DeActibusHumanis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T02_DeActibusHumanis",
+      "questions": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q16_Q18_DeActibusHumanis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T02_DeActibusHumanis",
+      "questions": [
+        16,
+        17,
+        18
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q19_Q21_DeActibusHumanis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T02_DeActibusHumanis",
+      "questions": [
+        19,
+        20,
+        21
+      ],
+      "articles": 20,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q22_Q26_DePassionibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T03_DePassionibus",
+      "questions": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "articles": 19,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q27_Q31_DePassionibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T03_DePassionibus",
+      "questions": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "articles": 28,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 8,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q32_Q36_DePassionibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T03_DePassionibus",
+      "questions": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "articles": 28,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q37_Q41_DePassionibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T03_DePassionibus",
+      "questions": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q42_Q46_DePassionibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T03_DePassionibus",
+      "questions": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_II_Q47_Q48_DePassionibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T03_DePassionibus",
+      "questions": [
+        47,
+        48
+      ],
+      "articles": 8,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q49_Q53_DeHabitibusEtVirtutibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T04_DeHabitibusEtVirtutibus",
+      "questions": [
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "articles": 20,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_II_Q54_Q58_DeHabitibusEtVirtutibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T04_DeHabitibusEtVirtutibus",
+      "questions": [
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_II_Q59_Q63_DeHabitibusEtVirtutibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T04_DeHabitibusEtVirtutibus",
+      "questions": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "articles": 23,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 7,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q64_Q67_DeHabitibusEtVirtutibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T04_DeHabitibusEtVirtutibus",
+      "questions": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "articles": 21,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q68_Q70_DeHabitibusEtVirtutibus",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T04_DeHabitibusEtVirtutibus",
+      "questions": [
+        68,
+        69,
+        70
+      ],
+      "articles": 16,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q71_Q73_DeVitiisEtPeccatis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T05_DeVitiisEtPeccatis",
+      "questions": [
+        71,
+        72,
+        73
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q74_Q77_DeVitiisEtPeccatis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T05_DeVitiisEtPeccatis",
+      "questions": [
+        74,
+        75,
+        76,
+        77
+      ],
+      "articles": 26,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 2
+    },
+    {
+      "question_block_id": "I_II_Q78_Q82_DeVitiisEtPeccatis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T05_DeVitiisEtPeccatis",
+      "questions": [
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "articles": 21,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q83_Q87_DeVitiisEtPeccatis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T05_DeVitiisEtPeccatis",
+      "questions": [
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q88_Q89_DeVitiisEtPeccatis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T05_DeVitiisEtPeccatis",
+      "questions": [
+        88,
+        89
+      ],
+      "articles": 12,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q90_Q91_Q94_LexAeternaEtNaturalis",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T06_DeLege",
+      "questions": [
+        90,
+        91,
+        94
+      ],
+      "articles": 16,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": true,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q92_Q93_Q95_EffectusLegisEtLexHumana",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T06_DeLege",
+      "questions": [
+        92,
+        93,
+        95
+      ],
+      "articles": 12,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q96_Q97_DeLege",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T06_DeLege",
+      "questions": [
+        96,
+        97
+      ],
+      "articles": 10,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q98_Q101_DeLegeVeteri",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T07_DeLegeVeteri",
+      "questions": [
+        98,
+        99,
+        100,
+        101
+      ],
+      "articles": 28,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q102_Q105_DeLegeVeteri",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T07_DeLegeVeteri",
+      "questions": [
+        102,
+        103,
+        104,
+        105
+      ],
+      "articles": 18,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q106_Q108_DeLegeNova",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T08_DeLegeNova",
+      "questions": [
+        106,
+        107,
+        108
+      ],
+      "articles": 12,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "I_II_Q109_Q112_DeGratia",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T09_DeGratia",
+      "questions": [
+        109,
+        110,
+        111,
+        112
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "I_II_Q113_Q114_DeGratia",
+      "part": "I-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "I_II_T09_DeGratia",
+      "questions": [
+        113,
+        114
+      ],
+      "articles": 20,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q01_Q03_DeFide",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T01_DeFide",
+      "questions": [
+        1,
+        2,
+        3
+      ],
+      "articles": 22,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q04_Q08_DeFide",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T01_DeFide",
+      "questions": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q09_Q13_DeFide",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T01_DeFide",
+      "questions": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "articles": 26,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q14_Q16_DeFide",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T01_DeFide",
+      "questions": [
+        14,
+        15,
+        16
+      ],
+      "articles": 9,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q17_Q20_DeSpe",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T02_DeSpe",
+      "questions": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "articles": 28,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 7,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q21_Q22_DeSpe",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T02_DeSpe",
+      "questions": [
+        21,
+        22
+      ],
+      "articles": 6,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q23_Q24_DeCaritate",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T03_DeCaritate",
+      "questions": [
+        23,
+        24
+      ],
+      "articles": 20,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q25_Q26_DeCaritate",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T03_DeCaritate",
+      "questions": [
+        25,
+        26
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q27_Q31_DeCaritate",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T03_DeCaritate",
+      "questions": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q32_Q35_DeCaritate",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T03_DeCaritate",
+      "questions": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "articles": 28,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 7,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q36_Q40_DeCaritate",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T03_DeCaritate",
+      "questions": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "articles": 16,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q41_Q45_DeCaritate",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T03_DeCaritate",
+      "questions": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "articles": 26,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q46_DeCaritate",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T03_DeCaritate",
+      "questions": [
+        46
+      ],
+      "articles": 3,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q47_Q49_DePrudentia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T04_DePrudentia",
+      "questions": [
+        47,
+        48,
+        49
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q50_Q54_DePrudentia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T04_DePrudentia",
+      "questions": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "articles": 21,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q55_Q56_DePrudentia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T04_DePrudentia",
+      "questions": [
+        55,
+        56
+      ],
+      "articles": 10,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q57_Q58_IusEtIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        57,
+        58
+      ],
+      "articles": 16,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": true,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q59_Q63_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "articles": 26,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q64_Q67_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q68_Q72_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "articles": 20,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q73_Q77_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "articles": 16,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q78_Q82_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "articles": 21,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q83_Q86_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        83,
+        84,
+        85,
+        86
+      ],
+      "articles": 28,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q87_Q89_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        87,
+        88,
+        89
+      ],
+      "articles": 26,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q90_Q94_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "articles": 13,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q95_Q99_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 2
+    },
+    {
+      "question_block_id": "II_II_Q100_Q104_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "articles": 23,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q105_Q109_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "articles": 20,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q110_Q114_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "articles": 14,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q115_Q119_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "articles": 21,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q120_Q122_DeIustitia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T05_DeIustitia",
+      "questions": [
+        120,
+        121,
+        122
+      ],
+      "articles": 10,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q123_Q127_DeFortitudine",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T06_DeFortitudine",
+      "questions": [
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "articles": 25,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q128_Q132_DeFortitudine",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T06_DeFortitudine",
+      "questions": [
+        128,
+        129,
+        130,
+        131,
+        132
+      ],
+      "articles": 18,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q133_Q137_DeFortitudine",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T06_DeFortitudine",
+      "questions": [
+        133,
+        134,
+        135,
+        136,
+        137
+      ],
+      "articles": 17,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q138_Q140_DeFortitudine",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T06_DeFortitudine",
+      "questions": [
+        138,
+        139,
+        140
+      ],
+      "articles": 6,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q141_Q145_DeTemperantia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T07_DeTemperantia",
+      "questions": [
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "articles": 21,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q146_Q150_DeTemperantia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T07_DeTemperantia",
+      "questions": [
+        146,
+        147,
+        148,
+        149,
+        150
+      ],
+      "articles": 24,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "II_II_Q151_Q154_DeTemperantia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T07_DeTemperantia",
+      "questions": [
+        151,
+        152,
+        153,
+        154
+      ],
+      "articles": 26,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q155_Q159_DeTemperantia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T07_DeTemperantia",
+      "questions": [
+        155,
+        156,
+        157,
+        158,
+        159
+      ],
+      "articles": 22,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q160_Q164_DeTemperantia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T07_DeTemperantia",
+      "questions": [
+        160,
+        161,
+        162,
+        163,
+        164
+      ],
+      "articles": 22,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q165_Q169_DeTemperantia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T07_DeTemperantia",
+      "questions": [
+        165,
+        166,
+        167,
+        168,
+        169
+      ],
+      "articles": 12,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q170_DeTemperantia",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T07_DeTemperantia",
+      "questions": [
+        170
+      ],
+      "articles": 2,
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q171_Q175_DeGratiisGratisDatisEtStatibus",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T08_DeGratiisGratisDatisEtStatibus",
+      "questions": [
+        171,
+        172,
+        173,
+        174,
+        175
+      ],
+      "articles": 28,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q176_Q180_DeGratiisGratisDatisEtStatibus",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T08_DeGratiisGratisDatisEtStatibus",
+      "questions": [
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "articles": 16,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q181_Q185_DeGratiisGratisDatisEtStatibus",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T08_DeGratiisGratisDatisEtStatibus",
+      "questions": [
+        181,
+        182,
+        183,
+        184,
+        185
+      ],
+      "articles": 28,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q186_Q188_DeGratiisGratisDatisEtStatibus",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T08_DeGratiisGratisDatisEtStatibus",
+      "questions": [
+        186,
+        187,
+        188
+      ],
+      "articles": 24,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "II_II_Q189_DeGratiisGratisDatisEtStatibus",
+      "part": "II-II",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "II_II_T08_DeGratiisGratisDatisEtStatibus",
+      "questions": [
+        189
+      ],
+      "articles": 10,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q01_Q03_DeIncarnatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T01_DeIncarnatione",
+      "questions": [
+        1,
+        2,
+        3
+      ],
+      "articles": 26,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q04_Q06_DeIncarnatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T01_DeIncarnatione",
+      "questions": [
+        4,
+        5,
+        6
+      ],
+      "articles": 16,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "III_Q07_Q09_DeIncarnatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T01_DeIncarnatione",
+      "questions": [
+        7,
+        8,
+        9
+      ],
+      "articles": 25,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q10_Q14_DeIncarnatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T01_DeIncarnatione",
+      "questions": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "articles": 22,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q15_Q17_DeIncarnatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T01_DeIncarnatione",
+      "questions": [
+        15,
+        16,
+        17
+      ],
+      "articles": 24,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q18_Q22_DeIncarnatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T01_DeIncarnatione",
+      "questions": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "articles": 22,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q23_Q26_DeIncarnatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T01_DeIncarnatione",
+      "questions": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "articles": 16,
+      "primary_register": "S1_METAPHYSICS",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q27_Q31_VitaChristi",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T02_VitaChristi",
+      "questions": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "articles": 24,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q32_Q36_VitaChristi",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T02_VitaChristi",
+      "questions": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "articles": 28,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q37_Q41_VitaChristi",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T02_VitaChristi",
+      "questions": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "articles": 26,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "III_Q42_Q46_VitaChristi",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T02_VitaChristi",
+      "questions": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "articles": 28,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q47_Q51_VitaChristi",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T02_VitaChristi",
+      "questions": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "articles": 28,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q52_Q56_VitaChristi",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T02_VitaChristi",
+      "questions": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "articles": 24,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 1
+    },
+    {
+      "question_block_id": "III_Q57_Q59_VitaChristi",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T02_VitaChristi",
+      "questions": [
+        57,
+        58,
+        59
+      ],
+      "articles": 16,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q60_Q63_DeSacramentisInGenere",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T03_DeSacramentisInGenere",
+      "questions": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "articles": 24,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q64_Q65_DeSacramentisInGenere",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T03_DeSacramentisInGenere",
+      "questions": [
+        64,
+        65
+      ],
+      "articles": 14,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q66_Q67_DeBaptismoEtConfirmatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T04_DeBaptismoEtConfirmatione",
+      "questions": [
+        66,
+        67
+      ],
+      "articles": 20,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q68_Q70_DeBaptismoEtConfirmatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T04_DeBaptismoEtConfirmatione",
+      "questions": [
+        68,
+        69,
+        70
+      ],
+      "articles": 26,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q71_Q72_DeBaptismoEtConfirmatione",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T04_DeBaptismoEtConfirmatione",
+      "questions": [
+        71,
+        72
+      ],
+      "articles": 16,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q73_Q74_DeEucharistia",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T05_DeEucharistia",
+      "questions": [
+        73,
+        74
+      ],
+      "articles": 14,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q75_Q77_TranssubstantiatioEtAccidentia",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T05_DeEucharistia",
+      "questions": [
+        75,
+        77
+      ],
+      "articles": 16,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": true,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q76_Q78_ModusExistentiaeEtFormaEucharistiae",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T05_DeEucharistia",
+      "questions": [
+        76,
+        78
+      ],
+      "articles": 14,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q79_Q81_DeEucharistia",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T05_DeEucharistia",
+      "questions": [
+        79,
+        80,
+        81
+      ],
+      "articles": 24,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 0,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q82_Q83_DeEucharistia",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T05_DeEucharistia",
+      "questions": [
+        82,
+        83
+      ],
+      "articles": 16,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q84_Q87_DePaenitentia",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T06_DePaenitentia",
+      "questions": [
+        84,
+        85,
+        86,
+        87
+      ],
+      "articles": 26,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "III_Q88_Q90_DePaenitentia",
+      "part": "III",
+      "authorship_layer": "AUTHENTIC_ST",
+      "treatise_id": "III_T06_DePaenitentia",
+      "questions": [
+        88,
+        89,
+        90
+      ],
+      "articles": 14,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q01_Q05_DePaenitentia",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T01_DePaenitentia",
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "articles": 18,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q06_Q10_DePaenitentia",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T01_DePaenitentia",
+      "questions": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "articles": 25,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q11_Q15_DePaenitentia",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T01_DePaenitentia",
+      "questions": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "articles": 18,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q16_Q20_DePaenitentia",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T01_DePaenitentia",
+      "questions": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "articles": 19,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q21_Q25_DePaenitentia",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T01_DePaenitentia",
+      "questions": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "articles": 19,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 2,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q26_Q28_DePaenitentia",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T01_DePaenitentia",
+      "questions": [
+        26,
+        27,
+        28
+      ],
+      "articles": 11,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q29_Q33_DeExtremaUnctione",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T02_DeExtremaUnctione",
+      "questions": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "articles": 24,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 7,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q34_Q38_DeOrdine",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T03_DeOrdine",
+      "questions": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "articles": 22,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q39_Q40_DeOrdine",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T03_DeOrdine",
+      "questions": [
+        39,
+        40
+      ],
+      "articles": 13,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q41_Q45_DeMatrimonio",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T04_DeMatrimonio",
+      "questions": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "articles": 19,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q46_Q50_DeMatrimonio",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T04_DeMatrimonio",
+      "questions": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "articles": 17,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q51_Q55_DeMatrimonio",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T04_DeMatrimonio",
+      "questions": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "articles": 25,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q56_Q60_DeMatrimonio",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T04_DeMatrimonio",
+      "questions": [
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "articles": 21,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q61_Q65_DeMatrimonio",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T04_DeMatrimonio",
+      "questions": [
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "articles": 26,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q66_Q68_DeMatrimonio",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T04_DeMatrimonio",
+      "questions": [
+        66,
+        67,
+        68
+      ],
+      "articles": 15,
+      "primary_register": "S4_SACRAMENTAL",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q69_Q72_DeNovissimisEtAppendicibus",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T05_DeNovissimisEtAppendicibus",
+      "questions": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "articles": 27,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q73_Q77_DeNovissimisEtAppendicibus",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T05_DeNovissimisEtAppendicibus",
+      "questions": [
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "articles": 22,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 5,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q78_Q82_DeNovissimisEtAppendicibus",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T05_DeNovissimisEtAppendicibus",
+      "questions": [
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "articles": 19,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 1,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q83_Q87_DeNovissimisEtAppendicibus",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T05_DeNovissimisEtAppendicibus",
+      "questions": [
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "articles": 18,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q88_Q92_DeNovissimisEtAppendicibus",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T05_DeNovissimisEtAppendicibus",
+      "questions": [
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "articles": 23,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q93_Q96_DeNovissimisEtAppendicibus",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T05_DeNovissimisEtAppendicibus",
+      "questions": [
+        93,
+        94,
+        95,
+        96
+      ],
+      "articles": 24,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 6,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q97_Q100_DeNovissimisEtAppendicibus",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T05_DeNovissimisEtAppendicibus",
+      "questions": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "articles": 23,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 4,
+      "phys_cosmology_articles": 0
+    },
+    {
+      "question_block_id": "Suppl_Q101_Q102_DeNovissimisEtAppendicibus",
+      "part": "Suppl",
+      "authorship_layer": "SUPPLEMENTUM_SENT_IV",
+      "treatise_id": "SUPPL_T05_DeNovissimisEtAppendicibus",
+      "questions": [
+        101,
+        102
+      ],
+      "articles": 8,
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "is_pilot": false,
+      "non_bijective_articles": 3,
+      "phys_cosmology_articles": 0
+    }
+  ]
+}

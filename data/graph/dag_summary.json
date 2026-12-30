@@ -1,0 +1,157 @@
+{
+  "nodes": 3125,
+  "edges": 4089,
+  "nontrivial_sccs": 31,
+  "largest_scc_size": 16,
+  "top_pagerank_hubs": [
+    {
+      "st_id": "I-II.q1.a1",
+      "pagerank": 0.006148,
+      "in_degree": 11
+    },
+    {
+      "st_id": "I.q3.a4",
+      "pagerank": 0.006117,
+      "in_degree": 14
+    },
+    {
+      "st_id": "I-II.q22.a3",
+      "pagerank": 0.00579,
+      "in_degree": 8
+    },
+    {
+      "st_id": "I.q2.a3",
+      "pagerank": 0.005771,
+      "in_degree": 12
+    },
+    {
+      "st_id": "I-II.q1.a2",
+      "pagerank": 0.005762,
+      "in_degree": 6
+    },
+    {
+      "st_id": "I-II.q9.a1",
+      "pagerank": 0.005442,
+      "in_degree": 21
+    },
+    {
+      "st_id": "I-II.q22.a1",
+      "pagerank": 0.005398,
+      "in_degree": 2
+    },
+    {
+      "st_id": "I-II.q1.a3",
+      "pagerank": 0.004144,
+      "in_degree": 21
+    },
+    {
+      "st_id": "I-II.q23.a1",
+      "pagerank": 0.003977,
+      "in_degree": 8
+    },
+    {
+      "st_id": "III.q62.a5",
+      "pagerank": 0.003914,
+      "in_degree": 11
+    },
+    {
+      "st_id": "I-II.q56.a3",
+      "pagerank": 0.003557,
+      "in_degree": 8
+    },
+    {
+      "st_id": "III.q62.a1",
+      "pagerank": 0.003552,
+      "in_degree": 12
+    },
+    {
+      "st_id": "I.q3.a1",
+      "pagerank": 0.003119,
+      "in_degree": 4
+    },
+    {
+      "st_id": "I.q75.a2",
+      "pagerank": 0.003111,
+      "in_degree": 6
+    },
+    {
+      "st_id": "I.q22.a2",
+      "pagerank": 0.003078,
+      "in_degree": 8
+    },
+    {
+      "st_id": "I-II.q1.a8",
+      "pagerank": 0.003075,
+      "in_degree": 9
+    },
+    {
+      "st_id": "I-II.q54.a2",
+      "pagerank": 0.002996,
+      "in_degree": 13
+    },
+    {
+      "st_id": "I-II.q71.a6",
+      "pagerank": 0.002969,
+      "in_degree": 11
+    },
+    {
+      "st_id": "I-II.q55.a4",
+      "pagerank": 0.002965,
+      "in_degree": 12
+    },
+    {
+      "st_id": "I-II.q49.a4",
+      "pagerank": 0.002877,
+      "in_degree": 8
+    },
+    {
+      "st_id": "I-II.q18.a1",
+      "pagerank": 0.002823,
+      "in_degree": 5
+    },
+    {
+      "st_id": "I.q19.a10",
+      "pagerank": 0.002743,
+      "in_degree": 1
+    },
+    {
+      "st_id": "I.q3.a7",
+      "pagerank": 0.002719,
+      "in_degree": 8
+    },
+    {
+      "st_id": "I.q103.a1",
+      "pagerank": 0.002683,
+      "in_degree": 2
+    },
+    {
+      "st_id": "I-II.q23.a2",
+      "pagerank": 0.002613,
+      "in_degree": 9
+    }
+  ],
+  "register_counts": {
+    "S1_METAPHYSICS": 630,
+    "S2_TRINITARIAN": 74,
+    "S3_ACTION_LAW_VIRTUE": 1384,
+    "S4_SACRAMENTAL": 516,
+    "S5_EXEGETICAL_HISTORICAL": 521
+  },
+  "authority_category_counts": {
+    "ARISTOTLE": 2515,
+    "AUGUSTINE": 2799,
+    "BOETHIUS": 50,
+    "CANON_LAW": 246,
+    "COUNCIL": 36,
+    "DAMASCENE": 308,
+    "DIONYSIUS": 537,
+    "LOMBARD": 8,
+    "PATRISTIC_OTHER": 1198,
+    "PHILOSOPHER_OTHER": 446,
+    "SCRIPTURE": 4627
+  },
+  "non_bijective_disputatio_articles": 438,
+  "physical_cosmology_flagged_articles": 42,
+  "authentic_question_blocks": 132,
+  "supplementum_question_blocks": 23
+}
