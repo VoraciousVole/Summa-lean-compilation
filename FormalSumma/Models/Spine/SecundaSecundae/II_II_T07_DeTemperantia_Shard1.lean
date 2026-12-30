@@ -1,0 +1,31 @@
+import FormalSumma.Models.CanonicalUniverse
+import FormalSumma.Models.SecundaSecundae.II_II_Q141_Q145_DeTemperantiaModel
+import FormalSumma.Models.SecundaSecundae.II_II_Q146_Q150_DeTemperantiaModel
+import FormalSumma.Models.SecundaSecundae.II_II_Q151_Q154_DeTemperantiaModel
+import FormalSumma.Models.SecundaSecundae.II_II_Q155_Q159_DeTemperantiaModel
+import FormalSumma.Models.SecundaSecundae.II_II_Q160_Q164_DeTemperantiaModel
+import FormalSumma.Models.SecundaSecundae.II_II_Q165_Q169_DeTemperantiaModel
+import FormalSumma.Models.SecundaSecundae.II_II_Q170_DeTemperantiaModel
+
+/-!
+@provenance st_id="II-II.q141.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["GradusEntis", "ActusPurus", "Substantia"]
+@english_summary "Treatise spine shard II_II_T07_DeTemperantia_Shard1 jointly certifying simultaneous Ω₀ unification across 7 QuestionBlocks."
+-/
+namespace FormalSumma.Models.Spine.SecundaSecundae.II_II_T07_DeTemperantia_Shard1
+open FormalSumma.Models
+
+def shardUniverse : CanonicalThomisticUniverse := Ω₀
+theorem shardUniverse_eq_omega0 : shardUniverse = Ω₀ := rfl
+
+theorem II_II_T07_DeTemperantia_Shard1_joint_coherence :
+    FormalSumma.Adjudicated.II_II_Q141_Q145_DeTemperantia.RespondeoBody FormalSumma.Models.II_II_Q141_Q145_DeTemperantiaModel.witnessState ∧
+    FormalSumma.Adjudicated.II_II_Q146_Q150_DeTemperantia.RespondeoBody FormalSumma.Models.II_II_Q146_Q150_DeTemperantiaModel.witnessState ∧
+    FormalSumma.Adjudicated.II_II_Q151_Q154_DeTemperantia.RespondeoBody FormalSumma.Models.II_II_Q151_Q154_DeTemperantiaModel.witnessState ∧
+    FormalSumma.Adjudicated.II_II_Q155_Q159_DeTemperantia.RespondeoBody FormalSumma.Models.II_II_Q155_Q159_DeTemperantiaModel.witnessState ∧
+    FormalSumma.Adjudicated.II_II_Q160_Q164_DeTemperantia.RespondeoBody FormalSumma.Models.II_II_Q160_Q164_DeTemperantiaModel.witnessState ∧
+    FormalSumma.Adjudicated.II_II_Q165_Q169_DeTemperantia.RespondeoBody FormalSumma.Models.II_II_Q165_Q169_DeTemperantiaModel.witnessState ∧
+    FormalSumma.Adjudicated.II_II_Q170_DeTemperantia.RespondeoBody FormalSumma.Models.II_II_Q170_DeTemperantiaModel.witnessState :=
+  ⟨FormalSumma.Models.II_II_Q141_Q145_DeTemperantiaModel.witness_satisfies_body, FormalSumma.Models.II_II_Q146_Q150_DeTemperantiaModel.witness_satisfies_body, FormalSumma.Models.II_II_Q151_Q154_DeTemperantiaModel.witness_satisfies_body, FormalSumma.Models.II_II_Q155_Q159_DeTemperantiaModel.witness_satisfies_body, FormalSumma.Models.II_II_Q160_Q164_DeTemperantiaModel.witness_satisfies_body, FormalSumma.Models.II_II_Q165_Q169_DeTemperantiaModel.witness_satisfies_body, FormalSumma.Models.II_II_Q170_DeTemperantiaModel.witness_satisfies_body⟩
+
+end FormalSumma.Models.Spine.SecundaSecundae.II_II_T07_DeTemperantia_Shard1
