@@ -12,23 +12,23 @@
   "wave_budget_cap_tokens": null,
   "totals": {
     "in_sliced_tokens": 416553,
-    "out_code_tokens": 2556965,
+    "out_code_tokens": 3206871,
     "retry_churn_tokens": 0,
-    "total_tracked_tokens": 2973518
+    "total_tracked_tokens": 3623424
   },
   "by_tier": {
     "tier_1": {
-      "clusters_completed": 17,
-      "articles_completed": 388,
+      "clusters_completed": 20,
+      "articles_completed": 455,
       "in_sliced_tokens": 89870,
-      "out_code_tokens": 996385,
+      "out_code_tokens": 1162352,
       "retry_churn_tokens": 0
     },
     "tier_2": {
-      "clusters_completed": 40,
-      "articles_completed": 772,
+      "clusters_completed": 53,
+      "articles_completed": 1018,
       "in_sliced_tokens": 273691,
-      "out_code_tokens": 1500772,
+      "out_code_tokens": 1984711,
       "retry_churn_tokens": 0
     },
     "tier_3": {
