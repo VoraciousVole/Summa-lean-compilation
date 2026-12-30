@@ -191,7 +191,11 @@ def compute_forecast(ledger: Dict[str, Any], events: List[Dict[str, Any]]) -> Di
     per_art_raw_t1 = tracked_t1_total / arts_done if tracked_t1_total > 0 else 3200.0
     per_art_out_t1 = t1["out_code_tokens"] / arts_done if t1["out_code_tokens"] > 0 else 1400.0
     per_art_in_t1 = t1["in_sliced_tokens"] / arts_done if t1["in_sliced_tokens"] > 0 else 1300.0
-    per_art_retry_t1 = t1["retry_churn_tokens"] / arts_done if t1["retry_churn_tokens"] > 0 else 500.0
+    per_art_retry_t1 = (
+        t1["retry_churn_tokens"] / arts_done
+        if (t1["out_code_tokens"] > 0 or t1["retry_churn_tokens"] > 0)
+        else 500.0
+    )
 
     # Stratified efficiency factors per ARCHITECTURE / AGENT_TOPOLOGY:
     # Tier 1: Dual-blind specs + adjudication + Ω₀ model + mutants (1.00x pilot rate)
@@ -296,7 +300,7 @@ def compute_forecast(ledger: Dict[str, Any], events: List[Dict[str, Any]]) -> Di
             "remaining_p50_total_tokens": int(round((auth_rem_raw + supp_raw) * kappa)),
             "remaining_p90_total_tokens": int(round((auth_rem_raw + supp_raw) * kappa * p90_mult)),
             "remaining_p50_cost": price(auth_rem_raw + supp_raw),
-            "remaining_p90_cost": price(auth_rem_raw + supp_raw * p90_mult),
+            "remaining_p90_cost": price((auth_rem_raw + supp_raw) * p90_mult),
             "raw_artifact_p50_tokens": int(round(full_with_supp_raw)),
             "supplementum_delta_p50_tokens": int(round(supp_raw * kappa)),
             "supplementum_delta_p50_cost": price(supp_raw),

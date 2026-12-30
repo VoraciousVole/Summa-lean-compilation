@@ -1,11 +1,11 @@
 {
   "project": "Summa-lean-compilation",
   "sibling_repo": "VoraciousVole/CCC-lean-compilation@b373d6c",
-  "current_phase": "PHASE_2_VERIFIED",
-  "active_wave": null,
+  "current_phase": "PHASE_3_IN_PROGRESS",
+  "active_wave": "M3.1_VERIFIED",
   "execution_venue": "HOMELAB_WSL2_UBUNTU_24_04",
-  "phase_2_cost_review_gate_locked": true,
-  "supplementum_phase3_decision": "DEFERRED_TO_GATE_2",
+  "phase_2_cost_review_gate_locked": false,
+  "supplementum_phase3_decision": "AUTHENTIC_ST_ONLY_2669_ARTICLES",
   "toolchain": {
     "lean_version_target": "leanprover/lean4:v4.36.0",
     "lean4_installed": true,
@@ -75,10 +75,10 @@
       "hard_stop_for_user_review": true,
       "gate_command": "python3 scripts/verify_gate.py --phase 2",
       "verified_at": "2026-12-30T18:29:00Z",
-      "git_commit": "chore(gate): verify phase 2"
+      "git_commit": "d7765f2"
     },
     "phase_3_full_treatise_scaling": {
-      "status": "locked_pending_gate_2",
+      "status": "in_progress",
       "gate_command": "python3 scripts/verify_gate.py --phase 3",
       "verified_at": null,
       "git_commit": null
@@ -99,9 +99,9 @@
     "classified_articles": 3125,
     "non_bijective_disputatio_articles": 438,
     "question_blocks": 155,
-    "adjudicated_clusters": 4,
-    "implicit_premises_cataloged": 20,
-    "physical_cosmology_premises": 4,
-    "mutants_refuted": 35
+    "adjudicated_clusters": 32,
+    "implicit_premises_cataloged": 149,
+    "physical_cosmology_premises": 30,
+    "mutants_refuted": 190
   }
 }

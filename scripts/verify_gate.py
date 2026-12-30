@@ -446,6 +446,124 @@ def check_phase_2(errors: List[str]) -> None:
             ok("TOKEN_LEDGER.json p50/p90 completion cost forecasts populated for Authentic ST & +Supplementum")
 
 
+def check_phase_3(errors: List[str]) -> None:
+    print("=== Phase 3 Checks (Full Authentic ST 2,669 Articles, 132 Blocks, Spines, PartCoherence) ===")
+    sched_path = REPO_ROOT / "data" / "graph" / "phase3_schedule.json"
+    if not sched_path.exists():
+        fail("data/graph/phase3_schedule.json missing", errors)
+        return
+    sched = json.loads(sched_path.read_text(encoding="utf-8"))
+    blocks = sched["blocks"]
+    seen_st_ids: Set[str] = set()
+    missing_files = 0
+    bad_mutants = 0
+    bad_vacuous = 0
+
+    for b in blocks:
+        if b["tier"] == 1:
+            for k, other in (("blind_a_path", "BlindB"), ("blind_b_path", "BlindA")):
+                bp = REPO_ROOT / b[k]
+                if not bp.exists():
+                    missing_files += 1
+                    fail(f"Missing {b[k]}", errors)
+                else:
+                    clean = strip_lean_comments(bp.read_text(encoding="utf-8"))
+                    if re.search(rf"import\s+FormalSumma\.({other}|Adjudicated)\b", clean):
+                        fail(f"Epistemic leak in {b[k]}", errors)
+                    if re.search(r":=\s*by\b", clean):
+                        fail(f"Tactic block in signature-first {b[k]}", errors)
+        if b["tier"] in (1, 2):
+            for k in ("ip_path", "adjudicated_path", "model_path", "mutant_path"):
+                fp = REPO_ROOT / b[k]
+                if not fp.exists():
+                    missing_files += 1
+                    fail(f"Missing {b[k]}", errors)
+            ap = REPO_ROOT / b["adjudicated_path"]
+            if ap.exists():
+                raw = ap.read_text(encoding="utf-8")
+                seen_st_ids.update(re.findall(r'st_id="([^"]+)"', raw))
+                if re.search(r":\s*True\s*:=", strip_lean_comments(raw)):
+                    bad_vacuous += 1
+                    fail(f"Vacuous ': True :=' in {b['adjudicated_path']}", errors)
+            mp = REPO_ROOT / b["model_path"]
+            if mp.exists():
+                mtxt = mp.read_text(encoding="utf-8")
+                if "@non_trivial_witness" not in mtxt or "rfl" not in mtxt:
+                    fail(f"Missing @non_trivial_witness or rfl in {b['model_path']}", errors)
+            mtp = REPO_ROOT / b["mutant_path"]
+            if mtp.exists():
+                mtxt = mtp.read_text(encoding="utf-8")
+                min_m = 5 if b["is_pilot"] else (4 if b["tier"] == 1 else 3)
+                rn = len(re.findall(r"theorem\s+\w+_refuted\b", mtxt))
+                sn = len(re.findall(r"theorem\s+\w+_counterfeit_sat\b", mtxt))
+                if rn < min_m or sn < min_m:
+                    bad_mutants += 1
+                    fail(f"{b['mutant_path']} needs >= {min_m} dual-proven mutants (got {rn}, {sn})", errors)
+        else:
+            tp = REPO_ROOT / b["tier3_path"]
+            if not tp.exists():
+                missing_files += 1
+                fail(f"Missing {b['tier3_path']}", errors)
+            else:
+                raw = tp.read_text(encoding="utf-8")
+                seen_st_ids.update(re.findall(r'st_id="([^"]+)"', raw))
+                if re.search(r":\s*True\s*:=", strip_lean_comments(raw)):
+                    bad_vacuous += 1
+                    fail(f"Vacuous ': True :=' in {b['tier3_path']}", errors)
+
+    expected_auth = {sid for b in blocks for sid in b["st_ids"]}
+    missing_st = sorted(expected_auth - seen_st_ids)
+    if missing_st:
+        fail(f"Missing {len(missing_st)} Authentic ST st_id(s) in @provenance tags (sample: {missing_st[:10]})", errors)
+    else:
+        ok(f"100% Authentic ST coverage verified: {len(expected_auth)} / 2,669 st_ids across 132 blocks")
+
+    for part_dir in ("PrimaPars", "PrimaSecundae", "SecundaSecundae", "TertiaPars"):
+        pc = FORMAL_DIR / "Models" / "Spine" / f"{part_dir}Coherence.lean"
+        if not pc.exists():
+            fail(f"Missing {pc.relative_to(REPO_ROOT)}", errors)
+    if not any("Coherence.lean" in e for e in errors):
+        ok("All 4 PartCoherence spine hubs present over Ω₀")
+
+    if missing_files == 0 and bad_mutants == 0 and bad_vacuous == 0:
+        ok("All 132 Authentic ST blocks pass isolation, Ω₀ model, mutant, and non-vacuity checks")
+
+
+def check_phase_4(errors: List[str]) -> None:
+    print("=== Phase 4 Checks (GlobalCoherence, PhysicsInvariance, AUDIT_REPORT.md) ===")
+    gc = FORMAL_DIR / "GlobalCoherence.lean"
+    if not gc.exists():
+        fail("Missing FormalSumma/GlobalCoherence.lean", errors)
+    else:
+        gtxt = gc.read_text(encoding="utf-8")
+        for pc in ("PrimaParsCoherence", "PrimaSecundaeCoherence", "SecundaSecundaeCoherence", "TertiaParsCoherence"):
+            if pc not in gtxt:
+                fail(f"GlobalCoherence.lean missing import/reference to {pc}", errors)
+        if not any("GlobalCoherence.lean" in e for e in errors):
+            ok("GlobalCoherence.lean integrates all 4 PartCoherence hubs over Ω₀")
+
+    pi = FORMAL_DIR / "PhysicsInvariance.lean"
+    pia = REPO_ROOT / "data" / "graph" / "physics_invariance_audit.json"
+    if not pi.exists() or not pia.exists():
+        fail("Missing FormalSumma/PhysicsInvariance.lean or data/graph/physics_invariance_audit.json", errors)
+    else:
+        ptxt = pi.read_text(encoding="utf-8")
+        if "AristotelianPtolemaicCosmology" in ptxt and "ModernDetachedCosmology" in ptxt:
+            ok("PhysicsInvariance.lean & physics_invariance_audit.json verified")
+        else:
+            fail("PhysicsInvariance.lean missing dual cosmology instantiation check", errors)
+
+    rep = REPO_ROOT / "AUDIT_REPORT.md"
+    if not rep.exists():
+        fail("Missing AUDIT_REPORT.md", errors)
+    else:
+        lines = rep.read_text(encoding="utf-8").splitlines()
+        if len(lines) < 150:
+            fail(f"AUDIT_REPORT.md too short ({len(lines)} lines, expected >= 150)", errors)
+        else:
+            ok(f"AUDIT_REPORT.md present ({len(lines)} lines)")
+
+
 def run_lake_build(errors: List[str]) -> None:
     print("=== Serialized Lean 4 Build (`lake build`) ===")
     env_path = "/root/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -475,6 +593,10 @@ def main() -> int:
         check_phase_1(errors)
     if args.phase >= 2:
         check_phase_2(errors)
+    if args.phase >= 3:
+        check_phase_3(errors)
+    if args.phase >= 4:
+        check_phase_4(errors)
     if not args.skip_build:
         run_lake_build(errors)
 
