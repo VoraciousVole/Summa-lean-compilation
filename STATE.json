@@ -88,6 +88,18 @@
       "gate_command": "python3 scripts/verify_gate.py --phase 4",
       "verified_at": "2026-12-30T23:12:00Z",
       "git_commit": "e800195"
+    },
+    "phase_5_semantic_deepening_and_deductive_audit": {
+      "status": "planned_gate_5a_review",
+      "gate_command": "python3 scripts/verify_gate.py --phase 5",
+      "census_artifact": "data/graph/semantic_depth_census.json",
+      "friction_ledger": "data/graph/thomistic_friction_ledger.jsonl",
+      "baseline_depth_tiers": {
+        "D3_FIRST_ORDER_DEEP": 7,
+        "D2_MIXED_RELATIONAL": 82,
+        "D1_FLAT_PROP_BAG": 27,
+        "D0_TIER3_S5_STRUCTURAL": 16
+      }
     }
   },
   "metrics": {

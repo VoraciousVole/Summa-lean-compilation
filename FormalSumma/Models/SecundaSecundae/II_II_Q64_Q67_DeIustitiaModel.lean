@@ -1,19 +1,21 @@
 import FormalSumma.Models.CanonicalUniverse
+import FormalSumma.Models.CorridorProjection
 import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q64_Q67_DeIustitia
 
 /-!
 @provenance st_id="II-II.q64.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Iustitia", "Ius", "Lex", "BonumCommune", "GradusEntis", "ActusPurus", "GenusActus", "ActusHumanus", "SpeciesIuris", "IusNaturale", "IusGentium", "IusPositivum", "IusPaternum", "IusDominativum", "PerSe", "PerAccidens", "Simpliciter", "SecundumQuid", "IdemRe", "DifferensRatione", "PeccatumMortale", "Persona", "Voluntarium"]
-@english_summary "Concrete Thomistic model witness for ST II-II qq. 64-67 (De vitiis oppositis iustitiae commutativae in personis, rebus, et iudicio) grounded in the canonical orthogonal universe Ω₀ (petrusViator, paulusViator, omega0Ontologia), proving RespondeoBody across all 25 articles (including non-bijective II-II.q64.a7) and IP-0641..IP-0645 without axioms or sorry."
+@latin_terms ["Iustitia", "Ius", "Lex", "BonumCommune", "GradusEntis", "ActusPurus", "GenusActus", "ActusHumanus", "ObiectumMorale", "FinisOperantis", "Intentio", "SpeciesIuris", "IusNaturale", "IusGentium", "IusPositivum", "IusPaternum", "IusDominativum", "PerSe", "PerAccidens", "Simpliciter", "SecundumQuid", "IdemRe", "DifferensRatione", "PeccatumMortale", "Persona", "Voluntarium", "MediumRei"]
+@english_summary "Concrete first-order Thomistic model witness for ST II-II qq. 64-67 (De vitiis oppositis iustitiae commutativae in personis, rebus, et iudicio) grounded directly in the canonical orthogonal universe Ω₀ (EntitasUniversi, omega0Ontologia, omega0OrdoModalis, petrusViator, paulusViator, CorridorProjection), constructively proving RespondeoBody across all 25 articles (including non-bijective II-II.q64.a7)."
 -/
 namespace FormalSumma.Models.II_II_Q64_Q67_DeIustitiaModel
 
 open FormalSumma.Kernel
 open FormalSumma.Models
+open FormalSumma.Models.CorridorProjection
 open FormalSumma.ImplicitPremises.II_II_Q64_Q67_DeIustitia
 open FormalSumma.Adjudicated.II_II_Q64_Q67_DeIustitia
 
-/-! ### Direct Unification with Canonical Universe `Ω₀` -/
+/-! ### Direct Unification with Canonical Universe `Ω₀` & `CorridorProjection` -/
 
 /-- Canonical Thomistic universe witness `Ω₀`. -/
 def witnessUniverse : CanonicalThomisticUniverse := Ω₀
@@ -21,346 +23,668 @@ def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 /-- Definitional identity confirming `witnessUniverse` equals `Ω₀`. -/
 theorem witnessUniverse_eq_omega0 : witnessUniverse = Ω₀ := rfl
 
-/-- Rational-agent entity for Peter embedded into `EntitasUniversi`. -/
-def petrusEntity : EntitasUniversi := .homo petrusViator
-
-/-- Rational-agent entity for Paul embedded into `EntitasUniversi`. -/
-def paulusEntity : EntitasUniversi := .homo paulusViator
-
-/-- External corporeal good entity (bread substance) representing external property and sub-rational life. -/
-def panisEntity : EntitasUniversi := .panisSubstantia
-
-/-- Moral act step growing Paul's acquired justice while preserving his identity in `Ω₀`. -/
-def paulusAfterJustAct : RationalAgentState :=
+/-- Wayfarer state of Paul after a just civic act (`acquiredJustice = true`, `charity = false`). -/
+def paulusCivicJust : RationalAgentState :=
   stepActus paulusViator true false
+
+/-- Secular supreme prince/judge in `Ω₀` (`personId = 3`, `jurisdiction = true`, `orders = none`, `charity = true`). -/
+def princepsSaecularis : RationalAgentState :=
+  { personId := 3
+    statusViae := .inVia
+    characters := ⟨true, true, none⟩
+    graceAndHabits := ⟨true, true, true, true, true⟩
+    ecclesialBonds := ⟨true, false, true⟩ }
+
+/-- Inferior delegated judge in `Ω₀` (`personId = 4`, `jurisdiction = true`, `orders = none`). -/
+def iudexDelegatusState : RationalAgentState :=
+  { personId := 4
+    statusViae := .inVia
+    characters := ⟨true, false, none⟩
+    graceAndHabits := ⟨true, true, true, true, true⟩
+    ecclesialBonds := ⟨false, false, true⟩ }
+
+/-- Dangerous malefactor in `Ω₀` after mortal sin (`personId = 5`, `sanctifyingGrace = false`, `charity = false`). -/
+def malefactorState : RationalAgentState :=
+  stepActus
+    { personId := 5
+      statusViae := .inVia
+      characters := ⟨true, false, none⟩
+      graceAndHabits := ⟨false, false, false, false, true⟩
+      ecclesialBonds := ⟨false, false, false⟩ }
+    false true
+
+/-- Foreign/non-subject rational person outside local jurisdiction (`personId = 6`). -/
+def extraneusNonSubditus : RationalAgentState :=
+  { personId := 6
+    statusViae := .inVia
+    characters := ⟨true, false, none⟩
+    graceAndHabits := ⟨true, true, true, true, true⟩
+    ecclesialBonds := ⟨false, false, false⟩ }
+
+def petrusClericusEntity    : EntitasUniversi := .homo petrusViator
+def paulusPrivatusEntity    : EntitasUniversi := .homo paulusCivicJust
+def princepsPublicusEntity  : EntitasUniversi := .homo princepsSaecularis
+def iudexDelegatusEntity    : EntitasUniversi := .homo iudexDelegatusState
+def malefactorEntity        : EntitasUniversi := .homo malefactorState
+def extraneusEntity         : EntitasUniversi := .homo extraneusNonSubditus
 
 /--
 @non_trivial_witness
-Non-triviality of domain `D` (`|D| > 1`): `witnessUniverse` (`Ω₀`) contains distinct rational
-agents `petrusViator` and `paulusViator` (`petrusViator ≠ paulusViator`, `|agents| = 2 > 1`),
-distinct `EntitasUniversi` inhabitants, and distinct ontological grades in `omega0Ontologia`.
+Non-triviality of domain `D` (`|D| > 1`) in `Ω₀`: distinct rational agents `petrusViator` and
+`paulusViator`, distinct `EntitasUniversi` grades in `omega0Ontologia`, and alignment with
+`CorridorProjection.omega0_corridor_separation`.
 -/
 theorem witnessUniverse_non_trivial :
     petrusViator ≠ paulusViator ∧
     witnessUniverse.agents.length > 1 ∧
-    petrusEntity ≠ paulusEntity ∧
-    omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus petrusEntity ∧
-    omega0Ontologia.gradus petrusEntity ≠ omega0Ontologia.gradus panisEntity := by
-  refine ⟨omega0_non_trivial_agents, ?_, ?_, ?_, ?_⟩
-  · decide
-  · decide
-  · decide
-  · decide
+    petrusClericusEntity ≠ paulusPrivatusEntity ∧
+    omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus petrusClericusEntity ∧
+    omega0Ontologia.gradus petrusClericusEntity ≠ omega0Ontologia.gradus .animalIrrationaleBrutum ∧
+    EntitasUniversi.panisSubstantia ≠ EntitasUniversi.animalIrrationaleBrutum := by
+  refine ⟨omega0_non_trivial_agents, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
-/-! ### Explicit `Ω₀`-Grounded Kernel Interfaces & Implicit Premises (`IP-0641`..`IP-0645`) -/
+/-! ### `Ω₀`-Grounded Helper Predicates & Corridor Projections -/
 
-/-- `Ω₀`-grounded modal order separating `conveniens` from `necessariumAbsolute`. -/
-def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun p => p ∧ petrusViator = paulusViator
-  necessariumExSuppositione := fun p => p ∧ omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => False.elim (omega0_non_trivial_agents h.2)
-  supp_impl_poss            := fun _ h => h.1
-  conv_impl_poss            := fun _ h => h
+/-- Characterizes rational human subjects (`GradusEntis.substantiaCompositaRationalis`) in `EntitasUniversi`. -/
+def isRationalPerson : EntitasUniversi → Prop
+  | .homo _ => True
+  | _       => False
 
-/-- `Ω₀`-grounded civil law (`estLexVera`) entrusting capital coercion solely to public authority. -/
-def witnessLexCivilis : Lex AuctoritasOccidendi where
-  estOrdinatioRationis := petrusViator.graceAndHabits.synderesis = true
-  adBonumCommune       := witnessUniverse.agents.length = 2
-  aCuraCommunitatis    := petrusViator.ecclesialBonds.jurisdiction = true
-  promulgatio          := witnessUniverse.dimensioSust = true
-  praecipit            := fun a => a = .auctoritasPublicaPrincipum
+/-- Maps `EntitasUniversi` inhabitants to `AuctoritasOccidendi` using `Ω₀` sacramental orders and jurisdiction bonds. -/
+def authorityOfEntity : EntitasUniversi → AuctoritasOccidendi
+  | .homo s =>
+      match s.characters.orders with
+      | some _ => .clericusMinisterAltaris
+      | none   =>
+          if s.ecclesialBonds.jurisdiction then .auctoritasPublicaPrincipum
+          else .personaPrivata
+  | _ => .personaPrivata
+
+/-- Maps `EntitasUniversi` inhabitants to `StatusMoralisHominis` (`malefactorState` vs. innocent citizens). -/
+def moralStatusOfEntity : EntitasUniversi → StatusMoralisHominis
+  | .homo s =>
+      if s.personId == 5 then .peccatorPericulosusCommunitati
+      else .innocensEtIustus
+  | _ => .innocensEtIustus
+
+/-- Maps `EntitasUniversi` inhabitants to judicial rank (`personId = 3` supreme prince, `personId = 4` delegated judge). -/
+def judgeRankOfEntity : EntitasUniversi → Option GradusIudicis
+  | .homo s =>
+      if s.personId == 3 then some .iudexSupremusPrinceps
+      else if s.personId == 4 then some .iudexInferiorDelegatus
+      else none
+  | _ => none
+
+/-- Jurisdictional subjection relation (`personId = 6` is foreign/non-subject; local citizens are subject). -/
+def jurisdictionTitle (iud reus : EntitasUniversi) : TitulusIurisdictionis :=
+  match iud, reus with
+  | .homo si, .homo sr =>
+      if sr.personId == 6 then .nullaSubiectio
+      else if si.personId == 3 then .ordinaria
+      else if si.personId == 4 then .delegata
+      else .nullaSubiectio
+  | _, _ => .nullaSubiectio
+
+/-- Projects `CorridorProjection.omega0ActusDefensioLicita` and `omega0ActusMinisterExPrivatoOdio`
+    directly into the five `ProfilusDefensionisQ64A7` corridor specs over `EntitasUniversi`. -/
+def modelActusDefensionis (p : ProfilusDefensionisQ64A7) (x : EntitasUniversi) :
+    ActusCorridorSpec EntitasUniversi ObiectumIustitiaeCommutativae FinisOperantisIustitiae :=
+  match p with
+  | .defensioPrivataModerata =>
+      { agens                := x
+        genus                := omega0ActusDefensioLicita.genus
+        obiectumExterius     := .conservatioPropriaeVitaeViRepellendo
+        finisOperantis       := .conservatioVitaePropriae
+        qualObiecti          := omega0ActusDefensioLicita.qualObiecti
+        qualCircumstantiae   := omega0ActusDefensioLicita.qualCircumstantiae
+        qualFinis            := omega0ActusDefensioLicita.qualFinis
+        modusEffectus        := omega0ActusDefensioLicita.modusEffectus
+        conscientia          := omega0ActusDefensioLicita.conscientia
+        sequiturConscientiam := omega0ActusDefensioLicita.sequiturConscientiam
+        proportioDebita      := omega0ActusDefensioLicita.proportioDebita }
+  | .defensioPrivataImmoderata =>
+      { agens                := x
+        genus                := .actusHumanus
+        obiectumExterius     := .conservatioPropriaeVitaeViRepellendo
+        finisOperantis       := .conservatioVitaePropriae
+        qualObiecti          := .bonum
+        qualCircumstantiae   := .malum
+        qualFinis            := .bonum
+        modusEffectus        := .praeterIntentionem
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := false }
+  | .defensioPrivataOccisioIntenta =>
+      { agens                := x
+        genus                := .actusHumanus
+        obiectumExterius     := .occisioDirectaInnocentis
+        finisOperantis       := .conservatioVitaePropriae
+        qualObiecti          := .malum
+        qualCircumstantiae   := .bonum
+        qualFinis            := .bonum
+        modusEffectus        := .perSeIntentum
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := false }
+  | .ministerPublicusProBonoCommuni =>
+      { agens                := x
+        genus                := .actusHumanus
+        obiectumExterius     := .defensioBoniCommunisAuctoritatePublica
+        finisOperantis       := .custodiaBoniCommunis
+        qualObiecti          := .bonum
+        qualCircumstantiae   := .bonum
+        qualFinis            := .bonum
+        modusEffectus        := .perSeIntentum
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := true }
+  | .ministerPublicusExPrivatoOdio =>
+      { agens                := x
+        genus                := omega0ActusMinisterExPrivatoOdio.genus
+        obiectumExterius     := .defensioBoniCommunisAuctoritatePublica
+        finisOperantis       := .vindictaPrivataExOdio
+        qualObiecti          := omega0ActusMinisterExPrivatoOdio.qualObiecti
+        qualCircumstantiae   := omega0ActusMinisterExPrivatoOdio.qualCircumstantiae
+        qualFinis            := omega0ActusMinisterExPrivatoOdio.qualFinis
+        modusEffectus        := omega0ActusMinisterExPrivatoOdio.modusEffectus
+        conscientia          := omega0ActusMinisterExPrivatoOdio.conscientia
+        sequiturConscientiam := omega0ActusMinisterExPrivatoOdio.sequiturConscientiam
+        proportioDebita      := omega0ActusMinisterExPrivatoOdio.proportioDebita }
+
+/-- Projects `CorridorProjection.omega0HabitusCaritas` and `omega0HabitusIustitiaAcquisitaSineCaritate`
+    into `HabitusCorridorSpec` over `EntitasUniversi`. -/
+def modelHabitusIustitiae (x : EntitasUniversi) :
+    HabitusCorridorSpec EntitasUniversi FacultasIustitiae Ratio :=
+  match x with
+  | .homo s =>
+      { subiectum       := .homo s
+        facultas        := .voluntas
+        ratioFormalis   := omega0HabitusIustitiaAcquisitaSineCaritate.ratioFormalis
+        origo           := if s.graceAndHabits.infusedVirtues then .infususADeo else .acquisitusPerActus
+        medium          := omega0HabitusIustitiaAcquisitaSineCaritate.medium
+        habetCaritatem  := s.graceAndHabits.charity
+        habetPrudentiam := s.graceAndHabits.infusedVirtues }
+  | e =>
+      { subiectum       := e
+        facultas        := .voluntas
+        ratioFormalis   := omega0HabitusIustitiaAcquisitaSineCaritate.ratioFormalis
+        origo           := .acquisitusPerActus
+        medium          := .mediumRei
+        habetCaritatem  := false
+        habetPrudentiam := false }
+
+/-- Definitional corridor alignment between `modelActusDefensionis` and `CorridorProjection`. -/
+theorem witness_corridor_projection_alignment :
+    (modelActusDefensionis .defensioPrivataModerata petrusClericusEntity).modusEffectus =
+      omega0ActusDefensioLicita.modusEffectus ∧
+    (modelActusDefensionis .defensioPrivataModerata petrusClericusEntity).proportioDebita =
+      omega0ActusDefensioLicita.proportioDebita ∧
+    (modelActusDefensionis .ministerPublicusExPrivatoOdio paulusPrivatusEntity).qualFinis =
+      omega0ActusMinisterExPrivatoOdio.qualFinis :=
+  ⟨rfl, rfl, rfl⟩
+
+/-! ### Canonical `II_II_Q64_Q67_DeIustitiaState EntitasUniversi` Instantiated over `Ω₀` -/
 
 /--
 @provenance st_id="II-II.q64.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["GradusEntis", "BonumCommune", "ActusHumanus", "IusNaturale", "IusPositivum", "IdemRe", "DifferensRatione"]
-@english_summary "Non-vacuous ImplicitPremisesII_II_Q64_Q67_DeIustitia witness grounding IP-0641..IP-0645 directly in Ω₀ agents, omega0Ontologia grades, and Kernel distinctions."
--/
-def omega0IP : ImplicitPremisesII_II_Q64_Q67_DeIustitia where
-  ip_0641_teleologia_graduum_entis_et_dominii :=
-    omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus ∧
-    omega0Ontologia.gradus petrusEntity = .substantiaCompositaRationalis ∧
-    omega0Ontologia.gradus panisEntity = .substantiaCorporeaBruta ∧
-    GradusEntis.actusPurusDeus ≠ GradusEntis.substantiaCompositaRationalis ∧
-    GradusEntis.substantiaCompositaRationalis ≠ GradusEntis.substantiaCorporeaBruta
-  ip_0642_mereologia_partium_et_auctoritas_publica :=
-    ∀ {Actus : Type} (l : Lex Actus), estLexVera l → l.adBonumCommune ∧ l.aCuraCommunitatis
-  ip_0643_intentio_per_se_et_imputatio_casualis :=
-    GenusActus.actusHumanus ≠ GenusActus.actusHominis ∧
-    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
-    paulusAfterJustAct.personId = paulusViator.personId
-  ip_0644_distinctio_proprietatis_et_usus_communis :=
-    SpeciesIuris.iusNaturale ≠ SpeciesIuris.iusGentium ∧
-    SpeciesIuris.iusGentium ≠ SpeciesIuris.iusPositivum ∧
-    petrusViator ≠ paulusViator
-  ip_0645_ordo_iudiciarius_et_persona_publica :=
-    ∃ (D : DistinctioReEtRatione Ratio),
-      D.idemRe ratio_IudexSubiectum ratio_IudexSubiectum ∧
-      D.differensRatione ratio_PersonaPublica ratio_PersonaPrivata
-
-theorem omega0IP_0641_holds : omega0IP.ip_0641_teleologia_graduum_entis_et_dominii := by
-  refine ⟨rfl, rfl, rfl, ?_, ?_⟩ <;> decide
-
-theorem omega0IP_0642_holds : omega0IP.ip_0642_mereologia_partium_et_auctoritas_publica := by
-  intro _ _ hl
-  exact ⟨hl.2.1, hl.2.2.1⟩
-
-theorem omega0IP_0643_holds : omega0IP.ip_0643_intentio_per_se_et_imputatio_casualis := by
-  refine ⟨?_, ?_, rfl⟩ <;> decide
-
-theorem omega0IP_0644_holds : omega0IP.ip_0644_distinctio_proprietatis_et_usus_communis := by
-  refine ⟨?_, ?_, omega0_non_trivial_agents⟩ <;> decide
-
-theorem omega0IP_0645_holds : omega0IP.ip_0645_ordo_iudiciarius_et_persona_publica := by
-  refine ⟨⟨fun a b => a = b, fun a b => a ≠ b⟩, rfl, ?_⟩
-  decide
-
-/-! ### Disputatio Resolution Relation (All 25 Articles, Non-Bijective `II-II.q64.a7`) -/
-
-private def witnessResolvit (aid : ArticulusId) (res obj : Nat) (mode : ModusResolutionis) : Prop :=
-  (aid = id_II_II_q64_a4 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
-  (aid = id_II_II_q64_a5 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
-     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise) ∨
-     (res = 5 ∧ obj = 5 ∧ mode = .refutedPremise))) ∨
-  (aid = id_II_II_q64_a6 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-  (aid = id_II_II_q64_a7 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
-     (res = 2 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 4 ∧ mode = .refutedPremise) ∨
-     (res = 4 ∧ obj = 5 ∧ mode = .refutedPremise))) ∨
-  (aid = id_II_II_q65_a2 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-  (aid = id_II_II_q65_a3 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
-  (aid = id_II_II_q66_a3 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
-  (aid = id_II_II_q66_a5 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-  ((aid = id_II_II_q66_a6 ∨ aid = id_II_II_q66_a8) ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-  (aid = id_II_II_q67_a2 ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
-     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
-  ((aid = id_II_II_q64_a1 ∨ aid = id_II_II_q64_a2 ∨ aid = id_II_II_q64_a3 ∨
-    aid = id_II_II_q64_a8 ∨ aid = id_II_II_q65_a1 ∨ aid = id_II_II_q65_a4 ∨
-    aid = id_II_II_q66_a1 ∨ aid = id_II_II_q66_a2 ∨ aid = id_II_II_q66_a4 ∨
-    aid = id_II_II_q66_a7 ∨ aid = id_II_II_q66_a9 ∨ aid = id_II_II_q67_a1 ∨
-    aid = id_II_II_q67_a3 ∨ aid = id_II_II_q67_a4) ∧
-    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
-     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
-     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise)))
-
-/-! ### Canonical `II_II_Q64_Q67_DeIustitiaState` Witness Instantiated over `Ω₀` -/
-
-/--
-@provenance st_id="II-II.q64.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Iustitia", "Ius", "Lex", "BonumCommune", "GradusEntis", "ActusHumanus", "SpeciesIuris", "PerSe", "PerAccidens", "PeccatumMortale", "Persona"]
-@english_summary "Constructive model witness state for ST II-II qq. 64-67 instantiated directly over Ω₀, petrusViator, paulusViator, omega0Ontologia, and all 25 Disputatio topologies."
+@latin_terms ["Iustitia", "Ius", "Lex", "BonumCommune", "GradusEntis", "ActusHumanus", "ObiectumMorale", "FinisOperantis", "SpeciesIuris", "PerSe", "PerAccidens", "PeccatumMortale", "Persona"]
+@english_summary "Constructive first-order model witness state for ST II-II qq. 64-67 instantiated over EntitasUniversi in Ω₀ with omega0Ontologia, omega0OrdoModalis, CorridorProjection, and all 25 negatively-guarded Disputatio topologies."
 -/
 def witnessState :
-    FormalSumma.Adjudicated.II_II_Q64_Q67_DeIustitia.II_II_Q64_Q67_DeIustitiaState where
-  ip := omega0IP
-  ordoModalis := witnessOrdoModalis
-  lexCivilis := witnessLexCivilis
-  qualOccisioHominis := {
-    simpliciter  := fun _ => petrusViator = paulusViator
-    secundumQuid := fun r s =>
-      r = ratio_OccisioPerComparationemAdBonum ∧
-      s = .peccatorPericulosusCommunitati ∧
-      witnessUniverse.agents.length > 1
-  }
-  qualCasualeVoluntarium := {
-    simpliciter  := fun _ => petrusViator = paulusViator
-    secundumQuid := fun r m =>
-      r = ratio_VoluntariumPerAccidens ∧
-      m = .casualisInReIllicitaVelSineDiligentia ∧
-      paulusViator.statusViae = .inVia
-  }
-  distPersonaIudicis := {
-    idemRe           := fun a b => a = b ∧ petrusViator.ecclesialBonds.jurisdiction = true
-    differensRatione := fun a b => a ≠ b ∧ petrusViator ≠ paulusViator
-  }
+    FormalSumma.Adjudicated.II_II_Q64_Q67_DeIustitia.II_II_Q64_Q67_DeIustitiaState EntitasUniversi where
+  ip          := defaultIP
+  ontologia   := omega0Ontologia
+  ordoModalis := omega0OrdoModalis
 
-  -- Quaestio 64, aa. 1-4: Plantae/bruta, peccatores, auctoritas publica, clerici
-  imperfectaPropterPerfectiora               := omega0Ontologia.gradus panisEntity = .substantiaCorporeaBruta
-  gradusHominisEstRationalis                 := .substantiaCompositaRationalis
-  gradusBrutorumEstCorporeus                 := .substantiaCorporeaBruta
-  licitumOcciderePlantasEtBrutaProUsu        := omega0Ontologia.formaSubstantialis panisEntity
-  occidereBrutaEstPeccatum                   := petrusViator = paulusViator
-  parsOrdinaturAdTotum                       := witnessUniverse.agents.length = 2
-  personaEstParsCommunitatis                 := paulusViator ∈ witnessUniverse.agents
-  licitumOcciderePeccatoremPropterBonumCommune := petrusViator.ecclesialBonds.jurisdiction = true
-  soliAuctoritatiPublicaeLicetOccidere       := petrusViator.ecclesialBonds.jurisdiction = true
-  licetPrivataePersonaeOccidereMalefactorem  := paulusViator.ecclesialBonds.jurisdiction = true
-  clericiMinistriAltarisRepraesentantChristum := petrusViator.characters.orders = some .presbyter
-  ministeriumNovaeLegisSinePoenaMortis       := witnessUniverse.eucharistia = true
-  licetClericoOccidere                       := paulusViator.characters.orders = some .presbyter
+  deusActusPurus     := .deusActusPurus
+  homoWitness        := petrusClericusEntity
+  brutumWitness      := .animalIrrationaleBrutum
+  resExteriorWitness := .panisSubstantia
+  habitusIustitiae   := modelHabitusIustitiae
 
-  -- Quaestio 64, aa. 5-8: Suicidium, innocentes, defensio moderata, homicidium casuale
-  licetOccidereSeipsum                       := petrusViator.personId = paulusViator.personId
-  occisioSuiSemperPeccatumMortale            := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
-  contraInclinationemNaturalemEtCaritatem    := petrusViator.graceAndHabits.charity = true
-  iniuriaCommunitatiPerSuicidium             := witnessUniverse.agents.length > 1
-  usurpatioDominiiDeiSuperVitam              := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  licetOccidereHominemSecundumSe             := paulusViator.personId = 1
-  vitaIustorumConservatBonumCommune          := petrusViator.graceAndHabits.acquiredJustice = true
-  licetOccidereInnocentem                    := petrusViator.personId = 2
-  speciesActusExIntentionePerSe              := petrusViator.graceAndHabits.synderesis = true
-  genusActusDefensionis                      := .actusHumanus
-  causalitasEffectusPraeterIntentionem       := .perAccidens
-  licitaDefensioModerata                     := paulusViator.statusViae = .inVia
-  licitaDefensioImmoderata                   := paulusViator.statusViae = .damnatus
-  licetIntendereOccisionemInDefensionePrivata := paulusViator.ecclesialBonds.vows = true
-  licetPublicoMinistroIntendereProBonoCommuni := petrusViator.ecclesialBonds.jurisdiction = true
-  ministerPublicusPeccatSiExPrivatoOdio      := petrusViator.graceAndHabits.charity = true
-  casusEstCausaPraeterIntentionem            := EntitasUniversi.deusActusPurus ≠ panisEntity
-  causaPerAccidensRemovensProhibens         := .perAccidens
-  omneHomicidiumCasualeEstPeccatum           := witnessUniverse.agents.length = 1
-  homicidiumCasualeInReLicitaCumDiligentiaNonReatus := petrusViator.statusViae = .inVia
-  homicidiumCasualeInReIllicitaVelNegligensReatus   := paulusViator.graceAndHabits.synderesis = true
+  numObjections   := canonNumObjections
+  numSedContra    := canonNumSedContra
+  numResponsiones := canonNumResponsiones
+  directRespondeo := canonDirectRespondeo
+  disputatioEdge  := canonDisputatioEdge
+  q64a7Articulus  := id_II_II_q64_a7
+  q64a7Ledger     := disputatioMapQ64A7
 
-  -- Quaestio 65, aa. 1-4: Mutilatio, verberatio, incarceratio, persona coniuncta
-  membrumEstParsTotiusCorporis               := omega0Ontologia.formaSubstantialis petrusEntity
-  licetMutilarePrivatoConsensuSanum          := petrusViator.ecclesialBonds.matrimony = true
-  licetMutilarePerPublicamPotestatemInPoenam := petrusViator.ecclesialBonds.jurisdiction = true
-  licetPraescindereMembrumPutridumProSalute  := witnessUniverse.dimensioSust = true
-  verberatioNonTollitIntegritatem            := paulusViator.characters.baptism = true
-  punitioExigitSubiectionemPotestati         := petrusViator.ecclesialBonds.jurisdiction = true
-  speciesIurisPatris                         := .iusPaternum
-  speciesIurisDomini                         := .iusDominativum
-  licetPatriEtDominoVerberareCausaCorrectionis := petrusViator.personId ≠ paulusViator.personId
-  licetVerberareSinePotestate                := paulusViator.ecclesialBonds.jurisdiction = true
-  impedimentumMotusPerIncarcerationem        := omega0Ontologia.habetPotentiamPass petrusEntity
-  incarceratioLicitaSolumSecundumOrdinemIustitiae := paulusAfterJustAct.graceAndHabits.acquiredJustice = true
-  licetIncarcerareExtraOrdinemIustitiae     := witnessUniverse.eucharistia = false
-  iniuriaInPluresRedundansGraviusPeccatum    := witnessUniverse.agents.length = 2
-  iniuriaInPersonamConiunctamAggravaturCeterisParibus := paulusViator.ecclesialBonds.matrimony = true
-  circumstantiaDignitatisVelMagnitudinisPraeponderat  := petrusViator.ecclesialBonds.vows = true
+  ordinaturTeleologiceAdUsum := fun gInf gSup =>
+    gInf = .substantiaCorporeaBruta ∧ gSup = .substantiaCompositaRationalis
+  actusUsusBrutorum := fun x =>
+    { agens                := x
+      genus                := .actusHumanus
+      obiectumExterius     := .ususPlantarumEtBrutorum
+      finisOperantis       := .sustentatioHumana
+      qualObiecti          := .bonum
+      qualCircumstantiae   := .bonum
+      qualFinis            := .bonum
+      modusEffectus        := .perSeIntentum
+      conscientia          := .recta
+      sequiturConscientiam := true
+      proportioDebita      := true }
+  estPersonaRationalis      := isRationalPerson
+  statusMoralisSubiecti     := moralStatusOfEntity
+  auctoritasSubiecti        := authorityOfEntity
+  parsCommunitatisPoliticae := isRationalPerson
+  lexPoenalisPublica :=
+    { estOrdinatioRationis := princepsSaecularis.graceAndHabits.synderesis = true
+      adBonumCommune       := witnessUniverse.agents.length = 2
+      aCuraCommunitatis    := princepsSaecularis.ecclesialBonds.jurisdiction = true
+      promulgatio          := witnessUniverse.dimensioSust = true
+      praecipit            := fun a => a = .auctoritasPublicaPrincipum }
+  licetExsequiPoenamMortis := fun exec target =>
+    isRationalPerson exec ∧
+    isRationalPerson target ∧
+    authorityOfEntity exec = .auctoritasPublicaPrincipum ∧
+    moralStatusOfEntity target = .peccatorPericulosusCommunitati
+  munusClericale := fun a =>
+    match a with
+    | .clericusMinisterAltaris => some .repraesentatioPassionisChristiSinePoenaSanguinis
+    | _                        => none
 
-  -- Quaestio 66, aa. 1-9: Possessio, proprietas, furtum, rapina, extrema necessitas
-  dominiumHabeturInNaturamRerumExteriorum    := omega0Ontologia.esseIdemCumEssentia panisEntity
-  dominiumNaturaleInUsumRerumExteriorum      := omega0Ontologia.gradus petrusEntity = .substantiaCompositaRationalis
-  possessioRerumExteriorumEstNaturalisHomini := omega0Ontologia.gradus panisEntity = .substantiaCorporeaBruta
-  licitaEtNecessariaProprietasQuoadProcurandum := petrusViator.graceAndHabits.acquiredJustice = true
-  ususRerumDebetEsseCommunisInNecessitate    := petrusViator ∈ witnessUniverse.agents ∧ paulusViator ∈ witnessUniverse.agents
-  ususRerumDebetEssePropriusSineCommunicatione := witnessUniverse.dimensioSust = false
-  triaConcurruntAdRationemFurti              := witnessUniverse.agents.length > 1
-  furtumCircaRemPossessamNonPersonam         := petrusEntity ≠ panisEntity
-  furtumEstOccultaAcceptioReiAlienae         := paulusEntity ≠ panisEntity
-  acceptioInvoluntariaContraIustitiam        := paulusAfterJustAct.graceAndHabits.acquiredJustice = true
-  involuntariumFurti                         := .perIgnorantiamOcculte
-  involuntariumRapinae                       := .perViolentiamManifeste
-  furtumEtRapinaDifferuntSpecie              := petrusViator ≠ paulusViator
-  furtumEtRapinaIdemSpecie                   := petrusViator = paulusViator
-  omneFurtumEstPeccatum                      := paulusViator.graceAndHabits.sanctifyingGrace = false
-  furtumPotestEsseSinePeccato                := petrusViator.graceAndHabits.sanctifyingGrace = false
-  oppositioAdIustitiamEtFrausInFurto         := paulusViator.graceAndHabits.charity = false
-  peccatumMortaleOpponiturCaritati           := (stepActus petrusViator false true).graceAndHabits.charity = false
-  furtumDestrueretSocietatemHumanam          := witnessUniverse.agents.length = 2
-  furtumEstPeccatumMortale                   := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
-  speciesIurisProprietatis                   := .iusPositivum
-  speciesIurisSubsidii                       := .iusNaturale
-  iusHumanumNonDerogatIuriNaturali           := SpeciesIuris.iusPositivum ≠ SpeciesIuris.iusNaturale
-  licitumAccipereInExtremaNecessitate        := paulusViator.statusViae = .inVia
-  necessitasExtremaHabetRationemFurti        := paulusViator.statusViae = .comprehensorBeatus
-  rapinaImportatViolentiamContraIustitiam    := petrusViator.graceAndHabits.infusedVirtues = true
-  privataCoactioViolentaEstRapinaIllicita    := paulusViator.ecclesialBonds.jurisdiction = false
-  coactioSecundumIustitiamNonEstRapina       := petrusViator.ecclesialBonds.jurisdiction = true
-  violentaAblatioPerPublicamContraIustitiamEstRapina := petrusViator.personId ≠ paulusViator.personId
-  rapinaGraviusPeccatumQuamFurtum            := witnessUniverse.agents.length > 1
-  furtumGraviusQuamRapina                    := petrusViator.personId = 2
-  violentiaDirectiusOpponiturVoluntatiQuamIgnorantia := petrusViator.graceAndHabits.synderesis = true
-  rapinaInfertIgnominiamPersonaePraeterDamnum := paulusViator.personId = 2
+  dominusVitaeEtMortis    := fun x => x = .deusActusPurus
+  violatTitulumInSuicidio := fun x _ => isRationalPerson x
+  actusSuicidii := fun x f =>
+    { agens                := x
+      genus                := .actusHumanus
+      obiectumExterius     := .occisioSuiIpsius
+      finisOperantis       := f
+      qualObiecti          := .malum
+      qualCircumstantiae   := .malum
+      qualFinis            := .bonum
+      modusEffectus        := .perSeIntentum
+      conscientia          := .recta
+      sequiturConscientiam := true
+      proportioDebita      := false }
+  conservatEtPromovetBonumCommune := fun s => s = .innocensEtIustus
+  qualOccisioHominis :=
+    { simpliciter  := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r s =>
+        r = .perComparationemAdBonumCommune ∧ s = .peccatorPericulosusCommunitati }
+  actusOccisioInnocentis := fun x f =>
+    { agens                := x
+      genus                := .actusHumanus
+      obiectumExterius     := .occisioDirectaInnocentis
+      finisOperantis       := f
+      qualObiecti          := .malum
+      qualCircumstantiae   := .bonum
+      qualFinis            := .bonum
+      modusEffectus        := .perSeIntentum
+      conscientia          := .recta
+      sequiturConscientiam := true
+      proportioDebita      := false }
+  actusDefensionis := modelActusDefensionis
+  causalitasModiOccisionis := fun m =>
+    match m with
+    | .occisioIntentaInDefensionePrivata    => .perSe
+    | .occisioIntentaPublicaProBonoCommuni  => .perSe
+    | _                                     => .perAccidens
+  qualDefensioLethalis :=
+    { simpliciter  := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r m =>
+        r = .conservatioVitaePerSe ∧ m = .defensioModerataPraeterIntentionem }
+  imputaturAdReatumHomicidii := fun m => m = .casualisInReIllicitaVelSineDiligentia
+  qualCasualeVoluntarium :=
+    { simpliciter  := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r m =>
+        r = .voluntariumPerAccidensExIllicitoVelNegligentia ∧
+        m = .casualisInReIllicitaVelSineDiligentia }
 
-  -- Quaestio 67, aa. 1-4: Iudicium, iurisdictio, allegata et probata, accusatio, relaxatio poenae
-  sententiaIudicisUtLexParticularisCoactiva  := petrusViator.ecclesialBonds.jurisdiction = true
-  iudiciumExigitSubiectionemOrdinariamVelDelegatam := petrusViator.characters.baptism = true
-  iudexPotestIudicareNonSubditum             := paulusViator.characters.confirmation = true
-  iudexIudicatUtPersonaPublica               := petrusViator.ecclesialBonds.jurisdiction = true
-  iudicandumSecundumAllegataEtProbata        := paulusAfterJustAct.graceAndHabits.acquiredJustice = true
-  iudexSequaturScientiamPrivatamContraProbatam := paulusViator.graceAndHabits.acquiredJustice = true
-  scientiaPrivataAdhibendaAdDiscutiendasProbationes := petrusViator.graceAndHabits.synderesis = true
-  iudexEstInterpresIustitiae                 := petrusViator.graceAndHabits.acquiredJustice = true
-  iustitiaAdAlterumExigitDuasPartes          := petrusViator.personId ≠ paulusViator.personId
-  condemnatioCriminalisExigitAccusatorem     := witnessUniverse.agents.length = 2
-  iudexPotestCondemnareNonAccusatum          := witnessUniverse.agents.length = 0
-  impedimentumExParteAccusatorisEtReipublicae := petrusViator ≠ paulusViator
-  iudexInferiorPotestRelaxarePoenam          := paulusViator.ecclesialBonds.jurisdiction = true
-  princepsSupremusPotestRelaxareCumConsensuEtSineDamno := petrusViator.ecclesialBonds.jurisdiction = true
-  gradusSupremiIudicis                       := .iudexSupremusPrinceps
+  ordoGravitatisLaesionis := fun l =>
+    match l with
+    | .occisioTotalis            => 4
+    | .mutilatioMembri           => 3
+    | .incarceratioDetentioMotus => 2
+    | .verberatioSensibilis      => 1
+  qualMutilatioMembri :=
+    { simpliciter  := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r c =>
+        r = .adBonumTotiusCorporisVelCommunitatis ∧
+        (c = .poenaPerPublicamPotestatem ∨ c = .membrumPutridumProSaluteTotiusCorporis) }
+  subditusDomesticus := fun sup sub sp =>
+    (sup = princepsPublicusEntity ∧ sub = paulusPrivatusEntity ∧ sp = .iusPaternum) ∨
+    (sup = princepsPublicusEntity ∧ sub = malefactorEntity ∧ sp = .iusDominativum)
+  licetVerberareCausaCorrectionis := fun sup sub =>
+    (sup = princepsPublicusEntity ∧ sub = paulusPrivatusEntity) ∨
+    (sup = princepsPublicusEntity ∧ sub = malefactorEntity)
+  licitaIncarceratio := fun x m =>
+    isRationalPerson x ∧
+    authorityOfEntity x = .auctoritasPublicaPrincipum ∧
+    (m = .poenaSecundumOrdinemIustitiae ∨ m = .cautelaVitandiMali)
+  qualGravitasIniuriae :=
+    { simpliciter  := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r p =>
+        (r = .ceterisParibusRedundansInPlures ∧ p = .personaConiunctaAlteriFiliusVelServus) ∨
+        (r = .praeponderantiaDignitatisVelMagnitudinisDamni ∧ p = .personaSingularisPrincipalis) }
 
-  -- Disputatio resolution topology (1 non-bijective article: II-II.q64.a7)
-  numObiectiones := fun aid =>
-    if aid = id_II_II_q64_a5 ∨ aid = id_II_II_q64_a7 then 5
-    else if aid = id_II_II_q67_a2 then 4
-    else 3
-  numSedContra := fun _ => 1
-  numResponsiones := fun aid =>
-    if aid = id_II_II_q64_a5 then 5
-    else if aid = id_II_II_q64_a7 ∨ aid = id_II_II_q67_a2 then 4
-    else 3
-  resolvit := witnessResolvit
-  directeResponsus := fun aid obj => aid = id_II_II_q64_a7 ∧ obj = 2
-  estArticulusNonBijectivus := fun aid => aid = id_II_II_q64_a7
+  habetDominiumInRem := fun subj _ asp =>
+    match asp with
+    | .naturaIntrinsecaRei => subj = .deusActusPurus
+    | .ususReiExterioris   => isRationalPerson subj
+  lexProprietatisHumana :=
+    { estOrdinatioRationis := petrusViator.graceAndHabits.synderesis = true
+      adBonumCommune       := witnessUniverse.agents.length = 2
+      aCuraCommunitatis    := princepsSaecularis.ecclesialBonds.jurisdiction = true
+      promulgatio          := witnessUniverse.dimensioSust = true
+      praecipit            := fun m =>
+        m = .potestasProcurandiEtDispensandi ∨ m = .ususCommunisInNecessitate }
+  concurritNotaInSpecie := fun sp n =>
+    match sp with
+    | .furtumOccultum => True
+    | .rapinaViolenta => n ≠ .acceptioOcculta
+    | .acceptioLicitaInExtremaNecessitate => n ≠ .usurpatioReiAlienaeContraIustitiam
+    | .coactioPublicaIusta => False
+  modusInvoluntariiSpeciei := fun sp =>
+    match sp with
+    | .furtumOccultum => some .perIgnorantiamOcculte
+    | .rapinaViolenta => some .perViolentiamManifeste
+    | _               => none
+  actusAcceptionisRei := fun sp x =>
+    match sp with
+    | .furtumOccultum =>
+        { agens                := x
+          genus                := .actusHumanus
+          obiectumExterius     := .occultaAcceptioReiAlienae
+          finisOperantis       := .lucrumAlienumIniustum
+          qualObiecti          := .malum
+          qualCircumstantiae   := .malum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := false }
+    | .rapinaViolenta =>
+        { agens                := x
+          genus                := .actusHumanus
+          obiectumExterius     := .violentaAblatioContraIustitiam
+          finisOperantis       := .lucrumAlienumIniustum
+          qualObiecti          := .malum
+          qualCircumstantiae   := .malum
+          qualFinis            := .malum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := false }
+    | _ =>
+        { agens                := x
+          genus                := .actusHumanus
+          obiectumExterius     := .acceptioInExtremaNecessitate
+          finisOperantis       := .sustentatioVitaeInExtremaNecessitate
+          qualObiecti          := .bonum
+          qualCircumstantiae   := .bonum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := true }
+  estPeccatumMortaleContraCaritatem := fun sp =>
+    sp = .furtumOccultum ∨ sp = .rapinaViolenta
+  relatioIurisProprietatis :=
+    { ipsaResIusta := fun m =>
+        m = .potestasProcurandiEtDispensandi ∨ m = .ususCommunisInNecessitate
+      ratioIuris   := fun sp m =>
+        (sp = .iusPositivum ∧ m = .potestasProcurandiEtDispensandi) ∨
+        (sp = .iusNaturale ∧ m = .ususCommunisInNecessitate)
+      species      := fun m =>
+        match m with
+        | .ususCommunisInNecessitate => .iusNaturale
+        | _                          => .iusPositivum
+      estAlteritas := fun m => m ≠ .ususExclusivusSineCommunicatione }
+  praevaletIusSuperius := fun sup inf =>
+    sup = .iusNaturale ∧ inf = .iusPositivum
+  classificatioCoactionis := fun c =>
+    match c with
+    | .publicaSecundumIustitiam => .coactioPublicaIusta
+    | _                         => .rapinaViolenta
+  gradusGravitatisUsurpationis := fun sp =>
+    match sp with
+    | .rapinaViolenta                     => 3
+    | .furtumOccultum                     => 2
+    | .acceptioLicitaInExtremaNecessitate => 0
+    | .coactioPublicaIusta                => 0
+  habetRationemGravitatisRapinae := fun sp _ => sp = .rapinaViolenta
 
-/-! ### Main Model-Satisfaction Proof -/
+  lexSententiaeIudicialis :=
+    { estOrdinatioRationis := princepsSaecularis.graceAndHabits.synderesis = true
+      adBonumCommune       := witnessUniverse.agents.length = 2
+      aCuraCommunitatis    := princepsSaecularis.ecclesialBonds.jurisdiction = true
+      promulgatio          := witnessUniverse.dimensioSust = true
+      praecipit            := fun g =>
+        g = .iudexSupremusPrinceps ∨ g = .iudexInferiorDelegatus }
+  gradusIudicisSubiecti          := judgeRankOfEntity
+  titulusIurisdictionisInSubditum := jurisdictionTitle
+  potestIusteIudicare := fun iud reus =>
+    isRationalPerson iud ∧
+    isRationalPerson reus ∧
+    (∃ g, judgeRankOfEntity iud = some g) ∧
+    jurisdictionTitle iud reus ≠ .nullaSubiectio
+  distPersonaIudicis :=
+    { idemRe           := fun _ _ => princepsSaecularis.ecclesialBonds.jurisdiction = true
+      differensRatione := fun r1 r2 => r1 ≠ r2 }
+  actusSententiaeIudicis := fun role iud =>
+    match role with
+    | .personaPublicaSecundumAllegataEtProbata =>
+        { agens                := iud
+          genus                := .actusHumanus
+          obiectumExterius     := .sententiaSecundumAllegataEtProbata
+          finisOperantis       := .observantiaOrdinisIudiciarii
+          qualObiecti          := .bonum
+          qualCircumstantiae   := .bonum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := true }
+    | .personaPrivataSecundumScientiamPropriam =>
+        { agens                := iud
+          genus                := .actusHumanus
+          obiectumExterius     := .sententiaExScientiaPrivataContraProbata
+          finisOperantis       := .observantiaOrdinisIudiciarii
+          qualObiecti          := .malum
+          qualCircumstantiae   := .malum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := false }
+  ususScientiaePrivataeAdDiscussiones := fun role =>
+    match role with
+    | .personaPublicaSecundumAllegataEtProbata => true
+    | .personaPrivataSecundumScientiamPropriam => false
+  condemnatioCriminalisValida := fun iud optAcc reus =>
+    (isRationalPerson iud ∧
+     isRationalPerson reus ∧
+     (∃ g, judgeRankOfEntity iud = some g) ∧
+     jurisdictionTitle iud reus ≠ .nullaSubiectio) ∧
+    (∃ acc, optAcc = some acc ∧ isRationalPerson acc ∧ acc ≠ iud ∧ acc ≠ reus)
+  potestLiciteRelaxarePoenam := fun g cond =>
+    g = .iudexSupremusPrinceps ∧
+    cond .consensusPartisLaesae = true ∧
+    cond .nullumDamnumBoniCommunis = true
+
+/-! ### Modular Model-Satisfaction Proofs -/
+
+private theorem witness_q64_holds : RespondeoBodyQ64 witnessState := by
+  dsimp only [RespondeoBodyQ64, clause_q64_a1, clause_q64_a2, clause_q64_a3, clause_q64_a4,
+    clause_q64_a5, clause_q64_a6, clause_q64_a7, clause_q64_a8,
+    witnessState, modelActusDefensionis, omega0ActusDefensioLicita, omega0ActusMinisterExPrivatoOdio,
+    estActusBonusSimpliciter, estLicitumPerDuplicemEffectum, estLexVera]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- q64.a1
+    refine ⟨rfl, rfl, rfl, trivial, id, ⟨rfl, rfl⟩, ?_, ?_⟩
+    · intro h; exact GradusEntis.noConfusion h.1
+    · intro _ _
+      exact ⟨rfl, rfl, rfl,
+        ⟨rfl, fun h => QualitasMoralis.noConfusion h, fun h => QualitasMoralis.noConfusion h, rfl, rfl, Or.inl rfl⟩⟩
+  · -- q64.a2
+    refine ⟨fun _ h => h,
+      ⟨princepsPublicusEntity, trivial, rfl⟩,
+      ⟨malefactorEntity, trivial, rfl⟩,
+      fun _ _ => Iff.rfl⟩
+  · -- q64.a3
+    refine ⟨⟨rfl, rfl, rfl, rfl⟩, rfl, fun h => AuctoritasOccidendi.noConfusion h,
+      ⟨paulusPrivatusEntity, trivial, rfl, rfl⟩⟩
+  · -- q64.a4
+    refine ⟨fun h => AuctoritasOccidendi.noConfusion h, rfl, rfl, rfl,
+      ⟨petrusClericusEntity, trivial, rfl, rfl⟩⟩
+  · -- q64.a5
+    refine ⟨fun _ => Iff.rfl, id, fun _ h _ => h, ?_⟩
+    intro _ _ _
+    exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+  · -- q64.a6
+    refine ⟨rfl, fun h => StatusMoralisHominis.noConfusion h,
+      omega0_non_trivial_agents, omega0_non_trivial_agents,
+      fun h => RespectusOccisionis.noConfusion h.1,
+      fun h => RespectusOccisionis.noConfusion h.1,
+      fun h => StatusMoralisHominis.noConfusion h.2,
+      ⟨rfl, rfl⟩,
+      fun _ _ _ => ⟨rfl, rfl, rfl, rfl, rfl⟩,
+      fun _ _ => rfl⟩
+  · -- q64.a7
+    refine ⟨rfl, rfl, rfl, omega0_non_trivial_agents, ⟨rfl, rfl⟩,
+      fun h => RespectusDefensionis.noConfusion h.1,
+      omega0_non_trivial_agents, ?_, ?_⟩
+    · intro _ _ _
+      exact ⟨rfl, rfl, rfl,
+        ⟨⟨rfl, fun h => QualitasMoralis.noConfusion h, fun h => QualitasMoralis.noConfusion h, rfl, rfl, Or.inl rfl⟩,
+         rfl, rfl⟩,
+        rfl, rfl, rfl, rfl, rfl, rfl⟩
+    · intro _ _ _
+      exact ⟨rfl, rfl, rfl, rfl,
+        ⟨rfl, fun h => QualitasMoralis.noConfusion h, fun h => QualitasMoralis.noConfusion h, rfl, rfl, Or.inl rfl⟩,
+        rfl, rfl, rfl, rfl, rfl⟩
+  · -- q64.a8
+    exact ⟨rfl, rfl, fun h => ModusOccisionis.noConfusion h, rfl,
+      omega0_non_trivial_agents, omega0_non_trivial_agents,
+      fun h => ModusOccisionis.noConfusion h.2, ⟨rfl, rfl⟩⟩
+
+private theorem witness_q65_holds : RespondeoBodyQ65 witnessState := by
+  dsimp only [RespondeoBodyQ65, clause_q65_a1, clause_q65_a2, clause_q65_a3, clause_q65_a4, witnessState]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · -- q65.a1
+    refine ⟨by decide, by decide, by decide, fun _ => omega0_non_trivial_agents, ?_,
+      ⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inr rfl⟩⟩
+    rintro ⟨_, h | h⟩ <;> exact CausaMutilationis.noConfusion h
+  · -- q65.a2
+    refine ⟨⟨princepsPublicusEntity, paulusPrivatusEntity, Or.inl ⟨rfl, rfl, rfl⟩⟩,
+      ⟨princepsPublicusEntity, malefactorEntity, Or.inr ⟨rfl, rfl, rfl⟩⟩,
+      ⟨petrusClericusEntity, paulusPrivatusEntity, trivial, trivial, by decide, by decide⟩,
+      ?_⟩
+    intro sup sub
+    constructor
+    · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · exact Or.inl (Or.inl ⟨h1, h2, rfl⟩)
+      · exact Or.inr (Or.inr ⟨h1, h2, rfl⟩)
+    · rintro ((⟨h1, h2, _⟩ | ⟨_, _, hBad⟩) | (⟨_, _, hBad⟩ | ⟨h1, h2, _⟩))
+      · exact Or.inl ⟨h1, h2⟩
+      · cases hBad
+      · cases hBad
+      · exact Or.inr ⟨h1, h2⟩
+  · -- q65.a3
+    intro _ _
+    exact Iff.rfl
+  · -- q65.a4
+    refine ⟨omega0_non_trivial_agents, omega0_non_trivial_agents,
+      Or.inl ⟨rfl, rfl⟩, ?_, Or.inr ⟨rfl, rfl⟩⟩
+    rintro (⟨_, h⟩ | ⟨h, _⟩)
+    · exact RelatioPersonaeLaesae.noConfusion h
+    · exact RespectusGravitatisIniuriae.noConfusion h
+
+private theorem witness_q66_holds : RespondeoBodyQ66 witnessState := by
+  dsimp only [RespondeoBodyQ66, clause_q66_a1, clause_q66_a2, clause_q66_a3, clause_q66_a4,
+    clause_q66_a5, clause_q66_a6, clause_q66_a7, clause_q66_a8, clause_q66_a9,
+    witnessState, modelHabitusIustitiae, estLexVera, estActusBonusSimpliciter,
+    estVirtusPerfectaSimpliciter, estVirtusImperfectaSecundumQuid]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- q66.a1
+    refine ⟨rfl, by decide, id, rfl, ?_⟩
+    intro x hRat
+    refine ⟨?_, hRat⟩
+    intro hDe
+    rw [hDe] at hRat
+    exact hRat
+  · -- q66.a2
+    refine ⟨⟨rfl, rfl, rfl, rfl⟩, Or.inl rfl, Or.inr rfl, ?_, Or.inl rfl, id⟩
+    rintro (h | h) <;> exact ModusPossessionisRerum.noConfusion h
+  · -- q66.a3
+    exact ⟨fun _ => trivial,
+      fun h => NotaConstitutivaFurti.noConfusion h,
+      fun h => NotaConstitutivaFurti.noConfusion h,
+      fun h => h rfl, fun h => h rfl⟩
+  · -- q66.a4
+    exact ⟨rfl, rfl, rfl, rfl⟩
+  · -- q66.a5
+    intro _ _
+    exact ⟨rfl, rfl, rfl, rfl⟩
+  · -- q66.a6
+    refine ⟨Or.inl rfl, Or.inr rfl,
+      by rintro (h | h) <;> exact SpeciesUsurpationisRei.noConfusion h,
+      by rintro (h | h) <;> exact SpeciesUsurpationisRei.noConfusion h,
+      ?_,
+      ⟨petrusClericusEntity, trivial, rfl, rfl⟩,
+      ⟨paulusPrivatusEntity, trivial, rfl, rfl⟩⟩
+    intro x hRat
+    cases x with
+    | homo _ => exact ⟨rfl, rfl, rfl⟩
+    | _ => exact False.elim hRat
+  · -- q66.a7
+    refine ⟨rfl, rfl, Or.inl rfl, Or.inr rfl,
+      by rintro (h | h) <;> exact ModusPossessionisRerum.noConfusion h,
+      fun h => ModusPossessionisRerum.noConfusion h,
+      Or.inr ⟨rfl, rfl⟩, ⟨rfl, rfl⟩,
+      fun h => SpeciesIuris.noConfusion h.1, ?_⟩
+    intro _ _
+    exact ⟨rfl, rfl, rfl,
+      ⟨rfl, fun h => QualitasMoralis.noConfusion h, fun h => QualitasMoralis.noConfusion h, rfl, rfl, Or.inl rfl⟩⟩
+  · -- q66.a8
+    exact ⟨rfl, rfl, rfl, fun _ _ => ⟨rfl, rfl, rfl, rfl⟩⟩
+  · -- q66.a9
+    exact ⟨by decide, by decide, rfl, rfl,
+      fun h => SpeciesUsurpationisRei.noConfusion h,
+      fun h => SpeciesUsurpationisRei.noConfusion h⟩
+
+private theorem witness_q67_holds : RespondeoBodyQ67 witnessState := by
+  dsimp only [RespondeoBodyQ67, clause_q67_a1, clause_q67_a2, clause_q67_a3, clause_q67_a4,
+    witnessState, estLexVera, estActusBonusSimpliciter]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · -- q67.a1
+    refine ⟨⟨rfl, rfl, rfl, rfl⟩, Or.inl rfl, Or.inr rfl,
+      ⟨princepsPublicusEntity, trivial, rfl⟩,
+      ⟨iudexDelegatusEntity, trivial, rfl⟩,
+      ⟨princepsPublicusEntity, paulusPrivatusEntity, trivial, trivial,
+        ⟨.iudexSupremusPrinceps, rfl⟩, by decide⟩,
+      ⟨princepsPublicusEntity, extraneusEntity, trivial, trivial,
+        ⟨.iudexSupremusPrinceps, rfl⟩, rfl⟩,
+      fun _ _ => Iff.rfl⟩
+  · -- q67.a2
+    refine ⟨rfl, fun h => PersonaIudicialisRole.noConfusion h, fun h => h rfl, rfl, rfl, ?_⟩
+    intro _ _ _ _
+    exact ⟨rfl, rfl, rfl,
+      ⟨rfl, fun h => QualitasMoralis.noConfusion h, fun h => QualitasMoralis.noConfusion h, rfl, rfl, Or.inl rfl⟩,
+      rfl, rfl, rfl, rfl⟩
+  · -- q67.a3
+    refine ⟨⟨princepsPublicusEntity, petrusClericusEntity, malefactorEntity,
+        ⟨trivial, trivial, ⟨.iudexSupremusPrinceps, rfl⟩, by decide⟩,
+        ⟨petrusClericusEntity, rfl, trivial, by decide, by decide⟩⟩,
+      fun _ _ _ => Iff.rfl⟩
+  · -- q67.a4
+    intro _ _
+    exact Iff.rfl
 
 /--
 @provenance st_id="II-II.q67.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Ius", "Lex", "BonumCommune", "GradusEntis", "Persona"]
-@english_summary "Constructive proof that witnessState instantiated directly over Ω₀ satisfies the full adjudicated RespondeoBody for ST II-II qq. 64-67."
+@english_summary "Constructive proof that witnessState instantiated directly over Ω₀ (EntitasUniversi) satisfies the full D3_FIRST_ORDER_DEEP RespondeoBody for ST II-II qq. 64-67."
 -/
 theorem witness_satisfies_body :
-    FormalSumma.Adjudicated.II_II_Q64_Q67_DeIustitia.RespondeoBody witnessState := by
-  refine ⟨⟨omega0IP_0641_holds, omega0IP_0642_holds, omega0IP_0643_holds,
-           omega0IP_0644_holds, omega0IP_0645_holds⟩, ?_, ?_, ?_, ?_⟩
-  all_goals
-    simp [RespondeoBodyQ64, RespondeoBodyQ65, RespondeoBodyQ66, RespondeoBodyQ67,
-      clause_q64_a1, clause_q64_a2, clause_q64_a3, clause_q64_a4,
-      clause_q64_a5, clause_q64_a6, clause_q64_a7, clause_q64_a8,
-      clause_q65_a1, clause_q65_a2, clause_q65_a3, clause_q65_a4,
-      clause_q66_a1, clause_q66_a2, clause_q66_a3, clause_q66_a4,
-      clause_q66_a5, clause_q66_a6, clause_q66_a7, clause_q66_a8, clause_q66_a9,
-      clause_q67_a1, clause_q67_a2, clause_q67_a3, clause_q67_a4,
-      disputatio_q64_a1, disputatio_q64_a2, disputatio_q64_a3, disputatio_q64_a4,
-      disputatio_q64_a5, disputatio_q64_a6, disputatio_q64_a7, disputatio_q64_a8,
-      disputatio_q65_a1, disputatio_q65_a2, disputatio_q65_a3, disputatio_q65_a4,
-      disputatio_q66_a1, disputatio_q66_a2, disputatio_q66_a3, disputatio_q66_a4,
-      disputatio_q66_a5, disputatio_q66_a6, disputatio_q66_a7, disputatio_q66_a8, disputatio_q66_a9,
-      disputatio_q67_a1, disputatio_q67_a2, disputatio_q67_a3, disputatio_q67_a4,
-      witnessState, witnessUniverse, Ω₀, witnessLexCivilis, witnessResolvit,
-      petrusViator, paulusViator, paulusAfterJustAct, stepActus,
-      petrusEntity, paulusEntity, panisEntity,
-      omega0Ontologia, gradusOf, estLexVera,
-      id_II_II_q64_a1, id_II_II_q64_a2, id_II_II_q64_a3, id_II_II_q64_a4,
-      id_II_II_q64_a5, id_II_II_q64_a6, id_II_II_q64_a7, id_II_II_q64_a8,
-      id_II_II_q65_a1, id_II_II_q65_a2, id_II_II_q65_a3, id_II_II_q65_a4,
-      id_II_II_q66_a1, id_II_II_q66_a2, id_II_II_q66_a3, id_II_II_q66_a4,
-      id_II_II_q66_a5, id_II_II_q66_a6, id_II_II_q66_a7, id_II_II_q66_a8, id_II_II_q66_a9,
-      id_II_II_q67_a1, id_II_II_q67_a2, id_II_II_q67_a3, id_II_II_q67_a4,
-      ratio_OccisioPerComparationemAdBonum, ratio_VoluntariumPerAccidens,
-      ratio_IudexSubiectum, ratio_PersonaPublica, ratio_PersonaPrivata]
+    FormalSumma.Adjudicated.II_II_Q64_Q67_DeIustitia.RespondeoBody witnessState :=
+  ⟨defaultIP_all_hold,
+   ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, fun _ _ _ => rfl, rfl, fun _ => rfl⟩,
+   witness_q64_holds,
+   witness_q65_holds,
+   witness_q66_holds,
+   witness_q67_holds⟩
 
 end FormalSumma.Models.II_II_Q64_Q67_DeIustitiaModel

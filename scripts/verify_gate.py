@@ -660,6 +660,55 @@ def check_phase_4(errors: List[str]) -> None:
             ok(f"AUDIT_REPORT.md present ({len(lines)} lines)")
 
 
+def check_phase_5(errors: List[str]) -> None:
+    print("=== Phase 5 Checks (ActionCorridor, Semantic Depth Census, Corridors, Thomistic Friction Ledger) ===")
+    for rel in (
+        "FormalSumma/Kernel/ActionCorridor.lean",
+        "FormalSumma/Models/CorridorProjection.lean",
+        "FormalSumma/Corridors/ActionToCasuistryBridge.lean",
+    ):
+        p = REPO_ROOT / rel
+        if not p.exists():
+            fail(f"Missing {rel}", errors)
+        else:
+            txt = p.read_text(encoding="utf-8")
+            for tag in ("@provenance", "@latin_terms", "@english_summary"):
+                if tag not in txt:
+                    fail(f"{rel} missing required docstring tag {tag}", errors)
+    if not any("ActionCorridor" in e or "CorridorProjection" in e or "ActionToCasuistryBridge" in e for e in errors):
+        ok("Shared Ω₀ ActionCorridor, CorridorProjection, and ActionToCasuistryBridge verified")
+
+    census_path = REPO_ROOT / "data" / "graph" / "semantic_depth_census.json"
+    if not census_path.exists():
+        fail("Missing data/graph/semantic_depth_census.json (run scripts/run_semantic_depth_census.py)", errors)
+    else:
+        c = json.loads(census_path.read_text(encoding="utf-8"))
+        d3 = c.get("summary", {}).get("depth_tier_counts", {}).get("D3_FIRST_ORDER_DEEP", 0)
+        d1 = c.get("summary", {}).get("depth_tier_counts", {}).get("D1_FLAT_PROP_BAG", 999)
+        rich_r = c.get("summary", {}).get("aggregate_state_fields", {}).get("corpus_rich_ratio", 0.0)
+        if d3 < 10:
+            fail(f"Phase 5 requires >= 10 D3_FIRST_ORDER_DEEP blocks (got {d3})", errors)
+        else:
+            ok(f"Semantic depth census verified: D3={d3}, D1={d1}, corpus_rich_ratio={rich_r}")
+
+    ledger_path = REPO_ROOT / "data" / "graph" / "thomistic_friction_ledger.jsonl"
+    if not ledger_path.exists():
+        fail("Missing data/graph/thomistic_friction_ledger.jsonl", errors)
+    else:
+        entries = []
+        for ln in ledger_path.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                entries.append(json.loads(ln))
+        req_keys = {"id", "category", "source_st_ids", "target_st_ids", "lean_module", "friction_summary", "resolution_type"}
+        bad_entries = [e.get("id", "<missing>") for e in entries if not req_keys.issubset(e.keys())]
+        if len(entries) < 3:
+            fail(f"thomistic_friction_ledger.jsonl needs >= 3 structured scholarship entries (got {len(entries)})", errors)
+        elif bad_entries:
+            fail(f"thomistic_friction_ledger.jsonl malformed entries: {bad_entries[:5]}", errors)
+        else:
+            ok(f"Thomistic scholarship friction ledger verified ({len(entries)} structured entries)")
+
+
 def run_lake_build(errors: List[str]) -> None:
     print("=== Serialized Lean 4 Build (`lake build`) ===")
     env_path = "/root/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -678,7 +727,7 @@ def run_lake_build(errors: List[str]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify Summa-lean-compilation phase exit gates")
-    parser.add_argument("--phase", type=int, choices=[0, 1, 2, 3, 4], required=True)
+    parser.add_argument("--phase", type=int, choices=[0, 1, 2, 3, 4, 5], required=True)
     parser.add_argument("--skip-build", action="store_true")
     args = parser.parse_args()
 
@@ -693,6 +742,8 @@ def main() -> int:
         check_phase_3(errors)
     if args.phase >= 4:
         check_phase_4(errors)
+    if args.phase >= 5:
+        check_phase_5(errors)
     if not args.skip_build:
         run_lake_build(errors)
 

@@ -1,6 +1,7 @@
 import FormalSumma.Structure.CorpusIndex
 import FormalSumma.GlobalCoherence
 import FormalSumma.PhysicsInvariance
+import FormalSumma.Corridors.ActionToCasuistryBridge
 import FormalSumma.AxiomAudit
 
 /-!

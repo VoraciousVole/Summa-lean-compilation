@@ -523,6 +523,7 @@ import FormalSumma.Models.Spine.TertiaPars.III_T06_DePaenitentia_Shard1
 import FormalSumma.Models.Spine.TertiaParsCoherence
 import FormalSumma.GlobalCoherence
 import FormalSumma.PhysicsInvariance
+import FormalSumma.Corridors.ActionToCasuistryBridge
 
 /-!
 @provenance st_id="I.q1.a1" locus="prooemium" authorship=AUTHENTIC_ST register=S1_METAPHYSICS

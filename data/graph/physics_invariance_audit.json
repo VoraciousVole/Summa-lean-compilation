@@ -98,8 +98,8 @@
     ]
   },
   "adjudicated_module_physics_coupling": {
-    "unconditionally_independent_count": 31,
-    "explicit_physical_cosmology_typeclass_count": 85,
+    "unconditionally_independent_count": 32,
+    "explicit_physical_cosmology_typeclass_count": 84,
     "tier3_s5_structural_count": 16,
     "tier3_explicit_physical_cosmology_count": 14,
     "flagged_blocks_missing_isolation": [],
@@ -147,7 +147,6 @@
       "II_II_Q55_Q56_DePrudentia",
       "II_II_Q57_Q58_IusEtIustitia",
       "II_II_Q59_Q63_DeIustitia",
-      "II_II_Q64_Q67_DeIustitia",
       "II_II_Q68_Q72_DeIustitia",
       "II_II_Q73_Q77_DeIustitia",
       "II_II_Q78_Q82_DeIustitia",
@@ -214,9 +213,9 @@
   "core_invariance_module": "FormalSumma/PhysicsInvariance.lean",
   "mutants_dual_proven_by_part": {
     "PrimaPars": 164,
-    "PrimaSecundae": 185,
-    "SecundaSecundae": 278,
+    "PrimaSecundae": 186,
+    "SecundaSecundae": 280,
     "TertiaPars": 125
   },
-  "mutants_dual_proven_total": 752
+  "mutants_dual_proven_total": 755
 }
