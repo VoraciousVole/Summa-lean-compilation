@@ -3,24 +3,13 @@ import FormalSumma.Kernel.Distinctions
 import FormalSumma.Kernel.Metaphysics
 import FormalSumma.Kernel.Modality
 import FormalSumma.Kernel.ActionLaw
+import FormalSumma.Kernel.ActionCorridor
 import FormalSumma.ImplicitPremises.III_Q15_Q17_DeIncarnatione
 
 /-!
-Adjudicated Lean 4 formalization of `Summa Theologiae`, Tertia Pars, Questions 15-17
-(`III_Q15_Q17_DeIncarnatione`, 24 articles, register `S1_METAPHYSICS`).
-
-Reconciles the two independent blind specifications covering:
-- `III, q. 15` (aa. 1-10): defects of soul assumed by Christ (sin, fomes, ignorance,
-  passibility, sensible pain, sorrow, fear, wonder, anger, and Christ as simultaneous
-  `viator` and `comprehensor`), including non-bijective Disputatio `III.q15.a4`.
-- `III, q. 16` (aa. 1-12): Christological predication, `communicatio idiomatum` in concrete
-  vs. abstract terms, becoming (`factus est`), creaturehood, beginning to be, and
-  reduplication (`secundum quod homo`), including non-bijective Disputatio `III.q16.a7`.
-- `III, q. 17` (aa. 1-2): unity of Christ (`unum simpliciter`) and unity of personal `esse`.
-
-All five unstated Scholastic/Patristic bridge assumptions (`IP-0151`..`IP-0171`) are
-isolated in `FormalSumma.ImplicitPremises.III_Q15_Q17_DeIncarnatione` and carried
-explicitly in `III_Q15_Q17_DeIncarnationeState.ip`.
+@provenance st_id="III.q15.a1" locus="prooemium" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
+@latin_terms ["Ens", "Esse", "Essentia", "Natura", "Suppositum", "Persona", "Hypostasis", "Substantia", "Accidens", "Simpliciter", "SecundumQuid", "PerSe", "PerAccidens", "SecundumSe", "IdemRe", "DifferensRatione", "Ratio", "Gratia", "Virtus", "Vitium", "Motus", "Beatitudo", "Viator", "Possibile", "Conveniens"]
+@english_summary "Phase 5B.1 D3_FIRST_ORDER_DEEP Adjudicated Lean 4 formalization of Summa Theologiae, Tertia Pars, Questions 15-17 (III_Q15_Q17_DeIncarnatione, 24 articles, register S1_METAPHYSICS) parameterized over a first-order typed carrier (U : Type) with 100% rich non-Prop fields (0 bare Prop flags), total negatively-guarded Option ModusResponsionis Disputatio coverage across all 24 articles (including non-bijective q15.a4 and q16.a7), active deductive consumption of bridge_ip_0151..0171, ActionCorridor virtue integration, and full reconciliation of all 9 dual-blind divergences."
 -/
 
 namespace FormalSumma.Adjudicated.III_Q15_Q17_DeIncarnatione
@@ -28,17 +17,23 @@ namespace FormalSumma.Adjudicated.III_Q15_Q17_DeIncarnatione
 open FormalSumma.Kernel
 open FormalSumma.ImplicitPremises.III_Q15_Q17_DeIncarnatione
 
-/-! ## Auxiliary Inductive Taxonomies -/
+/-! ## Adjudicated Christological Taxonomies -/
 
-/-- Distinction of bodily passion, animal passion, reason-governed `propassio`, and vicious passion (`III.q15.a4`). -/
-inductive ModusPassionis where
-  | passioCorporalis
-  | passioAnimalis
-  | propassioModerata
-  | passioVitiosa
+/-- Respects qualifying how "sin" is denied or predicated of Christ (`ST III, q. 15, a. 1`; 2 Cor. 5:21). -/
+inductive RespectusPeccatiChristi where
+  | ratioCulpae
+  | ratioPoenaeAssumptae
+  | ratioSacrificiiProPeccato
   deriving DecidableEq, Repr
 
-/-- Fourfold taxonomy of Christ's knowledge relevant to ignorance and wonder (`III.q15.aa.3, 8`). -/
+/-- Faculties of Christ's human soul ordered under fullness of grace and virtue (`ST III, q. 15, aa. 1–6`). -/
+inductive FacultasAnimaeChristi where
+  | intellectusSuperior
+  | voluntasSuperior
+  | appetitusSensitivus
+  deriving DecidableEq, Repr
+
+/-- Fourfold taxonomy of Christ's knowledge governing ignorance and wonder (`ST III, q. 15, aa. 3, 8`). -/
 inductive GenusScientiaeChristi where
   | scientiaDivina
   | scientiaBeata
@@ -46,13 +41,34 @@ inductive GenusScientiaeChristi where
   | scientiaAcquisita
   deriving DecidableEq, Repr
 
-/-- Distinction between zealous anger moderated by reason and vicious anger (`III.q15.a9`). -/
-inductive GenusIrae where
-  | iraPerZelum
-  | iraPerVitium
+/-- Bodily passion, animal passion, reason-governed `propassio`, and vicious full `passio` (`ST III, q. 15, a. 4`). -/
+inductive ModusPassionis where
+  | passioCorporalis
+  | passioAnimalisSubRatione
+  | propassioModerata
+  | passioVitiosaContraRationem
   deriving DecidableEq, Repr
 
-/-- Grounds of predication in Christological propositions (`III.q16.aa.1-2`). -/
+/-- Natural shrinking from apprehended evil vs. fear from rational uncertainty or sin (`ST III, q. 15, a. 7`). -/
+inductive ModusTimoris where
+  | timorNaturalisMaliApprehensi
+  | timorExIncertitudineRationis
+  | timorExCulpaPeccati
+  deriving DecidableEq, Repr
+
+/-- Zealous anger moderated by reason vs. vicious anger disturbing reason (`ST III, q. 15, a. 9`). -/
+inductive GenusIrae where
+  | iraPerZelumRationis
+  | iraPerVitiumContraRationem
+  deriving DecidableEq, Repr
+
+/-- Dual respects allowing Christ to be simultaneously `comprehensor` and `viator` (`ST III, q. 15, a. 10`). -/
+inductive RespectusStatusChristi where
+  | secundumAnimaeFruitionem
+  | secundumCorporisPassibilitatem
+  deriving DecidableEq, Repr
+
+/-- Grounds of predication in Christological propositions (`ST III, q. 16, aa. 1–4`). -/
 inductive ModusPraedicationis where
   | identitasNaturae
   | identitasSuppositi
@@ -60,721 +76,1501 @@ inductive ModusPraedicationis where
   | denominatioParticipata
   deriving DecidableEq, Repr
 
-/-- Three interpretive senses of *homo factus est Deus* (`III.q16.a7`). -/
-inductive SensusHomoFactusEstDeus where
-  | subiectumHumanumPraeexistens
-  | suppositumAeternumUtFieri
-  | terminusAssumptionisSecundumQuid
+/-- Christological predicates tested across concrete suppositum vs. abstract nature (`ST III, q. 16, aa. 1–5`). -/
+inductive ProprietasChristologica where
+  | divinaAeternaImmutabilis
+  | humanaCreataPassibilis
+  | homoDominicusExtrinsecus
   deriving DecidableEq, Repr
 
-/-- Two interpretive senses of the reduplication *secundum quod homo* (`III.q16.aa.10-12`). -/
+/-- Three grammatical/ontological readings of *homo factus est Deus* (`ST III, q. 16, a. 7`). -/
+inductive SensusFactusQ16A7 where
+  | determinatSubiectumPraeexistens
+  | determinatPraedicatumUtFieriSuppositi
+  | significatTerminumAssumptionisIncarnationem
+  deriving DecidableEq, Repr
+
+/-- Qualification respects contrasting the eternal Suppositum with the assumed human nature (`ST III, q. 16, aa. 8–9`; `q. 17, a. 1`). -/
+inductive RespectusNaturaeVelSuppositi where
+  | rationeSuppositiAeterni
+  | rationeNaturaeHumanaeAssumptae
+  deriving DecidableEq, Repr
+
+/-- Two interpretive senses of the reduplication *secundum quod homo* (`ST III, q. 16, aa. 10–12`). -/
 inductive ModusReduplicationis where
   | rationeNaturae
   | rationeSuppositi
   deriving DecidableEq, Repr
 
-/-- Respects of `esse` distinguished in Christ (`III.q17.a2`). -/
+/-- Respects of `esse` distinguished in Christ (`ST III, q. 17, a. 2`). -/
 inductive AspectusEntis where
   | essePersonaleSimpliciter
   | esseSecundumQuidNaturae
   deriving DecidableEq, Repr
 
-/-! ## Explicit Non-Bijective Disputatio Encodings -/
+/-! ## Complete Negatively-Guarded `Option` *Disputatio* Architecture (`qq. 15–17`, 24 Articles) -/
 
-/-- Disputatio response tag matching the corpus schema. -/
+/-- Closed enumeration of all 24 articles of `ST III, qq. 15–17`. -/
+inductive ArticulusQ15Q17 where
+  | q15_a1 | q15_a2 | q15_a3 | q15_a4 | q15_a5
+  | q15_a6 | q15_a7 | q15_a8 | q15_a9 | q15_a10
+  | q16_a1 | q16_a2 | q16_a3 | q16_a4 | q16_a5 | q16_a6
+  | q16_a7 | q16_a8 | q16_a9 | q16_a10 | q16_a11 | q16_a12
+  | q17_a1 | q17_a2
+  deriving DecidableEq, Repr
+
+/-- Bijection from `ArticulusQ15Q17` to canonical `ArticulusId` strings. -/
+def articulusIdOf : ArticulusQ15Q17 → ArticulusId
+  | .q15_a1  => ⟨"III.q15.a1"⟩
+  | .q15_a2  => ⟨"III.q15.a2"⟩
+  | .q15_a3  => ⟨"III.q15.a3"⟩
+  | .q15_a4  => ⟨"III.q15.a4"⟩
+  | .q15_a5  => ⟨"III.q15.a5"⟩
+  | .q15_a6  => ⟨"III.q15.a6"⟩
+  | .q15_a7  => ⟨"III.q15.a7"⟩
+  | .q15_a8  => ⟨"III.q15.a8"⟩
+  | .q15_a9  => ⟨"III.q15.a9"⟩
+  | .q15_a10 => ⟨"III.q15.a10"⟩
+  | .q16_a1  => ⟨"III.q16.a1"⟩
+  | .q16_a2  => ⟨"III.q16.a2"⟩
+  | .q16_a3  => ⟨"III.q16.a3"⟩
+  | .q16_a4  => ⟨"III.q16.a4"⟩
+  | .q16_a5  => ⟨"III.q16.a5"⟩
+  | .q16_a6  => ⟨"III.q16.a6"⟩
+  | .q16_a7  => ⟨"III.q16.a7"⟩
+  | .q16_a8  => ⟨"III.q16.a8"⟩
+  | .q16_a9  => ⟨"III.q16.a9"⟩
+  | .q16_a10 => ⟨"III.q16.a10"⟩
+  | .q16_a11 => ⟨"III.q16.a11"⟩
+  | .q16_a12 => ⟨"III.q16.a12"⟩
+  | .q17_a1  => ⟨"III.q17.a1"⟩
+  | .q17_a2  => ⟨"III.q17.a2"⟩
+
+/-- Resolution source locus within an article's Scholastic *Disputatio* (`Respondeo` or `RES_1..RES_7`). -/
+inductive FonsResolutionis where
+  | respondeo
+  | res1
+  | res2
+  | res3
+  | res4
+  | res5
+  | res6
+  | res7
+  deriving DecidableEq, Repr
+
+/-- Target locus addressed by a resolution (`OBJ_1..OBJ_7` or `SC_1`). -/
+inductive ScopusDisputationis where
+  | obj1
+  | obj2
+  | obj3
+  | obj4
+  | obj5
+  | obj6
+  | obj7
+  | sc1
+  deriving DecidableEq, Repr
+
+/-- Dialectical disposition tagging each *Disputatio* resolution edge. -/
 inductive ModusResponsionis where
   | refutedPremise
   | distinguishedSecundumQuid
   | directRespondeo
   deriving DecidableEq, Repr
 
-/-- Objections of `III.q15.a4` (NON-BIJ: 3 OBJ, 1 SC, 3 RES with multi-target `RES_2`). -/
-inductive ObjIIIq15a4 where
-  | obj1
-  | obj2
-  | obj3
-  deriving DecidableEq, Repr
+/-- Exact `numObjections` count matching `FormalSumma/Structure/TertiaPars.lean`. -/
+def canonNumObjections : ArticulusQ15Q17 → Nat
+  | .q15_a1 => 5
+  | .q15_a6 | .q16_a1 | .q16_a7 | .q17_a2 => 4
+  | .q17_a1 => 7
+  | _       => 3
 
-/-- Replies of `III.q15.a4`. -/
-inductive ResIIIq15a4 where
-  | res1
-  | res2
-  | res3
-  deriving DecidableEq, Repr
+/-- Exact `numSedContra` count matching `FormalSumma/Structure/TertiaPars.lean` (`1` across all 24 articles). -/
+def canonNumSedContra : ArticulusQ15Q17 → Nat
+  | _ => 1
 
-/-- Open Disputatio record for non-bijective article `III.q15.a4`. -/
-structure DisputatioIIIq15a4 where
-  obj       : ObjIIIq15a4 → Prop
-  sedContra : Prop
-  respondet : ResIIIq15a4 → ObjIIIq15a4 → Prop
-  modus     : ResIIIq15a4 → ObjIIIq15a4 → ModusResponsionis → Prop
-
-/-- Soundness predicate for `III.q15.a4`: `RES_1 -> OBJ_1`, `RES_2 -> {OBJ_1, OBJ_2, OBJ_3}`, `RES_3 -> OBJ_3`. -/
-def DisputatioQ15A4Sound (d : DisputatioIIIq15a4) : Prop :=
-  (d.respondet .res1 .obj1 ∧ d.modus .res1 .obj1 .refutedPremise) ∧
-  (d.respondet .res2 .obj1 ∧ d.modus .res2 .obj1 .refutedPremise) ∧
-  (d.respondet .res2 .obj2 ∧ d.modus .res2 .obj2 .refutedPremise) ∧
-  (d.respondet .res2 .obj3 ∧ d.modus .res2 .obj3 .refutedPremise) ∧
-  (d.respondet .res3 .obj3 ∧ d.modus .res3 .obj3 .refutedPremise) ∧
-  (∀ o, d.respondet .res1 o → o = .obj1) ∧
-  (∀ o, d.respondet .res3 o → o = .obj3) ∧
-  (d.sedContra → ∀ o, ¬ d.obj o)
-
-/-- Objections of `III.q16.a7` (NON-BIJ: 4 OBJ, 1 SC, 3 RES with `DirectResp:OBJ_3`). -/
-inductive ObjIIIq16a7 where
-  | obj1
-  | obj2
-  | obj3
-  | obj4
-  deriving DecidableEq, Repr
-
-/-- Replies of `III.q16.a7` (no separate `ad 3`; `RES_3` targets `OBJ_4`). -/
-inductive ResIIIq16a7 where
-  | res1
-  | res2
-  | res3
-  deriving DecidableEq, Repr
-
-/-- Open Disputatio record for non-bijective article `III.q16.a7`. -/
-structure DisputatioIIIq16a7 where
-  obj                : ObjIIIq16a7 → Prop
-  sedContra          : Prop
-  respondet          : ResIIIq16a7 → ObjIIIq16a7 → Prop
-  directRespondeoObj : ObjIIIq16a7 → Prop
-  modus              : ResIIIq16a7 → ObjIIIq16a7 → ModusResponsionis → Prop
-
-/-- Soundness predicate for `III.q16.a7`: `RES_1 -> OBJ_1`, `RES_2 -> OBJ_2`, `DirectResp:OBJ_3`, `RES_3 -> OBJ_4`. -/
-def DisputatioQ16A7Sound (d : DisputatioIIIq16a7) : Prop :=
-  (d.respondet .res1 .obj1 ∧ d.modus .res1 .obj1 .refutedPremise) ∧
-  (d.respondet .res2 .obj2 ∧ d.modus .res2 .obj2 .refutedPremise) ∧
-  (d.respondet .res3 .obj4 ∧ d.modus .res3 .obj4 .refutedPremise) ∧
-  d.directRespondeoObj .obj3 ∧
-  (∀ r, ¬ d.respondet r .obj3) ∧
-  (∀ o, d.respondet .res3 o → o = .obj4) ∧
-  (d.sedContra → ∀ o, ¬ d.obj o)
-
-/-! ## Open Adjudicated State Record -/
+/-- Exact `resolutions.length` count matching `FormalSumma/Structure/TertiaPars.lean` (`3` for `q16.a7` with `DirectResp:OBJ_3`). -/
+def canonNumResolutions : ArticulusQ15Q17 → Nat
+  | .q15_a1 => 5
+  | .q15_a6 | .q16_a1 | .q17_a2 => 4
+  | .q17_a1 => 7
+  | _       => 3
 
 /--
-Open model state for `III_Q15_Q17_DeIncarnatione` (ST III, qq. 15-17).
-Every key doctrinal proposition is exposed as an independent field so a separate
-Verifier can instantiate it over the canonical model and flip individual fields
-for counterfeit-satisfiable mutant checks.
+Total, negatively-guarded `Option ModusResponsionis` *Disputatio* table across all 24 articles of
+`ST III, qq. 15–17`, matching `FormalSumma/Structure/TertiaPars.lean` and returning `none` on
+every non-edge, out-of-range locus, or unmapped *ad* slot.
 -/
-structure III_Q15_Q17_DeIncarnationeState where
+def canonDisputatioEdge (a : ArticulusQ15Q17) (src : FonsResolutionis)
+    (tgt : ScopusDisputationis) : Option ModusResponsionis :=
+  match a with
+  | .q15_a1 =>
+      match src, tgt with
+      | .res1, .obj1 => some .distinguishedSecundumQuid
+      | .res2, .obj2 => some .refutedPremise
+      | .res3, .obj3 => some .refutedPremise
+      | .res4, .obj4 => some .refutedPremise
+      | .res5, .obj5 => some .refutedPremise
+      | _, _         => none
+  | .q15_a3 | .q15_a9 | .q16_a11 =>
+      match src, tgt with
+      | .res1, .obj1 => some .distinguishedSecundumQuid
+      | .res2, .obj2 => some .refutedPremise
+      | .res3, .obj3 => some .refutedPremise
+      | _, _         => none
+  | .q15_a4 =>
+      match src, tgt with
+      | .res1, .obj1 => some .refutedPremise
+      | .res2, .obj1 => some .refutedPremise
+      | .res2, .obj2 => some .refutedPremise
+      | .res2, .obj3 => some .refutedPremise
+      | .res3, .obj3 => some .refutedPremise
+      | _, _         => none
+  | .q15_a6 | .q17_a2 =>
+      match src, tgt with
+      | .res1, .obj1 => some .refutedPremise
+      | .res2, .obj2 => some .refutedPremise
+      | .res3, .obj3 => some .refutedPremise
+      | .res4, .obj4 => some .refutedPremise
+      | _, _         => none
+  | .q16_a1 =>
+      match src, tgt with
+      | .res1, .obj1 => some .distinguishedSecundumQuid
+      | .res2, .obj2 => some .refutedPremise
+      | .res3, .obj3 => some .refutedPremise
+      | .res4, .obj4 => some .distinguishedSecundumQuid
+      | _, _         => none
+  | .q16_a6 =>
+      match src, tgt with
+      | .res1, .obj1 => some .distinguishedSecundumQuid
+      | .res2, .obj2 => some .distinguishedSecundumQuid
+      | .res3, .obj3 => some .refutedPremise
+      | _, _         => none
+  | .q16_a7 =>
+      match src, tgt with
+      | .res1,      .obj1 => some .refutedPremise
+      | .res2,      .obj2 => some .refutedPremise
+      | .respondeo, .obj3 => some .directRespondeo
+      | .res3,      .obj4 => some .refutedPremise
+      | _, _              => none
+  | .q16_a9 =>
+      match src, tgt with
+      | .res1, .obj1 => some .refutedPremise
+      | .res2, .obj2 => some .distinguishedSecundumQuid
+      | .res3, .obj3 => some .refutedPremise
+      | _, _         => none
+  | .q16_a10 =>
+      match src, tgt with
+      | .res1, .obj1 => some .refutedPremise
+      | .res2, .obj2 => some .distinguishedSecundumQuid
+      | .res3, .obj3 => some .distinguishedSecundumQuid
+      | _, _         => none
+  | .q16_a12 =>
+      match src, tgt with
+      | .res1, .obj1 => some .distinguishedSecundumQuid
+      | .res2, .obj2 => some .distinguishedSecundumQuid
+      | .res3, .obj3 => some .distinguishedSecundumQuid
+      | _, _         => none
+  | .q17_a1 =>
+      match src, tgt with
+      | .res1, .obj1 => some .refutedPremise
+      | .res2, .obj2 => some .refutedPremise
+      | .res3, .obj3 => some .refutedPremise
+      | .res4, .obj4 => some .refutedPremise
+      | .res5, .obj5 => some .distinguishedSecundumQuid
+      | .res6, .obj6 => some .refutedPremise
+      | .res7, .obj7 => some .distinguishedSecundumQuid
+      | _, _         => none
+  | .q15_a2 | .q15_a5 | .q15_a7 | .q15_a8 | .q15_a10
+  | .q16_a2 | .q16_a3 | .q16_a4 | .q16_a5 | .q16_a8 =>
+      match src, tgt with
+      | .res1, .obj1 => some .refutedPremise
+      | .res2, .obj2 => some .refutedPremise
+      | .res3, .obj3 => some .refutedPremise
+      | _, _         => none
+
+/-! ## First-Order Typed Carrier State (`100%` Rich Non-`Prop` Fields, `0` Bare `: Prop` Flags) -/
+
+/--
+First-order typed model state for `III_Q15_Q17_DeIncarnatione` (`ST III, qq. 15–17`) parameterized
+over `(U : Type)`. Every field is a typed Kernel/Corridor record, entity anchor, relational/functional
+predicate over `U`, `Suppositum U`, `Natura U`, `Esse U`, `QualifiedPred` (with carrier ≠ respect),
+`DistinctioReEtRatione U`, or total `Option ModusResponsionis` *Disputatio* map (`0` bare `: Prop`
+flags, `0` `QualifiedPred α α` conflations, `0` unused fields).
+-/
+structure III_Q15_Q17_DeIncarnationeState (U : Type) where
   /-- Isolated unstated Scholastic/Aristotelian/Patristic bridge premises (`IP-0151`..`IP-0171`). -/
-  ip : ImplicitPremisesIII_Q15_Q17_DeIncarnatione
+  ip          : ImplicitPremisesIII_Q15_Q17_DeIncarnatione
+  /-- Core `Prima Pars` ontology separating `actusPurusDeus` from composite creatures. -/
+  ontologia   : OntologiaPrima U
+  /-- Non-collapsing Thomistic modal hierarchy (`necessariumAbsolute`, `conveniens`, `possibile`). -/
+  ordoModalis : OrdoModalis
 
-  -- Core hypostatic-union foundation linking qq. 15-17
-  unioInHypostasi           : Prop
-  unioSecundumEssentiam     : Prop
-  unioAccidentalis          : Prop
-  duaeNaturaeDistinctae     : Prop
-  unusSuppositus            : Prop
-  suppositumEstAeternum     : Prop
-  naturaDivinaImmutabilis   : Prop
-  naturaHumanaCreata        : Prop
+  -- Complete 24-article negatively-guarded Disputatio table and corpus counts
+  numObjections  : ArticulusQ15Q17 → Nat
+  numSedContra   : ArticulusQ15Q17 → Nat
+  numResolutions : ArticulusQ15Q17 → Nat
+  disputatioEdge : ArticulusQ15Q17 → FonsResolutionis → ScopusDisputationis → Option ModusResponsionis
 
-  -- III.q15.a1: Sin in Christ
-  plenitudoGratiaeEtVirtutum      : Prop
-  peccatumSimpliciter             : Prop
-  peccatumSecundumQuidCulpa       : Prop
-  peccatumSecundumQuidPoena       : Prop
-  peccatumSecundumQuidSacrificium : Prop
+  -- Core hypostatic-union domain subjects, natures, suppositum, and personal esse
+  personaVerbi            : U
+  christus                : U
+  animaChristi            : U
+  corpusChristi           : U
+  suppositumUnicum        : Suppositum U
+  naturaDivina            : Natura U
+  naturaHumana            : Natura U
+  essePersonaleVerbi      : Esse U
+  distinctioHypostatica   : DistinctioReEtRatione U
+  subsistitInNatura       : Suppositum U → Natura U → Prop
+  unioInNaturaConfusa     : Natura U → Natura U → Prop
 
-  -- III.q15.a2: Fomes of sin
-  appetitusInferiorSubiectus : Prop
-  fomesPeccatiInChristo      : Prop
+  -- III.q15.aa.1–3: Sinlessness, fullness of grace/virtue (ActionCorridor), fomes, and 4-fold knowledge
+  habetGratiamPlenam         : U → Prop
+  habitusAnimae              : U → HabitusCorridorSpec U FacultasAnimaeChristi Ratio
+  habetPeccatum              : QualifiedPred U RespectusPeccatiChristi
+  causalitasDefectusAssumpti : U → CausalitasModus
+  appetitusSubiectusRationi  : U → Prop
+  habetFomitemPeccati        : U → Prop
+  habetScientiamPlenam       : U → GenusScientiaeChristi → Prop
+  habetIgnorantiam           : QualifiedPred U GenusScientiaeChristi
+  profectusExperientiae      : U → GenusScientiaeChristi → Prop
 
-  -- III.q15.a3: Ignorance
-  scientiaPlena                : GenusScientiaeChristi → Prop
-  ignorantiaSimpliciter        : Prop
-  ignorantiaSecundumQuidDivina : Prop
-  experientiaCrescitPossibile  : Prop
+  -- III.q15.aa.4–10: Propassiones, dispensation of non-redundancy, pain, sorrow, fear, wonder, anger, & simul viator/comprehensor
+  patiturAnimaSecundum            : U → ModusPassionis → Prop
+  causalitasPassionisCorporalis   : U → CausalitasModus
+  passionesRegulataeRatione       : U → Prop
+  redundantiaBeatitudinisSuspensa : U → Prop
+  estCorpusPassibileEtMortale     : U → Prop
+  habetDoloremSensibilem          : U → Prop
+  habetGaudiumFruitionis          : U → Prop
+  habetTristitiamVeram            : U → Prop
+  habetTimoremSecundum            : U → ModusTimoris → Prop
+  admiratioInChristo              : QualifiedPred U GenusScientiaeChristi
+  iraQualificata                  : QualifiedPred U GenusIrae
+  habetStatumViae                 : U → StatusViae → Prop
+  statusSecundumRespectum         : U → RespectusStatusChristi → StatusViae
 
-  -- III.q15.a4 [NON-BIJ]: Passibility of Christ's soul
-  animaPassibilis             : ModusPassionis → Prop
-  passionesRegulataeRatione   : Prop
-  animaPassibilisSecundumQuid : Prop
-  disputatioQ15A4             : DisputatioIIIq15a4
+  -- III.q16.aa.1–12: Communicatio idiomatum (concrete vs. abstract), fieri without divine mutation, creaturehood, & reduplication
+  praedicaturConcreteDeSupposito : U → ModusPraedicationis → ProprietasChristologica → Prop
+  praedicaturAbstracteDeNatura   : Natura U → ProprietasChristologica → Prop
+  factusEstInNatura              : Suppositum U → Natura U → Prop
+  subitMutationemIntrinsecam     : Natura U → Prop
+  relatioRealisAssumptionis      : Natura U → Suppositum U → Prop
+  homoFactusDeusQual             : QualifiedPred U SensusFactusQ16A7
+  estCreaturaQual                : QualifiedPred U RespectusNaturaeVelSuppositi
+  incoepitEsseQual               : QualifiedPred U RespectusNaturaeVelSuppositi
+  fuitAbAeterno                  : U → Prop
+  reduplicatioCreaturaQual       : QualifiedPred U ModusReduplicationis
+  reduplicatioDeusQual           : QualifiedPred U ModusReduplicationis
+  reduplicatioHypostasisQual     : QualifiedPred U ModusReduplicationis
 
-  -- III.q15.a5: Sensible pain
-  dispensatioNonRedundat    : Prop
-  corpusPassibileEtMortale  : Prop
-  dolorSensibilisInChristo  : Prop
+  -- III.q17.aa.1–2: Unum simpliciter vs. duo secundum quid, and single personal esse of the suppositum
+  estUnumSimpliciter             : U → Prop
+  estDuoQual                     : QualifiedPred U RespectusNaturaeVelSuppositi
+  naturaeInChristo               : List (Natura U)
+  suppositaInChristo             : List (Suppositum U)
+  essePertinetPerSeAdSuppositum  : Esse U → Suppositum U → Prop
+  pluralitasEsseQual             : QualifiedPred U AspectusEntis
+  esseSimpliciterInChristo       : List (Esse U)
 
-  -- III.q15.a6: Sorrow
-  gaudiumFruitionis    : Prop
-  tristitiaInChristo   : Prop
+/-! ## Per-Article Negatively-Guarded *Disputatio* Predicates (All 24 Articles) -/
 
-  -- III.q15.a7: Fear
-  timorInChristo       : Prop
-  incertitudoRationis  : Prop
-  timorExPeccato       : Prop
+/-- Exact total *Disputatio* soundness across all 24 articles of `ST III, qq. 15–17`. -/
+def DisputatioClusterSound {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (∀ a : ArticulusQ15Q17, M.numObjections a = canonNumObjections a) ∧
+  (∀ a : ArticulusQ15Q17, M.numSedContra a = canonNumSedContra a) ∧
+  (∀ a : ArticulusQ15Q17, M.numResolutions a = canonNumResolutions a) ∧
+  (∀ a : ArticulusQ15Q17, ∀ src : FonsResolutionis, ∀ tgt : ScopusDisputationis,
+    M.disputatioEdge a src tgt = canonDisputatioEdge a src tgt)
 
-  -- III.q15.a8: Wonder
-  admiratioSimpliciter  : Prop
-  admiratioSecundumQuid : GenusScientiaeChristi → Prop
+def disputatio_q15_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a1 = 5 ∧ M.numSedContra .q15_a1 = 1 ∧ M.numResolutions .q15_a1 = 5 ∧
+  M.disputatioEdge .q15_a1 .res1 .obj1 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q15_a1 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a1 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a1 .res4 .obj4 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a1 .res5 .obj5 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a1 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a1 .res6 .obj6 = none
 
-  -- III.q15.a9: Anger
-  iraSecundumQuid : GenusIrae → Prop
+def disputatio_q15_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a2 = 3 ∧ M.numSedContra .q15_a2 = 1 ∧ M.numResolutions .q15_a2 = 3 ∧
+  M.disputatioEdge .q15_a2 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a2 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a2 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a2 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a2 .res4 .obj4 = none
 
-  -- III.q15.a10: Simultaneous viator and comprehensor
-  statusViaeChristi : StatusViae → Prop
-  beatitudoInAnima  : Prop
+def disputatio_q15_a3 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a3 = 3 ∧ M.numSedContra .q15_a3 = 1 ∧ M.numResolutions .q15_a3 = 3 ∧
+  M.disputatioEdge .q15_a3 .res1 .obj1 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q15_a3 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a3 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a3 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a3 .res4 .obj4 = none
 
-  -- III.q16.a1: "God is man"
-  veraDeusEstHomo  : Prop
-  modusDeusEstHomo : ModusPraedicationis → Prop
+/-- Non-bijective *Disputatio* of `III.q15.a4`: `RES_2` targets `OBJ_1`, `OBJ_2`, and `OBJ_3`, while `RES_1` targets only `OBJ_1` and `RES_3` targets only `OBJ_3`. -/
+def disputatio_q15_a4 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a4 = 3 ∧ M.numSedContra .q15_a4 = 1 ∧ M.numResolutions .q15_a4 = 3 ∧
+  M.disputatioEdge .q15_a4 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a4 .res2 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a4 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a4 .res2 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a4 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a4 .res1 .obj2 = none ∧
+  M.disputatioEdge .q15_a4 .res1 .obj3 = none ∧
+  M.disputatioEdge .q15_a4 .res3 .obj1 = none ∧
+  M.disputatioEdge .q15_a4 .res3 .obj2 = none ∧
+  M.disputatioEdge .q15_a4 .respondeo .obj1 = none
 
-  -- III.q16.a2: "Man is God"
-  veraHomoEstDeus  : Prop
-  modusHomoEstDeus : ModusPraedicationis → Prop
+def disputatio_q15_a5 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a5 = 3 ∧ M.numSedContra .q15_a5 = 1 ∧ M.numResolutions .q15_a5 = 3 ∧
+  M.disputatioEdge .q15_a5 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a5 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a5 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a5 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a5 .res4 .obj4 = none
 
-  -- III.q16.a3: "homo dominicus"
-  diciturHomoDominicus            : Prop
-  homoDominicusImplicatDivisionem : Prop
+def disputatio_q15_a6 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a6 = 4 ∧ M.numSedContra .q15_a6 = 1 ∧ M.numResolutions .q15_a6 = 4 ∧
+  M.disputatioEdge .q15_a6 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a6 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a6 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a6 .res4 .obj4 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a6 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a6 .res5 .obj5 = none
 
-  -- III.q16.a4: Concrete communicatio idiomatum
-  praedicatioConcretaHumanaDeDeo    : Prop
-  praedicatioConcretaDivinaDeHomine : Prop
+def disputatio_q15_a7 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a7 = 3 ∧ M.numSedContra .q15_a7 = 1 ∧ M.numResolutions .q15_a7 = 3 ∧
+  M.disputatioEdge .q15_a7 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a7 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a7 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a7 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a7 .res4 .obj4 = none
 
-  -- III.q16.a5: Abstract barrier between natures
-  praedicatioAbstractaHumanaDeDivina : Prop
-  praedicatioAbstractaDivinaDeHumana : Prop
+def disputatio_q15_a8 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a8 = 3 ∧ M.numSedContra .q15_a8 = 1 ∧ M.numResolutions .q15_a8 = 3 ∧
+  M.disputatioEdge .q15_a8 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a8 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a8 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a8 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a8 .res4 .obj4 = none
 
-  -- III.q16.a6: "God was made man"
-  filiusDeiFactusEstHomo      : Prop
-  mutatioInNaturaDivina       : Prop
-  relatioAssumptionisInHumana : Prop
+def disputatio_q15_a9 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a9 = 3 ∧ M.numSedContra .q15_a9 = 1 ∧ M.numResolutions .q15_a9 = 3 ∧
+  M.disputatioEdge .q15_a9 .res1 .obj1 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q15_a9 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a9 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a9 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a9 .res4 .obj4 = none
 
-  -- III.q16.a7 [NON-BIJ]: "Man was made God"
-  homoFactusEstDeusSimpliciter : Prop
-  homoFactusEstDeusSecundum    : SensusHomoFactusEstDeus → Prop
-  disputatioQ16A7              : DisputatioIIIq16a7
+def disputatio_q15_a10 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q15_a10 = 3 ∧ M.numSedContra .q15_a10 = 1 ∧ M.numResolutions .q15_a10 = 3 ∧
+  M.disputatioEdge .q15_a10 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a10 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a10 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q15_a10 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q15_a10 .res4 .obj4 = none
 
-  -- III.q16.a8: "Christ is a creature"
-  christusCreaturaSimpliciter  : Prop
-  christusCreaturaSecundumQuid : Prop
+def disputatio_q16_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a1 = 4 ∧ M.numSedContra .q16_a1 = 1 ∧ M.numResolutions .q16_a1 = 4 ∧
+  M.disputatioEdge .q16_a1 .res1 .obj1 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a1 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a1 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a1 .res4 .obj4 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a1 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a1 .res5 .obj5 = none
 
-  -- III.q16.a9: "This Man began to be"
-  isteHomoIncoepitEsseSimpliciter  : Prop
-  isteHomoIncoepitEsseSecundumQuid : Prop
-  isteHomoFuitSemper               : Prop
+def disputatio_q16_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a2 = 3 ∧ M.numSedContra .q16_a2 = 1 ∧ M.numResolutions .q16_a2 = 3 ∧
+  M.disputatioEdge .q16_a2 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a2 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a2 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a2 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a2 .res4 .obj4 = none
 
-  -- III.q16.a10-12: Reduplication ("secundum quod homo")
-  reduplicatioCreatura   : ModusReduplicationis → Prop
-  reduplicatioDeus       : ModusReduplicationis → Prop
-  reduplicatioHypostasis : ModusReduplicationis → Prop
+def disputatio_q16_a3 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a3 = 3 ∧ M.numSedContra .q16_a3 = 1 ∧ M.numResolutions .q16_a3 = 3 ∧
+  M.disputatioEdge .q16_a3 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a3 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a3 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a3 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a3 .res4 .obj4 = none
 
-  -- III.q17.a1: "Christ is one or two"
-  christusUnumSimpliciter         : Prop
-  christusDuoSimpliciter          : Prop
-  christusDuoSecundumQuidSuppositi : Prop
-  christusDuoSecundumQuidNaturarum : Prop
-  numerusNaturarum                : Nat
-  numerusSuppositorum             : Nat
+def disputatio_q16_a4 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a4 = 3 ∧ M.numSedContra .q16_a4 = 1 ∧ M.numResolutions .q16_a4 = 3 ∧
+  M.disputatioEdge .q16_a4 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a4 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a4 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a4 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a4 .res4 .obj4 = none
 
-  -- III.q17.a2: "Only one being (esse) in Christ"
-  esseChristi                   : AspectusEntis → Prop
-  duoEssePersonalia             : Prop
-  essePertinetPerSeAdSuppositum : Prop
-  numerusEsseSimpliciter        : Nat
+def disputatio_q16_a5 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a5 = 3 ∧ M.numSedContra .q16_a5 = 1 ∧ M.numResolutions .q16_a5 = 3 ∧
+  M.disputatioEdge .q16_a5 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a5 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a5 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a5 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a5 .res4 .obj4 = none
 
-/-! ## Restrictive `RespondeoBody` -/
+def disputatio_q16_a6 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a6 = 3 ∧ M.numSedContra .q16_a6 = 1 ∧ M.numResolutions .q16_a6 = 3 ∧
+  M.disputatioEdge .q16_a6 .res1 .obj1 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a6 .res2 .obj2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a6 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a6 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a6 .res4 .obj4 = none
+
+/-- Non-bijective *Disputatio* of `III.q16.a7`: `OBJ_3` is answered directly in `Respondeo` (with zero standalone *ad 3* edges) while `RES_3` targets `OBJ_4`. -/
+def disputatio_q16_a7 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a7 = 4 ∧ M.numSedContra .q16_a7 = 1 ∧ M.numResolutions .q16_a7 = 3 ∧
+  M.disputatioEdge .q16_a7 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a7 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a7 .respondeo .obj3 = some .directRespondeo ∧
+  M.disputatioEdge .q16_a7 .res3 .obj4 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a7 .res1 .obj3 = none ∧
+  M.disputatioEdge .q16_a7 .res2 .obj3 = none ∧
+  M.disputatioEdge .q16_a7 .res3 .obj3 = none ∧
+  M.disputatioEdge .q16_a7 .res4 .obj4 = none
+
+def disputatio_q16_a8 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a8 = 3 ∧ M.numSedContra .q16_a8 = 1 ∧ M.numResolutions .q16_a8 = 3 ∧
+  M.disputatioEdge .q16_a8 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a8 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a8 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a8 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a8 .res4 .obj4 = none
+
+def disputatio_q16_a9 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a9 = 3 ∧ M.numSedContra .q16_a9 = 1 ∧ M.numResolutions .q16_a9 = 3 ∧
+  M.disputatioEdge .q16_a9 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a9 .res2 .obj2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a9 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a9 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a9 .res4 .obj4 = none
+
+def disputatio_q16_a10 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a10 = 3 ∧ M.numSedContra .q16_a10 = 1 ∧ M.numResolutions .q16_a10 = 3 ∧
+  M.disputatioEdge .q16_a10 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a10 .res2 .obj2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a10 .res3 .obj3 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a10 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a10 .res4 .obj4 = none
+
+def disputatio_q16_a11 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a11 = 3 ∧ M.numSedContra .q16_a11 = 1 ∧ M.numResolutions .q16_a11 = 3 ∧
+  M.disputatioEdge .q16_a11 .res1 .obj1 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a11 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a11 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q16_a11 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a11 .res4 .obj4 = none
+
+def disputatio_q16_a12 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q16_a12 = 3 ∧ M.numSedContra .q16_a12 = 1 ∧ M.numResolutions .q16_a12 = 3 ∧
+  M.disputatioEdge .q16_a12 .res1 .obj1 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a12 .res2 .obj2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a12 .res3 .obj3 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q16_a12 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q16_a12 .res4 .obj4 = none
+
+def disputatio_q17_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q17_a1 = 7 ∧ M.numSedContra .q17_a1 = 1 ∧ M.numResolutions .q17_a1 = 7 ∧
+  M.disputatioEdge .q17_a1 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a1 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a1 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a1 .res4 .obj4 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a1 .res5 .obj5 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q17_a1 .res6 .obj6 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a1 .res7 .obj7 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q17_a1 .respondeo .obj1 = none
+
+def disputatio_q17_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.numObjections .q17_a2 = 4 ∧ M.numSedContra .q17_a2 = 1 ∧ M.numResolutions .q17_a2 = 4 ∧
+  M.disputatioEdge .q17_a2 .res1 .obj1 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a2 .res2 .obj2 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a2 .res3 .obj3 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a2 .res4 .obj4 = some .refutedPremise ∧
+  M.disputatioEdge .q17_a2 .respondeo .obj1 = none ∧
+  M.disputatioEdge .q17_a2 .res5 .obj5 = none
+
+/-! ## Foundational Hypostatic-Union & Per-Article First-Order Clauses -/
+
+/-- Isolated implicit-premise bundle active across `III.qq.15–17` (`IP-0151`..`IP-0171`). -/
+def allChristologicalIP (P : ImplicitPremisesIII_Q15_Q17_DeIncarnatione) : Prop :=
+  P.IP_0151_assumptio_defectuum_sine_culpa ∧
+  P.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧
+  P.IP_0161_communicatio_idiomatum_in_concreto ∧
+  P.IP_0162_reduplicatio_et_fieri_sine_mutatione ∧
+  P.IP_0171_unitas_et_esse_pertinent_ad_suppositum
+
+/-- Foundational Chalcedonian ontology over `(U : Type)` uniting two unconfused natures in one divine Suppositum. -/
+def HypostaticFoundation {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.suppositumUnicum.subiectum = M.personaVerbi ∧
+  M.ontologia.gradus M.personaVerbi = .actusPurusDeus ∧
+  M.ontologia.gradus M.naturaDivina.principium = .actusPurusDeus ∧
+  M.ontologia.gradus M.naturaHumana.principium = .substantiaCompositaRationalis ∧
+  M.ontologia.habetPotentiamPass M.naturaHumana.principium ∧
+  M.ontologia.habetPotentiamPass M.animaChristi ∧
+  M.ontologia.materiaPrima M.corpusChristi ∧
+  ¬ M.ontologia.aptitudoAdSubiectum M.naturaHumana.principium ∧
+  M.distinctioHypostatica.idemRe M.personaVerbi M.christus ∧
+  M.distinctioHypostatica.differensRatione M.personaVerbi M.christus ∧
+  M.subsistitInNatura M.suppositumUnicum M.naturaDivina ∧
+  M.subsistitInNatura M.suppositumUnicum M.naturaHumana ∧
+  ¬ M.unioInNaturaConfusa M.naturaDivina M.naturaHumana ∧
+  M.habetGratiamPlenam M.christus ∧
+  M.habetGratiamPlenam M.animaChristi ∧
+  estVirtusPerfectaSimpliciter (M.habitusAnimae M.animaChristi) ∧
+  (M.habitusAnimae M.animaChristi).origo = .infususADeo ∧
+  M.redundantiaBeatitudinisSuspensa M.christus ∧
+  M.estCorpusPassibileEtMortale M.christus ∧
+  M.estCorpusPassibileEtMortale M.corpusChristi ∧
+  M.habetGaudiumFruitionis M.animaChristi
+
+/-- `III.q15.a1`: Christ assumed penal defects and sacrificial offering without sin *simpliciter* or guilt (`divergences` q15.a1). -/
+def clause_q15_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧ M.habetGratiamPlenam M.christus) →
+    ¬ M.habetPeccatum.simpliciter M.christus ∧
+    ¬ M.habetPeccatum.secundumQuid .ratioCulpae M.christus ∧
+    M.habetPeccatum.secundumQuid .ratioPoenaeAssumptae M.christus ∧
+    M.habetPeccatum.secundumQuid .ratioSacrificiiProPeccato M.christus ∧
+    M.ordoModalis.conveniens (M.habetPeccatum.secundumQuid .ratioPoenaeAssumptae M.christus) ∧
+    M.causalitasDefectusAssumpti M.christus = .perSe
+
+/-- `III.q15.a2`: Fullness of grace and virtue keeps the lower appetite subject to reason, excluding the *fomes* of sin. -/
+def clause_q15_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧ M.habetGratiamPlenam M.christus) →
+    M.appetitusSubiectusRationi M.christus ∧
+    M.appetitusSubiectusRationi M.animaChristi ∧
+    ¬ M.habetFomitemPeccati M.christus ∧
+    ¬ M.habetFomitemPeccati M.animaChristi ∧
+    M.ordoModalis.conveniens (M.appetitusSubiectusRationi M.christus) ∧
+    (∃ v : U, v ≠ M.christus ∧ M.habetFomitemPeccati v)
+
+/-- `III.q15.a3`: Fullness of fourfold knowledge excludes privative ignorance while permitting experiential progress in `scientiaAcquisita` (`divergences` q15.a3). -/
+def clause_q15_a3 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧ M.habetGratiamPlenam M.christus) →
+    (∀ g : GenusScientiaeChristi, M.habetScientiamPlenam M.christus g) ∧
+    ¬ M.habetIgnorantiam.simpliciter M.christus ∧
+    ¬ M.habetIgnorantiam.secundumQuid .scientiaDivina M.christus ∧
+    ¬ M.habetIgnorantiam.secundumQuid .scientiaBeata M.christus ∧
+    ¬ M.habetIgnorantiam.secundumQuid .scientiaInfusa M.christus ∧
+    M.habetIgnorantiam.secundumQuid .scientiaAcquisita M.christus ∧
+    (∀ g : GenusScientiaeChristi,
+      M.profectusExperientiae M.christus g ↔ g = .scientiaAcquisita) ∧
+    M.ordoModalis.conveniens (M.profectusExperientiae M.christus .scientiaAcquisita)
+
+/-- `III.q15.a4`: Christ's soul was passible via bodily passion (*per accidens*) and moderated *propassiones* without vicious passion (`divergences` q15.a4). -/
+def clause_q15_a4 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.ip.IP_0151_assumptio_defectuum_sine_culpa →
+    M.patiturAnimaSecundum M.animaChristi .passioCorporalis ∧
+    M.patiturAnimaSecundum M.animaChristi .passioAnimalisSubRatione ∧
+    M.patiturAnimaSecundum M.animaChristi .propassioModerata ∧
+    ¬ M.patiturAnimaSecundum M.animaChristi .passioVitiosaContraRationem ∧
+    M.causalitasPassionisCorporalis M.animaChristi = .perAccidens ∧
+    M.passionesRegulataeRatione M.animaChristi ∧
+    M.ordoModalis.conveniens (M.patiturAnimaSecundum M.animaChristi .propassioModerata)
+
+/-- `III.q15.a5`: True sensible pain in Christ through bodily passibility and withheld beatific overflow (`IP-0152`). -/
+def clause_q15_a5 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧
+   M.redundantiaBeatitudinisSuspensa M.christus ∧
+   M.estCorpusPassibileEtMortale M.christus) →
+    M.habetDoloremSensibilem M.christus ∧
+    M.ordoModalis.conveniens (M.habetDoloremSensibilem M.christus)
+
+/-- `III.q15.a6`: True interior sorrow alongside beatific fruition under `dispensatio non redundantiae` (`IP-0152`). -/
+def clause_q15_a6 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧
+   M.redundantiaBeatitudinisSuspensa M.christus ∧
+   M.habetGaudiumFruitionis M.animaChristi) →
+    M.habetTristitiamVeram M.christus
+
+/-- `III.q15.a7`: Natural shrinking fear of future bodily evil without rational uncertainty or guilt (`IP-0151`, `IP-0152`). -/
+def clause_q15_a7 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧
+   M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧
+   M.redundantiaBeatitudinisSuspensa M.christus) →
+    M.habetTimoremSecundum M.christus .timorNaturalisMaliApprehensi ∧
+    ¬ M.habetTimoremSecundum M.christus .timorExIncertitudineRationis ∧
+    ¬ M.habetTimoremSecundum M.christus .timorExCulpaPeccati ∧
+    M.ordoModalis.conveniens (M.habetTimoremSecundum M.christus .timorNaturalisMaliApprehensi)
+
+/-- `III.q15.a8`: Wonder denied *simpliciter* on `M.christus` and restricted *secundum quid* solely to `scientiaAcquisita` (`divergences` q15.a8). -/
+def clause_q15_a8 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  ¬ M.admiratioInChristo.simpliciter M.christus ∧
+  (∀ g : GenusScientiaeChristi,
+    M.admiratioInChristo.secundumQuid g M.christus ↔ g = .scientiaAcquisita)
+
+/-- `III.q15.a9`: Vicious anger excluded from Christ while reason-governed zealous anger holds *secundum quid*. -/
+def clause_q15_a9 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧ M.passionesRegulataeRatione M.animaChristi) →
+    ¬ M.iraQualificata.simpliciter M.christus ∧
+    M.iraQualificata.secundumQuid .iraPerZelumRationis M.christus ∧
+    ¬ M.iraQualificata.secundumQuid .iraPerVitiumContraRationem M.christus ∧
+    M.ordoModalis.conveniens (M.iraQualificata.secundumQuid .iraPerZelumRationis M.christus)
+
+/-- `III.q15.a10`: Christ was simultaneously `viator` (passible body) and `comprehensorBeatus` (beatified soul), whereas non-dispensed agents have a single mutually exclusive `StatusViae`. -/
+def clause_q15_a10 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧
+   M.redundantiaBeatitudinisSuspensa M.christus ∧
+   M.estCorpusPassibileEtMortale M.christus ∧
+   M.habetGaudiumFruitionis M.animaChristi) →
+    M.habetStatumViae M.christus .inVia ∧
+    M.habetStatumViae M.christus .comprehensorBeatus ∧
+    ¬ M.habetStatumViae M.christus .damnatus ∧
+    M.statusSecundumRespectum M.christus .secundumCorporisPassibilitatem = .inVia ∧
+    M.statusSecundumRespectum M.christus .secundumAnimaeFruitionem = .comprehensorBeatus ∧
+    (∀ u : U, ¬ M.redundantiaBeatitudinisSuspensa u →
+      ∀ s1 s2 : StatusViae, M.habetStatumViae u s1 → M.habetStatumViae u s2 → s1 = s2)
+
+/-- `III.q16.a1`: "God is man" holds of `personaVerbi` solely by `identitasSuppositi`, excluding confusion of natures or accidental union. -/
+def clause_q16_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧
+   M.subsistitInNatura M.suppositumUnicum M.naturaDivina ∧
+   M.subsistitInNatura M.suppositumUnicum M.naturaHumana) →
+    ∀ m : ModusPraedicationis,
+      M.praedicaturConcreteDeSupposito M.personaVerbi m .humanaCreataPassibilis ↔
+        m = .identitasSuppositi
+
+/-- `III.q16.a2`: "Man is God" holds of `christus` solely by `identitasSuppositi`. -/
+def clause_q16_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧
+   M.distinctioHypostatica.idemRe M.personaVerbi M.christus) →
+    ∀ m : ModusPraedicationis,
+      M.praedicaturConcreteDeSupposito M.christus m .divinaAeternaImmutabilis ↔
+        m = .identitasSuppositi
+
+/-- `III.q16.a3`: Christ cannot be called *homo dominicus* under any mode of predication because one Suppositum excludes extrinsic lordly possession. -/
+def clause_q16_a3 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.distinctioHypostatica.idemRe M.personaVerbi M.christus →
+    ∀ m : ModusPraedicationis,
+      ¬ M.praedicaturConcreteDeSupposito M.christus m .homoDominicusExtrinsecus ∧
+      ¬ M.praedicaturConcreteDeSupposito M.personaVerbi m .homoDominicusExtrinsecus
+
+/-- `III.q16.a4`: Mutual concrete *communicatio idiomatum* licenses predicating both divine and human concrete properties of `personaVerbi` and `christus`. -/
+def clause_q16_a4 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧
+   M.distinctioHypostatica.idemRe M.personaVerbi M.christus) →
+    M.praedicaturConcreteDeSupposito M.personaVerbi .identitasSuppositi .divinaAeternaImmutabilis ∧
+    M.praedicaturConcreteDeSupposito M.personaVerbi .identitasSuppositi .humanaCreataPassibilis ∧
+    M.praedicaturConcreteDeSupposito M.christus .identitasSuppositi .divinaAeternaImmutabilis ∧
+    M.praedicaturConcreteDeSupposito M.christus .identitasSuppositi .humanaCreataPassibilis
+
+/-- `III.q16.a5`: Abstract natures preserve a strict predication barrier: human properties cannot be predicated of `naturaDivina` nor divine properties of `naturaHumana` (`divergences` q16.a5). -/
+def clause_q16_a5 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧
+   ¬ M.unioInNaturaConfusa M.naturaDivina M.naturaHumana) →
+    M.praedicaturAbstracteDeNatura M.naturaDivina .divinaAeternaImmutabilis ∧
+    M.praedicaturAbstracteDeNatura M.naturaHumana .humanaCreataPassibilis ∧
+    ¬ M.praedicaturAbstracteDeNatura M.naturaDivina .humanaCreataPassibilis ∧
+    ¬ M.praedicaturAbstracteDeNatura M.naturaHumana .divinaAeternaImmutabilis
+
+/-- `III.q16.a6`: "God was made man" holds via a real relation of assumption in `naturaHumana` without intrinsic mutation in `naturaDivina` or pre-existing `naturaHumana` (`divergences` q16.a6). -/
+def clause_q16_a6 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.ip.IP_0162_reduplicatio_et_fieri_sine_mutatione →
+    M.factusEstInNatura M.suppositumUnicum M.naturaHumana ∧
+    ¬ M.subitMutationemIntrinsecam M.naturaDivina ∧
+    ¬ M.subitMutationemIntrinsecam M.naturaHumana ∧
+    M.relatioRealisAssumptionis M.naturaHumana M.suppositumUnicum ∧
+    ¬ M.relatioRealisAssumptionis M.naturaDivina M.suppositumUnicum
+
+/-- `III.q16.a7`: "Man was made God" is false *simpliciter* and when *factus* determines subject or predicate, holding solely as signifying the terminus of the Incarnation (`divergences` q16.a7). -/
+def clause_q16_a7 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.ip.IP_0162_reduplicatio_et_fieri_sine_mutatione →
+    ¬ M.homoFactusDeusQual.simpliciter M.christus ∧
+    (∀ s : SensusFactusQ16A7,
+      M.homoFactusDeusQual.secundumQuid s M.christus ↔
+        s = .significatTerminumAssumptionisIncarnationem)
+
+/-- `III.q16.a8`: Christ is not a creature *simpliciter* or *ratione suppositi aeterni*, but only *secundum quid* by reason of his assumed human nature. -/
+def clause_q16_a8 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.ip.IP_0161_communicatio_idiomatum_in_concreto →
+    ¬ M.estCreaturaQual.simpliciter M.christus ∧
+    ¬ M.estCreaturaQual.secundumQuid .rationeSuppositiAeterni M.christus ∧
+    M.estCreaturaQual.secundumQuid .rationeNaturaeHumanaeAssumptae M.christus
+
+/-- `III.q16.a9`: "This Man" (`christus`) existed eternally and did not begin to be *simpliciter*, beginning to be only *secundum quid* in human nature. -/
+def clause_q16_a9 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.ip.IP_0161_communicatio_idiomatum_in_concreto →
+    M.fuitAbAeterno M.christus ∧
+    ¬ M.incoepitEsseQual.simpliciter M.christus ∧
+    ¬ M.incoepitEsseQual.secundumQuid .rationeSuppositiAeterni M.christus ∧
+    M.incoepitEsseQual.secundumQuid .rationeNaturaeHumanaeAssumptae M.christus
+
+/-- `III.q16.aa.10–12`: Reduplication *secundum quod homo* splits cleanly between `rationeNaturae` (creature) and `rationeSuppositi` (God, hypostasis/person). -/
+def clause_q16_a10_a12 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.ip.IP_0162_reduplicatio_et_fieri_sine_mutatione →
+    ¬ M.reduplicatioCreaturaQual.simpliciter M.christus ∧
+    (∀ m : ModusReduplicationis,
+      M.reduplicatioCreaturaQual.secundumQuid m M.christus ↔ m = .rationeNaturae) ∧
+    ¬ M.reduplicatioDeusQual.simpliciter M.christus ∧
+    (∀ m : ModusReduplicationis,
+      M.reduplicatioDeusQual.secundumQuid m M.christus ↔ m = .rationeSuppositi) ∧
+    ¬ M.reduplicatioHypostasisQual.simpliciter M.christus ∧
+    (∀ m : ModusReduplicationis,
+      M.reduplicatioHypostasisQual.secundumQuid m M.christus ↔ m = .rationeSuppositi)
+
+/-- `III.q17.a1`: Christ is one *simpliciter* (one `Suppositum U`) and two only *secundum quid* in `Natura U` (`divergences` q17.a1). -/
+def clause_q17_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (M.ip.IP_0171_unitas_et_esse_pertinent_ad_suppositum ∧
+   ¬ M.unioInNaturaConfusa M.naturaDivina M.naturaHumana) →
+    M.estUnumSimpliciter M.christus ∧
+    ¬ M.estDuoQual.simpliciter M.christus ∧
+    ¬ M.estDuoQual.secundumQuid .rationeSuppositiAeterni M.christus ∧
+    M.estDuoQual.secundumQuid .rationeNaturaeHumanaeAssumptae M.christus ∧
+    M.naturaeInChristo = [M.naturaDivina, M.naturaHumana] ∧
+    M.suppositaInChristo = [M.suppositumUnicum]
+
+/-- `III.q17.a2`: Substantial personal `Esse U` belongs *per se* and uniquely to `suppositumUnicum`, excluding two personal acts of being (`divergences` q17.a2). -/
+def clause_q17_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.ip.IP_0171_unitas_et_esse_pertinent_ad_suppositum →
+    M.essePertinetPerSeAdSuppositum M.essePersonaleVerbi M.suppositumUnicum ∧
+    (∀ e : Esse U, M.essePertinetPerSeAdSuppositum e M.suppositumUnicum →
+      e = M.essePersonaleVerbi) ∧
+    ¬ M.pluralitasEsseQual.simpliciter M.christus ∧
+    ¬ M.pluralitasEsseQual.secundumQuid .essePersonaleSimpliciter M.christus ∧
+    M.pluralitasEsseQual.secundumQuid .esseSecundumQuidNaturae M.christus ∧
+    M.esseSimpliciterInChristo = [M.essePersonaleVerbi]
+
+/-! ## Restrictive Cluster Conjunction (`RespondeoBody`) -/
 
 /--
-Conjunction of core doctrinal propositions, isolated `ImplicitPremises` (`IP-0151`..`IP-0171`),
-hypostatic-union grounding implications, and non-bijective Disputatio soundness predicates for
-`ST III, qq. 15-17`.
+Restrictive first-order conjunction of isolated `ImplicitPremises` (`IP-0151`..`IP-0171`),
+total negatively-guarded 24-article `Option ModusResponsionis` *Disputatio* soundness,
+Chalcedonian hypostatic foundation, and per-article doctrinal clauses for `ST III, qq. 15–17`.
 -/
-def RespondeoBody (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  -- Isolated implicit premises (`IP-0151`..`IP-0171`)
-  M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧
-  M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧
-  M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧
-  M.ip.IP_0162_reduplicatio_et_fieri_sine_mutatione ∧
-  M.ip.IP_0171_unitas_et_esse_pertinent_ad_suppositum ∧
-  -- Foundational Christological ontology
-  M.unioInHypostasi ∧
-  ¬ M.unioSecundumEssentiam ∧
-  ¬ M.unioAccidentalis ∧
-  M.duaeNaturaeDistinctae ∧
-  M.unusSuppositus ∧
-  M.suppositumEstAeternum ∧
-  M.naturaDivinaImmutabilis ∧
-  M.naturaHumanaCreata ∧
-  M.plenitudoGratiaeEtVirtutum ∧
-  M.dispensatioNonRedundat ∧
-  M.corpusPassibileEtMortale ∧
-  M.beatitudoInAnima ∧
-  M.gaudiumFruitionis ∧
-  -- III.q15 doctrinal rules (grounded in IP-0151 and IP-0152)
-  ((M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧ M.plenitudoGratiaeEtVirtutum) →
-    ¬ M.peccatumSimpliciter ∧
-    ¬ M.peccatumSecundumQuidCulpa ∧
-    M.peccatumSecundumQuidPoena ∧
-    M.peccatumSecundumQuidSacrificium) ∧
-  ((M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧ M.plenitudoGratiaeEtVirtutum) →
-    M.appetitusInferiorSubiectus ∧ ¬ M.fomesPeccatiInChristo) ∧
-  ((M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧ M.plenitudoGratiaeEtVirtutum) →
-    (∀ g : GenusScientiaeChristi, M.scientiaPlena g) ∧
-    ¬ M.ignorantiaSimpliciter ∧
-    ¬ M.ignorantiaSecundumQuidDivina ∧
-    M.experientiaCrescitPossibile) ∧
-  (M.animaPassibilis .passioCorporalis ∧
-    M.animaPassibilis .passioAnimalis ∧
-    M.animaPassibilis .propassioModerata ∧
-    ¬ M.animaPassibilis .passioVitiosa ∧
-    M.passionesRegulataeRatione ∧
-    M.animaPassibilisSecundumQuid) ∧
-  DisputatioQ15A4Sound M.disputatioQ15A4 ∧
-  ((M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧ M.dispensatioNonRedundat ∧ M.corpusPassibileEtMortale) →
-    M.dolorSensibilisInChristo) ∧
-  ((M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧ M.dispensatioNonRedundat ∧ M.gaudiumFruitionis) →
-    M.tristitiaInChristo) ∧
-  ((M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧ M.dispensatioNonRedundat ∧ M.ip.IP_0151_assumptio_defectuum_sine_culpa) →
-    M.timorInChristo ∧ ¬ M.incertitudoRationis ∧ ¬ M.timorExPeccato) ∧
-  (¬ M.admiratioSimpliciter ∧
-    (∀ g : GenusScientiaeChristi,
-      M.admiratioSecundumQuid g ↔ g = .scientiaAcquisita)) ∧
-  ((M.ip.IP_0151_assumptio_defectuum_sine_culpa ∧ M.passionesRegulataeRatione) →
-    ¬ M.iraSecundumQuid .iraPerVitium ∧ M.iraSecundumQuid .iraPerZelum) ∧
-  ((M.ip.IP_0152_dispensatio_non_redundantiae_beatitudinis ∧ M.corpusPassibileEtMortale ∧ M.beatitudoInAnima) →
-    M.statusViaeChristi .inVia ∧ M.statusViaeChristi .comprehensorBeatus) ∧
-  -- III.q16 doctrinal rules (grounded in IP-0161 and IP-0162)
-  ((M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧ M.unioInHypostasi ∧ M.duaeNaturaeDistinctae) →
-    M.veraDeusEstHomo ∧
-    (∀ m : ModusPraedicationis, M.modusDeusEstHomo m ↔ m = .identitasSuppositi)) ∧
-  ((M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧ M.unioInHypostasi ∧ M.unusSuppositus) →
-    M.veraHomoEstDeus ∧
-    (∀ m : ModusPraedicationis, M.modusHomoEstDeus m ↔ m = .identitasSuppositi)) ∧
-  ((M.unusSuppositus ∧ M.homoDominicusImplicatDivisionem) →
-    ¬ M.diciturHomoDominicus) ∧
-  M.homoDominicusImplicatDivisionem ∧
-  ((M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧ M.unioInHypostasi ∧ M.unusSuppositus) →
-    M.praedicatioConcretaHumanaDeDeo ∧ M.praedicatioConcretaDivinaDeHomine) ∧
-  ((M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧ M.duaeNaturaeDistinctae) →
-    ¬ M.praedicatioAbstractaHumanaDeDivina ∧ ¬ M.praedicatioAbstractaDivinaDeHumana) ∧
-  ((M.ip.IP_0162_reduplicatio_et_fieri_sine_mutatione ∧ M.naturaDivinaImmutabilis) →
-    M.filiusDeiFactusEstHomo ∧ ¬ M.mutatioInNaturaDivina ∧ M.relatioAssumptionisInHumana) ∧
-  ((M.ip.IP_0162_reduplicatio_et_fieri_sine_mutatione ∧ M.suppositumEstAeternum) →
-    ¬ M.homoFactusEstDeusSimpliciter ∧
-    (∀ s : SensusHomoFactusEstDeus,
-      M.homoFactusEstDeusSecundum s ↔ s = .terminusAssumptionisSecundumQuid)) ∧
-  DisputatioQ16A7Sound M.disputatioQ16A7 ∧
-  ((M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧ M.suppositumEstAeternum ∧ M.naturaHumanaCreata) →
-    ¬ M.christusCreaturaSimpliciter ∧ M.christusCreaturaSecundumQuid) ∧
-  ((M.ip.IP_0161_communicatio_idiomatum_in_concreto ∧ M.suppositumEstAeternum ∧ M.naturaHumanaCreata) →
-    ¬ M.isteHomoIncoepitEsseSimpliciter ∧
-    M.isteHomoIncoepitEsseSecundumQuid ∧
-    M.isteHomoFuitSemper) ∧
-  ((M.ip.IP_0162_reduplicatio_et_fieri_sine_mutatione ∧ M.naturaHumanaCreata ∧ M.suppositumEstAeternum) →
-    (∀ m : ModusReduplicationis, M.reduplicatioCreatura m ↔ m = .rationeNaturae) ∧
-    (∀ m : ModusReduplicationis, M.reduplicatioDeus m ↔ m = .rationeSuppositi) ∧
-    (∀ m : ModusReduplicationis, M.reduplicatioHypostasis m ↔ m = .rationeSuppositi)) ∧
-  -- III.q17 doctrinal rules (grounded in IP-0171)
-  ((M.ip.IP_0171_unitas_et_esse_pertinent_ad_suppositum ∧
-    M.unioInHypostasi ∧ M.unusSuppositus ∧ M.duaeNaturaeDistinctae ∧ ¬ M.unioSecundumEssentiam) →
-    M.christusUnumSimpliciter ∧
-    ¬ M.christusDuoSimpliciter ∧
-    ¬ M.christusDuoSecundumQuidSuppositi ∧
-    M.christusDuoSecundumQuidNaturarum ∧
-    M.numerusNaturarum = 2 ∧
-    M.numerusSuppositorum = 1) ∧
-  ((M.ip.IP_0171_unitas_et_esse_pertinent_ad_suppositum ∧ M.unusSuppositus ∧ M.duaeNaturaeDistinctae) →
-    M.esseChristi .essePersonaleSimpliciter ∧
-    M.esseChristi .esseSecundumQuidNaturae ∧
-    ¬ M.duoEssePersonalia ∧
-    M.essePertinetPerSeAdSuppositum ∧
-    M.numerusEsseSimpliciter = 1)
+def RespondeoBody {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  allChristologicalIP M.ip ∧
+  DisputatioClusterSound M ∧
+  HypostaticFoundation M ∧
+  clause_q15_a1 M ∧
+  clause_q15_a2 M ∧
+  clause_q15_a3 M ∧
+  clause_q15_a4 M ∧
+  clause_q15_a5 M ∧
+  clause_q15_a6 M ∧
+  clause_q15_a7 M ∧
+  clause_q15_a8 M ∧
+  clause_q15_a9 M ∧
+  clause_q15_a10 M ∧
+  clause_q16_a1 M ∧
+  clause_q16_a2 M ∧
+  clause_q16_a3 M ∧
+  clause_q16_a4 M ∧
+  clause_q16_a5 M ∧
+  clause_q16_a6 M ∧
+  clause_q16_a7 M ∧
+  clause_q16_a8 M ∧
+  clause_q16_a9 M ∧
+  clause_q16_a10_a12 M ∧
+  clause_q17_a1 M ∧
+  clause_q17_a2 M
 
-/-! ## Adjudicated Theorems (24 Articles: `III.q15.a1` .. `III.q17.a2`) -/
+/-! ## Adjudicated Article Theorems (24 Articles: `III.q15.a1` .. `III.q17.a2`) -/
 
 /--
 @provenance st_id="III.q15.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Peccatum", "Simpliciter", "SecundumQuid", "Gratia", "Virtus", "Ratio", "Suppositum"]
-@english_summary "There was no sin in Christ simpliciter or as guilt secundum quid; by fullness of grace he assumed only penal defects and the role of sacrifice for sin secundum quid."
+@english_summary "There was no sin in Christ simpliciter or as guilt secundum quid; by fullness of grace and perfect infused virtue he assumed penal defects and the role of sacrifice for sin secundum quid (deducing possibility and perSe satisfaction via bridge_ip_0151_passibilitas_sine_peccato_modalis)."
 -/
-theorem thm_III_q15_a1 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.peccatumSimpliciter ∧
-    ¬ M.peccatumSecundumQuidCulpa ∧
-    M.peccatumSecundumQuidPoena ∧
-    M.peccatumSecundumQuidSacrificium ∧
-    M.plenitudoGratiaeEtVirtutum := by
-  rcases hB with ⟨hIP151, _, _, _, _, _, _, _, _, _, _, _, _, hGrat, _, _, _, _,
-    hA1, _⟩
-  rcases hA1 ⟨hIP151, hGrat⟩ with ⟨hNoSimp, hNoCulpa, hPoena, hSacr⟩
-  let QP : QualifiedPred Unit Unit := ⟨fun _ => M.peccatumSimpliciter, fun _ _ => M.peccatumSecundumQuidPoena⟩
-  have hDist := distinguo_simpliciter_secundumQuid QP () () hNoSimp hPoena
-  exact ⟨hDist.1, hNoCulpa, hDist.2, hSacr, hGrat⟩
+theorem thm_III_q15_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.habetPeccatum.simpliciter M.christus ∧
+    ¬ M.habetPeccatum.secundumQuid .ratioCulpae M.christus ∧
+    M.habetPeccatum.secundumQuid .ratioPoenaeAssumptae M.christus ∧
+    M.habetPeccatum.secundumQuid .ratioSacrificiiProPeccato M.christus ∧
+    M.ordoModalis.possibile (M.habetPeccatum.secundumQuid .ratioPoenaeAssumptae M.christus) ∧
+    M.causalitasDefectusAssumpti M.christus ≠ .perAccidens ∧
+    estVirtusPerfectaSimpliciter (M.habitusAnimae M.animaChristi) ∧
+    disputatio_q15_a1 M := by
+  have hIP151 := hB.1.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hGrat := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hVirt := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨hNSimp, hNCulpa, hPoena, hSacr, hConv, hPerSe⟩ := hB.2.2.2.1 ⟨hIP151, hGrat⟩
+  have hDist :=
+    distinguo_simpliciter_secundumQuid M.habetPeccatum M.christus .ratioPoenaeAssumptae hNSimp hPoena
+  have hBridge :=
+    bridge_ip_0151_passibilitas_sine_peccato_modalis M.ip M.ordoModalis
+      (M.causalitasDefectusAssumpti M.christus)
+      (M.habetPeccatum.secundumQuid .ratioPoenaeAssumptae M.christus)
+      hIP151 (fun _ => ⟨hConv, hPerSe⟩)
+  exact ⟨hDist.1, hNCulpa, hDist.2, hSacr, hBridge.1, hBridge.2, hVirt,
+    ⟨hNO .q15_a1, hNS .q15_a1, hNR .q15_a1,
+      hDisp .q15_a1 .res1 .obj1, hDisp .q15_a1 .res2 .obj2, hDisp .q15_a1 .res3 .obj3,
+      hDisp .q15_a1 .res4 .obj4, hDisp .q15_a1 .res5 .obj5,
+      hDisp .q15_a1 .respondeo .obj1, hDisp .q15_a1 .res6 .obj6⟩⟩
 
 /--
 @provenance st_id="III.q15.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["FomesPeccati", "Gratia", "Virtus", "Ratio", "Motus", "Simpliciter"]
-@english_summary "Because Christ possessed the fullness of grace and virtue keeping the lower appetite subject to reason, there was no fomes of sin in him."
+@english_summary "Because Christ possessed fullness of grace and virtue keeping the lower appetite subject to reason, there was no fomes of sin in him (unlike fallen wayfarers), with modal possibility via bridge_ip_0151."
 -/
-theorem thm_III_q15_a2 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.plenitudoGratiaeEtVirtutum ∧
-    M.appetitusInferiorSubiectus ∧
-    ¬ M.fomesPeccatiInChristo := by
-  rcases hB with ⟨hIP151, _, _, _, _, _, _, _, _, _, _, _, _, hGrat, _, _, _, _,
-    _, hA2, _⟩
-  rcases hA2 ⟨hIP151, hGrat⟩ with ⟨hSub, hNoFomes⟩
-  exact ⟨hGrat, hSub, hNoFomes⟩
+theorem thm_III_q15_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.habetGratiamPlenam M.christus ∧
+    M.appetitusSubiectusRationi M.christus ∧
+    ¬ M.habetFomitemPeccati M.christus ∧
+    ¬ M.habetFomitemPeccati M.animaChristi ∧
+    M.ordoModalis.possibile (M.appetitusSubiectusRationi M.christus) ∧
+    (∃ v : U, v ≠ M.christus ∧ M.habetFomitemPeccati v) ∧
+    disputatio_q15_a2 M := by
+  have hIP151 := hB.1.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hGrat := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨_, _, _, _, _, hPerSe⟩ := hB.2.2.2.1 ⟨hIP151, hGrat⟩
+  have ⟨hSubC, _, hNFomC, hNFomA, hConv, hExFom⟩ := hB.2.2.2.2.1 ⟨hIP151, hGrat⟩
+  have hBridge :=
+    bridge_ip_0151_passibilitas_sine_peccato_modalis M.ip M.ordoModalis
+      (M.causalitasDefectusAssumpti M.christus)
+      (M.appetitusSubiectusRationi M.christus)
+      hIP151 (fun _ => ⟨hConv, hPerSe⟩)
+  exact ⟨hGrat, hSubC, hNFomC, hNFomA, hBridge.1, hExFom,
+    ⟨hNO .q15_a2, hNS .q15_a2, hNR .q15_a2,
+      hDisp .q15_a2 .res1 .obj1, hDisp .q15_a2 .res2 .obj2, hDisp .q15_a2 .res3 .obj3,
+      hDisp .q15_a2 .respondeo .obj1, hDisp .q15_a2 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q15.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Ignorantia", "Scientia", "Gratia", "Virtus", "Simpliciter", "SecundumQuid", "Possibile"]
-@english_summary "Because Christ possessed fullness of divine, beatific, infused, and acquired knowledge, there was no privative ignorance in him simpliciter or in divine knowledge, while progression in experiential cognition remains possible."
+@english_summary "Fullness of divine, beatific, infused, and acquired knowledge excludes privative ignorance simpliciter while permitting experiential progress in scientiaAcquisita (possibile deduced via bridge_ip_0151)."
 -/
-theorem thm_III_q15_a3 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    (∀ g : GenusScientiaeChristi, M.scientiaPlena g) ∧
-    ¬ M.ignorantiaSimpliciter ∧
-    ¬ M.ignorantiaSecundumQuidDivina ∧
-    M.experientiaCrescitPossibile := by
-  rcases hB with ⟨hIP151, _, _, _, _, _, _, _, _, _, _, _, _, hGrat, _, _, _, _,
-    _, _, hA3, _⟩
-  exact hA3 ⟨hIP151, hGrat⟩
+theorem thm_III_q15_a3 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    (∀ g : GenusScientiaeChristi, M.habetScientiamPlenam M.christus g) ∧
+    ¬ M.habetIgnorantiam.simpliciter M.christus ∧
+    ¬ M.habetIgnorantiam.secundumQuid .scientiaDivina M.christus ∧
+    ¬ M.habetIgnorantiam.secundumQuid .scientiaBeata M.christus ∧
+    ¬ M.habetIgnorantiam.secundumQuid .scientiaInfusa M.christus ∧
+    M.profectusExperientiae M.christus .scientiaAcquisita ∧
+    ¬ M.profectusExperientiae M.christus .scientiaDivina ∧
+    M.ordoModalis.possibile (M.profectusExperientiae M.christus .scientiaAcquisita) ∧
+    disputatio_q15_a3 M := by
+  have hIP151 := hB.1.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hGrat := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨_, _, _, _, _, hPerSe⟩ := hB.2.2.2.1 ⟨hIP151, hGrat⟩
+  have ⟨hSci, hNSimp, hNDiv, hNBeata, hNInf, hAcqQ, hProfIff, hConv⟩ :=
+    hB.2.2.2.2.2.1 ⟨hIP151, hGrat⟩
+  have hDist :=
+    distinguo_simpliciter_secundumQuid M.habetIgnorantiam M.christus .scientiaAcquisita hNSimp hAcqQ
+  have hBridge :=
+    bridge_ip_0151_passibilitas_sine_peccato_modalis M.ip M.ordoModalis
+      (M.causalitasDefectusAssumpti M.christus)
+      (M.profectusExperientiae M.christus .scientiaAcquisita)
+      hIP151 (fun _ => ⟨hConv, hPerSe⟩)
+  have hNProfDiv : ¬ M.profectusExperientiae M.christus .scientiaDivina := by
+    intro h; cases (hProfIff .scientiaDivina).mp h
+  exact ⟨hSci, hDist.1, hNDiv, hNBeata, hNInf, (hProfIff .scientiaAcquisita).mpr rfl,
+    hNProfDiv, hBridge.1,
+    ⟨hNO .q15_a3, hNS .q15_a3, hNR .q15_a3,
+      hDisp .q15_a3 .res1 .obj1, hDisp .q15_a3 .res2 .obj2, hDisp .q15_a3 .res3 .obj3,
+      hDisp .q15_a3 .respondeo .obj1, hDisp .q15_a3 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q15.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Anima", "Passibilis", "PerAccidens", "SecundumQuid", "Ratio", "Vitium", "Motus"]
-@english_summary "Christ's soul was passible by bodily passion per accidens and animal passion regulated as propassiones without vicious disorder; encodes non-bijective Disputatio III.q15.a4 where RES_2 refutes OBJ_1, OBJ_2, and OBJ_3."
+@english_summary "Christ's soul was passible by bodily passion per accidens and reason-regulated propassiones without vicious full passion; certifies non-bijective Disputatio III.q15.a4 where RES_2 refutes OBJ_1, OBJ_2, and OBJ_3 with negative none guards."
 -/
-theorem thm_III_q15_a4 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    (M.animaPassibilis .passioCorporalis ∧
-      M.animaPassibilis .passioAnimalis ∧
-      M.animaPassibilis .propassioModerata ∧
-      ¬ M.animaPassibilis .passioVitiosa ∧
-      M.passionesRegulataeRatione ∧
-      M.animaPassibilisSecundumQuid) ∧
-    (∀ o : ObjIIIq15a4, M.disputatioQ15A4.respondet .res2 o) ∧
-    (∀ o : ObjIIIq15a4, M.disputatioQ15A4.respondet .res1 o ↔ o = .obj1) ∧
-    (∀ o : ObjIIIq15a4, M.disputatioQ15A4.respondet .res3 o ↔ o = .obj3) ∧
-    (M.disputatioQ15A4.sedContra → ∀ o : ObjIIIq15a4, ¬ M.disputatioQ15A4.obj o) := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, hA4, hDisp, _⟩
-  rcases hDisp with ⟨hR1O1, hR2O1, hR2O2, hR2O3, hR3O3, hR1Only, hR3Only, hSC⟩
-  refine ⟨hA4, ?_, ?_, ?_, hSC⟩
-  · intro o
-    cases o with
-    | obj1 => exact hR2O1.1
-    | obj2 => exact hR2O2.1
-    | obj3 => exact hR2O3.1
-  · intro o
-    constructor
-    · exact hR1Only o
-    · intro ho; rw [ho]; exact hR1O1.1
-  · intro o
-    constructor
-    · exact hR3Only o
-    · intro ho; rw [ho]; exact hR3O3.1
+theorem thm_III_q15_a4 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.patiturAnimaSecundum M.animaChristi .passioCorporalis ∧
+    M.patiturAnimaSecundum M.animaChristi .passioAnimalisSubRatione ∧
+    M.patiturAnimaSecundum M.animaChristi .propassioModerata ∧
+    ¬ M.patiturAnimaSecundum M.animaChristi .passioVitiosaContraRationem ∧
+    M.causalitasPassionisCorporalis M.animaChristi = .perAccidens ∧
+    M.passionesRegulataeRatione M.animaChristi ∧
+    M.ordoModalis.possibile (M.patiturAnimaSecundum M.animaChristi .propassioModerata) ∧
+    disputatio_q15_a4 M := by
+  have hIP151 := hB.1.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hGrat := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨_, _, _, _, _, hPerSe⟩ := hB.2.2.2.1 ⟨hIP151, hGrat⟩
+  have ⟨hCorp, hAnim, hProp, hNVit, hPerAcc, hReg, hConv⟩ := hB.2.2.2.2.2.2.1 hIP151
+  have hBridge :=
+    bridge_ip_0151_passibilitas_sine_peccato_modalis M.ip M.ordoModalis
+      (M.causalitasDefectusAssumpti M.christus)
+      (M.patiturAnimaSecundum M.animaChristi .propassioModerata)
+      hIP151 (fun _ => ⟨hConv, hPerSe⟩)
+  exact ⟨hCorp, hAnim, hProp, hNVit, hPerAcc, hReg, hBridge.1,
+    ⟨hNO .q15_a4, hNS .q15_a4, hNR .q15_a4,
+      hDisp .q15_a4 .res1 .obj1, hDisp .q15_a4 .res2 .obj1, hDisp .q15_a4 .res2 .obj2,
+      hDisp .q15_a4 .res2 .obj3, hDisp .q15_a4 .res3 .obj3,
+      hDisp .q15_a4 .res1 .obj2, hDisp .q15_a4 .res1 .obj3,
+      hDisp .q15_a4 .res3 .obj1, hDisp .q15_a4 .res3 .obj2,
+      hDisp .q15_a4 .respondeo .obj1⟩⟩
 
 /--
 @provenance st_id="III.q15.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["DolorSensibilis", "Passibilis", "Beatitudo", "Motus", "Natura"]
-@english_summary "True sensible pain existed in Christ through bodily passibility and divine dispensation withholding the overflow of beatific joy into the lower powers."
+@english_summary "True sensible pain existed in Christ through bodily passibility and divine dispensation withholding beatific overflow (possibile deduced via bridge_ip_0151)."
 -/
-theorem thm_III_q15_a5 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.dolorSensibilisInChristo ∧
-    M.corpusPassibileEtMortale ∧
-    M.dispensatioNonRedundat := by
-  rcases hB with ⟨_, hIP152, _, _, _, _, _, _, _, _, _, _, _, _, hDisp, hCorp, _, _,
-    _, _, _, _, _, hA5, _⟩
-  exact ⟨hA5 ⟨hIP152, hDisp, hCorp⟩, hCorp, hDisp⟩
+theorem thm_III_q15_a5 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.habetDoloremSensibilem M.christus ∧
+    M.estCorpusPassibileEtMortale M.christus ∧
+    M.redundantiaBeatitudinisSuspensa M.christus ∧
+    M.ordoModalis.possibile (M.habetDoloremSensibilem M.christus) ∧
+    disputatio_q15_a5 M := by
+  have hIP151 := hB.1.1
+  have hIP152 := hB.1.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hGrat := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hRed := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hCorp := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨_, _, _, _, _, hPerSe⟩ := hB.2.2.2.1 ⟨hIP151, hGrat⟩
+  have ⟨hDol, hConv⟩ := hB.2.2.2.2.2.2.2.1 ⟨hIP152, hRed, hCorp⟩
+  have hBridge :=
+    bridge_ip_0151_passibilitas_sine_peccato_modalis M.ip M.ordoModalis
+      (M.causalitasDefectusAssumpti M.christus)
+      (M.habetDoloremSensibilem M.christus)
+      hIP151 (fun _ => ⟨hConv, hPerSe⟩)
+  exact ⟨hDol, hCorp, hRed, hBridge.1,
+    ⟨hNO .q15_a5, hNS .q15_a5, hNR .q15_a5,
+      hDisp .q15_a5 .res1 .obj1, hDisp .q15_a5 .res2 .obj2, hDisp .q15_a5 .res3 .obj3,
+      hDisp .q15_a5 .respondeo .obj1, hDisp .q15_a5 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q15.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Tristitia", "Beatitudo", "Gaudium", "Anima", "Ratio", "Natura"]
-@english_summary "True sorrow existed in Christ alongside beatific joy of fruition because divine dispensation restrained the overflow of higher fruition into the sensitive appetite."
+@english_summary "True interior sorrow coexisted in Christ alongside beatific joy of fruition in his soul because divine dispensation restrained higher overflow into the lower powers (4 OBJ / 4 RES)."
 -/
-theorem thm_III_q15_a6 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.tristitiaInChristo ∧
-    M.gaudiumFruitionis ∧
-    M.dispensatioNonRedundat := by
-  rcases hB with ⟨_, hIP152, _, _, _, _, _, _, _, _, _, _, _, _, hDisp, _, _, hGaud,
-    _, _, _, _, _, _, hA6, _⟩
-  exact ⟨hA6 ⟨hIP152, hDisp, hGaud⟩, hGaud, hDisp⟩
+theorem thm_III_q15_a6 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.habetTristitiamVeram M.christus ∧
+    M.habetGaudiumFruitionis M.animaChristi ∧
+    M.redundantiaBeatitudinisSuspensa M.christus ∧
+    M.causalitasDefectusAssumpti M.christus ≠ .perAccidens ∧
+    disputatio_q15_a6 M := by
+  have hIP151 := hB.1.1
+  have hIP152 := hB.1.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hGrat := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hRed := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hGaud := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have ⟨_, _, _, _, hConv, hPerSe⟩ := hB.2.2.2.1 ⟨hIP151, hGrat⟩
+  have hBridge :=
+    bridge_ip_0151_passibilitas_sine_peccato_modalis M.ip M.ordoModalis
+      (M.causalitasDefectusAssumpti M.christus)
+      (M.habetPeccatum.secundumQuid .ratioPoenaeAssumptae M.christus)
+      hIP151 (fun _ => ⟨hConv, hPerSe⟩)
+  have hTrist := hB.2.2.2.2.2.2.2.2.1 ⟨hIP152, hRed, hGaud⟩
+  exact ⟨hTrist, hGaud, hRed, hBridge.2,
+    ⟨hNO .q15_a6, hNS .q15_a6, hNR .q15_a6,
+      hDisp .q15_a6 .res1 .obj1, hDisp .q15_a6 .res2 .obj2,
+      hDisp .q15_a6 .res3 .obj3, hDisp .q15_a6 .res4 .obj4,
+      hDisp .q15_a6 .respondeo .obj1, hDisp .q15_a6 .res5 .obj5⟩⟩
 
 /--
 @provenance st_id="III.q15.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Timor", "Tristitia", "Motus", "Ratio", "Peccatum", "Natura"]
-@english_summary "Fear of apprehended future evil existed in Christ's sensitive appetite without uncertainty of reason or sin."
+@english_summary "Natural fear of apprehended future bodily evil existed in Christ's sensitive appetite without uncertainty of reason or sin (possibile via bridge_ip_0151)."
 -/
-theorem thm_III_q15_a7 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.timorInChristo ∧
-    ¬ M.incertitudoRationis ∧
-    ¬ M.timorExPeccato := by
-  rcases hB with ⟨hIP151, hIP152, _, _, _, _, _, _, _, _, _, _, _, _, hDisp, _, _, _,
-    _, _, _, _, _, _, _, hA7, _⟩
-  exact hA7 ⟨hIP152, hDisp, hIP151⟩
+theorem thm_III_q15_a7 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.habetTimoremSecundum M.christus .timorNaturalisMaliApprehensi ∧
+    ¬ M.habetTimoremSecundum M.christus .timorExIncertitudineRationis ∧
+    ¬ M.habetTimoremSecundum M.christus .timorExCulpaPeccati ∧
+    M.ordoModalis.possibile (M.habetTimoremSecundum M.christus .timorNaturalisMaliApprehensi) ∧
+    disputatio_q15_a7 M := by
+  have hIP151 := hB.1.1
+  have hIP152 := hB.1.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hGrat := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hRed := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨_, _, _, _, _, hPerSe⟩ := hB.2.2.2.1 ⟨hIP151, hGrat⟩
+  have ⟨hTim, hNInc, hNCulp, hConv⟩ := hB.2.2.2.2.2.2.2.2.2.1 ⟨hIP151, hIP152, hRed⟩
+  have hBridge :=
+    bridge_ip_0151_passibilitas_sine_peccato_modalis M.ip M.ordoModalis
+      (M.causalitasDefectusAssumpti M.christus)
+      (M.habetTimoremSecundum M.christus .timorNaturalisMaliApprehensi)
+      hIP151 (fun _ => ⟨hConv, hPerSe⟩)
+  exact ⟨hTim, hNInc, hNCulp, hBridge.1,
+    ⟨hNO .q15_a7, hNS .q15_a7, hNR .q15_a7,
+      hDisp .q15_a7 .res1 .obj1, hDisp .q15_a7 .res2 .obj2, hDisp .q15_a7 .res3 .obj3,
+      hDisp .q15_a7 .respondeo .obj1, hDisp .q15_a7 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q15.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Admiratio", "Simpliciter", "SecundumQuid", "QuoIntelligitur", "Ratio"]
-@english_summary "Wonder was absent from Christ simpliciter and relative to divine, beatific, and infused knowledge, occurring only secundum quid in acquired experimental cognition."
+@english_summary "Wonder was absent from Christ simpliciter and relative to divine, beatific, and infused knowledge, occurring solely secundum quid in acquired experimental cognition."
 -/
-theorem thm_III_q15_a8 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.admiratioSimpliciter ∧
-    ¬ M.admiratioSecundumQuid .scientiaDivina ∧
-    ¬ M.admiratioSecundumQuid .scientiaBeata ∧
-    ¬ M.admiratioSecundumQuid .scientiaInfusa ∧
-    M.admiratioSecundumQuid .scientiaAcquisita := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, hA8, _⟩
-  rcases hA8 with ⟨hNoSimp, hIff⟩
-  refine ⟨hNoSimp, ?_, ?_, ?_, (hIff .scientiaAcquisita).2 rfl⟩
-  · intro h; cases (hIff .scientiaDivina).1 h
-  · intro h; cases (hIff .scientiaBeata).1 h
-  · intro h; cases (hIff .scientiaInfusa).1 h
+theorem thm_III_q15_a8 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.admiratioInChristo.simpliciter M.christus ∧
+    ¬ M.admiratioInChristo.secundumQuid .scientiaDivina M.christus ∧
+    ¬ M.admiratioInChristo.secundumQuid .scientiaBeata M.christus ∧
+    ¬ M.admiratioInChristo.secundumQuid .scientiaInfusa M.christus ∧
+    M.admiratioInChristo.secundumQuid .scientiaAcquisita M.christus ∧
+    disputatio_q15_a8 M := by
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have ⟨hNSimp, hIff⟩ := hB.2.2.2.2.2.2.2.2.2.2.1
+  have hAcq := (hIff .scientiaAcquisita).mpr rfl
+  have hDist :=
+    distinguo_simpliciter_secundumQuid M.admiratioInChristo M.christus .scientiaAcquisita hNSimp hAcq
+  refine ⟨hDist.1, ?_, ?_, ?_, hDist.2,
+    ⟨hNO .q15_a8, hNS .q15_a8, hNR .q15_a8,
+      hDisp .q15_a8 .res1 .obj1, hDisp .q15_a8 .res2 .obj2, hDisp .q15_a8 .res3 .obj3,
+      hDisp .q15_a8 .respondeo .obj1, hDisp .q15_a8 .res4 .obj4⟩⟩
+  · intro h; cases (hIff .scientiaDivina).mp h
+  · intro h; cases (hIff .scientiaBeata).mp h
+  · intro h; cases (hIff .scientiaInfusa).mp h
 
 /--
 @provenance st_id="III.q15.a9" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Ira", "Vitium", "Virtus", "Ratio", "Simpliciter", "SecundumQuid"]
-@english_summary "Vicious unregulated anger was absent from Christ, whereas zealous anger moderated by reason was present in him secundum quid."
+@english_summary "Vicious unregulated anger was absent from Christ, whereas zealous anger moderated by reason was present secundum quid (possibile via bridge_ip_0151)."
 -/
-theorem thm_III_q15_a9 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.iraSecundumQuid .iraPerVitium ∧
-    M.iraSecundumQuid .iraPerZelum ∧
-    M.passionesRegulataeRatione := by
-  rcases hB with ⟨hIP151, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, hA4, _, _, _, _, _, hA9, _⟩
-  rcases hA9 ⟨hIP151, hA4.2.2.2.2.1⟩ with ⟨hNoVit, hZel⟩
-  exact ⟨hNoVit, hZel, hA4.2.2.2.2.1⟩
+theorem thm_III_q15_a9 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.iraQualificata.simpliciter M.christus ∧
+    M.iraQualificata.secundumQuid .iraPerZelumRationis M.christus ∧
+    ¬ M.iraQualificata.secundumQuid .iraPerVitiumContraRationem M.christus ∧
+    M.ordoModalis.possibile (M.iraQualificata.secundumQuid .iraPerZelumRationis M.christus) ∧
+    disputatio_q15_a9 M := by
+  have hIP151 := hB.1.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hGrat := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨_, _, _, _, _, hPerSe⟩ := hB.2.2.2.1 ⟨hIP151, hGrat⟩
+  have hReg := (hB.2.2.2.2.2.2.1 hIP151).2.2.2.2.2.1
+  have ⟨hNSimp, hZel, hNVit, hConv⟩ := hB.2.2.2.2.2.2.2.2.2.2.2.1 ⟨hIP151, hReg⟩
+  have hDist :=
+    distinguo_simpliciter_secundumQuid M.iraQualificata M.christus .iraPerZelumRationis hNSimp hZel
+  have hBridge :=
+    bridge_ip_0151_passibilitas_sine_peccato_modalis M.ip M.ordoModalis
+      (M.causalitasDefectusAssumpti M.christus)
+      (M.iraQualificata.secundumQuid .iraPerZelumRationis M.christus)
+      hIP151 (fun _ => ⟨hConv, hPerSe⟩)
+  exact ⟨hDist.1, hDist.2, hNVit, hBridge.1,
+    ⟨hNO .q15_a9, hNS .q15_a9, hNR .q15_a9,
+      hDisp .q15_a9 .res1 .obj1, hDisp .q15_a9 .res2 .obj2, hDisp .q15_a9 .res3 .obj3,
+      hDisp .q15_a9 .respondeo .obj1, hDisp .q15_a9 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q15.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Viator", "Beatitudo", "Natura", "Simpliciter"]
-@english_summary "Christ was simultaneously a wayfarer (viator) in his passible mortal body and a comprehensor in his soul enjoying beatific vision."
+@english_summary "Christ was simultaneously viator (in his passible mortal body) and comprehensorBeatus (in his beatified soul) where StatusViae.inVia ≠ StatusViae.comprehensorBeatus, while non-dispensed agents inhabit at most one StatusViae."
 -/
-theorem thm_III_q15_a10 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.statusViaeChristi .inVia ∧
-    M.statusViaeChristi .comprehensorBeatus ∧
-    M.corpusPassibileEtMortale ∧
-    M.beatitudoInAnima := by
-  rcases hB with ⟨_, hIP152, _, _, _, _, _, _, _, _, _, _, _, _, _, hCorp, hBeat, _,
-    _, _, _, _, _, _, _, _, _, _, hA10, _⟩
-  rcases hA10 ⟨hIP152, hCorp, hBeat⟩ with ⟨hVia, hComp⟩
-  exact ⟨hVia, hComp, hCorp, hBeat⟩
+theorem thm_III_q15_a10 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.habetStatumViae M.christus .inVia ∧
+    M.habetStatumViae M.christus .comprehensorBeatus ∧
+    ¬ M.habetStatumViae M.christus .damnatus ∧
+    M.statusSecundumRespectum M.christus .secundumCorporisPassibilitatem ≠
+      M.statusSecundumRespectum M.christus .secundumAnimaeFruitionem ∧
+    (∀ u : U, ¬ M.redundantiaBeatitudinisSuspensa u →
+      ∀ s1 s2 : StatusViae, M.habetStatumViae u s1 → M.habetStatumViae u s2 → s1 = s2) ∧
+    disputatio_q15_a10 M := by
+  have hIP152 := hB.1.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hRed := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hCorp := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hGaud := hFound.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have ⟨hVia, hComp, hNDamn, hRespC, hRespA, hExcl⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.1 ⟨hIP152, hRed, hCorp, hGaud⟩
+  have hNe : M.statusSecundumRespectum M.christus .secundumCorporisPassibilitatem ≠
+      M.statusSecundumRespectum M.christus .secundumAnimaeFruitionem := by
+    rw [hRespC, hRespA]; decide
+  exact ⟨hVia, hComp, hNDamn, hNe, hExcl,
+    ⟨hNO .q15_a10, hNS .q15_a10, hNR .q15_a10,
+      hDisp .q15_a10 .res1 .obj1, hDisp .q15_a10 .res2 .obj2, hDisp .q15_a10 .res3 .obj3,
+      hDisp .q15_a10 .respondeo .obj1, hDisp .q15_a10 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Suppositum", "Persona", "Hypostasis", "Natura", "PerSe", "Accidens", "Simpliciter"]
-@english_summary "The proposition 'God is man' is true by identity of the single divine suppositum subsisting in both natures, not by identity of natures, accidental union, or participated denomination."
+@english_summary "'God is man' is true of personaVerbi solely by identitasSuppositi—excluding identitasNaturae, unioAccidentalis (substantiaCompositaRationalis ≠ accidensInhaerens via bridge_ip_0171), and denominatioParticipata."
 -/
-theorem thm_III_q16_a1 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.veraDeusEstHomo ∧
-    M.modusDeusEstHomo .identitasSuppositi ∧
-    ¬ M.modusDeusEstHomo .identitasNaturae ∧
-    ¬ M.modusDeusEstHomo .unioAccidentalis ∧
-    ¬ M.modusDeusEstHomo .denominatioParticipata := by
-  rcases hB with ⟨_, _, hIP161, _, _, hUnio, _, _, hDuae, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, hA1, _⟩
-  rcases hA1 ⟨hIP161, hUnio, hDuae⟩ with ⟨hVera, hIff⟩
-  refine ⟨hVera, (hIff .identitasSuppositi).2 rfl, ?_, ?_, ?_⟩
-  · intro h; cases (hIff .identitasNaturae).1 h
-  · intro h; cases (hIff .unioAccidentalis).1 h
-  · intro h; cases (hIff .denominatioParticipata).1 h
+theorem thm_III_q16_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.praedicaturConcreteDeSupposito M.personaVerbi .identitasSuppositi .humanaCreataPassibilis ∧
+    ¬ M.praedicaturConcreteDeSupposito M.personaVerbi .identitasNaturae .humanaCreataPassibilis ∧
+    ¬ M.praedicaturConcreteDeSupposito M.personaVerbi .unioAccidentalis .humanaCreataPassibilis ∧
+    ¬ M.praedicaturConcreteDeSupposito M.personaVerbi .denominatioParticipata .humanaCreataPassibilis ∧
+    GradusEntis.substantiaCompositaRationalis ≠ GradusEntis.accidensInhaerens ∧
+    disputatio_q16_a1 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP171 := hB.1.2.2.2.2
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hGradV := hFound.2.1
+  have hSubD := hFound.2.2.2.2.2.2.2.2.2.2.1
+  have hSubH := hFound.2.2.2.2.2.2.2.2.2.2.2.1
+  have hIff := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.1 ⟨hIP161, hSubD, hSubH⟩
+  have hBridge :=
+    bridge_ip_0171_unum_esse_personale_non_accidens M.ip M.ontologia M.personaVerbi
+      hIP171 (fun _ => hGradV)
+  refine ⟨(hIff .identitasSuppositi).mpr rfl, ?_, ?_, ?_, hBridge.2,
+    ⟨hNO .q16_a1, hNS .q16_a1, hNR .q16_a1,
+      hDisp .q16_a1 .res1 .obj1, hDisp .q16_a1 .res2 .obj2,
+      hDisp .q16_a1 .res3 .obj3, hDisp .q16_a1 .res4 .obj4,
+      hDisp .q16_a1 .respondeo .obj1, hDisp .q16_a1 .res5 .obj5⟩⟩
+  · intro h; cases (hIff .identitasNaturae).mp h
+  · intro h; cases (hIff .unioAccidentalis).mp h
+  · intro h; cases (hIff .denominatioParticipata).mp h
 
 /--
 @provenance st_id="III.q16.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Suppositum", "Hypostasis", "Natura", "Substantia", "Accidens"]
-@english_summary "Granted the reality of both natures united in one suppositum, 'Man is God' is true by identity of suppositum, not by identity of natures, accidental union, or participated denomination."
+@english_summary "'Man is God' is true of christus solely by identitasSuppositi (with divine simplicity of personaVerbi via bridge_ip_0171), excluding identitasNaturae, unioAccidentalis, and denominatioParticipata."
 -/
-theorem thm_III_q16_a2 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.veraHomoEstDeus ∧
-    M.modusHomoEstDeus .identitasSuppositi ∧
-    ¬ M.modusHomoEstDeus .identitasNaturae ∧
-    ¬ M.modusHomoEstDeus .unioAccidentalis ∧
-    ¬ M.modusHomoEstDeus .denominatioParticipata := by
-  rcases hB with ⟨_, _, hIP161, _, _, hUnio, _, _, _, hUnus, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, hA2, _⟩
-  rcases hA2 ⟨hIP161, hUnio, hUnus⟩ with ⟨hVera, hIff⟩
-  refine ⟨hVera, (hIff .identitasSuppositi).2 rfl, ?_, ?_, ?_⟩
-  · intro h; cases (hIff .identitasNaturae).1 h
-  · intro h; cases (hIff .unioAccidentalis).1 h
-  · intro h; cases (hIff .denominatioParticipata).1 h
+theorem thm_III_q16_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.praedicaturConcreteDeSupposito M.christus .identitasSuppositi .divinaAeternaImmutabilis ∧
+    ¬ M.praedicaturConcreteDeSupposito M.christus .identitasNaturae .divinaAeternaImmutabilis ∧
+    ¬ M.praedicaturConcreteDeSupposito M.christus .unioAccidentalis .divinaAeternaImmutabilis ∧
+    ¬ M.praedicaturConcreteDeSupposito M.christus .denominatioParticipata .divinaAeternaImmutabilis ∧
+    M.ontologia.esseIdemCumEssentia M.personaVerbi ∧
+    disputatio_q16_a2 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP171 := hB.1.2.2.2.2
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hGradV := hFound.2.1
+  have hIdem := hFound.2.2.2.2.2.2.2.2.1
+  have hIff := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 ⟨hIP161, hIdem⟩
+  have hBridge :=
+    bridge_ip_0171_unum_esse_personale_non_accidens M.ip M.ontologia M.personaVerbi
+      hIP171 (fun _ => hGradV)
+  refine ⟨(hIff .identitasSuppositi).mpr rfl, ?_, ?_, ?_, hBridge.1.1,
+    ⟨hNO .q16_a2, hNS .q16_a2, hNR .q16_a2,
+      hDisp .q16_a2 .res1 .obj1, hDisp .q16_a2 .res2 .obj2, hDisp .q16_a2 .res3 .obj3,
+      hDisp .q16_a2 .respondeo .obj1, hDisp .q16_a2 .res4 .obj4⟩⟩
+  · intro h; cases (hIff .identitasNaturae).mp h
+  · intro h; cases (hIff .unioAccidentalis).mp h
+  · intro h; cases (hIff .denominatioParticipata).mp h
 
 /--
 @provenance st_id="III.q16.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Suppositum", "Persona", "Natura", "Ratio"]
-@english_summary "Christ cannot properly be called a 'lordly man' (homo dominicus), since that denomination implies a distinct subject or extrinsic belonging incompatible with one suppositum."
+@english_summary "Christ cannot properly be called a 'lordly man' (homo dominicus) under any predication mode because personaVerbi and christus are idemRe in one Suppositum while differensRatione."
 -/
-theorem thm_III_q16_a3 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.diciturHomoDominicus ∧ M.homoDominicusImplicatDivisionem := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, hUnus, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, hA3, hDiv, _⟩
-  exact ⟨hA3 ⟨hUnus, hDiv⟩, hDiv⟩
+theorem thm_III_q16_a3 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    (∀ m : ModusPraedicationis,
+      ¬ M.praedicaturConcreteDeSupposito M.christus m .homoDominicusExtrinsecus ∧
+      ¬ M.praedicaturConcreteDeSupposito M.personaVerbi m .homoDominicusExtrinsecus) ∧
+    M.distinctioHypostatica.idemRe M.personaVerbi M.christus ∧
+    M.distinctioHypostatica.differensRatione M.personaVerbi M.christus ∧
+    M.ontologia.esseIdemCumEssentia M.personaVerbi ∧
+    disputatio_q16_a3 M := by
+  have hIP171 := hB.1.2.2.2.2
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hIdem := hFound.2.2.2.2.2.2.2.2.1
+  have hDiff := hFound.2.2.2.2.2.2.2.2.2.1
+  have hA3 := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hIdem
+  have hBridge :=
+    bridge_ip_0171_unum_esse_personale_non_accidens M.ip M.ontologia M.personaVerbi
+      hIP171 (fun _ => hFound.2.1)
+  exact ⟨hA3, hIdem, hDiff, hBridge.1.1,
+    ⟨hNO .q16_a3, hNS .q16_a3, hNR .q16_a3,
+      hDisp .q16_a3 .res1 .obj1, hDisp .q16_a3 .res2 .obj2, hDisp .q16_a3 .res3 .obj3,
+      hDisp .q16_a3 .respondeo .obj1, hDisp .q16_a3 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Suppositum", "Hypostasis", "Persona", "Natura"]
-@english_summary "Concrete properties of the human nature may be predicated of the Son of God, and concrete divine properties of Christ as man, because both terms signify the same single hypostasis."
+@english_summary "Concrete properties of both natures are mutually predicated of personaVerbi and christus via identitasSuppositi because suppositumUnicum.subiectum = personaVerbi (with divine simplicity via bridge_ip_0171)."
 -/
-theorem thm_III_q16_a4 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.praedicatioConcretaHumanaDeDeo ∧
-    M.praedicatioConcretaDivinaDeHomine ∧
-    M.unusSuppositus := by
-  rcases hB with ⟨_, _, hIP161, _, _, hUnio, _, _, _, hUnus, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA4, _⟩
-  rcases hA4 ⟨hIP161, hUnio, hUnus⟩ with ⟨hHD, hDH⟩
-  exact ⟨hHD, hDH, hUnus⟩
+theorem thm_III_q16_a4 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.praedicaturConcreteDeSupposito M.personaVerbi .identitasSuppositi .divinaAeternaImmutabilis ∧
+    M.praedicaturConcreteDeSupposito M.personaVerbi .identitasSuppositi .humanaCreataPassibilis ∧
+    M.praedicaturConcreteDeSupposito M.christus .identitasSuppositi .divinaAeternaImmutabilis ∧
+    M.praedicaturConcreteDeSupposito M.christus .identitasSuppositi .humanaCreataPassibilis ∧
+    M.suppositumUnicum.subiectum = M.personaVerbi ∧
+    M.ontologia.esseIdemCumEssentia M.personaVerbi ∧
+    disputatio_q16_a4 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP171 := hB.1.2.2.2.2
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hIdem := hFound.2.2.2.2.2.2.2.2.1
+  have ⟨h1, h2, h3, h4⟩ := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 ⟨hIP161, hIdem⟩
+  have hBridge :=
+    bridge_ip_0171_unum_esse_personale_non_accidens M.ip M.ontologia M.personaVerbi
+      hIP171 (fun _ => hFound.2.1)
+  exact ⟨h1, h2, h3, h4, hFound.1, hBridge.1.1,
+    ⟨hNO .q16_a4, hNS .q16_a4, hNR .q16_a4,
+      hDisp .q16_a4 .res1 .obj1, hDisp .q16_a4 .res2 .obj2, hDisp .q16_a4 .res3 .obj3,
+      hDisp .q16_a4 .respondeo .obj1, hDisp .q16_a4 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Natura", "Substantia", "Hypostasis", "SecundumSe"]
-@english_summary "Abstract properties proper to human nature cannot be predicated of the Divine Nature, nor divine properties of the human nature, because the two natures remain distinct."
+@english_summary "Abstract properties proper to human nature cannot be predicated of naturaDivina nor divine properties of naturaHumana, with naturaDivina ≠ naturaHumana deduced from ActusPurus vs. passive potency via bridge_ip_0171."
 -/
-theorem thm_III_q16_a5 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.praedicatioAbstractaHumanaDeDivina ∧
-    ¬ M.praedicatioAbstractaDivinaDeHumana ∧
-    M.duaeNaturaeDistinctae := by
-  rcases hB with ⟨_, _, hIP161, _, _, _, _, _, hDuae, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA5, _⟩
-  rcases hA5 ⟨hIP161, hDuae⟩ with ⟨hHD, hDH⟩
-  exact ⟨hHD, hDH, hDuae⟩
+theorem thm_III_q16_a5 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.praedicaturAbstracteDeNatura M.naturaDivina .humanaCreataPassibilis ∧
+    ¬ M.praedicaturAbstracteDeNatura M.naturaHumana .divinaAeternaImmutabilis ∧
+    M.naturaDivina ≠ M.naturaHumana ∧
+    disputatio_q16_a5 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP171 := hB.1.2.2.2.2
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hGradD := hFound.2.2.1
+  have hPassH := hFound.2.2.2.2.1
+  have hNConf := hFound.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨_, _, hNDH, hNHD⟩ := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 ⟨hIP161, hNConf⟩
+  have hBridge :=
+    bridge_ip_0171_unum_esse_personale_non_accidens M.ip M.ontologia M.naturaDivina.principium
+      hIP171 (fun _ => hGradD)
+  have hNeNat : M.naturaDivina ≠ M.naturaHumana := by
+    intro hEq
+    have hEqP : M.naturaDivina.principium = M.naturaHumana.principium := congrArg Natura.principium hEq
+    rw [← hEqP] at hPassH
+    exact hBridge.1.2.1 hPassH
+  exact ⟨hNDH, hNHD, hNeNat,
+    ⟨hNO .q16_a5, hNS .q16_a5, hNR .q16_a5,
+      hDisp .q16_a5 .res1 .obj1, hDisp .q16_a5 .res2 .obj2, hDisp .q16_a5 .res3 .obj3,
+      hDisp .q16_a5 .respondeo .obj1, hDisp .q16_a5 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Motus", "Natura", "Hypostasis", "SecundumQuid"]
-@english_summary "'God was made man' is true because the immutable eternal Son began to subsist in human nature through a real relation on the created human side without mutation in the Divine Nature."
+@english_summary "'God was made man' holds because suppositumUnicum began to subsist in naturaHumana through a real relation on the created side, with zero passive potency or mutation in naturaDivina (via bridge_ip_0171) and no alteration of a pre-existing human nature."
 -/
-theorem thm_III_q16_a6 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.filiusDeiFactusEstHomo ∧
-    ¬ M.mutatioInNaturaDivina ∧
-    M.relatioAssumptionisInHumana := by
-  rcases hB with ⟨_, _, _, hIP162, _, _, _, _, _, _, _, hImmut, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA6, _⟩
-  exact hA6 ⟨hIP162, hImmut⟩
+theorem thm_III_q16_a6 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.factusEstInNatura M.suppositumUnicum M.naturaHumana ∧
+    ¬ M.subitMutationemIntrinsecam M.naturaDivina ∧
+    ¬ M.subitMutationemIntrinsecam M.naturaHumana ∧
+    ¬ M.ontologia.habetPotentiamPass M.naturaDivina.principium ∧
+    M.relatioRealisAssumptionis M.naturaHumana M.suppositumUnicum ∧
+    ¬ M.relatioRealisAssumptionis M.naturaDivina M.suppositumUnicum ∧
+    disputatio_q16_a6 M := by
+  have hIP162 := hB.1.2.2.2.1
+  have hIP171 := hB.1.2.2.2.2
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hGradD := hB.2.2.1.2.2.1
+  have ⟨hFact, hNMutD, hNMutH, hRelH, hNRelD⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hIP162
+  have hBridge :=
+    bridge_ip_0171_unum_esse_personale_non_accidens M.ip M.ontologia M.naturaDivina.principium
+      hIP171 (fun _ => hGradD)
+  exact ⟨hFact, hNMutD, hNMutH, hBridge.1.2.1, hRelH, hNRelD,
+    ⟨hNO .q16_a6, hNS .q16_a6, hNR .q16_a6,
+      hDisp .q16_a6 .res1 .obj1, hDisp .q16_a6 .res2 .obj2, hDisp .q16_a6 .res3 .obj3,
+      hDisp .q16_a6 .respondeo .obj1, hDisp .q16_a6 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Suppositum", "Natura", "Simpliciter", "SecundumQuid"]
-@english_summary "'Man was made God' is false simpliciter for a preexisting human subject and for the eternal suppositum, holding only in the sense signifying the terminus of assumption; encodes non-bijective Disputatio III.q16.a7 where OBJ_3 is answered directly in respondeo and RES_3 targets OBJ_4."
+@english_summary "'Man was made God' is false simpliciter and when 'factus' determines subject or predicate, holding only secundum quid as signifying the terminus of assumption (bridge_ip_0161); certifies non-bijective Disputatio III.q16.a7 (OBJ_3 in Respondeo, RES_3 -> OBJ_4, RES_i -> OBJ_3 = none)."
 -/
-theorem thm_III_q16_a7 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    (¬ M.homoFactusEstDeusSimpliciter ∧
-      ¬ M.homoFactusEstDeusSecundum .subiectumHumanumPraeexistens ∧
-      ¬ M.homoFactusEstDeusSecundum .suppositumAeternumUtFieri ∧
-      M.homoFactusEstDeusSecundum .terminusAssumptionisSecundumQuid) ∧
-    (M.disputatioQ16A7.respondet .res1 .obj1 ∧
-      M.disputatioQ16A7.respondet .res2 .obj2 ∧
-      M.disputatioQ16A7.directRespondeoObj .obj3 ∧
-      (∀ r : ResIIIq16a7, ¬ M.disputatioQ16A7.respondet r .obj3) ∧
-      (∀ o : ObjIIIq16a7, M.disputatioQ16A7.respondet .res3 o ↔ o = .obj4) ∧
-      (M.disputatioQ16A7.sedContra → ∀ o : ObjIIIq16a7, ¬ M.disputatioQ16A7.obj o)) := by
-  rcases hB with ⟨_, _, _, hIP162, _, _, _, _, _, _, hAet, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA7, hDisp, _⟩
-  rcases hA7 ⟨hIP162, hAet⟩ with ⟨hNoSimp, hIff⟩
-  rcases hDisp with ⟨hR1O1, hR2O2, hR3O4, hDir3, hNoR3, hR3Only, hSC⟩
-  refine ⟨⟨hNoSimp, ?_, ?_, (hIff .terminusAssumptionisSecundumQuid).2 rfl⟩,
-    ⟨hR1O1.1, hR2O2.1, hDir3, hNoR3, ?_, hSC⟩⟩
-  · intro h; cases (hIff .subiectumHumanumPraeexistens).1 h
-  · intro h; cases (hIff .suppositumAeternumUtFieri).1 h
-  · intro o
-    constructor
-    · exact hR3Only o
-    · intro ho; rw [ho]; exact hR3O4.1
+theorem thm_III_q16_a7 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.homoFactusDeusQual.simpliciter M.christus ∧
+    ¬ M.homoFactusDeusQual.secundumQuid .determinatSubiectumPraeexistens M.christus ∧
+    ¬ M.homoFactusDeusQual.secundumQuid .determinatPraedicatumUtFieriSuppositi M.christus ∧
+    M.homoFactusDeusQual.secundumQuid .significatTerminumAssumptionisIncarnationem M.christus ∧
+    disputatio_q16_a7 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP162 := hB.1.2.2.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have ⟨hNSimp, hIff⟩ := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hIP162
+  have hTerm := (hIff .significatTerminumAssumptionisIncarnationem).mpr rfl
+  have hBridge :=
+    bridge_ip_0161_communicatio_idiomatum_distinguo M.ip M.homoFactusDeusQual M.christus
+      .significatTerminumAssumptionisIncarnationem hIP161 (fun _ => ⟨hNSimp, hTerm⟩)
+  refine ⟨hBridge.1, ?_, ?_, hBridge.2,
+    ⟨hNO .q16_a7, hNS .q16_a7, hNR .q16_a7,
+      hDisp .q16_a7 .res1 .obj1, hDisp .q16_a7 .res2 .obj2,
+      hDisp .q16_a7 .respondeo .obj3, hDisp .q16_a7 .res3 .obj4,
+      hDisp .q16_a7 .res1 .obj3, hDisp .q16_a7 .res2 .obj3,
+      hDisp .q16_a7 .res3 .obj3, hDisp .q16_a7 .res4 .obj4⟩⟩
+  · intro h; cases (hIff .determinatSubiectumPraeexistens).mp h
+  · intro h; cases (hIff .determinatPraedicatumUtFieriSuppositi).mp h
 
 /--
 @provenance st_id="III.q16.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Simpliciter", "SecundumQuid", "Natura", "Suppositum"]
-@english_summary "Christ is not to be called a creature simpliciter, because he supposits as the uncreated Person, but only secundum quid by reason of his created human nature."
+@english_summary "Christ is not a creature simpliciter or ratione suppositi aeterni, but only secundum quid by reason of his assumed human nature (bridge_ip_0161_communicatio_idiomatum_distinguo)."
 -/
-theorem thm_III_q16_a8 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.christusCreaturaSimpliciter ∧ M.christusCreaturaSecundumQuid := by
-  rcases hB with ⟨_, _, hIP161, _, _, _, _, _, _, _, hAet, _, hHumCre, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA8, _⟩
-  rcases hA8 ⟨hIP161, hAet, hHumCre⟩ with ⟨hNoSimp, hSec⟩
-  let QP : QualifiedPred Unit Unit :=
-    ⟨fun _ => M.christusCreaturaSimpliciter, fun _ _ => M.christusCreaturaSecundumQuid⟩
-  exact distinguo_simpliciter_secundumQuid QP () () hNoSimp hSec
+theorem thm_III_q16_a8 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.estCreaturaQual.simpliciter M.christus ∧
+    ¬ M.estCreaturaQual.secundumQuid .rationeSuppositiAeterni M.christus ∧
+    M.estCreaturaQual.secundumQuid .rationeNaturaeHumanaeAssumptae M.christus ∧
+    disputatio_q16_a8 M := by
+  have hIP161 := hB.1.2.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have ⟨hNSimp, hNSupp, hSecHum⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hIP161
+  have hBridge :=
+    bridge_ip_0161_communicatio_idiomatum_distinguo M.ip M.estCreaturaQual M.christus
+      .rationeNaturaeHumanaeAssumptae hIP161 (fun _ => ⟨hNSimp, hSecHum⟩)
+  exact ⟨hBridge.1, hNSupp, hBridge.2,
+    ⟨hNO .q16_a8, hNS .q16_a8, hNR .q16_a8,
+      hDisp .q16_a8 .res1 .obj1, hDisp .q16_a8 .res2 .obj2, hDisp .q16_a8 .res3 .obj3,
+      hDisp .q16_a8 .respondeo .obj1, hDisp .q16_a8 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a9" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Esse", "Simpliciter", "SecundumQuid", "Suppositum", "Natura"]
-@english_summary "'This Man' (Christ) supposits for the eternal Person, so he did not begin to be simpliciter and was always; he began to be only secundum quid with respect to his human nature."
+@english_summary "'This Man' (christus) supposits for the eternal Person, so he existed eternally and did not begin to be simpliciter, beginning to be only secundum quid in human nature (bridge_ip_0161)."
 -/
-theorem thm_III_q16_a9 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.isteHomoIncoepitEsseSimpliciter ∧
-    M.isteHomoIncoepitEsseSecundumQuid ∧
-    M.isteHomoFuitSemper := by
-  rcases hB with ⟨_, _, hIP161, _, _, _, _, _, _, _, hAet, _, hHumCre, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA9, _⟩
-  exact hA9 ⟨hIP161, hAet, hHumCre⟩
+theorem thm_III_q16_a9 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.fuitAbAeterno M.christus ∧
+    ¬ M.incoepitEsseQual.simpliciter M.christus ∧
+    ¬ M.incoepitEsseQual.secundumQuid .rationeSuppositiAeterni M.christus ∧
+    M.incoepitEsseQual.secundumQuid .rationeNaturaeHumanaeAssumptae M.christus ∧
+    disputatio_q16_a9 M := by
+  have hIP161 := hB.1.2.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have ⟨hSemper, hNSimp, hNSupp, hSecHum⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hIP161
+  have hBridge :=
+    bridge_ip_0161_communicatio_idiomatum_distinguo M.ip M.incoepitEsseQual M.christus
+      .rationeNaturaeHumanaeAssumptae hIP161 (fun _ => ⟨hNSimp, hSecHum⟩)
+  exact ⟨hSemper, hBridge.1, hNSupp, hBridge.2,
+    ⟨hNO .q16_a9, hNS .q16_a9, hNR .q16_a9,
+      hDisp .q16_a9 .res1 .obj1, hDisp .q16_a9 .res2 .obj2, hDisp .q16_a9 .res3 .obj3,
+      hDisp .q16_a9 .respondeo .obj1, hDisp .q16_a9 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Ratio", "Natura", "Suppositum", "SecundumQuid"]
-@english_summary "'Christ as man is a creature' is true when 'man' is reduplicated ratione naturae and false when taken ratione suppositi."
+@english_summary "'Christ as man is a creature' holds secundum quid when 'as man' is reduplicated rationeNaturae and fails rationeSuppositi (bridge_ip_0161)."
 -/
-theorem thm_III_q16_a10 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.reduplicatioCreatura .rationeNaturae ∧
-    ¬ M.reduplicatioCreatura .rationeSuppositi := by
-  rcases hB with ⟨_, _, _, hIP162, _, _, _, _, _, _, hAet, _, hHumCre, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA10_12, _⟩
-  rcases hA10_12 ⟨hIP162, hHumCre, hAet⟩ with ⟨hCr, _, _⟩
-  refine ⟨(hCr .rationeNaturae).2 rfl, ?_⟩
-  intro h; cases (hCr .rationeSuppositi).1 h
+theorem thm_III_q16_a10 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.reduplicatioCreaturaQual.simpliciter M.christus ∧
+    M.reduplicatioCreaturaQual.secundumQuid .rationeNaturae M.christus ∧
+    ¬ M.reduplicatioCreaturaQual.secundumQuid .rationeSuppositi M.christus ∧
+    disputatio_q16_a10 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP162 := hB.1.2.2.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have ⟨hNSimp, hCrIff, _⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hIP162
+  have hNat := (hCrIff .rationeNaturae).mpr rfl
+  have hBridge :=
+    bridge_ip_0161_communicatio_idiomatum_distinguo M.ip M.reduplicatioCreaturaQual M.christus
+      .rationeNaturae hIP161 (fun _ => ⟨hNSimp, hNat⟩)
+  have hNSupp : ¬ M.reduplicatioCreaturaQual.secundumQuid .rationeSuppositi M.christus := by
+    intro h; cases (hCrIff .rationeSuppositi).mp h
+  exact ⟨hBridge.1, hBridge.2, hNSupp,
+    ⟨hNO .q16_a10, hNS .q16_a10, hNR .q16_a10,
+      hDisp .q16_a10 .res1 .obj1, hDisp .q16_a10 .res2 .obj2, hDisp .q16_a10 .res3 .obj3,
+      hDisp .q16_a10 .respondeo .obj1, hDisp .q16_a10 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a11" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Ratio", "Natura", "Suppositum"]
-@english_summary "'Christ as man is God' is false when 'man' is reduplicated ratione naturae and true only when taken ratione suppositi."
+@english_summary "'Christ as man is God' is false rationeNaturae and true secundum quid only when reduplicated rationeSuppositi (bridge_ip_0161)."
 -/
-theorem thm_III_q16_a11 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.reduplicatioDeus .rationeNaturae ∧
-    M.reduplicatioDeus .rationeSuppositi := by
-  rcases hB with ⟨_, _, _, hIP162, _, _, _, _, _, _, hAet, _, hHumCre, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA10_12, _⟩
-  rcases hA10_12 ⟨hIP162, hHumCre, hAet⟩ with ⟨_, hDe, _⟩
-  refine ⟨?_, (hDe .rationeSuppositi).2 rfl⟩
-  intro h; cases (hDe .rationeNaturae).1 h
+theorem thm_III_q16_a11 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.reduplicatioDeusQual.simpliciter M.christus ∧
+    ¬ M.reduplicatioDeusQual.secundumQuid .rationeNaturae M.christus ∧
+    M.reduplicatioDeusQual.secundumQuid .rationeSuppositi M.christus ∧
+    disputatio_q16_a11 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP162 := hB.1.2.2.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have ⟨_, _, hNSimp, hDeIff, _⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hIP162
+  have hSupp := (hDeIff .rationeSuppositi).mpr rfl
+  have hBridge :=
+    bridge_ip_0161_communicatio_idiomatum_distinguo M.ip M.reduplicatioDeusQual M.christus
+      .rationeSuppositi hIP161 (fun _ => ⟨hNSimp, hSupp⟩)
+  have hNNat : ¬ M.reduplicatioDeusQual.secundumQuid .rationeNaturae M.christus := by
+    intro h; cases (hDeIff .rationeNaturae).mp h
+  exact ⟨hBridge.1, hNNat, hBridge.2,
+    ⟨hNO .q16_a11, hNS .q16_a11, hNR .q16_a11,
+      hDisp .q16_a11 .res1 .obj1, hDisp .q16_a11 .res2 .obj2, hDisp .q16_a11 .res3 .obj3,
+      hDisp .q16_a11 .respondeo .obj1, hDisp .q16_a11 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q16.a12" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Hypostasis", "Persona", "Natura", "Suppositum", "Ratio"]
-@english_summary "'Christ as man is a hypostasis or person' is false ratione naturae (since human nature yields no second person) and true ratione suppositi."
+@english_summary "'Christ as man is a hypostasis or person' is false rationeNaturae (human nature constitutes no second person) and true rationeSuppositi (bridge_ip_0161)."
 -/
-theorem thm_III_q16_a12 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    ¬ M.reduplicatioHypostasis .rationeNaturae ∧
-    M.reduplicatioHypostasis .rationeSuppositi := by
-  rcases hB with ⟨_, _, _, hIP162, _, _, _, _, _, _, hAet, _, hHumCre, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA10_12, _⟩
-  rcases hA10_12 ⟨hIP162, hHumCre, hAet⟩ with ⟨_, _, hHy⟩
-  refine ⟨?_, (hHy .rationeSuppositi).2 rfl⟩
-  intro h; cases (hHy .rationeNaturae).1 h
+theorem thm_III_q16_a12 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    ¬ M.reduplicatioHypostasisQual.simpliciter M.christus ∧
+    ¬ M.reduplicatioHypostasisQual.secundumQuid .rationeNaturae M.christus ∧
+    M.reduplicatioHypostasisQual.secundumQuid .rationeSuppositi M.christus ∧
+    disputatio_q16_a12 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP162 := hB.1.2.2.2.1
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have ⟨_, _, _, _, hNSimp, hHyIff⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hIP162
+  have hSupp := (hHyIff .rationeSuppositi).mpr rfl
+  have hBridge :=
+    bridge_ip_0161_communicatio_idiomatum_distinguo M.ip M.reduplicatioHypostasisQual M.christus
+      .rationeSuppositi hIP161 (fun _ => ⟨hNSimp, hSupp⟩)
+  have hNNat : ¬ M.reduplicatioHypostasisQual.secundumQuid .rationeNaturae M.christus := by
+    intro h; cases (hHyIff .rationeNaturae).mp h
+  exact ⟨hBridge.1, hNNat, hBridge.2,
+    ⟨hNO .q16_a12, hNS .q16_a12, hNR .q16_a12,
+      hDisp .q16_a12 .res1 .obj1, hDisp .q16_a12 .res2 .obj2, hDisp .q16_a12 .res3 .obj3,
+      hDisp .q16_a12 .respondeo .obj1, hDisp .q16_a12 .res4 .obj4⟩⟩
 
 /--
 @provenance st_id="III.q17.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Natura", "Hypostasis", "Suppositum", "Simpliciter", "SecundumQuid", "PerSe"]
-@english_summary "Because Christ has two distinct natures united in one hypostasis/suppositum, he is one simpliciter and not two in suppositum, being two only secundum quid by reason of his two natures."
+@english_summary "Christ is unum simpliciter (|suppositaInChristo| = 1) and two only secundum quid in distinct natures (|naturaeInChristo| = 2, naturaDivina ≠ naturaHumana, non-accidental union via bridge_ip_0161 and bridge_ip_0171; 7 OBJ / 7 RES)."
 -/
-theorem thm_III_q17_a1 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.christusUnumSimpliciter ∧
-    ¬ M.christusDuoSimpliciter ∧
-    ¬ M.christusDuoSecundumQuidSuppositi ∧
-    M.christusDuoSecundumQuidNaturarum ∧
-    M.numerusNaturarum = 2 ∧
-    M.numerusSuppositorum = 1 := by
-  rcases hB with ⟨_, _, _, _, hIP171, hUnio, hNoEss, _, hDuae, hUnus, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hQ17A1, _⟩
-  exact hQ17A1 ⟨hIP171, hUnio, hUnus, hDuae, hNoEss⟩
+theorem thm_III_q17_a1 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.estUnumSimpliciter M.christus ∧
+    ¬ M.estDuoQual.simpliciter M.christus ∧
+    ¬ M.estDuoQual.secundumQuid .rationeSuppositiAeterni M.christus ∧
+    M.estDuoQual.secundumQuid .rationeNaturaeHumanaeAssumptae M.christus ∧
+    M.naturaeInChristo.length = 2 ∧
+    M.suppositaInChristo.length = 1 ∧
+    GradusEntis.substantiaCompositaRationalis ≠ GradusEntis.accidensInhaerens ∧
+    disputatio_q17_a1 M := by
+  have hIP161 := hB.1.2.2.1
+  have hIP171 := hB.1.2.2.2.2
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hFound := hB.2.2.1
+  have hNConf := hFound.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨hUnum, hNDuoS, hNDuoSupp, hDuoNat, hListNat, hListSupp⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 ⟨hIP171, hNConf⟩
+  have hBridge161 :=
+    bridge_ip_0161_communicatio_idiomatum_distinguo M.ip M.estDuoQual M.christus
+      .rationeNaturaeHumanaeAssumptae hIP161 (fun _ => ⟨hNDuoS, hDuoNat⟩)
+  have hBridge171 :=
+    bridge_ip_0171_unum_esse_personale_non_accidens M.ip M.ontologia M.personaVerbi
+      hIP171 (fun _ => hFound.2.1)
+  have hLenNat : M.naturaeInChristo.length = 2 := by rw [hListNat]; rfl
+  have hLenSupp : M.suppositaInChristo.length = 1 := by rw [hListSupp]; rfl
+  exact ⟨hUnum, hBridge161.1, hNDuoSupp, hBridge161.2, hLenNat, hLenSupp, hBridge171.2,
+    ⟨hNO .q17_a1, hNS .q17_a1, hNR .q17_a1,
+      hDisp .q17_a1 .res1 .obj1, hDisp .q17_a1 .res2 .obj2, hDisp .q17_a1 .res3 .obj3,
+      hDisp .q17_a1 .res4 .obj4, hDisp .q17_a1 .res5 .obj5, hDisp .q17_a1 .res6 .obj6,
+      hDisp .q17_a1 .res7 .obj7, hDisp .q17_a1 .respondeo .obj1⟩⟩
 
 /--
 @provenance st_id="III.q17.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["Esse", "Hypostasis", "Suppositum", "Natura", "PerSe", "Simpliciter", "SecundumQuid", "Ens"]
-@english_summary "Because substantial esse belongs properly per se to the subsisting suppositum, there is only one personal esse simpliciter in Christ, while any esse pertaining to human nature is only secundum quid."
+@english_summary "Because substantial personal Esse U belongs per se to suppositumUnicum (whose divine simplicity and non-accidental human union follow via bridge_ip_0171), there is uniquely one personal esse simpliciter in Christ and zero dual personal acts of being (4 OBJ / 4 RES)."
 -/
-theorem thm_III_q17_a2 (M : III_Q15_Q17_DeIncarnationeState) (hB : RespondeoBody M) :
-    M.esseChristi .essePersonaleSimpliciter ∧
-    M.esseChristi .esseSecundumQuidNaturae ∧
-    ¬ M.duoEssePersonalia ∧
-    M.essePertinetPerSeAdSuppositum ∧
-    M.numerusEsseSimpliciter = 1 := by
-  rcases hB with ⟨_, _, _, _, hIP171, _, _, _, hDuae, hUnus, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hQ17A2⟩
-  exact hQ17A2 ⟨hIP171, hUnus, hDuae⟩
+theorem thm_III_q17_a2 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) (hB : RespondeoBody M) :
+    M.essePertinetPerSeAdSuppositum M.essePersonaleVerbi M.suppositumUnicum ∧
+    ¬ (∃ e1 e2 : Esse U, e1 ≠ e2 ∧
+        M.essePertinetPerSeAdSuppositum e1 M.suppositumUnicum ∧
+        M.essePertinetPerSeAdSuppositum e2 M.suppositumUnicum) ∧
+    ¬ M.pluralitasEsseQual.simpliciter M.christus ∧
+    ¬ M.pluralitasEsseQual.secundumQuid .essePersonaleSimpliciter M.christus ∧
+    M.pluralitasEsseQual.secundumQuid .esseSecundumQuidNaturae M.christus ∧
+    M.esseSimpliciterInChristo.length = 1 ∧
+    M.ontologia.esseIdemCumEssentia M.personaVerbi ∧
+    GradusEntis.substantiaCompositaRationalis ≠ GradusEntis.accidensInhaerens ∧
+    disputatio_q17_a2 M := by
+  have hIP171 := hB.1.2.2.2.2
+  have ⟨hNO, hNS, hNR, hDisp⟩ := hB.2.1
+  have hGradV := hB.2.2.1.2.1
+  have ⟨hPert, hUniq, hNSimp, hNPlPers, hSecNat, hListEsse⟩ :=
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hIP171
+  have hBridge171 :=
+    bridge_ip_0171_unum_esse_personale_non_accidens M.ip M.ontologia M.personaVerbi
+      hIP171 (fun _ => hGradV)
+  have hNoTwo :
+      ¬ (∃ e1 e2 : Esse U, e1 ≠ e2 ∧
+          M.essePertinetPerSeAdSuppositum e1 M.suppositumUnicum ∧
+          M.essePertinetPerSeAdSuppositum e2 M.suppositumUnicum) := by
+    rintro ⟨e1, e2, hNe, h1, h2⟩
+    exact hNe ((hUniq e1 h1).trans (hUniq e2 h2).symm)
+  have hDist :=
+    distinguo_simpliciter_secundumQuid M.pluralitasEsseQual M.christus .esseSecundumQuidNaturae
+      hNSimp hSecNat
+  have hLenEsse : M.esseSimpliciterInChristo.length = 1 := by rw [hListEsse]; rfl
+  exact ⟨hPert, hNoTwo, hDist.1, hNPlPers, hDist.2, hLenEsse, hBridge171.1.1, hBridge171.2,
+    ⟨hNO .q17_a2, hNS .q17_a2, hNR .q17_a2,
+      hDisp .q17_a2 .res1 .obj1, hDisp .q17_a2 .res2 .obj2,
+      hDisp .q17_a2 .res3 .obj3, hDisp .q17_a2 .res4 .obj4,
+      hDisp .q17_a2 .respondeo .obj1, hDisp .q17_a2 .res5 .obj5⟩⟩
 
 end FormalSumma.Adjudicated.III_Q15_Q17_DeIncarnatione

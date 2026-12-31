@@ -1,15 +1,17 @@
 import FormalSumma.Models.CanonicalUniverse
+import FormalSumma.Models.CorridorProjection
 import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q01_Q03_DeFide
 
 /-!
 @provenance st_id="II-II.q1.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["ObiectumFidei", "VeritasPrima", "RatioFormalis", "Enuntiabile", "Credere", "ArticulusFidei", "Symbolum", "SummusPontifex", "ConfessioFidei", "LexDivina", "Habitus", "Assensus", "StatusViae"]
-@english_summary "Canonical witness model grounded in Ω₀ (petrusViator, paulusViator, omega0Ontologia) satisfying the full restrictive RespondeoBody of ST II-II, qq. 1–3 (De Fide) across all 22 articles and non-bijective Disputatio graphs."
+@latin_terms ["ObiectumFidei", "VeritasPrima", "RatioFormalis", "Enuntiabile", "Credere", "ArticulusFidei", "Symbolum", "SummusPontifex", "FidesInformis", "ConfessioFidei", "LexDivina", "Habitus", "Assensus", "StatusViae"]
+@english_summary "Canonical Ω₀-grounded first-order witness model for ST II-II, qq. 1–3 (De Fide), grounding witnessState over CarrierFidei in omega0Ontologia, omega0OrdoModalis, petrusViator, paulusViator, christusComprehensorHumanitas, and CorridorProjection across all 22 articles and the total negatively-guarded Disputatio table."
 -/
 namespace FormalSumma.Models.II_II_Q01_Q03_DeFideModel
 
 open FormalSumma.Kernel
 open FormalSumma.Models
+open FormalSumma.Models.CorridorProjection
 open FormalSumma.ImplicitPremises.II_II_Q01_Q03_DeFide
 open FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide
 
@@ -19,34 +21,72 @@ def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 /-- Exact definitional identity between `witnessUniverse` and `Ω₀`. -/
 theorem witnessUniverse_eq_omega0 : witnessUniverse = Ω₀ := rfl
 
+/-- Accidental epistemic/ecclesial fibers inhering in `Ω₀` agents and mapped to `omega0Ontologia` at `.habitusQualitasInhaerens`. -/
+inductive FibraFidei where
+  | habitusFidesFormataPetri
+  | habitusFidesInformisPauli
+  | actusCredendiFormatusPetri
+  | actusCredendiInformisPauli
+  | actusSineLiberoReflexus
+  | actusConfessionisPetri
+  | actusNegationisExMetuPauli
+  | enuntiabileArticuliPrimarii
+  | enuntiabileArticuliSecundarii
+  | enuntiabileFalsumErroneum
+  | principiumNonContradictionis
+  | praeambulumDeumEsse
+  | mysteriumTrinitatisEtIncarnationis
+  | symbolumApostolicumEtNicaenum
+  | ratioPraecedensRefutansPauli
+  | ratioConsequensExAmorePetri
+  | locusPersecutionisPublicae
+  | locusTranquillusPrivatus
+  deriving DecidableEq, Repr
+
+/-- Sigma-fibered first-order carrier extending `EntitasUniversi` with epistemic, habitual, and juridical fibers. -/
+inductive CarrierFidei where
+  | univ (e : EntitasUniversi)
+  | fibra (f : FibraFidei)
+  deriving DecidableEq, Repr
+
+/-- Projection onto `EntitasUniversi` preserving all six `GradusEntis` grades of `omega0Ontologia`. -/
+def toEntitasUniversi : CarrierFidei → EntitasUniversi
+  | .univ e  => e
+  | .fibra _ => .habitusQualitasInhaerens
+
+/-- Canonical `OntologiaPrima` over `CarrierFidei` induced directly by `omega0Ontologia`. -/
+def carrierOntologia : OntologiaPrima CarrierFidei where
+  gradus                 := fun x => omega0Ontologia.gradus (toEntitasUniversi x)
+  esseIdemCumEssentia    := fun x => omega0Ontologia.esseIdemCumEssentia (toEntitasUniversi x)
+  habetPotentiamPass     := fun x => omega0Ontologia.habetPotentiamPass (toEntitasUniversi x)
+  materiaPrima           := fun x => omega0Ontologia.materiaPrima (toEntitasUniversi x)
+  formaSubstantialis     := fun x => omega0Ontologia.formaSubstantialis (toEntitasUniversi x)
+  aptitudoAdSubiectum    := fun x => omega0Ontologia.aptitudoAdSubiectum (toEntitasUniversi x)
+  inhaerentiaActualis    := fun x => omega0Ontologia.inhaerentiaActualis (toEntitasUniversi x)
+  actusPurus_simplicitas := fun x hx => omega0Ontologia.actusPurus_simplicitas (toEntitasUniversi x) hx
+  accidens_aptitudo      := fun x hx => omega0Ontologia.accidens_aptitudo (toEntitasUniversi x) hx
+  inhaerens_actualis     := fun x hx => omega0Ontologia.inhaerens_actualis (toEntitasUniversi x) hx
+  species_sine_subiecto  := fun x hx => omega0Ontologia.species_sine_subiecto (toEntitasUniversi x) hx
+
+/-- `paulusViator` after acquiring civic natural knowledge/justice without sanctifying grace or charity. -/
+def paulusDemonstrans : RationalAgentState := stepActus paulusViator true false
+
 /--
-`@non_trivial_witness`: `witnessUniverse` (`Ω₀`) carries at least two distinct
-rational agents (`petrusViator ≠ paulusViator`, `|agents| > 1`) together with
-distinct ontological grades (`actusPurusDeus ≠ substantiaCompositaRationalis`)
-in `omega0Ontologia`.
+`@non_trivial_witness`: `witnessUniverse` (`Ω₀`) carries distinct rational agents (`petrusViator ≠ paulusViator`,
+`|agents| > 1`), distinct ontological grades in `omega0Ontologia`, and cross-treatise `CorridorProjection` separation.
 -/
 theorem witness_non_trivial_domain :
     petrusViator ≠ paulusViator ∧
     petrusViator ∈ witnessUniverse.agents ∧
     paulusViator ∈ witnessUniverse.agents ∧
     witnessUniverse.agents.length > 1 ∧
-    omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus (.homo petrusViator) := by
-  refine ⟨omega0_non_trivial_agents, ?_, ?_, ?_, ?_⟩
+    carrierOntologia.gradus (.univ .deusActusPurus) ≠ carrierOntologia.gradus (.univ (.homo petrusViator)) ∧
+    estVirtusPerfectaSimpliciter omega0HabitusCaritas ∧
+    ¬ estVirtusPerfectaSimpliciter omega0HabitusIustitiaAcquisitaSineCaritate := by
+  refine ⟨omega0_non_trivial_agents, ?_, ?_, by decide, by decide,
+    omega0_corridor_separation.2.2.2.2.1, omega0_corridor_separation.2.2.2.2.2.2.1⟩
   · simp [witnessUniverse, Ω₀]
   · simp [witnessUniverse, Ω₀]
-  · decide
-  · intro h
-    cases h
-
-/-- Canonical three-tier modal order separating suppositional necessity and fittingness from absolute necessity. -/
-def canonicalOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun p => p
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => False.elim h
-  supp_impl_poss            := fun _ h => h
-  conv_impl_poss            := fun _ h => h
 
 /-- Canonical divine law instance grounded in `Ω₀` satisfying all four conditions of `estLexVera`. -/
 def canonicalLexDivina : Lex GenusPraecepti where
@@ -64,262 +104,457 @@ def canonicalImplicitPremises : ImplicitPremisesII_II_Q01_Q03_DeFide where
   ip_0014_naturaSubordinataIndigetPerfectioneSuperiori := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
   ip_0015_actusExteriorEtPraeceptumAffirmativum        := petrusViator.characters.baptism = true ∧ paulusViator.characters.baptism = true
 
+private def modelRatioVeritatisPrimae : Ratio := ⟨"veritasPrimaRevelataADeo"⟩
+
+private def modelOrdinaturAdDeum : CarrierFidei → Prop
+  | .univ .deusActusPurus                       => True
+  | .univ (.homo s)                             => s.characters.baptism = true ∨ s.statusViae = .comprehensorBeatus
+  | .fibra .enuntiabileArticuliPrimarii         => True
+  | .fibra .enuntiabileArticuliSecundarii       => True
+  | .fibra .praeambulumDeumEsse                 => True
+  | .fibra .mysteriumTrinitatisEtIncarnationis  => True
+  | .fibra .symbolumApostolicumEtNicaenum       => True
+  | _                                           => False
+
+private def modelVisumAb : CarrierFidei → CarrierFidei → Prop
+  | .univ (.homo s), .fibra .mysteriumTrinitatisEtIncarnationis =>
+      s.statusViae = .comprehensorBeatus
+  | _, _ => False
+
+private def modelScitumAb : CarrierFidei → CarrierFidei → Prop
+  | .univ (.homo s), .fibra .praeambulumDeumEsse =>
+      s = paulusDemonstrans ∧ s.statusViae = .inVia
+  | _, _ => False
+
+private def modelCreditumAb : CarrierFidei → CarrierFidei → Prop
+  | .univ (.homo s), .fibra .mysteriumTrinitatisEtIncarnationis =>
+      s = petrusViator ∧ s.statusViae = .inVia
+  | .univ (.homo s), .fibra .praeambulumDeumEsse =>
+      s = petrusViator ∧ s.statusViae = .inVia
+  | _, _ => False
+
 /--
-Concrete witness state for `ST II-II, qq. 1–3` (*De Fide*) grounded in `Ω₀`,
-`petrusViator` (ordained *maior* in grace and charity), `paulusViator` (unordained
-*minor* without sanctifying grace or charity), and `omega0Ontologia`.
+`@non_trivial_witness`: Concrete `II_II_Q01_Q03_DeFideState CarrierFidei` grounded in `Ω₀`,
+`omega0Ontologia`, `omega0OrdoModalis`, `petrusViator`, `paulusViator`,
+`christusComprehensorHumanitas`, and `CorridorProjection`.
 -/
-def witnessState : FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.II_II_Q01_Q03_DeFideState where
-  ratioFidei           := ⟨"ratioFormalisVeritatisPrimaeRevelatae"⟩
-  ordoModalis          := canonicalOrdoModalis
-  lexDivina            := canonicalLexDivina
-  statusArticulationis :=
-    { quoadSe  := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-      quoadNos := omega0Ontologia.esseIdemCumEssentia (.homo petrusViator) }
+def witnessState : II_II_Q01_Q03_DeFideState CarrierFidei where
+  ip          := canonicalImplicitPremises
+  ontologia   := carrierOntologia
+  ordoModalis := omega0OrdoModalis
+  lexDivina   := canonicalLexDivina
+
+  numObjections   := canonNumObjections
+  numSedContra    := canonNumSedContra
+  numResponsiones := canonNumResponsiones
+  disputatioEdge  := canonDisputatioEdge
+  directRespondeo := canonDirectRespondeo
+  q1a1Ledger      := disputatioMapQ1A1
+  q2a2Ledger      := disputatioMapQ2A2
+
+  habitusFideiFormatae := .fibra .habitusFidesFormataPetri
+  habitusFideiInformis := .fibra .habitusFidesInformisPauli
+  habitusCorridor := fun h =>
+    match h with
+    | .fibra .habitusFidesInformisPauli =>
+      { subiectum       := .univ (.homo paulusViator)
+        facultas        := .intellectusSubImperioVoluntatis
+        ratioFormalis   := modelRatioVeritatisPrimae
+        origo           := omega0HabitusCaritas.origo
+        medium          := omega0HabitusCaritas.medium
+        habetCaritatem  := paulusViator.graceAndHabits.charity
+        habetPrudentiam := paulusViator.graceAndHabits.infusedVirtues }
+    | _ =>
+      { subiectum       := .univ (.homo omega0HabitusCaritas.subiectum)
+        facultas        := .intellectusSubImperioVoluntatis
+        ratioFormalis   := modelRatioVeritatisPrimae
+        origo           := omega0HabitusCaritas.origo
+        medium          := omega0HabitusCaritas.medium
+        habetCaritatem  := omega0HabitusCaritas.habetCaritatem
+        habetPrudentiam := omega0HabitusCaritas.habetPrudentiam }
+
+  actusCredendiFormatus := .fibra .actusCredendiFormatusPetri
+  actusCredendiInformis := .fibra .actusCredendiInformisPauli
+  actusConfessionis     := .fibra .actusConfessionisPetri
+  actusNegationisFidei  := .fibra .actusNegationisExMetuPauli
+  actusCorridor := fun a =>
+    match a with
+    | .fibra .actusSineLiberoReflexus =>
+      { agens                := .univ (.homo paulusViator)
+        genus                := .actusHominis
+        obiectumExterius     := .assensusVeritatiPrimae
+        finisOperantis       := .beatitudoAeternaEtHonorDei
+        qualObiecti          := .indifferensInSpecie
+        qualCircumstantiae   := .indifferensInSpecie
+        qualFinis            := .indifferensInSpecie
+        modusEffectus        := .praeterIntentionem
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := true }
+    | .fibra .actusConfessionisPetri =>
+      { agens                := .univ (.homo omega0ActusDefensioLicita.agens)
+        genus                := omega0ActusDefensioLicita.genus
+        obiectumExterius     := .confessioVeritatisDivinae
+        finisOperantis       := .utilitasProximiInFide
+        qualObiecti          := omega0ActusDefensioLicita.qualObiecti
+        qualCircumstantiae   := omega0ActusDefensioLicita.qualCircumstantiae
+        qualFinis            := omega0ActusDefensioLicita.qualFinis
+        modusEffectus        := .perSeIntentum
+        conscientia          := omega0ActusDefensioLicita.conscientia
+        sequiturConscientiam := omega0ActusDefensioLicita.sequiturConscientiam
+        proportioDebita      := true }
+    | .fibra .actusNegationisExMetuPauli =>
+      { agens                := .univ (.homo omega0ActusMendaciumOfficiosum.agens)
+        genus                := omega0ActusMendaciumOfficiosum.genus
+        obiectumExterius     := .negatioFideiExterior
+        finisOperantis       := .evasioPericuliTemporalis
+        qualObiecti          := omega0ActusMendaciumOfficiosum.qualObiecti
+        qualCircumstantiae   := omega0ActusMendaciumOfficiosum.qualCircumstantiae
+        qualFinis            := omega0ActusMendaciumOfficiosum.qualFinis
+        modusEffectus        := omega0ActusMendaciumOfficiosum.modusEffectus
+        conscientia          := omega0ActusMendaciumOfficiosum.conscientia
+        sequiturConscientiam := omega0ActusMendaciumOfficiosum.sequiturConscientiam
+        proportioDebita      := false }
+    | _ =>
+      { agens                := .univ (.homo omega0ActusDefensioLicita.agens)
+        genus                := omega0ActusDefensioLicita.genus
+        obiectumExterius     := .assensusVeritatiPrimae
+        finisOperantis       := .beatitudoAeternaEtHonorDei
+        qualObiecti          := omega0ActusDefensioLicita.qualObiecti
+        qualCircumstantiae   := omega0ActusDefensioLicita.qualCircumstantiae
+        qualFinis            := omega0ActusDefensioLicita.qualFinis
+        modusEffectus        := .perSeIntentum
+        conscientia          := omega0ActusDefensioLicita.conscientia
+        sequiturConscientiam := omega0ActusDefensioLicita.sequiturConscientiam
+        proportioDebita      := true }
+
+  deusVeritasPrima        := .univ .deusActusPurus
+  effectusOrdinatusAdDeum := .univ (.homo petrusViator)
+  resSaecularisExtraDeum  := .univ .corpusNaturaleLapideum
+  ratioVeritatisPrimae    := modelRatioVeritatisPrimae
+  cognitioFidei           := fun x => ⟨x, modelRatioVeritatisPrimae⟩
+  estVeritasPrimaRatio    := fun r => r = modelRatioVeritatisPrimae
+  estRevelataADeoRatio    := fun r => r = modelRatioVeritatisPrimae
+  estRatioFormalisFidei   := fun r => r = modelRatioVeritatisPrimae ∧ r = modelRatioVeritatisPrimae
+  subestFideiMaterialiter := fun x =>
+    x = .univ .deusActusPurus ∨ modelOrdinaturAdDeum x
+  ordinaturAdDeum         := modelOrdinaturAdDeum
+
+  enuntiabileArticuli       := .fibra .enuntiabileArticuliPrimarii
+  enuntiabileFalsumErroneum := .fibra .enuntiabileFalsumErroneum
+  complexitasObiecti :=
+    { simpliciter  := fun x => x = .fibra .enuntiabileArticuliPrimarii
+      secundumQuid := fun r x =>
+        match r with
+        | .exParteReiCreditae => x = .fibra .enuntiabileArticuliPrimarii
+        | .exParteIntellectusCognoscentis =>
+            x = .univ .deusActusPurus ∨ x = .fibra .enuntiabileArticuliPrimarii }
+  terminaturAssensusAd := fun e res =>
+    e = .fibra .enuntiabileArticuliPrimarii ∧ res = .univ .deusActusPurus
+  subestFideiModo := fun p m =>
+    match m with
+    | .perSe       => p = .fibra .enuntiabileArticuliPrimarii
+    | .perAccidens => p = .fibra .enuntiabileFalsumErroneum
+  estEnuntiabileFalsum       := fun p => p = .fibra .enuntiabileFalsumErroneum
+  estOpinioErroneaExtraFidem := fun p => p = .fibra .enuntiabileFalsumErroneum
+
+  viatorFidelis          := .univ (.homo petrusViator)
+  viatorDemonstrans      := .univ (.homo paulusDemonstrans)
+  comprehensorPatriae    := .univ (.homo christusComprehensorHumanitas)
+  principiumPerSeNotum   := .fibra .principiumNonContradictionis
+  praeambulumDeumEsse    := .fibra .praeambulumDeumEsse
+  mysteriumSupraRationem := .fibra .mysteriumTrinitatisEtIncarnationis
+  statusViaeSubiecti := fun x =>
+    match x with
+    | .univ (.homo s) => s.statusViae
+    | _               => .inVia
+  visumAb    := modelVisumAb
+  scitumAb   := modelScitumAb
+  creditumAb := modelCreditumAb
+  scibileEtCredibileDiversis := fun s₁ s₂ x =>
+    s₁ ≠ s₂ ∧ modelScitumAb s₁ x ∧ modelCreditumAb s₂ x
+  compatibilitasScientiaeQual :=
+    { simpliciter  := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r x =>
+        match r with
+        | .idemSubiectumEodemTempore => petrusViator = paulusViator
+        | .diversaSubiecta           => x = .fibra .praeambulumDeumEsse ∧ petrusViator ≠ paulusDemonstrans }
+  perSeNotumStatus := fun x =>
+    match x with
+    | .fibra .principiumNonContradictionis =>
+        ⟨omega0Ontologia.esseIdemCumEssentia .deusActusPurus,
+         petrusViator.graceAndHabits.synderesis = true⟩
+    | .univ .deusActusPurus | .fibra .praeambulumDeumEsse =>
+        ⟨omega0Ontologia.esseIdemCumEssentia .deusActusPurus,
+         omega0Ontologia.esseIdemCumEssentia (.homo petrusViator)⟩
+    | _ => ⟨False, False⟩
+  estDemonstrabileRatione := fun x => x = .fibra .praeambulumDeumEsse
+
+  distinctioArticulorum :=
+    { simpliciter  := fun _ => omega0Ontologia.habetPotentiamPass .deusActusPurus
+      secundumQuid := fun r x =>
+        match r with
+        | .secundumSe                   => omega0Ontologia.habetPotentiamPass .deusActusPurus
+        | .quoadNosSpecialisDifficultas => x = .univ .deusActusPurus }
+  divisibilisInArticulos := fun x => x = .fibra .enuntiabileArticuliPrimarii
+  incrementumArticulorum :=
+    { simpliciter  := fun _ => petrusViator.personId = paulusViator.personId
+      secundumQuid := fun r s =>
+        match r with
+        | .quantumAdSubstantiam   => petrusViator.personId = paulusViator.personId
+        | .quantumAdExplicationem => s = .fibra .symbolumApostolicumEtNicaenum }
+  contineturInSubstantiaPrimorum := fun x =>
+    x = .fibra .enuntiabileArticuliPrimarii ∨ x = .fibra .enuntiabileArticuliSecundarii
+  explicatioArticulorum := fun
+    | .antePeccatum             => 1
+    | .postPeccatumAnteChristum => 7
+    | .postGratiamRevelatam     => 14
+
+  symbolumFidei  := .fibra .symbolumApostolicumEtNicaenum
+  summusPontifex := .univ (.homo petrusViator)
+  numArticuliPartis := fun
+    | .maiestasDivinitatis        => 7
+    | .mysteriumHumanitatisChristi => 7
+  numArticuliTotales := fun _ => 14
+  articulusImplicatPersonam := fun x p =>
+    (x = .fibra .symbolumApostolicumEtNicaenum ∨ x = .fibra .mysteriumTrinitatisEtIncarnationis) ∧
+    (p = .pater ∨ p = .filius ∨ p = .spiritusSanctus)
+  ordinaturAdBeatitudinem       := fun x => x = .fibra .symbolumApostolicumEtNicaenum
+  estCompendiumRegulaeFidei     := fun x => x = .fibra .symbolumApostolicumEtNicaenum
+  servatSubstantiamFidei        := fun x => x = .fibra .symbolumApostolicumEtNicaenum
+  habetAuctoritatemUniversalem  := fun x =>
+    x = .univ (.homo petrusViator) ∧ petrusViator.ecclesialBonds.jurisdiction = true
+  habetPotestatemEdendiSymbolum := fun x =>
+    x = .univ (.homo petrusViator) ∧ petrusViator.ecclesialBonds.jurisdiction = true
+
+  habetCogitationemInquisitivam := fun
+    | .dubitatio | .suspicio | .opinio | .fides => petrusViator.statusViae = .inVia
+    | _                                         => False
+  habetAssensumFirmum := fun
+    | .intellectusPrincipiorum | .scientiaDemonstrativa | .visioBeata | .fides => petrusViator.statusViae = .inVia
+    | _                                                                        => False
+  moveturAbObiectoViso := fun
+    | .intellectusPrincipiorum | .scientiaDemonstrativa | .visioBeata => petrusViator.statusViae = .inVia
+    | _                                                               => False
+  moveturAbImperioVoluntatis := fun a => a = .fibra .actusCredendiFormatusPetri
   distinctioTriplexActus :=
     { idemRe           := fun _ _ => omega0Ontologia.esseIdemCumEssentia .deusActusPurus
       differensRatione := fun r₁ r₂ => r₁ ≠ r₂ }
-  cognitioFidei :=
-    { quodIntelligitur := .obiectumMateriale
-      quoIntelligitur  := ⟨"ratioFormalisVeritatisPrimaeRevelatae"⟩ }
-  ip                   := canonicalImplicitPremises
-  disputatio_q1_a1     := disputatio_II_II_q1_a1
-  disputatio_q2_a2     := disputatio_II_II_q2_a2
-  -- q1.a1
-  obiectumFormaleEstVeritasPrimaRevelata := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  obiectumMaterialeInOrdineAdDeum        := omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
-  nihilSubFideNisiPerVeritatemPrimam     := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  -- q1.a2
-  obiectumComplexumExParteRei               := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  resCreditaEstIncomplexa                   := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  enuntiabileComplexumExParteCredentis      := omega0Ontologia.materiaPrima (.homo petrusViator)
-  actusCredendiTerminaturAdRemNonEnuntiabile := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  -- q1.a3
-  falsumSubestFideiPerSe     := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  veritasPrimaExcluditFalsum := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  falsumTantumPerAccidens    := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
-  opinioErroneaExtraFidem    := paulusViator.graceAndHabits.infusedVirtues = false
-  -- q1.a4
-  assensusFideiPerVoluntatemInVia    := petrusViator.statusViae = .inVia
-  visumEtCreditumSimulEodemSubiecto  := petrusViator.statusViae = .comprehensorBeatus
-  visioBeataExcluditFidem            := StatusViae.comprehensorBeatus ≠ StatusViae.inVia
-  -- q1.a5
-  scientiaExPrincipiisVisis           := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  perSeNotumDemonstrabileQuoadNos     := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  scitumEtCreditumSimulEodemSubiecto  := petrusViator = paulusViator
-  scitumEtCreditumInDiversisSubiectis := petrusViator ≠ paulusViator
-  -- q1.a6
-  divisioInArticulos                               := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  distinctioArticulorumSecundumSe                  := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  distinctioArticulorumQuoadNosSpecialisDifficultas := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  -- q1.a7
-  substantiaArticulorumInvarians          := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  creveruntArticuliQuantumAdSubstantiam   := petrusViator.personId = paulusViator.personId
-  creveruntArticuliQuantumAdExplicationem := petrusViator.personId < paulusViator.personId
-  contineturInPrimisPrincipiis            := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  explicatioArticulorum                   := fun
-    | .antePeccatum            => 1
-    | .postPeccatumAnteChristum => 7
-    | .postGratiamRevelatam    => 14
-  -- q1.a8
-  articuliOrdinanturAdBeatitudinem     := petrusViator.statusViae = .inVia
-  partitioDivinitasVelHumanitasChristi := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  numArticuliDivinitatis               := 7
-  numArticuliHumanitatis               := 7
-  numArticuliTotales                   := 14
-  trinitasArticulusPersonam            := fun p => p = .pater ∨ p = .filius ∨ p = .spiritusSanctus
-  -- q1.a9
-  collectioInSymbolo          := witnessUniverse.agents.length > 1
-  breveEtClarumCompendium     := petrusViator.characters.baptism = true
-  regulaUnitatisContraErrores := paulusViator.characters.baptism = true
-  servatSubstantiamFidei      := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  -- q1.a10
-  summusPontifexHabetAuctoritatemUniversalem := petrusViator.characters.orders = some .presbyter
-  potestasOrdinandiSymbolumSummiPontificis   := petrusViator.ecclesialBonds.jurisdiction = true
-  novaEditioContraErroresServatSubstantiam   := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  -- q2.a1
-  cogitatioActus := fun
-    | .dubitatio | .suspicio | .opinio | .fides => petrusViator.statusViae = .inVia
-    | _                                         => False
-  assensusFirmusActus := fun
-    | .intellectusPrincipiorum | .scientiaDemonstrativa | .visioBeata | .fides => petrusViator.statusViae = .inVia
-    | _                                                                        => False
-  motusAbObiectoViso := fun
-    | .intellectusPrincipiorum | .scientiaDemonstrativa | .visioBeata => petrusViator.statusViae = .inVia
-    | _                                                               => False
-  credereMotusAbImperioVoluntatis := petrusViator.graceAndHabits.synderesis = true
-  -- q2.a2
-  unusActusUnusHabitusFidei        := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  credereDeoEstRatioFormalis       := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  credereDeumEstObiectumMateriale  := omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
-  credereInDeumEstFinisVoluntatis  := petrusViator.graceAndHabits.charity = true
-  -- q2.a3
-  naturaHumanaSubordinataAdBeatitudinemSupernaturalem := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  participatioScientiaeDivinae                        := petrusViator.graceAndHabits.infusedVirtues = true
-  credereSupraRationemNecessariumAdSalutem            := petrusViator.statusViae = .inVia
-  -- q2.a4
-  crederePraeambulaNecessariumAdSalutem  := paulusViator.statusViae = .inVia
-  confertRationePraeambuli               := fun r => r = .citius ∨ r = .communius ∨ r = .certius
-  relictumSoliRationiTriplexInconveniens := paulusViator.graceAndHabits.infusedVirtues = false
-  -- q2.a5
-  primaCredibiliaExpliciteNecessitateMedii           := petrusViator.characters.baptism = true
-  secundariaCredibiliaExpliciteSimpliciter           := paulusViator.characters.orders = some .presbyter
-  secundariaCredibiliaImpliciteInPraeparationeAnimi  := paulusViator.characters.baptism = true
-  secundariaVirtuteInPrimisPrincipiis                := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  -- q2.a6
-  omnesAequaliterTenenturExplicite    := petrusViator.characters.orders = paulusViator.characters.orders
-  maioresHabentOfficiumDocendi        := petrusViator.characters.orders = some .presbyter
-  minoresHabentOfficiumDocendi        := paulusViator.characters.orders = some .presbyter
-  minoresSubordinanturInFideMaiorum   := paulusViator.characters.orders = none ∧ petrusViator.characters.orders = some .presbyter
-  mensuraExplicationis                := fun
+  unusActusEtHabitusFidei    := fun a => a = .fibra .actusCredendiFormatusPetri
+  aspectusActusFidei         := fun a _ => a = .fibra .actusCredendiFormatusPetri
+  respicitRationemFormalem   := fun a => a = .fibra .actusCredendiFormatusPetri
+  respicitObiectumMateriale  := fun a => a = .fibra .actusCredendiFormatusPetri
+  ordinaturAdFinemVoluntatis := fun a => a = .fibra .actusCredendiFormatusPetri
+
+  subordinaturBeatitudiniSupernaturali := fun x =>
+    x = .univ (.homo petrusViator) ∧ omega0Ontologia.habetPotentiamPass (.homo petrusViator)
+  participatScientiamDivinam := fun x =>
+    x = .univ (.homo petrusViator) ∧ petrusViator.graceAndHabits.infusedVirtues = true
+  necessariumCredereAdSalutem := fun x =>
+    x = .fibra .mysteriumTrinitatisEtIncarnationis ∨ x = .fibra .praeambulumDeumEsse
+  relictumSoliRationi             := fun x => x = .fibra .praeambulumDeumEsse
+  cognosciturAPaucis              := fun x => x = .fibra .praeambulumDeumEsse
+  cognosciturPostLongumTempus     := fun x => x = .fibra .praeambulumDeumEsse
+  cognosciturCumAdmixtioneErroris := fun x => x = .fibra .praeambulumDeumEsse
+  confertRationePraeambuli        := fun x _ => x = .fibra .praeambulumDeumEsse
+  articulusSecundarius            := .fibra .enuntiabileArticuliSecundarii
+  teneturCredereQual :=
+    { simpliciter  := fun x => x = .fibra .mysteriumTrinitatisEtIncarnationis
+      secundumQuid := fun r x =>
+        match r with
+        | .primaCredibiliaExplicite                  => x = .fibra .mysteriumTrinitatisEtIncarnationis
+        | .secundariaCredibiliaInPraeparationeAnimi  => x = .fibra .enuntiabileArticuliSecundarii }
+
+  habetOfficiumDocendi      := fun g => g = .maiorPraelatus
+  subordinaturInFideMaiorum := fun g => g = .minorSimplex
+  mensuraExplicationis := fun
     | .maiorPraelatus => 14
     | .minorSimplex   => 7
-  -- q2.a7
-  fidesChristiNecessitateMediiSemper     := petrusViator.characters.baptism = true
-  explicitaChristiPostGratiamProOmnibus  := petrusViator.characters.baptism = true ∧ paulusViator.characters.baptism = true
-  explicitaChristiAnteChristum           := fun g => g = .maiorPraelatus
-  implicitaChristiAnteChristumMinores    := paulusViator.characters.orders = none
-  -- q2.a8
-  trinitasImplicatPersonam                  := fun p => p = .pater ∨ p = .filius ∨ p = .spiritusSanctus
-  explicitaChristiImplicatTrinitatem        := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  explicitaChristiSineTrinitate             := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  explicitaTrinitatisPostGratiamProOmnibus  := petrusViator.characters.baptism = true ∧ paulusViator.characters.baptism = true
-  explicitaTrinitatisAnteChristum           := fun g => g = .maiorPraelatus
-  implicitaTrinitatisAnteChristumMinores    := paulusViator.characters.orders = none
-  -- q2.a9
-  genusActusCredendi                             := GenusActus.actusHumanus
-  actusCredendiEstIntellectusImperatusAVoluntate := petrusViator.graceAndHabits.synderesis = true
-  fidesFormataCumGratiaEtLiberoMeritoria         := petrusViator.graceAndHabits.sanctifyingGrace = true ∧ petrusViator.graceAndHabits.charity = true
-  fidesInformisMeritoria                         := paulusViator.graceAndHabits.charity = true
-  actusSineLiberoArbitrioMeritorius              := omega0Ontologia.gradus .panisSubstantia = .substantiaCompositaRationalis
-  -- q2.a10
-  ratioDiminuitMeritum               := fun o => o = .praecedensAssensum
-  ratioPraecedensCompellensDiminuit  := petrusViator.statusViae = .inVia
-  refutatCredereSineRatione          := paulusViator.graceAndHabits.infusedVirtues = false
-  ratioConsequensAugetMeritum        := petrusViator.graceAndHabits.charity = true
-  ratioConsequensExAmoreVeritatis    := petrusViator.graceAndHabits.charity = true
-  -- q3.a1
-  confessioEstActusExterior              := petrusViator.ecclesialBonds.jurisdiction = true
-  confessioEstActusInteriorCredere       := petrusViator.ecclesialBonds.matrimony = true
-  confessioOrdinaturAdFinemFidei         := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  confessioEstActusFidei                 := petrusViator.characters.baptism = true
-  confessioManifestatioVeritatisDivinae  := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  confessioElicitusVelImperatus          := petrusViator.characters.confirmation = true
-  -- q3.a2
-  praeceptumObligatSemper                          := fun g => g = .negativum ∨ g = .affirmativum
-  praeceptumObligatAdSemper                        := fun g => g = .negativum
-  negatioFideiCompatibilisCumSalute                := petrusViator.graceAndHabits.sanctifyingGrace = false
-  confessioProLocoEtTemporeHonorisVelUtilitatis    := petrusViator.characters.confirmation = true
+  teneturExpliciteChristum := fun t g =>
+    t = .postGratiamRevelatam ∨ (t = .postPeccatumAnteChristum ∧ g = .maiorPraelatus)
+  teneturExpliciteTrinitatem := fun t g =>
+    t = .postGratiamRevelatam ∨ (t = .postPeccatumAnteChristum ∧ g = .maiorPraelatus)
+  explicitaChristiSineTrinitate := fun _ => omega0Ontologia.habetPotentiamPass .deusActusPurus
 
-/-- Proof that the canonical `Ω₀` witness model satisfies the full `RespondeoBody` of `ST II-II, qq. 1–3`. -/
-theorem witness_satisfies_body :
-    FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody witnessState := by
-  unfold FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody
-  have hDeo : omega0Ontologia.esseIdemCumEssentia .deusActusPurus := rfl
-  have hNotPotDeo : ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus := fun h => h rfl
-  have hPotPet : omega0Ontologia.habetPotentiamPass (.homo petrusViator) := by intro h; cases h
-  have hPotPau : omega0Ontologia.habetPotentiamPass (.homo paulusViator) := by intro h; cases h
-  have hFormaPet : omega0Ontologia.formaSubstantialis (.homo petrusViator) := trivial
-  have hMatPet : omega0Ontologia.materiaPrima (.homo petrusViator) := trivial
-  have hGradDeo : omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus := rfl
-  have hGradPanisNotRat : ¬ (omega0Ontologia.gradus .panisSubstantia = .substantiaCompositaRationalis) := by
-    intro h; cases h
-  have hNotDeoPet : ¬ omega0Ontologia.esseIdemCumEssentia (.homo petrusViator) := by intro h; cases h
-  have hPetInVia : petrusViator.statusViae = .inVia := rfl
-  have hPauInVia : paulusViator.statusViae = .inVia := rfl
-  have hPetNotComp : ¬ (petrusViator.statusViae = .comprehensorBeatus) := by decide
-  have hPetBap : petrusViator.characters.baptism = true := rfl
-  have hPauBap : paulusViator.characters.baptism = true := rfl
-  have hPetConf : petrusViator.characters.confirmation = true := rfl
-  have hPetOrd : petrusViator.characters.orders = some .presbyter := rfl
-  have hPauOrdNone : paulusViator.characters.orders = none := rfl
-  have hPauNotOrd : ¬ (paulusViator.characters.orders = some .presbyter) := by decide
-  have hOrdNeq : ¬ (petrusViator.characters.orders = paulusViator.characters.orders) := by decide
-  have hPetGrace : petrusViator.graceAndHabits.sanctifyingGrace = true := rfl
-  have hPetNotUngraced : ¬ (petrusViator.graceAndHabits.sanctifyingGrace = false) := by decide
-  have hPetChar : petrusViator.graceAndHabits.charity = true := rfl
-  have hPauNoChar : ¬ (paulusViator.graceAndHabits.charity = true) := by decide
-  have hPetInf : petrusViator.graceAndHabits.infusedVirtues = true := rfl
-  have hPauNoInf : paulusViator.graceAndHabits.infusedVirtues = false := rfl
-  have hPetSyn : petrusViator.graceAndHabits.synderesis = true := rfl
-  have hPauSyn : paulusViator.graceAndHabits.synderesis = true := rfl
-  have hPetJur : petrusViator.ecclesialBonds.jurisdiction = true := rfl
-  have hPetNoMat : ¬ (petrusViator.ecclesialBonds.matrimony = true) := by decide
-  have hAgentsMem : petrusViator ∈ witnessUniverse.agents ∧ paulusViator ∈ witnessUniverse.agents := by
-    simp [witnessUniverse, Ω₀]
-  have hAgentsLen : witnessUniverse.agents.length > 1 := by decide
-  have hPetNePau : petrusViator ≠ paulusViator := omega0_non_trivial_agents
-  have hNotPetEqPau : ¬ (petrusViator = paulusViator) := hPetNePau
-  have hIdNeq : ¬ (petrusViator.personId = paulusViator.personId) := by decide
-  have hIdLt : petrusViator.personId < paulusViator.personId := by decide
+  actusSineLiberoArbitrio := .fibra .actusSineLiberoReflexus
+  habetLiberumArbitrium := fun a =>
+    a = .fibra .actusCredendiFormatusPetri ∨ a = .fibra .actusCredendiInformisPauli
+  estActusMeritorius := fun a =>
+    a = .fibra .actusCredendiFormatusPetri ∧ petrusViator.graceAndHabits.charity = true
+  ratioHumanaPraecedensRefutans := .fibra .ratioPraecedensRefutansPauli
+  ratioHumanaConsequensAmans    := .fibra .ratioConsequensExAmorePetri
+  ordoRationisHumanae := fun r =>
+    match r with
+    | .fibra .ratioConsequensExAmorePetri => .consequensAssensum
+    | _                                   => .praecedensAssensum
+  refutatCredereSineRatione := fun r => r = .fibra .ratioPraecedensRefutansPauli
+  inquirereExAmoreVeritatis := fun r => r = .fibra .ratioConsequensExAmorePetri
+  diminuitMeritumFidei      := fun r => r = .fibra .ratioPraecedensRefutansPauli
+  augetMeritumFidei         := fun r => r = .fibra .ratioConsequensExAmorePetri
+
+  confessioQual :=
+    { simpliciter  := fun _ => petrusViator.ecclesialBonds.matrimony = true
+      secundumQuid := fun r a =>
+        match r with
+        | .actusInteriorCredere   => a = .fibra .actusCredendiFormatusPetri
+        | .actusExteriorConfessio => a = .fibra .actusConfessionisPetri }
+  manifestatVeritatemDivinam := fun a => a = .fibra .actusConfessionisPetri
+  praeceptumObligatSemper    := fun g => g = .negativum ∨ g = .affirmativum
+  praeceptumObligatAdSemper  := fun g => g = .negativum
+  locusPersecutionisPublicae := .fibra .locusPersecutionisPublicae
+  locusTranquillusPrivatus   := .fibra .locusTranquillusPrivatus
+  estTempusEtLocus := fun l =>
+    l = .fibra .locusPersecutionisPublicae ∨ l = .fibra .locusTranquillusPrivatus
+  omissioDetrahitHonoriVelUtilitati := fun l => l = .fibra .locusPersecutionisPublicae
+  obligatConfessioProLocoEtTempore  := fun l => l = .fibra .locusPersecutionisPublicae
+  compatibilisCumSalute             := fun a => a = .fibra .actusConfessionisPetri
+
+private theorem disp_sound : DisputatioClusterSound witnessState :=
+  ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ _ => rfl, fun _ _ => rfl,
+   fun _ => rfl, fun _ => rfl⟩
+
+private theorem ip_sound : ImplicitPremisesSound witnessState :=
+  ⟨trivial, rfl, rfl, (fun h => EntitasUniversi.noConfusion h), ⟨rfl, rfl⟩⟩
+
+private theorem corridor_sound : CorridorFideiSound witnessState :=
+  ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩,
+   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
+
+private theorem q1_holds : Q1Doctrina witnessState := by
+  dsimp only [Q1Doctrina, witnessState]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- q1.a1
+    refine ⟨rfl, fun _ => Iff.rfl, ⟨rfl, rfl⟩, ?_, Or.inl rfl, Or.inr (Or.inl rfl), id, by decide⟩
+    intro x
+    exact ⟨fun h => ⟨rfl, ⟨rfl, rfl⟩, h⟩, fun ⟨_, _, h⟩ => h⟩
+  · -- q1.a2
+    exact ⟨rfl, (by decide), (by decide), Or.inl rfl, Or.inr rfl,
+      ⟨rfl, rfl⟩, (by decide)⟩
+  · -- q1.a3
+    refine ⟨?_, ?_, rfl, rfl, rfl, rfl⟩
+    · intro _ hPS hF; rw [hPS] at hF; cases hF
+    · rintro ⟨_, hPS, hF⟩; rw [hPS] at hF; cases hF
+  · -- q1.a4
+    have hNoVisCred : ∀ s x : CarrierFidei, ¬ (modelVisumAb s x ∧ modelCreditumAb s x) := by
+      intro s x ⟨hV, hC⟩
+      cases s with
+      | fibra _ => exact False.elim hV
+      | univ e =>
+        cases e with
+        | homo st =>
+          cases x with
+          | univ _ => exact False.elim hV
+          | fibra fx =>
+            cases fx <;> try exact False.elim hV
+            dsimp [modelVisumAb] at hV
+            dsimp [modelCreditumAb] at hC
+            rw [hC.2] at hV
+            cases hV
+        | _ => exact False.elim hV
+    refine ⟨rfl, rfl, rfl, ⟨rfl, rfl⟩, rfl, hNoVisCred, hNoVisCred, ?_⟩
+    intro s x hComp hC
+    cases s with
+    | fibra _ => cases hComp
+    | univ e =>
+      cases e with
+      | homo st =>
+        cases x with
+        | univ _ => exact False.elim hC
+        | fibra fx =>
+          cases fx <;> try exact False.elim hC
+          · dsimp [modelCreditumAb] at hC
+            change st.statusViae = .comprehensorBeatus at hComp
+            rw [hC.2] at hComp; cases hComp
+          · dsimp [modelCreditumAb] at hC
+            change st.statusViae = .comprehensorBeatus at hComp
+            rw [hC.2] at hComp; cases hComp
+      | _ => cases hComp
+  · -- q1.a5
+    have hSep : ∀ s₁ s₂ x : CarrierFidei, modelScitumAb s₁ x → modelCreditumAb s₂ x → s₁ ≠ s₂ := by
+      intro s₁ s₂ x hS hC hEq
+      rw [← hEq] at hC
+      cases s₁ with
+      | fibra _ => exact False.elim hS
+      | univ e =>
+        cases e with
+        | homo st =>
+          cases x with
+          | univ _ => exact False.elim hS
+          | fibra fx =>
+            cases fx <;> try exact False.elim hS
+            dsimp [modelScitumAb] at hS
+            dsimp [modelCreditumAb] at hC
+            rw [hS.1] at hC
+            exact absurd hC.1 (by decide)
+        | _ => exact False.elim hS
+    refine ⟨rfl, rfl, ?_, rfl, (fun h => EntitasUniversi.noConfusion h), hSep, ?_, fun _ _ _ => Iff.rfl,
+      (by decide), (by decide), ⟨rfl, (by decide)⟩⟩
+    · intro p hpQN hDem
+      rw [hDem] at hpQN
+      cases hpQN
+    · intro s x ⟨hS, hC⟩
+      exact hSep s s x hS hC rfl
+  · -- q1.a6 & q1.a7
+    exact ⟨rfl, (fun h => EntitasUniversi.noConfusion h), rfl, fun h => h rfl, fun h => h rfl, rfl,
+      Or.inl rfl, (by decide), (by decide), rfl, (by decide), (by decide), (by decide)⟩
+  · -- q1.a8, q1.a9, q1.a10
+    have hTrin : ∀ p : PersonaDivina, p = .pater ∨ p = .filius ∨ p = .spiritusSanctus := by
+      intro p; cases p
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inr rfl)
+    exact ⟨rfl, rfl, rfl, rfl, ⟨rfl, rfl, rfl⟩, fun p => ⟨Or.inl rfl, hTrin p⟩,
+      rfl, rfl, ⟨rfl, rfl⟩, fun _ => Iff.rfl⟩
+
+private theorem q2_holds : Q2Doctrina witnessState := by
+  dsimp only [Q2Doctrina, witnessState, omega0OrdoModalis]
   have hTrin : ∀ p : PersonaDivina, p = .pater ∨ p = .filius ∨ p = .spiritusSanctus := by
     intro p; cases p
     · exact Or.inl rfl
     · exact Or.inr (Or.inl rfl)
     · exact Or.inr (Or.inr rfl)
-  have hRat : ∀ r : RatioPraeambuli, r = .citius ∨ r = .communius ∨ r = .certius := by
-    intro r; cases r
-    · exact Or.inl rfl
-    · exact Or.inr (Or.inl rfl)
-    · exact Or.inr (Or.inr rfl)
-  have hLexVera : estLexVera canonicalLexDivina :=
-    ⟨hDeo, hAgentsMem, ⟨hPetBap, hPauBap⟩, ⟨hPetSyn, hPauSyn⟩⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- q2.a1
+    exact ⟨rfl, id, id, rfl, id, id, rfl, id, id, id, rfl, rfl, id, rfl, rfl, id, rfl, rfl, rfl, rfl, id, rfl⟩
+  · -- q2.a2
+    exact ⟨rfl, fun _ _ => rfl, fun _ _ h => h, fun _ _ => ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩, rfl, rfl, rfl⟩
+  · -- q2.a3 & q2.a4
+    exact ⟨⟨rfl, (fun h => EntitasUniversi.noConfusion h)⟩, fun _ => ⟨rfl, rfl⟩, Or.inl rfl, id, Or.inr rfl,
+      fun _ => rfl, rfl, fun _ hD _ => ⟨hD, hD, hD⟩⟩
+  · -- q2.a5 & q2.a6
+    have hLex : estLexVera canonicalLexDivina := by
+      refine ⟨rfl, ?_, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
+      dsimp [canonicalLexDivina, witnessUniverse, Ω₀]
+      decide
+    exact ⟨hLex, rfl, rfl, (by decide), rfl, Or.inr rfl, rfl, (by decide), rfl, (by decide)⟩
+  · -- q2.a7 & q2.a8
+    exact ⟨fun _ => Or.inl rfl, Or.inr ⟨rfl, rfl⟩, (by decide),
+      fun p => ⟨Or.inr rfl, hTrin p⟩, fun _ h => h rfl,
+      fun _ => Or.inl rfl, Or.inr ⟨rfl, rfl⟩, (by decide)⟩
+  · -- q2.a9 & q2.a10
+    refine ⟨Or.inl rfl, Or.inr rfl, (by decide),
+      rfl, ⟨rfl, rfl⟩, (by decide), (by decide),
+      rfl, rfl, rfl, rfl, fun _ _ => Iff.rfl, ?_⟩
+    intro r hOrd
+    refine ⟨?_, Iff.rfl⟩
+    intro hDim
+    rw [hDim] at hOrd
+    cases hOrd
+
+private theorem q3_holds : Q3Doctrina witnessState := by
+  dsimp only [Q3Doctrina, witnessState, omega0OrdoModalis, canonicalLexDivina]
   have hPraec : ∀ g : GenusPraecepti, g = .negativum ∨ g = .affirmativum := by
     intro g; cases g
     · exact Or.inl rfl
     · exact Or.inr rfl
-  dsimp only [witnessState, canonicalOrdoModalis, canonicalImplicitPremises, canonicalLexDivina]
-  refine ⟨hFormaPet, hDeo, hPetInVia, hPotPet, ⟨hPetBap, hPauBap⟩, rfl, rfl,
-    -- q1.a1
-    ⟨rfl, rfl, fun _ => hDeo⟩, hGradDeo, hDeo,
-    -- q1.a2
-    hNotPotDeo, hDeo, fun _ => ⟨hMatPet, hDeo⟩,
-    -- q1.a3
-    hNotPotDeo, hNotPotDeo, hDeo, hPotPau, hPauNoInf,
-    -- q1.a4
-    hPetInVia, hPetNotComp, hPetNotComp, by decide,
-    -- q1.a5
-    hFormaPet, hNotPotDeo, hNotPetEqPau, hNotPetEqPau, hPetNePau,
-    -- q1.a6
-    hFormaPet, hNotPotDeo, hPotPet, hDeo, hNotDeoPet,
-    -- q1.a7
-    hDeo, hIdNeq, hIdLt, hDeo, by decide, by decide, by decide,
-    -- q1.a8
-    hPetInVia, hDeo, rfl, rfl, rfl, ⟨rfl, rfl, rfl⟩, hTrin,
-    -- q1.a9
-    hAgentsLen, hPetBap, hPauBap, hDeo,
-    -- q1.a10
-    hPetOrd, fun _ => hPetJur, fun _ => hPetOrd, hDeo,
-    -- q2.a1 (dubitatio, suspicio, opinio, intellectusPrincipiorum, scientiaDemonstrativa, visioBeata, fides, voluntas)
-    hPetInVia, id, id,
-    hPetInVia, id, id,
-    hPetInVia, id, id,
-    id, hPetInVia, hPetInVia,
-    id, hPetInVia, hPetInVia,
-    id, hPetInVia, hPetInVia,
-    hPetInVia, hPetInVia, id,
-    hPetSyn,
-    -- q2.a2
-    hDeo, fun _ _ => hDeo, fun _ _ hne => hne, hDeo, hGradDeo, hPetChar,
-    -- q2.a3
-    hPotPet, fun _ => hPetInf, hPetInVia, id,
-    -- q2.a4
-    hPauInVia, hRat, hPauNoInf,
-    -- q2.a5
-    hLexVera, hPetBap, hPauNotOrd, hPauBap, hDeo,
-    -- q2.a6
-    hOrdNeq, hPetOrd, hPauNotOrd, ⟨hPauOrdNone, hPetOrd⟩, by decide,
-    -- q2.a7
-    hPetBap, ⟨hPetBap, hPauBap⟩, rfl, by decide, hPauOrdNone,
-    -- q2.a8
-    hTrin, hDeo, hNotPotDeo, hNotPotDeo, ⟨hPetBap, hPauBap⟩, rfl, by decide, hPauOrdNone,
-    -- q2.a9
-    rfl, hPetSyn, ⟨hPetGrace, hPetChar⟩, hPauNoChar, hGradPanisNotRat,
-    -- q2.a10
-    rfl, by decide, hPetInVia, hPetChar, ⟨hPauNoInf, fun _ => rfl, hPetChar, fun _ => ⟨by decide, hPetChar⟩⟩,
-    -- q3.a1
-    hPetJur, hPetNoMat, hDeo, fun _ => hPetBap, hDeo, hPetConf,
-    -- q3.a2
-    hPraec, rfl, by decide, hPetNotUngraced, hPetNotUngraced, hPetConf, Or.inl rfl, Or.inr rfl⟩
+  exact ⟨⟨rfl, (by decide), (by decide), rfl, rfl⟩,
+    ⟨hPraec, rfl, (by decide), Or.inl rfl, Or.inr rfl,
+     Or.inl rfl, rfl, Or.inr rfl, (by decide), (by decide),
+     fun _ h => h.2, (by decide), (by decide)⟩⟩
+
+/-- Proof that the canonical `Ω₀`-grounded `witnessState` satisfies the full `RespondeoBody` of `ST II-II, qq. 1–3`. -/
+theorem witness_satisfies_body :
+    FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody witnessState :=
+  ⟨disp_sound, ip_sound, corridor_sound, q1_holds, q2_holds, q3_holds⟩
 
 end FormalSumma.Models.II_II_Q01_Q03_DeFideModel

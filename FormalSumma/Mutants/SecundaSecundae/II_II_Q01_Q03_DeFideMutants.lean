@@ -3,8 +3,8 @@ import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q01_Q03_DeFide
 
 /-!
 @provenance st_id="II-II.q1.a3" locus="objectio" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Falsum", "Scientia", "Fides", "Substantia", "ArticulusFidei", "FidesInformis", "ConfessioFidei", "Disputatio"]
-@english_summary "Adversarial mutant suite for ST II-II, qq. 1–3 (De Fide) defining 8 independent doctrinal and structural counter-positions (OBJ_* and MUT_*), each proven both refuted by RespondeoBody and counterfeit-satisfiable without importing the Model file."
+@latin_terms ["Falsum", "Scientia", "Fides", "PerSeNotum", "Substantia", "ArticulusFidei", "FidesInformis", "ConfessioFidei", "Disputatio"]
+@english_summary "Wave 5B.1 D3_FIRST_ORDER_DEEP adversarial mutant suite for ST II-II, qq. 1–3 (De Fide), defining 8 independent first-order structural countermodels over EntitasUniversi (Ω₀, omega0Ontologia, omega0OrdoModalis) with zero bare-Prop flips and zero Model import, each dual-proven refuted by RespondeoBody and counterfeit-satisfiable."
 -/
 namespace FormalSumma.Mutants.II_II_Q01_Q03_DeFideMutants
 
@@ -13,17 +13,7 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.II_II_Q01_Q03_DeFide
 open FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide
 
-/-- Self-contained modal order for constructing counterfeit-satisfiable mutant states. -/
-private def counterfeitOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun p => p
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => False.elim h
-  supp_impl_poss            := fun _ h => h
-  conv_impl_poss            := fun _ h => h
-
-/-- Self-contained divine law instance grounded in `Ω₀` for counterfeit-satisfiable mutant states. -/
+/-- Self-contained divine law instance grounded in `Ω₀` without importing `II_II_Q01_Q03_DeFideModel`. -/
 private def counterfeitLexDivina : Lex GenusPraecepti where
   estOrdinatioRationis := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
   adBonumCommune       := petrusViator ∈ Ω₀.agents ∧ paulusViator ∈ Ω₀.agents
@@ -31,297 +21,458 @@ private def counterfeitLexDivina : Lex GenusPraecepti where
   promulgatio          := paulusViator.graceAndHabits.synderesis = true
   praecipit            := fun g => g = .negativum ∨ g = .affirmativum
 
-/-- Self-contained base state (does not import the Model module) used solely to instantiate counterfeit states. -/
-private def baseCounterState : II_II_Q01_Q03_DeFideState where
-  ratioFidei           := ⟨"counterfeitBase"⟩
-  ordoModalis          := counterfeitOrdoModalis
-  lexDivina            := counterfeitLexDivina
-  statusArticulationis := ⟨omega0Ontologia.esseIdemCumEssentia .deusActusPurus, False⟩
-  distinctioTriplexActus :=
-    { idemRe           := fun _ _ => omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-      differensRatione := fun r₁ r₂ => r₁ ≠ r₂ }
-  cognitioFidei :=
-    { quodIntelligitur := .obiectumMateriale
-      quoIntelligitur  := ⟨"counterfeitBase"⟩ }
+/-- Self-contained neutral baseline state over `EntitasUniversi` grounded in `Ω₀`, `omega0Ontologia`,
+    and `omega0OrdoModalis` without importing `II_II_Q01_Q03_DeFideModel`. -/
+private def baseCounterState : II_II_Q01_Q03_DeFideState EntitasUniversi where
   ip :=
     { ip_0011_cognitumPerModumCognoscentis                 := omega0Ontologia.formaSubstantialis (.homo petrusViator)
       ip_0012_habitusPerRationemFormalem                   := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
       ip_0013_evidensNecessitatAssensum                    := petrusViator.statusViae = .inVia
       ip_0014_naturaSubordinataIndigetPerfectioneSuperiori := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
       ip_0015_actusExteriorEtPraeceptumAffirmativum        := petrusViator.characters.baptism = true }
-  disputatio_q1_a1 := disputatio_II_II_q1_a1
-  disputatio_q2_a2 := disputatio_II_II_q2_a2
-  obiectumFormaleEstVeritasPrimaRevelata := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  obiectumMaterialeInOrdineAdDeum        := omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
-  nihilSubFideNisiPerVeritatemPrimam     := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  obiectumComplexumExParteRei               := False
-  resCreditaEstIncomplexa                   := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  enuntiabileComplexumExParteCredentis      := omega0Ontologia.materiaPrima (.homo petrusViator)
-  actusCredendiTerminaturAdRemNonEnuntiabile := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  falsumSubestFideiPerSe     := False
-  veritasPrimaExcluditFalsum := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  falsumTantumPerAccidens    := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
-  opinioErroneaExtraFidem    := paulusViator.graceAndHabits.infusedVirtues = false
-  assensusFideiPerVoluntatemInVia    := petrusViator.statusViae = .inVia
-  visumEtCreditumSimulEodemSubiecto  := False
-  visioBeataExcluditFidem            := StatusViae.comprehensorBeatus ≠ StatusViae.inVia
-  scientiaExPrincipiisVisis           := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  perSeNotumDemonstrabileQuoadNos     := False
-  scitumEtCreditumSimulEodemSubiecto  := False
-  scitumEtCreditumInDiversisSubiectis := petrusViator ≠ paulusViator
-  divisioInArticulos                                := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  distinctioArticulorumSecundumSe                   := False
-  distinctioArticulorumQuoadNosSpecialisDifficultas := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  substantiaArticulorumInvarians          := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  creveruntArticuliQuantumAdSubstantiam   := False
-  creveruntArticuliQuantumAdExplicationem := petrusViator.personId < paulusViator.personId
-  contineturInPrimisPrincipiis            := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  explicatioArticulorum                   := fun
-    | .antePeccatum            => 1
+  ontologia   := omega0Ontologia
+  ordoModalis := omega0OrdoModalis
+  lexDivina   := counterfeitLexDivina
+
+  numObjections   := canonNumObjections
+  numSedContra    := canonNumSedContra
+  numResponsiones := canonNumResponsiones
+  disputatioEdge  := canonDisputatioEdge
+  directRespondeo := canonDirectRespondeo
+  q1a1Ledger      := disputatioMapQ1A1
+  q2a2Ledger      := disputatioMapQ2A2
+
+  habitusFideiFormatae := .habitusQualitasInhaerens
+  habitusFideiInformis := .albedoInhaerens
+  habitusCorridor := fun h =>
+    match h with
+    | .albedoInhaerens =>
+      { subiectum       := .homo paulusViator
+        facultas        := .intellectusSubImperioVoluntatis
+        ratioFormalis   := ⟨"veritasPrimaCounter"⟩
+        origo           := .infususADeo
+        medium          := .mediumRationis
+        habetCaritatem  := false
+        habetPrudentiam := false }
+    | _ =>
+      { subiectum       := .homo petrusViator
+        facultas        := .intellectusSubImperioVoluntatis
+        ratioFormalis   := ⟨"veritasPrimaCounter"⟩
+        origo           := .infususADeo
+        medium          := .mediumRationis
+        habetCaritatem  := true
+        habetPrudentiam := true }
+
+  actusCredendiFormatus := .habitusQualitasInhaerens
+  actusCredendiInformis := .albedoInhaerens
+  actusConfessionis     := .homo petrusViator
+  actusNegationisFidei  := .homo paulusViator
+  actusCorridor := fun a =>
+    match a with
+    | .animalIrrationaleBrutum =>
+      { agens                := .homo paulusViator
+        genus                := .actusHominis
+        obiectumExterius     := .assensusVeritatiPrimae
+        finisOperantis       := .beatitudoAeternaEtHonorDei
+        qualObiecti          := .indifferensInSpecie
+        qualCircumstantiae   := .indifferensInSpecie
+        qualFinis            := .indifferensInSpecie
+        modusEffectus        := .praeterIntentionem
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := true }
+    | .homo s =>
+      if s == paulusViator then
+        { agens                := .homo paulusViator
+          genus                := .actusHumanus
+          obiectumExterius     := .negatioFideiExterior
+          finisOperantis       := .evasioPericuliTemporalis
+          qualObiecti          := .malum
+          qualCircumstantiae   := .bonum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := false }
+      else
+        { agens                := .homo petrusViator
+          genus                := .actusHumanus
+          obiectumExterius     := .confessioVeritatisDivinae
+          finisOperantis       := .utilitasProximiInFide
+          qualObiecti          := .bonum
+          qualCircumstantiae   := .bonum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := true }
+    | _ =>
+      { agens                := .homo petrusViator
+        genus                := .actusHumanus
+        obiectumExterius     := .assensusVeritatiPrimae
+        finisOperantis       := .beatitudoAeternaEtHonorDei
+        qualObiecti          := .bonum
+        qualCircumstantiae   := .bonum
+        qualFinis            := .bonum
+        modusEffectus        := .perSeIntentum
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := true }
+
+  deusVeritasPrima        := .deusActusPurus
+  effectusOrdinatusAdDeum := .angelusMichael
+  resSaecularisExtraDeum  := .corpusNaturaleLapideum
+  ratioVeritatisPrimae    := ⟨"veritasPrimaCounter"⟩
+  cognitioFidei           := fun x => ⟨x, ⟨"veritasPrimaCounter"⟩⟩
+  estVeritasPrimaRatio    := fun r => r = ⟨"veritasPrimaCounter"⟩
+  estRevelataADeoRatio    := fun r => r = ⟨"veritasPrimaCounter"⟩
+  estRatioFormalisFidei   := fun r => r = ⟨"veritasPrimaCounter"⟩
+  subestFideiMaterialiter := fun x => x = .deusActusPurus ∨ x = .angelusMichael
+  ordinaturAdDeum         := fun x => x = .angelusMichael
+
+  enuntiabileArticuli       := .habitusQualitasInhaerens
+  enuntiabileFalsumErroneum := .panisSubstantia
+  complexitasObiecti :=
+    { simpliciter  := fun x => x = .habitusQualitasInhaerens
+      secundumQuid := fun r x =>
+        match r with
+        | .exParteReiCreditae             => x = .habitusQualitasInhaerens
+        | .exParteIntellectusCognoscentis => x = .deusActusPurus ∨ x = .habitusQualitasInhaerens }
+  terminaturAssensusAd := fun e res => e = .habitusQualitasInhaerens ∧ res = .deusActusPurus
+  subestFideiModo := fun p m =>
+    match m with
+    | .perSe       => p = .habitusQualitasInhaerens
+    | .perAccidens => p = .panisSubstantia
+  estEnuntiabileFalsum       := fun p => p = .panisSubstantia
+  estOpinioErroneaExtraFidem := fun p => p = .panisSubstantia
+
+  viatorFidelis          := .homo petrusViator
+  viatorDemonstrans      := .homo paulusViator
+  comprehensorPatriae    := .homo christusComprehensorHumanitas
+  principiumPerSeNotum   := .angelusMichael
+  praeambulumDeumEsse    := .habitusQualitasInhaerens
+  mysteriumSupraRationem := .speciesEucharisticaSineSubiecto
+  statusViaeSubiecti := fun x =>
+    match x with
+    | .homo s => s.statusViae
+    | _       => .inVia
+  visumAb    := fun s x => s = .homo christusComprehensorHumanitas ∧ x = .speciesEucharisticaSineSubiecto
+  scitumAb   := fun s x => s = .homo paulusViator ∧ x = .habitusQualitasInhaerens
+  creditumAb := fun s x =>
+    s = .homo petrusViator ∧ (x = .speciesEucharisticaSineSubiecto ∨ x = .habitusQualitasInhaerens)
+  scibileEtCredibileDiversis := fun s₁ s₂ x =>
+    s₁ ≠ s₂ ∧ (s₁ = .homo paulusViator ∧ x = .habitusQualitasInhaerens) ∧
+    (s₂ = .homo petrusViator ∧ (x = .speciesEucharisticaSineSubiecto ∨ x = .habitusQualitasInhaerens))
+  compatibilitasScientiaeQual :=
+    { simpliciter  := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r x =>
+        match r with
+        | .idemSubiectumEodemTempore => petrusViator = paulusViator
+        | .diversaSubiecta           => x = .habitusQualitasInhaerens }
+  perSeNotumStatus := fun x =>
+    match x with
+    | .angelusMichael => ⟨True, True⟩
+    | .deusActusPurus | .habitusQualitasInhaerens => ⟨True, False⟩
+    | _ => ⟨False, False⟩
+  estDemonstrabileRatione := fun x => x = .habitusQualitasInhaerens
+
+  distinctioArticulorum :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r x => r = .quoadNosSpecialisDifficultas ∧ x = .deusActusPurus }
+  divisibilisInArticulos := fun x => x = .habitusQualitasInhaerens
+  incrementumArticulorum :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r _ => r = .quantumAdExplicationem }
+  contineturInSubstantiaPrimorum := fun _ => True
+  explicatioArticulorum := fun
+    | .antePeccatum             => 1
     | .postPeccatumAnteChristum => 7
-    | .postGratiamRevelatam    => 14
-  articuliOrdinanturAdBeatitudinem     := petrusViator.statusViae = .inVia
-  partitioDivinitasVelHumanitasChristi := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  numArticuliDivinitatis               := 7
-  numArticuliHumanitatis               := 7
-  numArticuliTotales                   := 14
-  trinitasArticulusPersonam            := fun p => p = .pater ∨ p = .filius ∨ p = .spiritusSanctus
-  collectioInSymbolo          := Ω₀.agents.length > 1
-  breveEtClarumCompendium     := petrusViator.characters.baptism = true
-  regulaUnitatisContraErrores := paulusViator.characters.baptism = true
-  servatSubstantiamFidei      := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  summusPontifexHabetAuctoritatemUniversalem := petrusViator.characters.orders = some .presbyter
-  potestasOrdinandiSymbolumSummiPontificis   := petrusViator.ecclesialBonds.jurisdiction = true
-  novaEditioContraErroresServatSubstantiam   := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  cogitatioActus := fun
-    | .dubitatio | .suspicio | .opinio | .fides => petrusViator.statusViae = .inVia
+    | .postGratiamRevelatam     => 14
+
+  symbolumFidei  := .habitusQualitasInhaerens
+  summusPontifex := .homo petrusViator
+  numArticuliPartis := fun _ => 7
+  numArticuliTotales := fun _ => 14
+  articulusImplicatPersonam := fun _ p => p = .pater ∨ p = .filius ∨ p = .spiritusSanctus
+  ordinaturAdBeatitudinem       := fun x => x = .habitusQualitasInhaerens
+  estCompendiumRegulaeFidei     := fun x => x = .habitusQualitasInhaerens
+  servatSubstantiamFidei        := fun x => x = .habitusQualitasInhaerens
+  habetAuctoritatemUniversalem  := fun x => x = .homo petrusViator
+  habetPotestatemEdendiSymbolum := fun x => x = .homo petrusViator
+
+  habetCogitationemInquisitivam := fun
+    | .dubitatio | .suspicio | .opinio | .fides => True
     | _                                         => False
-  assensusFirmusActus := fun
-    | .intellectusPrincipiorum | .scientiaDemonstrativa | .visioBeata | .fides => petrusViator.statusViae = .inVia
+  habetAssensumFirmum := fun
+    | .intellectusPrincipiorum | .scientiaDemonstrativa | .visioBeata | .fides => True
     | _                                                                        => False
-  motusAbObiectoViso := fun
-    | .intellectusPrincipiorum | .scientiaDemonstrativa | .visioBeata => petrusViator.statusViae = .inVia
+  moveturAbObiectoViso := fun
+    | .intellectusPrincipiorum | .scientiaDemonstrativa | .visioBeata => True
     | _                                                               => False
-  credereMotusAbImperioVoluntatis := petrusViator.graceAndHabits.synderesis = true
-  unusActusUnusHabitusFidei       := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  credereDeoEstRatioFormalis      := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  credereDeumEstObiectumMateriale := omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
-  credereInDeumEstFinisVoluntatis := petrusViator.graceAndHabits.charity = true
-  naturaHumanaSubordinataAdBeatitudinemSupernaturalem := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  participatioScientiaeDivinae                        := petrusViator.graceAndHabits.infusedVirtues = true
-  credereSupraRationemNecessariumAdSalutem            := petrusViator.statusViae = .inVia
-  crederePraeambulaNecessariumAdSalutem  := paulusViator.statusViae = .inVia
-  confertRationePraeambuli               := fun r => r = .citius ∨ r = .communius ∨ r = .certius
-  relictumSoliRationiTriplexInconveniens := paulusViator.graceAndHabits.infusedVirtues = false
-  primaCredibiliaExpliciteNecessitateMedii          := petrusViator.characters.baptism = true
-  secundariaCredibiliaExpliciteSimpliciter          := False
-  secundariaCredibiliaImpliciteInPraeparationeAnimi := paulusViator.characters.baptism = true
-  secundariaVirtuteInPrimisPrincipiis               := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  omnesAequaliterTenenturExplicite  := False
-  maioresHabentOfficiumDocendi      := petrusViator.characters.orders = some .presbyter
-  minoresHabentOfficiumDocendi      := False
-  minoresSubordinanturInFideMaiorum := paulusViator.characters.orders = none
-  mensuraExplicationis              := fun
+  moveturAbImperioVoluntatis := fun a => a = .habitusQualitasInhaerens
+  distinctioTriplexActus :=
+    { idemRe           := fun _ _ => True
+      differensRatione := fun r₁ r₂ => r₁ ≠ r₂ }
+  unusActusEtHabitusFidei    := fun a => a = .habitusQualitasInhaerens
+  aspectusActusFidei         := fun a _ => a = .habitusQualitasInhaerens
+  respicitRationemFormalem   := fun a => a = .habitusQualitasInhaerens
+  respicitObiectumMateriale  := fun a => a = .habitusQualitasInhaerens
+  ordinaturAdFinemVoluntatis := fun a => a = .habitusQualitasInhaerens
+
+  subordinaturBeatitudiniSupernaturali := fun x => x = .homo petrusViator
+  participatScientiamDivinam           := fun x => x = .homo petrusViator
+  necessariumCredereAdSalutem          := fun _ => True
+  relictumSoliRationi                  := fun _ => True
+  cognosciturAPaucis                   := fun _ => True
+  cognosciturPostLongumTempus          := fun _ => True
+  cognosciturCumAdmixtioneErroris      := fun _ => True
+  confertRationePraeambuli             := fun _ _ => True
+  articulusSecundarius                 := .albedoInhaerens
+  teneturCredereQual :=
+    { simpliciter  := fun x => x = .speciesEucharisticaSineSubiecto
+      secundumQuid := fun _ _ => True }
+
+  habetOfficiumDocendi      := fun g => g = .maiorPraelatus
+  subordinaturInFideMaiorum := fun g => g = .minorSimplex
+  mensuraExplicationis := fun
     | .maiorPraelatus => 14
     | .minorSimplex   => 7
-  fidesChristiNecessitateMediiSemper    := petrusViator.characters.baptism = true
-  explicitaChristiPostGratiamProOmnibus := petrusViator.characters.baptism = true
-  explicitaChristiAnteChristum          := fun g => g = .maiorPraelatus
-  implicitaChristiAnteChristumMinores   := paulusViator.characters.orders = none
-  trinitasImplicatPersonam                 := fun p => p = .pater ∨ p = .filius ∨ p = .spiritusSanctus
-  explicitaChristiImplicatTrinitatem       := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  explicitaChristiSineTrinitate            := False
-  explicitaTrinitatisPostGratiamProOmnibus := petrusViator.characters.baptism = true
-  explicitaTrinitatisAnteChristum          := fun g => g = .maiorPraelatus
-  implicitaTrinitatisAnteChristumMinores   := paulusViator.characters.orders = none
-  genusActusCredendi                             := GenusActus.actusHumanus
-  actusCredendiEstIntellectusImperatusAVoluntate := petrusViator.graceAndHabits.synderesis = true
-  fidesFormataCumGratiaEtLiberoMeritoria         := petrusViator.graceAndHabits.charity = true
-  fidesInformisMeritoria                         := False
-  actusSineLiberoArbitrioMeritorius              := False
-  ratioDiminuitMeritum              := fun o => o = .praecedensAssensum
-  ratioPraecedensCompellensDiminuit := petrusViator.statusViae = .inVia
-  refutatCredereSineRatione         := paulusViator.graceAndHabits.infusedVirtues = false
-  ratioConsequensAugetMeritum       := petrusViator.graceAndHabits.charity = true
-  ratioConsequensExAmoreVeritatis   := petrusViator.graceAndHabits.charity = true
-  confessioEstActusExterior             := petrusViator.ecclesialBonds.jurisdiction = true
-  confessioEstActusInteriorCredere      := False
-  confessioOrdinaturAdFinemFidei        := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  confessioEstActusFidei                := petrusViator.characters.baptism = true
-  confessioManifestatioVeritatisDivinae := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  confessioElicitusVelImperatus         := petrusViator.characters.confirmation = true
-  praeceptumObligatSemper                       := fun g => g = .negativum ∨ g = .affirmativum
-  praeceptumObligatAdSemper                     := fun g => g = .negativum
-  negatioFideiCompatibilisCumSalute             := False
-  confessioProLocoEtTemporeHonorisVelUtilitatis := petrusViator.characters.confirmation = true
+  teneturExpliciteChristum := fun t g =>
+    t = .postGratiamRevelatam ∨ (t = .postPeccatumAnteChristum ∧ g = .maiorPraelatus)
+  teneturExpliciteTrinitatem := fun t g =>
+    t = .postGratiamRevelatam ∨ (t = .postPeccatumAnteChristum ∧ g = .maiorPraelatus)
+  explicitaChristiSineTrinitate := fun _ => False
 
-/-! ### Mutant 1: Falsehood falls *per se* under faith (`ST II-II, q. 1, a. 3`) -/
+  actusSineLiberoArbitrio := .animalIrrationaleBrutum
+  habetLiberumArbitrium   := fun a => a = .habitusQualitasInhaerens ∨ a = .albedoInhaerens
+  estActusMeritorius      := fun a => a = .habitusQualitasInhaerens
+  ratioHumanaPraecedensRefutans := .albedoInhaerens
+  ratioHumanaConsequensAmans    := .habitusQualitasInhaerens
+  ordoRationisHumanae := fun r =>
+    if r == .habitusQualitasInhaerens then .consequensAssensum else .praecedensAssensum
+  refutatCredereSineRatione := fun r => r = .albedoInhaerens
+  inquirereExAmoreVeritatis := fun r => r = .habitusQualitasInhaerens
+  diminuitMeritumFidei      := fun r => r = .albedoInhaerens
+  augetMeritumFidei         := fun r => r = .habitusQualitasInhaerens
 
-/-- Objection claiming that something false can fall *per se* under genuine faith. -/
-def OBJ_II_II_q1_a3_falsumSubestFidei (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  M.falsumSubestFideiPerSe
+  confessioQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r a => r = .actusExteriorConfessio ∧ a = .homo petrusViator }
+  manifestatVeritatemDivinam        := fun a => a = .homo petrusViator
+  praeceptumObligatSemper           := fun _ => True
+  praeceptumObligatAdSemper         := fun g => g = .negativum
+  locusPersecutionisPublicae        := .panisSubstantia
+  locusTranquillusPrivatus          := .corpusNaturaleLapideum
+  estTempusEtLocus                  := fun l => l = .panisSubstantia ∨ l = .corpusNaturaleLapideum
+  omissioDetrahitHonoriVelUtilitati := fun l => l = .panisSubstantia
+  obligatConfessioProLocoEtTempore  := fun l => l = .panisSubstantia
+  compatibilisCumSalute             := fun a => a = .homo petrusViator
 
-theorem OBJ_II_II_q1_a3_falsumSubestFidei_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M →
-      ¬ OBJ_II_II_q1_a3_falsumSubestFidei M := by
-  intro M hB hMut
-  exact (thm_II_II_q1_a3 M hB).1 hMut
+/-! ### Mutant 1: Falsehood Falling *Per Se* Under Faith (`ST II-II, q. 1, a. 3, obj. 1–3`) -/
 
-theorem OBJ_II_II_q1_a3_falsumSubestFidei_counterfeit_sat :
-    ∃ M_counter, OBJ_II_II_q1_a3_falsumSubestFidei M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with falsumSubestFideiPerSe := omega0Ontologia.esseIdemCumEssentia .deusActusPurus }, rfl, ?_⟩
-  intro hB
-  exact (thm_II_II_q1_a3 _ hB).1 rfl
+def OBJ_II_II_q1_a3_falsumSubestFideiPerSe {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  ∃ p : U, M.subestFideiModo p .perSe ∧ M.estEnuntiabileFalsum p
 
-/-! ### Mutant 2: Simultaneous *scientia* and *fides* in the same subject (`ST II-II, q. 1, a. 5`) -/
+theorem OBJ_II_II_q1_a3_falsumSubestFideiPerSe_refuted {U : Type} :
+    ∀ (M : II_II_Q01_Q03_DeFideState U), RespondeoBody M →
+      ¬ OBJ_II_II_q1_a3_falsumSubestFideiPerSe M := by
+  intro M hB ⟨p, hPS, hF⟩
+  exact (thm_II_II_q1_a3 M hB).1 p hPS hF
 
-/-- Objection claiming that the same subject can simultaneously hold demonstrative science and faith of the same object. -/
-def OBJ_II_II_q1_a5_scitumEtCreditumSimul (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  M.scitumEtCreditumSimulEodemSubiecto
+theorem OBJ_II_II_q1_a3_falsumSubestFideiPerSe_counterfeit_sat :
+    ∃ (M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi),
+      OBJ_II_II_q1_a3_falsumSubestFideiPerSe M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi :=
+    { baseCounterState with
+      subestFideiModo := fun p _ => p = .panisSubstantia }
+  have hM : OBJ_II_II_q1_a3_falsumSubestFideiPerSe M_counter := ⟨.panisSubstantia, rfl, rfl⟩
+  exact ⟨M_counter, hM, fun hB => OBJ_II_II_q1_a3_falsumSubestFideiPerSe_refuted M_counter hB hM⟩
 
-theorem OBJ_II_II_q1_a5_scitumEtCreditumSimul_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M →
-      ¬ OBJ_II_II_q1_a5_scitumEtCreditumSimul M := by
-  intro M hB hMut
-  exact (thm_II_II_q1_a5 M hB).2.2.2.1 hMut
+/-! ### Mutant 2: Simultaneous *Scientia* and *Fides* in One Subject (`ST II-II, q. 1, a. 5, obj. 3–4`) -/
 
-theorem OBJ_II_II_q1_a5_scitumEtCreditumSimul_counterfeit_sat :
-    ∃ M_counter, OBJ_II_II_q1_a5_scitumEtCreditumSimul M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with scitumEtCreditumSimulEodemSubiecto := petrusViator.statusViae = .inVia }, rfl, ?_⟩
-  intro hB
-  exact (thm_II_II_q1_a5 _ hB).2.2.2.1 rfl
+def OBJ_II_II_q1_a5_scitumEtCreditumEodemSubiecto {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  ∃ s x : U, M.scitumAb s x ∧ M.creditumAb s x
 
-/-! ### Mutant 3: Growth of articles *quantum ad substantiam* (`ST II-II, q. 1, a. 7`) -/
+theorem OBJ_II_II_q1_a5_scitumEtCreditumEodemSubiecto_refuted {U : Type} :
+    ∀ (M : II_II_Q01_Q03_DeFideState U), RespondeoBody M →
+      ¬ OBJ_II_II_q1_a5_scitumEtCreditumEodemSubiecto M := by
+  intro M hB ⟨s, x, hS, hC⟩
+  exact (thm_II_II_q1_a5 M hB).2.2.2.1 s s x hS hC rfl
 
-/-- Counter-position claiming that the articles of faith increase in their very substance across history rather than only in explication. -/
-def MUT_II_II_q1_a7_creveruntArticuliSubstantia (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  M.creveruntArticuliQuantumAdSubstantiam
+theorem OBJ_II_II_q1_a5_scitumEtCreditumEodemSubiecto_counterfeit_sat :
+    ∃ (M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi),
+      OBJ_II_II_q1_a5_scitumEtCreditumEodemSubiecto M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi :=
+    { baseCounterState with
+      scitumAb   := fun s x => s = .homo petrusViator ∧ x = .habitusQualitasInhaerens
+      creditumAb := fun s x => s = .homo petrusViator ∧ x = .habitusQualitasInhaerens }
+  have hM : OBJ_II_II_q1_a5_scitumEtCreditumEodemSubiecto M_counter :=
+    ⟨.homo petrusViator, .habitusQualitasInhaerens, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
+  exact ⟨M_counter, hM, fun hB => OBJ_II_II_q1_a5_scitumEtCreditumEodemSubiecto_refuted M_counter hB hM⟩
 
-theorem MUT_II_II_q1_a7_creveruntArticuliSubstantia_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M →
-      ¬ MUT_II_II_q1_a7_creveruntArticuliSubstantia M := by
-  intro M hB hMut
-  exact (thm_II_II_q1_a7 M hB).2.2.2.2.1 hMut
+/-! ### Mutant 3: Wave-2 Conflation Treating *Per Se Nota Quoad Nos* Principles as Demonstrable (`ST II-II, q. 1, a. 5`) -/
 
-theorem MUT_II_II_q1_a7_creveruntArticuliSubstantia_counterfeit_sat :
-    ∃ M_counter, MUT_II_II_q1_a7_creveruntArticuliSubstantia M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M_counter := by
-  have hlt : petrusViator.personId < paulusViator.personId := by decide
-  refine ⟨{ baseCounterState with creveruntArticuliQuantumAdSubstantiam := petrusViator.personId < paulusViator.personId }, hlt, ?_⟩
-  intro hB
-  exact (thm_II_II_q1_a7 _ hB).2.2.2.2.1 hlt
+def MUT_II_II_q1_a5_perSeNotumQuoadNosDemonstrabile {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  ∃ p : U, (M.perSeNotumStatus p).quoadNos ∧ M.estDemonstrabileRatione p
 
-/-! ### Mutant 4: Twelve total articles instead of fourteen (`ST II-II, q. 1, a. 8`) -/
+theorem MUT_II_II_q1_a5_perSeNotumQuoadNosDemonstrabile_refuted {U : Type} :
+    ∀ (M : II_II_Q01_Q03_DeFideState U), RespondeoBody M →
+      ¬ MUT_II_II_q1_a5_perSeNotumQuoadNosDemonstrabile M := by
+  intro M hB ⟨p, hQN, hDem⟩
+  exact (thm_II_II_q1_a5 M hB).2.2.1 p hQN hDem
 
-/-- Counter-position asserting twelve total articles instead of Aquinas's 7+7=14 division. -/
-def MUT_II_II_q1_a8_duodecimArticuli (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  M.numArticuliTotales = 12
+theorem MUT_II_II_q1_a5_perSeNotumQuoadNosDemonstrabile_counterfeit_sat :
+    ∃ (M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi),
+      MUT_II_II_q1_a5_perSeNotumQuoadNosDemonstrabile M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi :=
+    { baseCounterState with
+      estDemonstrabileRatione := fun x => x = .angelusMichael ∨ x = .habitusQualitasInhaerens }
+  have hM : MUT_II_II_q1_a5_perSeNotumQuoadNosDemonstrabile M_counter :=
+    ⟨.angelusMichael, trivial, Or.inl rfl⟩
+  exact ⟨M_counter, hM, fun hB => MUT_II_II_q1_a5_perSeNotumQuoadNosDemonstrabile_refuted M_counter hB hM⟩
 
-theorem MUT_II_II_q1_a8_duodecimArticuli_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M →
-      ¬ MUT_II_II_q1_a8_duodecimArticuli M := by
-  intro M hB hMut
-  have h14 : M.numArticuliTotales = 14 := (thm_II_II_q1_a8 M hB).2.2.2.1
-  unfold MUT_II_II_q1_a8_duodecimArticuli at hMut
+/-! ### Mutant 4: Substantial Growth and Historical Regression of Articles (`ST II-II, q. 1, a. 7`) -/
+
+def MUT_II_II_q1_a7_incrementumSubstantialeEtRegressio {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  M.incrementumArticulorum.simpliciter M.symbolumFidei ∧
+  M.explicatioArticulorum .postGratiamRevelatam < M.explicatioArticulorum .antePeccatum
+
+theorem MUT_II_II_q1_a7_incrementumSubstantialeEtRegressio_refuted {U : Type} :
+    ∀ (M : II_II_Q01_Q03_DeFideState U), RespondeoBody M →
+      ¬ MUT_II_II_q1_a7_incrementumSubstantialeEtRegressio M := by
+  intro M hB ⟨hSimp, _⟩
+  exact (thm_II_II_q1_a7 M hB).2.2.2.1.1 hSimp
+
+theorem MUT_II_II_q1_a7_incrementumSubstantialeEtRegressio_counterfeit_sat :
+    ∃ (M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi),
+      MUT_II_II_q1_a7_incrementumSubstantialeEtRegressio M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi :=
+    { baseCounterState with
+      incrementumArticulorum :=
+        { simpliciter  := fun s => s = .habitusQualitasInhaerens
+          secundumQuid := fun _ s => s = .habitusQualitasInhaerens }
+      explicatioArticulorum := fun
+        | .antePeccatum             => 14
+        | .postPeccatumAnteChristum => 7
+        | .postGratiamRevelatam     => 1 }
+  have hM : MUT_II_II_q1_a7_incrementumSubstantialeEtRegressio M_counter := ⟨rfl, by decide⟩
+  exact ⟨M_counter, hM, fun hB => MUT_II_II_q1_a7_incrementumSubstantialeEtRegressio_refuted M_counter hB hM⟩
+
+/-! ### Mutant 5: Twelve Articles Omitting the Holy Spirit (`ST II-II, q. 1, a. 8`) -/
+
+def MUT_II_II_q1_a8_duodecimArticuliSineSpirituSancto {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  M.numArticuliTotales M.symbolumFidei = 12 ∧
+  ¬ M.articulusImplicatPersonam M.symbolumFidei .spiritusSanctus
+
+theorem MUT_II_II_q1_a8_duodecimArticuliSineSpirituSancto_refuted {U : Type} :
+    ∀ (M : II_II_Q01_Q03_DeFideState U), RespondeoBody M →
+      ¬ MUT_II_II_q1_a8_duodecimArticuliSineSpirituSancto M := by
+  intro M hB ⟨h12, _⟩
+  have h14 := (thm_II_II_q1_a8 M hB).2.2.1
   omega
 
-theorem MUT_II_II_q1_a8_duodecimArticuli_counterfeit_sat :
-    ∃ M_counter, MUT_II_II_q1_a8_duodecimArticuli M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with numArticuliTotales := 12 }, rfl, ?_⟩
-  intro hB
-  have h14 := (thm_II_II_q1_a8 _ hB).2.2.2.1
-  change (12 : Nat) = 14 at h14
-  omega
+theorem MUT_II_II_q1_a8_duodecimArticuliSineSpirituSancto_counterfeit_sat :
+    ∃ (M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi),
+      MUT_II_II_q1_a8_duodecimArticuliSineSpirituSancto M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi :=
+    { baseCounterState with
+      numArticuliPartis := fun _ => 6
+      numArticuliTotales := fun _ => 12
+      articulusImplicatPersonam := fun _ p => p = .pater ∨ p = .filius }
+  have hM : MUT_II_II_q1_a8_duodecimArticuliSineSpirituSancto M_counter :=
+    ⟨rfl, by decide⟩
+  exact ⟨M_counter, hM, fun hB => MUT_II_II_q1_a8_duodecimArticuliSineSpirituSancto_refuted M_counter hB hM⟩
 
-/-! ### Mutant 5: Equal explicit-faith obligation for all believers (`ST II-II, q. 2, a. 6`) -/
+/-! ### Mutant 6: Equal Explicit-Faith Measure Between *Minores* and *Maiores* (`ST II-II, q. 2, a. 6, obj. 1–3`) -/
 
-/-- Counter-position claiming that *maiores* and *minores* are equally bound to explicit faith in every article. -/
-def MUT_II_II_q2_a6_aequalitasExplicitaOmnium (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  M.omnesAequaliterTenenturExplicite
+def OBJ_II_II_q2_a6_aequalisMensuraMinorumEtMaiorum {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  M.mensuraExplicationis .minorSimplex = M.mensuraExplicationis .maiorPraelatus ∧
+  M.habetOfficiumDocendi .minorSimplex
 
-theorem MUT_II_II_q2_a6_aequalitasExplicitaOmnium_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M →
-      ¬ MUT_II_II_q2_a6_aequalitasExplicitaOmnium M := by
-  intro M hB hMut
-  exact (thm_II_II_q2_a6 M hB).2.1 hMut
+theorem OBJ_II_II_q2_a6_aequalisMensuraMinorumEtMaiorum_refuted {U : Type} :
+    ∀ (M : II_II_Q01_Q03_DeFideState U), RespondeoBody M →
+      ¬ OBJ_II_II_q2_a6_aequalisMensuraMinorumEtMaiorum M := by
+  intro M hB ⟨hEq, _⟩
+  exact (thm_II_II_q2_a6 M hB).2.2.2.2.1 hEq
 
-theorem MUT_II_II_q2_a6_aequalitasExplicitaOmnium_counterfeit_sat :
-    ∃ M_counter, MUT_II_II_q2_a6_aequalitasExplicitaOmnium M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with omnesAequaliterTenenturExplicite := petrusViator.characters.baptism = true }, rfl, ?_⟩
-  intro hB
-  exact (thm_II_II_q2_a6 _ hB).2.1 rfl
+theorem OBJ_II_II_q2_a6_aequalisMensuraMinorumEtMaiorum_counterfeit_sat :
+    ∃ (M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi),
+      OBJ_II_II_q2_a6_aequalisMensuraMinorumEtMaiorum M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi :=
+    { baseCounterState with
+      mensuraExplicationis := fun _ => 14
+      habetOfficiumDocendi := fun g => g = .maiorPraelatus ∨ g = .minorSimplex }
+  have hM : OBJ_II_II_q2_a6_aequalisMensuraMinorumEtMaiorum M_counter := ⟨rfl, Or.inr rfl⟩
+  exact ⟨M_counter, hM, fun hB => OBJ_II_II_q2_a6_aequalisMensuraMinorumEtMaiorum_refuted M_counter hB hM⟩
 
-/-! ### Mutant 6: Unformed faith as meritorious (`ST II-II, q. 2, a. 9`) -/
+/-! ### Mutant 7: Unformed Infused Faith as Perfect Virtue & Meritorious (`ST II-II, q. 2, a. 9`) -/
 
-/-- Counter-position claiming that unformed faith without charity is meritorious. -/
-def MUT_II_II_q2_a9_fidesInformisMeritoria (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  M.fidesInformisMeritoria
+def MUT_II_II_q2_a9_fidesInformisVirtusPerfectaEtMeritoria {U : Type}
+    (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  estVirtusPerfectaSimpliciter (M.habitusCorridor M.habitusFideiInformis) ∧
+  M.estActusMeritorius M.actusCredendiInformis
 
-theorem MUT_II_II_q2_a9_fidesInformisMeritoria_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M →
-      ¬ MUT_II_II_q2_a9_fidesInformisMeritoria M := by
-  intro M hB hMut
-  exact (thm_II_II_q2_a9 M hB).2.2.2.2.1 hMut
+theorem MUT_II_II_q2_a9_fidesInformisVirtusPerfectaEtMeritoria_refuted {U : Type} :
+    ∀ (M : II_II_Q01_Q03_DeFideState U), RespondeoBody M →
+      ¬ MUT_II_II_q2_a9_fidesInformisVirtusPerfectaEtMeritoria M := by
+  intro M hB ⟨hPerf, _⟩
+  exact (thm_II_II_q2_a9 M hB).2.2.2.1 hPerf
 
-theorem MUT_II_II_q2_a9_fidesInformisMeritoria_counterfeit_sat :
-    ∃ M_counter, MUT_II_II_q2_a9_fidesInformisMeritoria M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with fidesInformisMeritoria := paulusViator.graceAndHabits.synderesis = true }, rfl, ?_⟩
-  intro hB
-  exact (thm_II_II_q2_a9 _ hB).2.2.2.2.1 rfl
+theorem MUT_II_II_q2_a9_fidesInformisVirtusPerfectaEtMeritoria_counterfeit_sat :
+    ∃ (M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi),
+      MUT_II_II_q2_a9_fidesInformisVirtusPerfectaEtMeritoria M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi :=
+    { baseCounterState with
+      habitusCorridor := fun _ =>
+        { subiectum       := .homo paulusViator
+          facultas        := .intellectusSubImperioVoluntatis
+          ratioFormalis   := ⟨"veritasPrimaCounter"⟩
+          origo           := .infususADeo
+          medium          := .mediumRationis
+          habetCaritatem  := true
+          habetPrudentiam := true }
+      estActusMeritorius := fun a => a = .habitusQualitasInhaerens ∨ a = .albedoInhaerens }
+  have hM : MUT_II_II_q2_a9_fidesInformisVirtusPerfectaEtMeritoria M_counter :=
+    ⟨⟨rfl, rfl⟩, Or.inr rfl⟩
+  exact ⟨M_counter, hM, fun hB =>
+    MUT_II_II_q2_a9_fidesInformisVirtusPerfectaEtMeritoria_refuted M_counter hB hM⟩
 
-/-! ### Mutant 7: Exterior denial of faith compatible with salvation (`ST II-II, q. 3, a. 2`) -/
+/-! ### Mutant 8: Exterior Denial Excused by Temporal End & Spurious Bijective `q1.a1` Reply (`ST II-II, q. 3, a. 2` & `q. 1, a. 1`) -/
 
-/-- Counter-position claiming that denying the faith is compatible with salvation, relaxing the negative precept binding *semper et ad semper*. -/
-def MUT_II_II_q3_a2_negatioCompatibilisCumSalute (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  M.negatioFideiCompatibilisCumSalute
+def MUT_II_II_q3_a2_negatioExcusataFineEtSpuriaBijectioQ1A1 {U : Type}
+    (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  estActusBonusSimpliciter (M.actusCorridor M.actusNegationisFidei) ∧
+  M.disputatioEdge .q1_a1 2 2 = some .refutedPremise
 
-theorem MUT_II_II_q3_a2_negatioCompatibilisCumSalute_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M →
-      ¬ MUT_II_II_q3_a2_negatioCompatibilisCumSalute M := by
-  intro M hB hMut
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNegNotCompat, _⟩
-  exact hNegNotCompat hMut
+theorem MUT_II_II_q3_a2_negatioExcusataFineEtSpuriaBijectioQ1A1_refuted {U : Type} :
+    ∀ (M : II_II_Q01_Q03_DeFideState U), RespondeoBody M →
+      ¬ MUT_II_II_q3_a2_negatioExcusataFineEtSpuriaBijectioQ1A1 M := by
+  intro M hB ⟨hBon, _⟩
+  exact (thm_II_II_q3_a2 M hB).2.2.2.1.2 hBon
 
-theorem MUT_II_II_q3_a2_negatioCompatibilisCumSalute_counterfeit_sat :
-    ∃ M_counter, MUT_II_II_q3_a2_negatioCompatibilisCumSalute M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with negatioFideiCompatibilisCumSalute := petrusViator.statusViae = .inVia }, rfl, ?_⟩
-  intro hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNegNotCompat, _⟩
-  exact hNegNotCompat rfl
-
-/-! ### Mutant 8: Collapsed bijective Disputatio topology (`II-II.q1.a1`) -/
-
-/-- Structural mutant flattening the non-bijective `II-II.q1.a1` Disputatio graph into an equal-count bijection (`numObj = numRes`). -/
-def MUT_II_II_q1_a1_disputatioBijectiva (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  M.disputatio_q1_a1.numObj = M.disputatio_q1_a1.numRes
-
-theorem MUT_II_II_q1_a1_disputatioBijectiva_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M →
-      ¬ MUT_II_II_q1_a1_disputatioBijectiva M := by
-  intro M hB hMut
-  have h1 := thm_II_II_q1_a1 M hB
-  have hObj : M.disputatio_q1_a1.numObj = 3 := h1.2.2.2.1
-  have hRes : M.disputatio_q1_a1.numRes = 2 := h1.2.2.2.2.2.1
-  unfold MUT_II_II_q1_a1_disputatioBijectiva at hMut
-  omega
-
-theorem MUT_II_II_q1_a1_disputatioBijectiva_counterfeit_sat :
-    ∃ M_counter, MUT_II_II_q1_a1_disputatioBijectiva M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with disputatio_q1_a1 := { disputatio_II_II_q1_a1 with numRes := 3, directRespObj := [] } }, rfl, ?_⟩
-  intro hB
-  have hRes := (thm_II_II_q1_a1 _ hB).2.2.2.2.2.1
-  change (3 : Nat) = 2 at hRes
-  omega
+theorem MUT_II_II_q3_a2_negatioExcusataFineEtSpuriaBijectioQ1A1_counterfeit_sat :
+    ∃ (M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi),
+      MUT_II_II_q3_a2_negatioExcusataFineEtSpuriaBijectioQ1A1 M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q01_Q03_DeFideState EntitasUniversi :=
+    { baseCounterState with
+      actusCorridor := fun _ =>
+        { agens                := .homo paulusViator
+          genus                := .actusHumanus
+          obiectumExterius     := .negatioFideiExterior
+          finisOperantis       := .evasioPericuliTemporalis
+          qualObiecti          := .bonum
+          qualCircumstantiae   := .bonum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := true }
+      disputatioEdge := fun a r o =>
+        if a == .q1_a1 && r == 2 && o == 2 then some .refutedPremise else canonDisputatioEdge a r o }
+  have hBon : estActusBonusSimpliciter (M_counter.actusCorridor M_counter.actusNegationisFidei) :=
+    ⟨rfl, by decide, by decide, rfl, rfl, Or.inl rfl⟩
+  have hM : MUT_II_II_q3_a2_negatioExcusataFineEtSpuriaBijectioQ1A1 M_counter := ⟨hBon, rfl⟩
+  exact ⟨M_counter, hM, fun hB =>
+    MUT_II_II_q3_a2_negatioExcusataFineEtSpuriaBijectioQ1A1_refuted M_counter hB hM⟩
 
 end FormalSumma.Mutants.II_II_Q01_Q03_DeFideMutants

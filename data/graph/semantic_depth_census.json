@@ -6,39 +6,42 @@
     "tier1_and_tier2_blocks": 116,
     "tier3_s5_blocks": 16,
     "depth_tier_counts": {
-      "D2_MIXED_RELATIONAL": 80,
-      "D1_FLAT_PROP_BAG": 26,
+      "D2_MIXED_RELATIONAL": 71,
+      "D1_FLAT_PROP_BAG": 25,
       "D0_TIER3_S5_STRUCTURAL": 16,
-      "D3_FIRST_ORDER_DEEP": 10
+      "D3_FIRST_ORDER_DEEP": 20
     },
     "depth_tier_by_part": {
       "I": {
-        "D2_MIXED_RELATIONAL": 19,
+        "D2_MIXED_RELATIONAL": 17,
         "D1_FLAT_PROP_BAG": 8,
-        "D0_TIER3_S5_STRUCTURAL": 2
+        "D0_TIER3_S5_STRUCTURAL": 2,
+        "D3_FIRST_ORDER_DEEP": 2
       },
       "I-II": {
-        "D3_FIRST_ORDER_DEEP": 5,
-        "D2_MIXED_RELATIONAL": 20,
+        "D3_FIRST_ORDER_DEEP": 7,
+        "D2_MIXED_RELATIONAL": 18,
         "D1_FLAT_PROP_BAG": 3,
         "D0_TIER3_S5_STRUCTURAL": 2
       },
       "II-II": {
-        "D2_MIXED_RELATIONAL": 25,
+        "D3_FIRST_ORDER_DEEP": 9,
+        "D2_MIXED_RELATIONAL": 21,
         "D1_FLAT_PROP_BAG": 12,
-        "D3_FIRST_ORDER_DEEP": 5,
         "D0_TIER3_S5_STRUCTURAL": 5
       },
       "III": {
-        "D2_MIXED_RELATIONAL": 16,
-        "D1_FLAT_PROP_BAG": 3,
-        "D0_TIER3_S5_STRUCTURAL": 7
+        "D2_MIXED_RELATIONAL": 15,
+        "D3_FIRST_ORDER_DEEP": 2,
+        "D0_TIER3_S5_STRUCTURAL": 7,
+        "D1_FLAT_PROP_BAG": 2
       }
     },
     "depth_tier_by_corridor": {
       "CORRIDOR_C_METAPHYSICS_TO_INCARNATION_SACRAMENTS": {
-        "D2_MIXED_RELATIONAL": 22,
-        "D1_FLAT_PROP_BAG": 4
+        "D2_MIXED_RELATIONAL": 21,
+        "D1_FLAT_PROP_BAG": 3,
+        "D3_FIRST_ORDER_DEEP": 2
       },
       "CORRIDOR_D_TRINITY_CREATION_ANGELS_GOVERNANCE": {
         "D2_MIXED_RELATIONAL": 10,
@@ -48,18 +51,18 @@
         "D0_TIER3_S5_STRUCTURAL": 16
       },
       "CORRIDOR_A_FACULTY_PSYCHOLOGY_TO_ACTION_CASUISTRY": {
-        "D2_MIXED_RELATIONAL": 9,
-        "D1_FLAT_PROP_BAG": 3,
-        "D3_FIRST_ORDER_DEEP": 4
+        "D3_FIRST_ORDER_DEEP": 6,
+        "D2_MIXED_RELATIONAL": 7,
+        "D1_FLAT_PROP_BAG": 3
       },
       "CORRIDOR_B_HABITS_VIRTUES_SIN_LAW_GRACE": {
-        "D2_MIXED_RELATIONAL": 14,
-        "D3_FIRST_ORDER_DEEP": 1,
+        "D2_MIXED_RELATIONAL": 12,
+        "D3_FIRST_ORDER_DEEP": 3,
         "D1_FLAT_PROP_BAG": 1
       },
       "CORRIDOR_B_CASUISTRY_LANDMARKS_II_II": {
-        "D2_MIXED_RELATIONAL": 8,
-        "D3_FIRST_ORDER_DEEP": 5,
+        "D3_FIRST_ORDER_DEEP": 9,
+        "D2_MIXED_RELATIONAL": 4,
         "D1_FLAT_PROP_BAG": 1
       },
       "CORRIDOR_B_SPECIAL_MORALS_II_II": {
@@ -68,36 +71,34 @@
       }
     },
     "aggregate_state_fields": {
-      "total_doctrinal_fields": 9452,
-      "bare_prop_fields": 5477,
-      "rich_fields": 3975,
-      "corpus_rich_ratio": 0.421,
-      "corpus_bare_prop_ratio": 0.579
+      "total_doctrinal_fields": 9302,
+      "bare_prop_fields": 4955,
+      "rich_fields": 4347,
+      "corpus_rich_ratio": 0.467,
+      "corpus_bare_prop_ratio": 0.533
     },
     "aggregate_theorems_and_ip": {
-      "total_thm_declarations": 2366,
-      "thm_invoking_bridge_ip": 509,
-      "thm_pure_projection": 1042,
-      "bridge_ip_invocation_ratio": 0.215
+      "total_thm_declarations": 2368,
+      "thm_invoking_bridge_ip": 672,
+      "thm_pure_projection": 943,
+      "bridge_ip_invocation_ratio": 0.284
     },
     "aggregate_disputatio": {
       "by_encoding": {
-        "POSITIVE_ONLY_OPEN_PROP": 81,
-        "CLOSED_OR_IFF_NEG_GUARDED": 2,
-        "OPTION_TOTAL_NEG_GUARDED": 10,
-        "OPEN_PROP_WITH_NEG_GUARD": 22,
-        "CLOSED_FIN_NO_NEG_GUARD": 1
+        "POSITIVE_ONLY_OPEN_PROP": 74,
+        "OPTION_TOTAL_NEG_GUARDED": 20,
+        "OPEN_PROP_WITH_NEG_GUARD": 22
       },
       "by_coverage": {
-        "NON_BIJ_LANDMARKS_ONLY": 66,
-        "ALL_ARTICLES": 50
+        "NON_BIJ_LANDMARKS_ONLY": 65,
+        "ALL_ARTICLES": 51
       }
     },
     "aggregate_mutants": {
-      "total_counterfeit_sat": 755,
-      "single_prop_flip_mutants": 305,
-      "structural_countermodel_mutants": 450,
-      "structural_mutant_ratio": 0.596
+      "total_counterfeit_sat": 762,
+      "single_prop_flip_mutants": 261,
+      "structural_countermodel_mutants": 501,
+      "structural_mutant_ratio": 0.657
     }
   },
   "blocks": [
@@ -1012,27 +1013,27 @@
       "primary_register": "S1_METAPHYSICS",
       "articles": 27,
       "corridor": "CORRIDOR_A_FACULTY_PSYCHOLOGY_TO_ACTION_CASUISTRY",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "I_Q75_Q78_DeHomineState",
       "has_type_carrier": true,
-      "doctrinal_fields": 104,
-      "bare_prop_fields": 63,
-      "rich_fields": 41,
-      "rich_ratio": 0.394,
-      "bare_prop_ratio": 0.606,
+      "doctrinal_fields": 66,
+      "bare_prop_fields": 0,
+      "rich_fields": 66,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "CLOSED_OR_IFF_NEG_GUARDED",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "NON_BIJ_LANDMARKS_ONLY",
         "estimated_articles_constrained": 0,
-        "has_option_none_guard": false,
+        "has_option_none_guard": true,
         "has_neg_guard": true
       },
       "theorems_and_ip": {
-        "thm_count": 27,
-        "thm_uses_bridge_ip": 10,
-        "thm_uses_ip": 10,
-        "thm_pure_projection": 0,
-        "thm_bridge_ratio": 0.37,
+        "thm_count": 28,
+        "thm_uses_bridge_ip": 27,
+        "thm_uses_ip": 27,
+        "thm_pure_projection": 1,
+        "thm_bridge_ratio": 0.964,
         "ip_prop_slots": 6,
         "ip_bridge_count": 15,
         "ip_quantified_bridges": 5
@@ -1040,11 +1041,11 @@
       "mutants": {
         "mutants_refuted": 10,
         "mutants_counterfeit_sat": 10,
-        "single_prop_flip_mutants": 9,
-        "structural_countermodel_mutants": 1,
-        "structural_mutant_ratio": 0.1
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 10,
+        "structural_mutant_ratio": 1.0
       },
-      "local_type_count": 22,
+      "local_type_count": 19,
       "local_locus_carriers": [
         "SubiectumPotentiae"
       ],
@@ -1054,6 +1055,7 @@
         "GradusEntis",
         "OntologiaPrima",
         "OrdoModalis",
+        "PerSeNotumStatus",
         "PhysicalCosmology",
         "QualifiedPred"
       ]
@@ -1066,46 +1068,50 @@
       "primary_register": "S1_METAPHYSICS",
       "articles": 27,
       "corridor": "CORRIDOR_A_FACULTY_PSYCHOLOGY_TO_ACTION_CASUISTRY",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "I_Q79_Q83_DeHomineState",
       "has_type_carrier": true,
-      "doctrinal_fields": 63,
-      "bare_prop_fields": 33,
-      "rich_fields": 30,
-      "rich_ratio": 0.476,
-      "bare_prop_ratio": 0.524,
+      "doctrinal_fields": 51,
+      "bare_prop_fields": 0,
+      "rich_fields": 51,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "POSITIVE_ONLY_OPEN_PROP",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "NON_BIJ_LANDMARKS_ONLY",
         "estimated_articles_constrained": 0,
-        "has_option_none_guard": false,
-        "has_neg_guard": false
+        "has_option_none_guard": true,
+        "has_neg_guard": true
       },
       "theorems_and_ip": {
-        "thm_count": 28,
-        "thm_uses_bridge_ip": 0,
-        "thm_uses_ip": 1,
-        "thm_pure_projection": 27,
-        "thm_bridge_ratio": 0.0,
+        "thm_count": 29,
+        "thm_uses_bridge_ip": 27,
+        "thm_uses_ip": 27,
+        "thm_pure_projection": 1,
+        "thm_bridge_ratio": 0.931,
         "ip_prop_slots": 6,
         "ip_bridge_count": 3,
         "ip_quantified_bridges": 2
       },
       "mutants": {
-        "mutants_refuted": 8,
-        "mutants_counterfeit_sat": 8,
-        "single_prop_flip_mutants": 4,
-        "structural_countermodel_mutants": 4,
-        "structural_mutant_ratio": 0.5
+        "mutants_refuted": 9,
+        "mutants_counterfeit_sat": 9,
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 9,
+        "structural_mutant_ratio": 1.0
       },
       "local_type_count": 21,
-      "local_locus_carriers": [],
+      "local_locus_carriers": [
+        "ObiectumAppetitus",
+        "ObiectumElectionis"
+      ],
       "kernel_types_used": [
+        "CausalitasModus",
         "DistinctioReEtRatione",
-        "GenusActus",
         "GradusEntis",
         "OntologiaPrima",
         "OrdoModalis",
+        "PerSeNotumStatus",
         "PhysicalCosmology",
         "QualifiedPred"
       ]
@@ -2453,47 +2459,44 @@
       "primary_register": "S3_ACTION_LAW_VIRTUE",
       "articles": 25,
       "corridor": "CORRIDOR_B_HABITS_VIRTUES_SIN_LAW_GRACE",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "I_II_Q71_Q73_DeVitiisEtPeccatisState",
       "has_type_carrier": true,
-      "doctrinal_fields": 85,
-      "bare_prop_fields": 46,
-      "rich_fields": 39,
-      "rich_ratio": 0.459,
-      "bare_prop_ratio": 0.541,
+      "doctrinal_fields": 76,
+      "bare_prop_fields": 0,
+      "rich_fields": 76,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "POSITIVE_ONLY_OPEN_PROP",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "NON_BIJ_LANDMARKS_ONLY",
-        "estimated_articles_constrained": 2,
-        "has_option_none_guard": false,
-        "has_neg_guard": false
+        "estimated_articles_constrained": 0,
+        "has_option_none_guard": true,
+        "has_neg_guard": true
       },
       "theorems_and_ip": {
         "thm_count": 25,
-        "thm_uses_bridge_ip": 14,
-        "thm_uses_ip": 14,
-        "thm_pure_projection": 10,
-        "thm_bridge_ratio": 0.56,
+        "thm_uses_bridge_ip": 20,
+        "thm_uses_ip": 20,
+        "thm_pure_projection": 4,
+        "thm_bridge_ratio": 0.8,
         "ip_prop_slots": 6,
         "ip_bridge_count": 15,
         "ip_quantified_bridges": 5
       },
       "mutants": {
-        "mutants_refuted": 10,
-        "mutants_counterfeit_sat": 10,
-        "single_prop_flip_mutants": 1,
-        "structural_countermodel_mutants": 9,
-        "structural_mutant_ratio": 0.9
+        "mutants_refuted": 8,
+        "mutants_counterfeit_sat": 8,
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 8,
+        "structural_mutant_ratio": 1.0
       },
-      "local_type_count": 25,
-      "local_locus_carriers": [
-        "LocusDisputationis"
-      ],
+      "local_type_count": 35,
+      "local_locus_carriers": [],
       "kernel_types_used": [
         "CausalitasModus",
         "DistinctioReEtRatione",
         "GenusActus",
-        "GradusEntis",
         "Lex",
         "MediumVirtutis",
         "OntologiaPrima",
@@ -2971,27 +2974,27 @@
       "primary_register": "S3_ACTION_LAW_VIRTUE",
       "articles": 24,
       "corridor": "CORRIDOR_B_HABITS_VIRTUES_SIN_LAW_GRACE",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "I_II_Q109_Q112_DeGratiaState",
-      "has_type_carrier": false,
-      "doctrinal_fields": 112,
-      "bare_prop_fields": 71,
-      "rich_fields": 41,
-      "rich_ratio": 0.366,
-      "bare_prop_ratio": 0.634,
+      "has_type_carrier": true,
+      "doctrinal_fields": 83,
+      "bare_prop_fields": 0,
+      "rich_fields": 83,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "POSITIVE_ONLY_OPEN_PROP",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "NON_BIJ_LANDMARKS_ONLY",
         "estimated_articles_constrained": 0,
-        "has_option_none_guard": false,
-        "has_neg_guard": false
+        "has_option_none_guard": true,
+        "has_neg_guard": true
       },
       "theorems_and_ip": {
-        "thm_count": 24,
-        "thm_uses_bridge_ip": 14,
-        "thm_uses_ip": 14,
-        "thm_pure_projection": 9,
-        "thm_bridge_ratio": 0.583,
+        "thm_count": 25,
+        "thm_uses_bridge_ip": 23,
+        "thm_uses_ip": 24,
+        "thm_pure_projection": 1,
+        "thm_bridge_ratio": 0.92,
         "ip_prop_slots": 6,
         "ip_bridge_count": 15,
         "ip_quantified_bridges": 5
@@ -2999,11 +3002,11 @@
       "mutants": {
         "mutants_refuted": 8,
         "mutants_counterfeit_sat": 8,
-        "single_prop_flip_mutants": 4,
-        "structural_countermodel_mutants": 4,
-        "structural_mutant_ratio": 0.5
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 8,
+        "structural_mutant_ratio": 1.0
       },
-      "local_type_count": 26,
+      "local_type_count": 30,
       "local_locus_carriers": [
         "SubiectumInAnima"
       ],
@@ -3086,27 +3089,27 @@
       "primary_register": "S3_ACTION_LAW_VIRTUE",
       "articles": 22,
       "corridor": "CORRIDOR_B_CASUISTRY_LANDMARKS_II_II",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "II_II_Q01_Q03_DeFideState",
-      "has_type_carrier": false,
-      "doctrinal_fields": 100,
-      "bare_prop_fields": 75,
-      "rich_fields": 25,
-      "rich_ratio": 0.25,
-      "bare_prop_ratio": 0.75,
+      "has_type_carrier": true,
+      "doctrinal_fields": 110,
+      "bare_prop_fields": 0,
+      "rich_fields": 110,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "POSITIVE_ONLY_OPEN_PROP",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "NON_BIJ_LANDMARKS_ONLY",
-        "estimated_articles_constrained": 2,
-        "has_option_none_guard": false,
+        "estimated_articles_constrained": 0,
+        "has_option_none_guard": true,
         "has_neg_guard": true
       },
       "theorems_and_ip": {
         "thm_count": 22,
-        "thm_uses_bridge_ip": 0,
-        "thm_uses_ip": 0,
-        "thm_pure_projection": 5,
-        "thm_bridge_ratio": 0.0,
+        "thm_uses_bridge_ip": 22,
+        "thm_uses_ip": 22,
+        "thm_pure_projection": 0,
+        "thm_bridge_ratio": 1.0,
         "ip_prop_slots": 6,
         "ip_bridge_count": 3,
         "ip_quantified_bridges": 2
@@ -3114,17 +3117,19 @@
       "mutants": {
         "mutants_refuted": 8,
         "mutants_counterfeit_sat": 8,
-        "single_prop_flip_mutants": 6,
-        "structural_countermodel_mutants": 2,
-        "structural_mutant_ratio": 0.25
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 8,
+        "structural_mutant_ratio": 1.0
       },
-      "local_type_count": 21,
-      "local_locus_carriers": [],
+      "local_type_count": 24,
+      "local_locus_carriers": [
+        "ObiectumActusFidei"
+      ],
       "kernel_types_used": [
         "CausalitasModus",
         "DistinctioReEtRatione",
-        "GenusActus",
         "Lex",
+        "OntologiaPrima",
         "OrdoModalis",
         "PerSeNotumStatus",
         "QualifiedPred",
@@ -3964,27 +3969,27 @@
       "primary_register": "S3_ACTION_LAW_VIRTUE",
       "articles": 16,
       "corridor": "CORRIDOR_B_CASUISTRY_LANDMARKS_II_II",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "II_II_Q57_Q58State",
-      "has_type_carrier": false,
-      "doctrinal_fields": 55,
-      "bare_prop_fields": 33,
-      "rich_fields": 22,
-      "rich_ratio": 0.4,
-      "bare_prop_ratio": 0.6,
+      "has_type_carrier": true,
+      "doctrinal_fields": 35,
+      "bare_prop_fields": 0,
+      "rich_fields": 35,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "POSITIVE_ONLY_OPEN_PROP",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "ALL_ARTICLES",
         "estimated_articles_constrained": 16,
-        "has_option_none_guard": false,
-        "has_neg_guard": false
+        "has_option_none_guard": true,
+        "has_neg_guard": true
       },
       "theorems_and_ip": {
         "thm_count": 16,
-        "thm_uses_bridge_ip": 0,
-        "thm_uses_ip": 1,
-        "thm_pure_projection": 7,
-        "thm_bridge_ratio": 0.0,
+        "thm_uses_bridge_ip": 15,
+        "thm_uses_ip": 15,
+        "thm_pure_projection": 0,
+        "thm_bridge_ratio": 0.938,
         "ip_prop_slots": 6,
         "ip_bridge_count": 3,
         "ip_quantified_bridges": 1
@@ -3992,22 +3997,21 @@
       "mutants": {
         "mutants_refuted": 11,
         "mutants_counterfeit_sat": 10,
-        "single_prop_flip_mutants": 3,
-        "structural_countermodel_mutants": 7,
-        "structural_mutant_ratio": 0.7
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 10,
+        "structural_mutant_ratio": 1.0
       },
-      "local_type_count": 8,
-      "local_locus_carriers": [
-        "LocusIuris"
-      ],
+      "local_type_count": 15,
+      "local_locus_carriers": [],
       "kernel_types_used": [
+        "DerivatioLegis",
         "DistinctioReEtRatione",
-        "GenusActus",
         "Lex",
-        "MediumVirtutis",
+        "OntologiaPrima",
         "OrdoModalis",
         "PhysicalCosmology",
-        "QualifiedPred"
+        "QualifiedPred",
+        "SpeciesIuris"
       ]
     },
     {
@@ -4018,47 +4022,47 @@
       "primary_register": "S3_ACTION_LAW_VIRTUE",
       "articles": 26,
       "corridor": "CORRIDOR_B_CASUISTRY_LANDMARKS_II_II",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "II_II_Q59_Q63_DeIustitiaState",
-      "has_type_carrier": false,
-      "doctrinal_fields": 150,
-      "bare_prop_fields": 89,
-      "rich_fields": 61,
-      "rich_ratio": 0.407,
-      "bare_prop_ratio": 0.593,
+      "has_type_carrier": true,
+      "doctrinal_fields": 48,
+      "bare_prop_fields": 0,
+      "rich_fields": 48,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "POSITIVE_ONLY_OPEN_PROP",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "ALL_ARTICLES",
         "estimated_articles_constrained": 26,
-        "has_option_none_guard": false,
-        "has_neg_guard": false
+        "has_option_none_guard": true,
+        "has_neg_guard": true
       },
       "theorems_and_ip": {
         "thm_count": 26,
-        "thm_uses_bridge_ip": 0,
-        "thm_uses_ip": 7,
-        "thm_pure_projection": 18,
-        "thm_bridge_ratio": 0.0,
+        "thm_uses_bridge_ip": 23,
+        "thm_uses_ip": 24,
+        "thm_pure_projection": 1,
+        "thm_bridge_ratio": 0.885,
         "ip_prop_slots": 0,
         "ip_bridge_count": 3,
         "ip_quantified_bridges": 2
       },
       "mutants": {
-        "mutants_refuted": 6,
-        "mutants_counterfeit_sat": 6,
-        "single_prop_flip_mutants": 5,
-        "structural_countermodel_mutants": 1,
-        "structural_mutant_ratio": 0.167
+        "mutants_refuted": 11,
+        "mutants_counterfeit_sat": 10,
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 10,
+        "structural_mutant_ratio": 1.0
       },
-      "local_type_count": 12,
+      "local_type_count": 29,
       "local_locus_carriers": [],
       "kernel_types_used": [
         "CausalitasModus",
         "DerivatioLegis",
         "DistinctioReEtRatione",
-        "GenusActus",
         "Lex",
         "MediumVirtutis",
+        "OntologiaPrima",
         "OrdoModalis",
         "PhysicalCosmology",
         "QualifiedPred",
@@ -4797,47 +4801,51 @@
       "primary_register": "S3_ACTION_LAW_VIRTUE",
       "articles": 25,
       "corridor": "CORRIDOR_B_CASUISTRY_LANDMARKS_II_II",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "II_II_Q123_Q127_DeFortitudineState",
-      "has_type_carrier": false,
-      "doctrinal_fields": 38,
-      "bare_prop_fields": 25,
-      "rich_fields": 13,
-      "rich_ratio": 0.342,
-      "bare_prop_ratio": 0.658,
+      "has_type_carrier": true,
+      "doctrinal_fields": 96,
+      "bare_prop_fields": 0,
+      "rich_fields": 96,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "CLOSED_FIN_NO_NEG_GUARD",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "NON_BIJ_LANDMARKS_ONLY",
-        "estimated_articles_constrained": 5,
-        "has_option_none_guard": false,
-        "has_neg_guard": false
+        "estimated_articles_constrained": 0,
+        "has_option_none_guard": true,
+        "has_neg_guard": true
       },
       "theorems_and_ip": {
         "thm_count": 25,
-        "thm_uses_bridge_ip": 20,
-        "thm_uses_ip": 20,
-        "thm_pure_projection": 1,
-        "thm_bridge_ratio": 0.8,
+        "thm_uses_bridge_ip": 25,
+        "thm_uses_ip": 25,
+        "thm_pure_projection": 0,
+        "thm_bridge_ratio": 1.0,
         "ip_prop_slots": 6,
         "ip_bridge_count": 15,
         "ip_quantified_bridges": 5
       },
       "mutants": {
-        "mutants_refuted": 6,
-        "mutants_counterfeit_sat": 6,
-        "single_prop_flip_mutants": 4,
-        "structural_countermodel_mutants": 2,
-        "structural_mutant_ratio": 0.333
+        "mutants_refuted": 8,
+        "mutants_counterfeit_sat": 8,
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 8,
+        "structural_mutant_ratio": 1.0
       },
-      "local_type_count": 7,
-      "local_locus_carriers": [],
+      "local_type_count": 20,
+      "local_locus_carriers": [
+        "ObiectumActusFortitudinis"
+      ],
       "kernel_types_used": [
         "AnalogiaEntis",
         "CausalitasModus",
         "DistinctioReEtRatione",
         "GenusActus",
         "GradusEntis",
+        "Lex",
         "MediumVirtutis",
+        "OntologiaPrima",
         "OrdoModalis",
         "QualifiedPred",
         "StatusViae"
@@ -5657,27 +5665,27 @@
       "primary_register": "S1_METAPHYSICS",
       "articles": 24,
       "corridor": "CORRIDOR_C_METAPHYSICS_TO_INCARNATION_SACRAMENTS",
-      "depth_tier": "D1_FLAT_PROP_BAG",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "III_Q15_Q17_DeIncarnationeState",
-      "has_type_carrier": false,
-      "doctrinal_fields": 70,
-      "bare_prop_fields": 53,
-      "rich_fields": 17,
-      "rich_ratio": 0.243,
-      "bare_prop_ratio": 0.757,
+      "has_type_carrier": true,
+      "doctrinal_fields": 58,
+      "bare_prop_fields": 0,
+      "rich_fields": 58,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "CLOSED_OR_IFF_NEG_GUARDED",
-        "coverage": "NON_BIJ_LANDMARKS_ONLY",
-        "estimated_articles_constrained": 0,
-        "has_option_none_guard": false,
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
+        "coverage": "ALL_ARTICLES",
+        "estimated_articles_constrained": 24,
+        "has_option_none_guard": true,
         "has_neg_guard": true
       },
       "theorems_and_ip": {
         "thm_count": 24,
-        "thm_uses_bridge_ip": 0,
-        "thm_uses_ip": 0,
-        "thm_pure_projection": 16,
-        "thm_bridge_ratio": 0.0,
+        "thm_uses_bridge_ip": 22,
+        "thm_uses_ip": 22,
+        "thm_pure_projection": 0,
+        "thm_bridge_ratio": 0.917,
         "ip_prop_slots": 6,
         "ip_bridge_count": 3,
         "ip_quantified_bridges": 3
@@ -5685,13 +5693,18 @@
       "mutants": {
         "mutants_refuted": 8,
         "mutants_counterfeit_sat": 8,
-        "single_prop_flip_mutants": 4,
-        "structural_countermodel_mutants": 4,
-        "structural_mutant_ratio": 0.5
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 8,
+        "structural_mutant_ratio": 1.0
       },
-      "local_type_count": 15,
+      "local_type_count": 18,
       "local_locus_carriers": [],
       "kernel_types_used": [
+        "CausalitasModus",
+        "DistinctioReEtRatione",
+        "GradusEntis",
+        "OntologiaPrima",
+        "OrdoModalis",
         "QualifiedPred",
         "StatusViae"
       ]
@@ -5883,46 +5896,47 @@
       "primary_register": "S4_SACRAMENTAL",
       "articles": 24,
       "corridor": "CORRIDOR_C_METAPHYSICS_TO_INCARNATION_SACRAMENTS",
-      "depth_tier": "D2_MIXED_RELATIONAL",
+      "depth_tier": "D3_FIRST_ORDER_DEEP",
       "state_structure": "III_Q60_Q63_DeSacramentisInGenereState",
-      "has_type_carrier": false,
-      "doctrinal_fields": 63,
-      "bare_prop_fields": 34,
-      "rich_fields": 29,
-      "rich_ratio": 0.46,
-      "bare_prop_ratio": 0.54,
+      "has_type_carrier": true,
+      "doctrinal_fields": 67,
+      "bare_prop_fields": 0,
+      "rich_fields": 67,
+      "rich_ratio": 1.0,
+      "bare_prop_ratio": 0.0,
       "disputatio": {
-        "encoding": "POSITIVE_ONLY_OPEN_PROP",
+        "encoding": "OPTION_TOTAL_NEG_GUARDED",
         "coverage": "ALL_ARTICLES",
         "estimated_articles_constrained": 24,
-        "has_option_none_guard": false,
-        "has_neg_guard": false
+        "has_option_none_guard": true,
+        "has_neg_guard": true
       },
       "theorems_and_ip": {
-        "thm_count": 25,
-        "thm_uses_bridge_ip": 6,
-        "thm_uses_ip": 6,
-        "thm_pure_projection": 14,
-        "thm_bridge_ratio": 0.24,
+        "thm_count": 24,
+        "thm_uses_bridge_ip": 23,
+        "thm_uses_ip": 23,
+        "thm_pure_projection": 0,
+        "thm_bridge_ratio": 0.958,
         "ip_prop_slots": 6,
         "ip_bridge_count": 5,
         "ip_quantified_bridges": 3
       },
       "mutants": {
-        "mutants_refuted": 6,
-        "mutants_counterfeit_sat": 6,
-        "single_prop_flip_mutants": 4,
-        "structural_countermodel_mutants": 2,
-        "structural_mutant_ratio": 0.333
+        "mutants_refuted": 8,
+        "mutants_counterfeit_sat": 8,
+        "single_prop_flip_mutants": 0,
+        "structural_countermodel_mutants": 8,
+        "structural_mutant_ratio": 1.0
       },
       "local_type_count": 14,
       "local_locus_carriers": [
-        "SubiectumCharacteris",
-        "SubiectumQualificationisSacramentalis"
+        "SubiectumCharacteris"
       ],
       "kernel_types_used": [
         "AnalogiaEntis",
         "CausalitasModus",
+        "DistinctioReEtRatione",
+        "OntologiaPrima",
         "OrdoModalis",
         "OrdoSacramentalis",
         "QualifiedPred",

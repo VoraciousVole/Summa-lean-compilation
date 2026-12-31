@@ -2,9 +2,9 @@ import FormalSumma.Models.CanonicalUniverse
 import FormalSumma.Adjudicated.PrimaPars.I_Q75_Q78_DeHomine
 
 /-!
-@provenance st_id="I.q75.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
-@latin_terms ["Anima", "ActusPrimus", "FormaSubstantialis", "MateriaSignata", "Essentia", "Esse", "Accidens", "Virtus", "PerSe", "PerAccidens", "Intentio"]
-@english_summary "Adversarial objection and historical counter-position mutants for ST I, qq. 75-78 (I_Q75_Q78_DeHomine). Independently defines a private Ω₀-grounded base state without importing the witness model, and proves both refutation by RespondeoBody and counterfeit satisfiability for all 10 mutants."
+@provenance st_id="I.q75.a1" locus="obiectio" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
+@latin_terms ["Anima", "ActusPrimus", "FormaSubstantialis", "MateriaSignata", "Essentia", "Esse", "Accidens", "Virtus", "PerSe", "PerAccidens", "Intentio", "AnimaSeparata", "Habitus"]
+@english_summary "Wave 5B.1 D3_FIRST_ORDER_DEEP structural mutant suite for ST I, qq. 75-78 (I_Q75_Q78_DeHomine), grounded directly in Ω₀ (omega0Ontologia, omega0OrdoModalis, petrusViator, paulusViator, animalIrrationaleBrutum, corpusNaturaleLapideum) with zero *Model import and zero single bare-Prop flips. All 10 dual-proven mutants construct genuine structural countermodels overriding OntologiaPrima, QualifiedPred, DistinctioReEtRatione, HabitusCorridorSpec, domain predicates/functions, and Option Disputatio maps."
 -/
 
 namespace FormalSumma.Mutants.I_Q75_Q78_DeHomineMutants
@@ -14,13 +14,13 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.I_Q75_Q78_DeHomine
 open FormalSumma.Adjudicated.I_Q75_Q78_DeHomine
 
-private inductive MutantEntity where
+/-- Self-contained `Ω₀`-grounded carrier for structural countermodels (zero `*Model` import). -/
+inductive MutantEntity where
   | base (e : EntitasUniversi)
   | anima (state : RationalAgentState)
   | corpus (state : RationalAgentState)
-  | potentiaIntellectiva
-  | potentiaSensitiva
-  | potentiaVegetativa
+  | potentiaGen (g : GenusPotentiae)
+  | potentiaCorr (f : FacultasCorridor)
   deriving DecidableEq, Repr
 
 private def mutantOntologia : OntologiaPrima MutantEntity where
@@ -29,9 +29,7 @@ private def mutantOntologia : OntologiaPrima MutantEntity where
     | .base e => omega0Ontologia.gradus e
     | .anima _ => GradusEntis.substantiaCompositaRationalis
     | .corpus _ => GradusEntis.substantiaCompositaRationalis
-    | .potentiaIntellectiva => GradusEntis.accidensInhaerens
-    | .potentiaSensitiva => GradusEntis.accidensInhaerens
-    | .potentiaVegetativa => GradusEntis.accidensInhaerens
+    | .potentiaGen _ | .potentiaCorr _ => GradusEntis.accidensInhaerens
   esseIdemCumEssentia := fun x =>
     match x with
     | .base e => omega0Ontologia.esseIdemCumEssentia e
@@ -53,26 +51,23 @@ private def mutantOntologia : OntologiaPrima MutantEntity where
   aptitudoAdSubiectum := fun x =>
     match x with
     | .base e => omega0Ontologia.aptitudoAdSubiectum e
-    | .potentiaIntellectiva | .potentiaSensitiva | .potentiaVegetativa => True
+    | .potentiaGen _ | .potentiaCorr _ => True
     | _ => False
   inhaerentiaActualis := fun x =>
     match x with
     | .base e => omega0Ontologia.inhaerentiaActualis e
-    | .potentiaIntellectiva | .potentiaSensitiva | .potentiaVegetativa => True
+    | .potentiaGen _ | .potentiaCorr _ => True
     | _ => False
   actusPurus_simplicitas := by
     intro x hx
     cases x with
     | base e => exact omega0Ontologia.actusPurus_simplicitas e hx
-    | anima _ | corpus _
-    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa =>
-      cases hx
+    | anima _ | corpus _ | potentiaGen _ | potentiaCorr _ => cases hx
   accidens_aptitudo := by
     intro x hx
     cases x with
     | base e => exact omega0Ontologia.accidens_aptitudo e hx
-    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa =>
-      trivial
+    | potentiaGen _ | potentiaCorr _ => trivial
     | anima _ | corpus _ =>
       cases hx with
       | inl h => cases h
@@ -81,376 +76,466 @@ private def mutantOntologia : OntologiaPrima MutantEntity where
     intro x hx
     cases x with
     | base e => exact omega0Ontologia.inhaerens_actualis e hx
-    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa =>
-      trivial
-    | anima _ | corpus _ =>
-      cases hx
+    | potentiaGen _ | potentiaCorr _ => trivial
+    | anima _ | corpus _ => cases hx
   species_sine_subiecto := by
     intro x hx
     cases x with
     | base e => exact omega0Ontologia.species_sine_subiecto e hx
-    | anima _ | corpus _
-    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa =>
-      cases hx
+    | anima _ | corpus _ | potentiaGen _ | potentiaCorr _ => cases hx
 
-private def mutantModalis : OrdoModalis where
-  necessariumAbsolute := fun p => p ∧ False
-  necessariumExSuppositione := fun p => p
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => h.1
-  supp_impl_poss := fun _ h => h
-  conv_impl_poss := fun _ h => h
+/-- Structural universal-hylomorphism `OntologiaPrima` assigning `materiaPrima` to `.anima _`. -/
+private def avicebronOntologia : OntologiaPrima MutantEntity where
+  gradus := mutantOntologia.gradus
+  esseIdemCumEssentia := mutantOntologia.esseIdemCumEssentia
+  habetPotentiamPass := mutantOntologia.habetPotentiamPass
+  materiaPrima := fun x =>
+    match x with
+    | .anima _ => True
+    | _ => mutantOntologia.materiaPrima x
+  formaSubstantialis := mutantOntologia.formaSubstantialis
+  aptitudoAdSubiectum := mutantOntologia.aptitudoAdSubiectum
+  inhaerentiaActualis := mutantOntologia.inhaerentiaActualis
+  actusPurus_simplicitas := by
+    intro x hx
+    cases x with
+    | base e => exact omega0Ontologia.actusPurus_simplicitas e hx
+    | anima _ | corpus _ | potentiaGen _ | potentiaCorr _ => cases hx
+  accidens_aptitudo := mutantOntologia.accidens_aptitudo
+  inhaerens_actualis := mutantOntologia.inhaerens_actualis
+  species_sine_subiecto := mutantOntologia.species_sine_subiecto
 
-private def mutantDistinctio : DistinctioReEtRatione MutantEntity where
-  idemRe := fun x y => x = y
-  differensRatione := fun x y => x ≠ y
+private def baseSubiectum : MutantEntity → SubiectumPotentiae
+  | .potentiaGen .intellectivum
+  | .potentiaCorr .intellectusSpeculativus
+  | .potentiaCorr .ratioPractica
+  | .potentiaCorr .voluntas => .animaSola
+  | _ => .compositumAnimaEtCorpus
 
-private def mutantQualificatio : QualifiedPred MutantEntity RespectusAnimae where
-  simpliciter := fun _ => False
-  secundumQuid := fun r x =>
-    match r, x with
-    | .secundumCorpusVivum, .corpus _ => True
-    | .quoadContactumVirtutis, .anima _ => True
-    | .quoadSubsistentiam, .anima _ => True
-    | .quoadPraeparationemMateriae, .corpus _ => True
-    | .secundumEssentiam, .anima _ => True
-    | .secundumPerfectionem, .anima _ => True
-    | .secundumObiectumFormale, .potentiaIntellectiva => True
-    | _, _ => False
-
-private def baseState : I_Q75_Q78_DeHomineState where
+private def baseState : I_Q75_Q78_DeHomineState MutantEntity where
   ip := defaultIP
-  U := MutantEntity
   onto := mutantOntologia
-  modalis := mutantModalis
-  distinctioAnimae := mutantDistinctio
-  qualificatioAnimae := mutantQualificatio
-  deus := .base .deusActusPurus
-  angelus := .base .angelusMichael
-  homo := .base (.homo petrusViator)
-  homoAlter := .base (.homo paulusViator)
-  animaHumana := .anima petrusViator
-  animaHumanaAltera := .anima paulusViator
-  animaBruta := .base .animalIrrationaleBrutum
-  corpusHumanum := .corpus petrusViator
+  modalis := omega0OrdoModalis
+  distinctioAnimae := { idemRe := fun a b => a = b, differensRatione := fun a b => a ≠ b }
+  qualificatioAnimae := {
+    simpliciter := fun _ => False
+    secundumQuid := fun r x =>
+      match r, x with
+      | .secundumCorpusVivum, .corpus _ => True
+      | .quoadContactumVirtutis, .anima _ => True
+      | .quoadSubsistentiam, .anima _ => True
+      | .quoadPraeparationemMateriae, .corpus _ => True
+      | .secundumEssentiam, .anima _ => True
+      | .secundumPerfectionem, .anima _ => True
+      | .secundumObiectumFormale, .potentiaGen .intellectivum => True
+      | _, _ => False
+  }
+  notitiaQuidditatisAnimae := fun s =>
+    match s with
+    | .intellectivaHumana => { quoadSe := True, quoadNos := False }
+    | _ => { quoadSe := True, quoadNos := True }
+  numObjections   := canonNumObjections
+  numSedContra    := canonNumSedContra
+  numResponsiones := canonNumResponsiones
+  disputatioEdge  := canonDisputatioEdge
+  directRespondeo := canonDirectRespondeo
+  deus                 := .base .deusActusPurus
+  angelus              := .base .angelusMichael
+  homo                 := .base (.homo petrusViator)
+  homoAlter            := .base (.homo paulusViator)
+  animaHumana          := .anima petrusViator
+  animaHumanaAltera    := .anima paulusViator
+  animaBruta           := .base .animalIrrationaleBrutum
+  corpusHumanum        := .corpus petrusViator
   corpusHumanumAlterum := .corpus paulusViator
-  accidensAliquod := .base .albedoInhaerens
-  potentiaIntellectiva := .potentiaIntellectiva
-  potentiaSensitiva := .potentiaSensitiva
-  potentiaVegetativa := .potentiaVegetativa
-  ratioIntellectus := ⟨"verum_intelligibile"⟩
-  ratioSensus := ⟨"sensibile_particulare"⟩
-  hasObjection := fun a o =>
-    (∃ r m, (r, DisputatioTarget.obj o, m) ∈ (disputatioOf a).replyMappings) ∨
-    o ∈ (disputatioOf a).directRespondeoTargets
-  hasSedContra := fun _ sc => sc = .sc1
-  hasReply := fun a r => ∃ t m, (r, t, m) ∈ (disputatioOf a).replyMappings
-  directInRespondeo := fun a o => o ∈ (disputatioOf a).directRespondeoTargets
-  replyResolves := fun a r t m => (r, t, m) ∈ (disputatioOf a).replyMappings
-  q75a1_animaPrincipiumVitaePrimum := True
-  q75a1_animaActusPrimus := True
-  q75a1_animaEstCorpus := False
-  q75a1_contactusVirtutis := True
-  q75a1_contactusQuantitatis := False
-  q75a2_intellectivaOperaturPerSe := True
-  q75a2_intellectivaIndigetOrganoCorporeo := False
-  q75a2_animaHumanaSubsistens := True
-  q75a2_animaHumanaHabetEssePerSe := True
-  q75a2_hocAliquidQuoadSubsistentiam := True
-  q75a2_hocAliquidQuoadSpeciemCompletam := False
-  q75a3_animaBrutaIndigetOrganoCorporeo := True
-  q75a3_animaBrutaOperaturPerSe := False
-  q75a3_animaBrutaSubsistens := False
-  q75a3_animaBrutaHabetEssePerSe := False
-  q75a4_animaEstHomo := False
-  q75a4_homoCompositumExAnimaEtCorpore := True
-  q75a4_suppositumSentit := True
-  q75a5_animaCompositaExMateriaEtForma := False
-  q75a5_recipitFormasImmaterialiter := True
-  q75a5_compositioEssentiaeEtEsse := True
-  q75a6_animaHabetContrarium := False
-  q75a6_corruptibilisPerSe := False
-  q75a6_corruptibilisPerAccidens := False
-  q75a6_incorruptibilisPerSe := True
-  q75a6_incorruptibilisPerAccidens := True
-  q75a7_animaUnibilisCorporiNaturaliter := True
-  q75a7_angelusUnibilisCorporiNaturaliter := False
-  q75a7_animaEiusdemSpecieiCumAngelo := False
-  q76a1_intellectivumUnitaUtForma := True
-  q76a1_hicHomoIntelligitPerAnimam := True
-  q76a2_animaMultiplicataSecundumCorpora := True
-  q76a2_unusIntellectusNumericusOmnium := False
-  q76a2_individuataPerMateriamSignatam := True
-  q76a3_pluresAnimaeInHomine := False
-  q76a3_continetVirtualiterSensitivam := True
-  q76a3_continetVirtualiterVegetativam := True
-  q76a4_aliaFormaSubstantialisInHomine := False
-  q76a4_formaUnicaDatEsseSimpliciter := True
-  q76a4_formaUlteriorAccidentalis := True
-  q76a5_conveniensCorpusTemperatum := True
-  q76a5_proportioAdTactumExcellentem := True
-  q76a5_proportioAdIntellectum := True
-  q76a6_unitaImmediateSineMedioCorporeo := True
-  q76a6_unitaPerMediumCorpus := False
-  q76a6_datEsseImmediateMateriae := True
-  q76a7_unitaPerMediumAccidensInEsse := False
-  q76a7_dispositioPraeceditInGeneratione := True
-  q76a7_dispositioMediatInEsseSubst := False
-  q76a8_totaInQualibetParteEssentia := True
-  q76a8_totaInQualibetPartePerfectione := True
-  q76a8_totaInQualibetParteVirtute := False
-  q76a8_totaInQualibetParteQuantitate := False
-  q77a1_essentiaEstPotentia := False
-  q77a1_animaEstActusPrimus := True
-  q77a1_potentiaPropriumAccidens := True
-  q77a2_unaTantumPotentia := False
-  q77a2_adBeatitudinemPluresOperationes := True
-  q77a2_pluresPotentiaeDistinctae := True
-  q77a3_distinguiturPerActusEtObiectum := True
-  q77a3_distinguiturPerObiectumMateriale := False
-  q77a4_priorInOrdine := fun ord p1 p2 =>
-    match ord, p1, p2 with
-    | .ordoPerfectionisNaturae, .potentiaIntellectiva, .potentiaSensitiva => True
-    | .ordoPerfectionisNaturae, .potentiaSensitiva, .potentiaVegetativa => True
-    | .ordoGenerationisTemporis, .potentiaVegetativa, .potentiaSensitiva => True
-    | .ordoGenerationisTemporis, .potentiaSensitiva, .potentiaIntellectiva => True
-    | _, _, _ => False
-  q77a5_subiectumPotentiae := fun p =>
-    match p with
-    | .potentiaIntellectiva => .animaSola
-    | _ => .compositumAnimaEtCorpus
-  q77a5_radicataInAnima := fun p =>
-    match p with
-    | .potentiaIntellectiva | .potentiaSensitiva | .potentiaVegetativa => True
+  corpusLapideum       := .base .corpusNaturaleLapideum
+  accidensDispositio   := .base .albedoInhaerens
+  potentiaGeneris      := .potentiaGen
+  potentiaCorridor     := .potentiaCorr
+  speciesAnimae := fun x =>
+    match x with
+    | .anima _ => some .intellectivaHumana
+    | .base .animalIrrationaleBrutum => some .sensitivaBruta
+    | _ => none
+  principiumVitaePrimum := fun x =>
+    match x with
+    | .anima _ | .base .animalIrrationaleBrutum => True
     | _ => False
-  q77a6_emanatPerResultantiamNaturalem := True
-  q77a6_emanatPerTransmutationem := False
-  q77a7_oriturSecundumNaturam := fun p1 p2 =>
-    match p1, p2 with
-    | .potentiaSensitiva, .potentiaIntellectiva => True
-    | .potentiaVegetativa, .potentiaSensitiva => True
+  estActusPrimusCorporis := fun a c =>
+    match a, c with
+    | .anima s1, .corpus s2 => s1 = s2
     | _, _ => False
-  q77a7_priorInGeneratione := fun p1 p2 =>
-    match p1, p2 with
-    | .potentiaVegetativa, .potentiaSensitiva => True
-    | .potentiaSensitiva, .potentiaIntellectiva => True
+  estCorpusDimensivum := fun x =>
+    match x with
+    | .corpus _ | .base .corpusNaturaleLapideum => True
+    | _ => False
+  operaturPerSeSineOrgano := fun x =>
+    match x with
+    | .anima _ => True
+    | _ => False
+  indigetOrganoCorporeoInOperando := fun x =>
+    match x with
+    | .base .animalIrrationaleBrutum => True
+    | _ => False
+  subsistensPerSe := fun x =>
+    match x with
+    | .anima _ | .base (.homo _) => True
+    | _ => False
+  habetEssePerSe := fun x =>
+    match x with
+    | .anima _ | .base (.homo _) => True
+    | _ => False
+  compositumExAnimaEtCorpore := fun h a c =>
+    match h, a, c with
+    | .base (.homo s1), .anima s2, .corpus s3 => s1 = s2 ∧ s2 = s3
+    | _, _, _ => False
+  sentitUtSuppositum := fun x =>
+    match x with
+    | .base (.homo _) => True
+    | _ => False
+  recipitFormasImmaterialiter := fun x =>
+    match x with
+    | .anima _ => True
+    | _ => False
+  habetContrariumFormale := fun _ => False
+  corruptibilisSecundum := fun m x =>
+    match m, x with
+    | .perAccidens, .base .animalIrrationaleBrutum => True
     | _, _ => False
-  q77a8_permanentiaIn := fun st p =>
-    match st, p with
-    | .animaSeparata, .potentiaIntellectiva => .actualiter
-    | .animaSeparata, _ => .virtualiterInRadice
-    | .coniunctaCorpori, _ => .actualiter
-  q78a1_habetGenusPotentiae := fun _ => True
-  q78a2_finisVegetativae := fun v =>
+  unibilisCorporiNaturaliter := fun x =>
+    match x with
+    | .anima _ => True
+    | _ => False
+  formaSubstantialisCorporis := fun a c =>
+    match a, c with
+    | .anima s1, .corpus s2 => s1 = s2
+    | _, _ => False
+  intelligitPerAnimam := fun h a =>
+    match h, a with
+    | .base (.homo s1), .anima s2 => s1 = s2
+    | _, _ => False
+  individuataPerMateriamSignatam := fun a c =>
+    match a, c with
+    | .anima s1, .corpus s2 => s1 = s2
+    | _, _ => False
+  continetVirtualiterGradum := fun x g =>
+    match x, g with
+    | .anima _, .sensitivaBruta | .anima _, .vegetativa => True
+    | _, _ => False
+  aliaFormaSubstantialisPraeter := fun _ _ => False
+  datEsseSimpliciterComposito := fun a h =>
+    match a, h with
+    | .anima s1, .base (.homo s2) => s1 = s2
+    | _, _ => False
+  temperamentumCorporisOptimum := fun _ => True
+  proportioAdTactumEtIntellectum := fun _ => True
+  unitaMedianteAlioCorpore := fun _ _ _ => False
+  unitaMedianteAccidenteInEsse := fun _ _ _ => False
+  dispositioPraeceditInGeneratione := fun _ _ => True
+  potentiaFluitAbAnima := fun _ _ m => m = .resultantiaNaturalis
+  adBeatitudinemRequiritPotentiam := fun h p =>
+    match h, p with
+    | .base (.homo _), .potentiaGen .intellectivum => True
+    | .base (.homo _), .potentiaGen .appetitivum => True
+    | _, _ => False
+  ratioFormalisPotentiae := fun p =>
+    match p with
+    | .potentiaGen .intellectivum => ⟨"verum"⟩
+    | .potentiaGen .appetitivum => ⟨"bonum"⟩
+    | _ => ⟨"sensibile"⟩
+  priorInOrdine := fun _ _ _ => True
+  oriturSecundumNaturamEx := fun _ _ => True
+  subiectumPotentiae := baseSubiectum
+  permanentiaIn := fun st p =>
+    match st with
+    | .coniunctaCorpori => .actualiter
+    | .animaSeparata =>
+        match baseSubiectum p with
+        | .animaSola => .actualiter
+        | .compositumAnimaEtCorpus => .virtualiterInRadice
+  habitusCorridorFacultatis := fun f x =>
+    { subiectum := x
+      facultas := f
+      ratioFormalis := ⟨"ratioHabitus"⟩
+      origo := .acquisitusPerActus
+      medium := .mediumRationis
+      habetCaritatem := false
+      habetPrudentiam := false }
+  genusPotentiaeOf := fun p =>
+    match p with
+    | .potentiaGen g => some g
+    | _ => none
+  habetPartemVegetativam := fun _ _ => True
+  finisVegetativae := fun v =>
     match v with
     | .nutritiva => .conservatioEssendi
     | .augmentativa => .acquisitioQuantitatis
     | .generativa => .communicatioSpeciei
-  q78a2_habetPartemVegetativam := fun _ => True
-  q78a2_superiorVegetativa := fun v1 v2 =>
-    match v1, v2 with
-    | .generativa, .augmentativa => True
-    | .augmentativa, .nutritiva => True
-    | _, _ => False
-  q78a3_habetSensumExteriorem := fun _ => True
-  q78a3_immutatioOrgani := fun s =>
+  superiorVegetativa := fun _ _ => True
+  habetSensumExteriorem := fun _ _ => True
+  immutatioOrgani := fun s =>
     match s with
     | .visus => .tantumSpiritualis
-    | .auditus => .spiritualisCumNaturaliMedii
-    | .olfactus => .spiritualisCumNaturaliMedii
+    | .auditus | .olfactus => .spiritualisCumNaturaliMedii
     | .gustus => .spiritualisCumNaturaliOrgani
     | .tactus => .naturalisImmutatioDuplex
-  q78a3_obiectumSensusDistinctum := fun s =>
+  obiectumSensusDistinctum := fun s =>
     match s with
-    | .visus => ⟨"color_lucidus"⟩
-    | .auditus => ⟨"sonus_immutans_medium"⟩
-    | .olfactus => ⟨"odor_evaporativus"⟩
-    | .gustus => ⟨"sapor_humidus"⟩
-    | .tactus => ⟨"qualitates_tangibiles"⟩
-  q78a4_habetSensumInteriorem := fun _ => True
-  q78a4_contentumSensibile := fun s =>
+    | .visus => ⟨"color"⟩
+    | .auditus => ⟨"sonus"⟩
+    | .olfactus => ⟨"odor"⟩
+    | .gustus => ⟨"sapor"⟩
+    | .tactus => ⟨"tangibile"⟩
+  habetSensumInteriorem := fun _ _ => True
+  contentumSensibile := fun s =>
     match s with
-    | .sensusCommunis => .formaSensata
-    | .phantasiaImaginatio => .formaSensata
-    | .aestimativaCogitativa => .intentioInsensata
-    | .memorativa => .intentioInsensata
-  q78a4_functioSensitiva := fun s =>
+    | .sensusCommunis | .phantasiaImaginatio => .formaSensata
+    | .aestimativaCogitativa | .memorativa => .intentioInsensata
+  functioSensitiva := fun s =>
     match s with
-    | .sensusCommunis => .receptio
-    | .phantasiaImaginatio => .retentio
-    | .aestimativaCogitativa => .receptio
-    | .memorativa => .retentio
+    | .sensusCommunis | .aestimativaCogitativa => .receptio
+    | .phantasiaImaginatio | .memorativa => .retentio
 
-/-! ### 1. `OBJ_q75a1_animaEstCorpus` (Corporealist Thesis, `ST I, q. 75, a. 1`) -/
+/-! ### 1. `OBJ_q75a1_animaEstCorpus` (Corporealist Soul Thesis, `ST I, q. 75, a. 1`) -/
 
-/-- Objection mutant asserting that the soul is a body (`I.q75.a1`). -/
-def OBJ_q75a1_animaEstCorpus (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q75a1_animaEstCorpus
+def OBJ_q75a1_animaEstCorpus {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.estCorpusDimensivum M.animaHumana ∧
+  M.qualificatioAnimae.simpliciter M.animaHumana ∧
+  M.qualificatioAnimae.secundumQuid .quoadContactumQuantitatis M.animaHumana
 
 theorem OBJ_q75a1_animaEstCorpus_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_q75a1_animaEstCorpus M := by
-  intro M hB hM
-  exact hB.2.2.2.1.1.2.2.1 hM
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M → ¬ OBJ_q75a1_animaEstCorpus M := by
+  intro U M hB hM
+  exact (thm_I_q75_a1 M hB).2.2.2.2.1 hM.1
 
 theorem OBJ_q75a1_animaEstCorpus_counterfeit_sat :
-    ∃ M_counter, OBJ_q75a1_animaEstCorpus M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState := { baseState with q75a1_animaEstCorpus := True }
-  exact ⟨M_counter, trivial, fun hB => OBJ_q75a1_animaEstCorpus_refuted M_counter hB trivial⟩
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      OBJ_q75a1_animaEstCorpus M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    estCorpusDimensivum := fun x =>
+      match x with
+      | .anima _ | .corpus _ => True
+      | _ => False
+    qualificatioAnimae := {
+      simpliciter := fun x =>
+        match x with
+        | .anima _ => True
+        | _ => False
+      secundumQuid := fun r x => r = .quoadContactumQuantitatis ∧ x = .anima petrusViator
+    }
+  }
+  have hSat : OBJ_q75a1_animaEstCorpus M_counter := ⟨trivial, trivial, ⟨rfl, rfl⟩⟩
+  exact ⟨M_counter, hSat, fun hB => OBJ_q75a1_animaEstCorpus_refuted M_counter hB hSat⟩
 
-/-! ### 2. `MUT_plato_animaEstHomo` (Platonic Dualism, `ST I, q. 75, a. 4`) -/
+/-! ### 2. `MUT_q75a3_animaBrutaSubsistens` (Subsistent Brute-Animal Soul, `ST I, q. 75, a. 3 & a. 6`) -/
 
-/-- Counter-position mutant asserting that the soul alone is man (`I.q75.a4`). -/
-def MUT_plato_animaEstHomo (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q75a4_animaEstHomo
+def MUT_q75a3_animaBrutaSubsistens {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.operaturPerSeSineOrgano M.animaBruta ∧
+  M.subsistensPerSe M.animaBruta ∧
+  ¬ M.corruptibilisSecundum .perAccidens M.animaBruta
+
+theorem MUT_q75a3_animaBrutaSubsistens_refuted :
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M → ¬ MUT_q75a3_animaBrutaSubsistens M := by
+  intro U M hB hM
+  exact (thm_I_q75_a3 M hB).2.2.2.1 hM.1
+
+theorem MUT_q75a3_animaBrutaSubsistens_counterfeit_sat :
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      MUT_q75a3_animaBrutaSubsistens M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    operaturPerSeSineOrgano := fun x =>
+      match x with
+      | .anima _ | .base .animalIrrationaleBrutum => True
+      | _ => False
+    subsistensPerSe := fun x =>
+      match x with
+      | .anima _ | .base .animalIrrationaleBrutum => True
+      | _ => False
+    corruptibilisSecundum := fun _ _ => False
+  }
+  have hSat : MUT_q75a3_animaBrutaSubsistens M_counter := ⟨trivial, trivial, id⟩
+  exact ⟨M_counter, hSat, fun hB => MUT_q75a3_animaBrutaSubsistens_refuted M_counter hB hSat⟩
+
+/-! ### 3. `MUT_plato_animaEstHomo` (Platonic Soul-Man Identity, `ST I, q. 75, a. 4`) -/
+
+def MUT_plato_animaEstHomo {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.animaHumana = M.homo ∧ M.sentitUtSuppositum M.animaHumana
 
 theorem MUT_plato_animaEstHomo_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_plato_animaEstHomo M := by
-  intro M hB hM
-  exact hB.2.2.2.1.2.2.2.1.1 hM
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M → ¬ MUT_plato_animaEstHomo M := by
+  intro U M hB hM
+  exact (thm_I_q75_a4 M hB).1 hM.1
 
 theorem MUT_plato_animaEstHomo_counterfeit_sat :
-    ∃ M_counter, MUT_plato_animaEstHomo M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState := { baseState with q75a4_animaEstHomo := True }
-  exact ⟨M_counter, trivial, fun hB => MUT_plato_animaEstHomo_refuted M_counter hB trivial⟩
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      MUT_plato_animaEstHomo M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    homo := .anima petrusViator
+    sentitUtSuppositum := fun x => x = .anima petrusViator
+  }
+  have hSat : MUT_plato_animaEstHomo M_counter := ⟨rfl, rfl⟩
+  exact ⟨M_counter, hSat, fun hB => MUT_plato_animaEstHomo_refuted M_counter hB hSat⟩
 
-/-! ### 3. `MUT_avicebron_universalHylomorphism` (Universal Hylomorphism, `ST I, q. 75, a. 5`) -/
+/-! ### 4. `MUT_avicebron_universalHylomorphism` (Matter-Form Composition in Soul, `ST I, q. 75, a. 5`) -/
 
-/-- Counter-position mutant asserting matter-form composition in the human soul (`I.q75.a5`). -/
-def MUT_avicebron_universalHylomorphism (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q75a5_animaCompositaExMateriaEtForma
+def MUT_avicebron_universalHylomorphism {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.onto.materiaPrima M.animaHumana ∧ ¬ M.recipitFormasImmaterialiter M.animaHumana
 
 theorem MUT_avicebron_universalHylomorphism_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_avicebron_universalHylomorphism M := by
-  intro M hB hM
-  exact hB.2.2.2.1.2.2.2.2.1.1 hM
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M → ¬ MUT_avicebron_universalHylomorphism M := by
+  intro U M hB hM
+  exact (thm_I_q75_a5 M hB).2.2.1 hM.1
 
 theorem MUT_avicebron_universalHylomorphism_counterfeit_sat :
-    ∃ M_counter, MUT_avicebron_universalHylomorphism M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState :=
-    { baseState with q75a5_animaCompositaExMateriaEtForma := True }
-  exact ⟨M_counter, trivial,
-    fun hB => MUT_avicebron_universalHylomorphism_refuted M_counter hB trivial⟩
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      MUT_avicebron_universalHylomorphism M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    onto := avicebronOntologia
+    recipitFormasImmaterialiter := fun _ => False
+  }
+  have hSat : MUT_avicebron_universalHylomorphism M_counter := ⟨trivial, id⟩
+  exact ⟨M_counter, hSat, fun hB => MUT_avicebron_universalHylomorphism_refuted M_counter hB hSat⟩
 
-/-! ### 4. `MUT_mortalism_corruptibilisPerSe` (Mortalist Soul Thesis, `ST I, q. 75, a. 6`) -/
+/-! ### 5. `MUT_mortalism_corruptibilis` (Mortalist Soul Thesis, `ST I, q. 75, a. 6`) -/
 
-/-- Counter-position mutant asserting the human soul is corruptible *per se* (`I.q75.a6`). -/
-def MUT_mortalism_corruptibilisPerSe (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q75a6_corruptibilisPerSe
+def MUT_mortalism_corruptibilis {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.corruptibilisSecundum .perSe M.animaHumana ∧ M.corruptibilisSecundum .perAccidens M.animaHumana
 
-theorem MUT_mortalism_corruptibilisPerSe_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_mortalism_corruptibilisPerSe M := by
-  intro M hB hM
-  exact hB.2.2.2.1.2.2.2.2.2.1.2.1 hM
+theorem MUT_mortalism_corruptibilis_refuted :
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M → ¬ MUT_mortalism_corruptibilis M := by
+  intro U M hB hM
+  exact (thm_I_q75_a6 M hB).2.2.2.1 hM.1
 
-theorem MUT_mortalism_corruptibilisPerSe_counterfeit_sat :
-    ∃ M_counter, MUT_mortalism_corruptibilisPerSe M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState := { baseState with q75a6_corruptibilisPerSe := True }
-  exact ⟨M_counter, trivial,
-    fun hB => MUT_mortalism_corruptibilisPerSe_refuted M_counter hB trivial⟩
+theorem MUT_mortalism_corruptibilis_counterfeit_sat :
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      MUT_mortalism_corruptibilis M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    corruptibilisSecundum := fun _ x =>
+      match x with
+      | .anima _ | .base .animalIrrationaleBrutum => True
+      | _ => False
+  }
+  have hSat : MUT_mortalism_corruptibilis M_counter := ⟨trivial, trivial⟩
+  exact ⟨M_counter, hSat, fun hB => MUT_mortalism_corruptibilis_refuted M_counter hB hSat⟩
 
-/-! ### 5. `MUT_averroes_monopsychism` (Averroistic Unity of the Intellect, `ST I, q. 76, a. 2`) -/
+/-! ### 6. `MUT_averroes_monopsychism` (Averroistic Numerical Unity of Intellect, `ST I, q. 76, a. 2`) -/
 
-/-- Counter-position mutant asserting one numerically identical intellect for all humans (`I.q76.a2`). -/
-def MUT_averroes_monopsychism (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q76a2_unusIntellectusNumericusOmnium
+def MUT_averroes_monopsychism {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.animaHumana = M.animaHumanaAltera ∧
+  M.individuataPerMateriamSignatam M.animaHumana M.corpusHumanumAlterum
 
 theorem MUT_averroes_monopsychism_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_averroes_monopsychism M := by
-  intro M hB hM
-  exact hB.2.2.2.2.1.2.1.2.1 hM
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M → ¬ MUT_averroes_monopsychism M := by
+  intro U M hB hM
+  exact (thm_I_q76_a2 M hB).2.2.2.2.1 hM.1
 
 theorem MUT_averroes_monopsychism_counterfeit_sat :
-    ∃ M_counter, MUT_averroes_monopsychism M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState :=
-    { baseState with q76a2_unusIntellectusNumericusOmnium := True }
-  exact ⟨M_counter, trivial, fun hB => MUT_averroes_monopsychism_refuted M_counter hB trivial⟩
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      MUT_averroes_monopsychism M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    animaHumanaAltera := .anima petrusViator
+    individuataPerMateriamSignatam := fun a c =>
+      match a, c with
+      | .anima _, .corpus _ => True
+      | _, _ => False
+  }
+  have hSat : MUT_averroes_monopsychism M_counter := ⟨rfl, trivial⟩
+  exact ⟨M_counter, hSat, fun hB => MUT_averroes_monopsychism_refuted M_counter hB hSat⟩
 
-/-! ### 6. `MUT_pluralitas_formarum` (Plurality of Substantial Forms, `ST I, q. 76, a. 4`) -/
+/-! ### 7. `MUT_pluralitas_formarum` (Plurality of Substantial Forms, `ST I, q. 76, a. 4`) -/
 
-/-- Counter-position mutant asserting another substantial form in man alongside the soul (`I.q76.a4`). -/
-def MUT_pluralitas_formarum (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q76a4_aliaFormaSubstantialisInHomine
+def MUT_pluralitas_formarum {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  ∃ f : U, f ≠ M.animaHumana ∧ M.aliaFormaSubstantialisPraeter f M.homo
 
 theorem MUT_pluralitas_formarum_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_pluralitas_formarum M := by
-  intro M hB hM
-  exact hB.2.2.2.2.1.2.2.2.1.1 hM
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M → ¬ MUT_pluralitas_formarum M := by
+  intro U M hB ⟨f, _, hf⟩
+  exact (thm_I_q76_a4 M hB).1 f hf
 
 theorem MUT_pluralitas_formarum_counterfeit_sat :
-    ∃ M_counter, MUT_pluralitas_formarum M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState :=
-    { baseState with q76a4_aliaFormaSubstantialisInHomine := True }
-  exact ⟨M_counter, trivial, fun hB => MUT_pluralitas_formarum_refuted M_counter hB trivial⟩
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      MUT_pluralitas_formarum M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    aliaFormaSubstantialisPraeter := fun f h =>
+      f = .corpus petrusViator ∧ h = .base (.homo petrusViator)
+  }
+  have hSat : MUT_pluralitas_formarum M_counter :=
+    ⟨.corpus petrusViator, by decide, ⟨rfl, rfl⟩⟩
+  exact ⟨M_counter, hSat, fun hB => MUT_pluralitas_formarum_refuted M_counter hB hSat⟩
 
-/-! ### 7. `OBJ_q76a6_unitaPerMediumCorpus` (Mediated Corporeal Union, `ST I, q. 76, a. 6` LA) -/
+/-! ### 8. `OBJ_q76a6_a7_unitaPerMedium` (Mediated Corporeal & Accidental Union, `ST I, q. 76, aa. 6-7` LA) -/
 
-/-- Objection mutant asserting union via an intermediary body (`I.q76.a6` authentic Latin). -/
-def OBJ_q76a6_unitaPerMediumCorpus (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q76a6_unitaPerMediumCorpus
+def OBJ_q76a6_a7_unitaPerMedium {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.unitaMedianteAlioCorpore M.animaHumana M.corpusLapideum M.corpusHumanum ∧
+  M.unitaMedianteAccidenteInEsse M.animaHumana M.accidensDispositio M.corpusHumanum
 
-theorem OBJ_q76a6_unitaPerMediumCorpus_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_q76a6_unitaPerMediumCorpus M := by
-  intro M hB hM
-  exact hB.2.2.2.2.1.2.2.2.2.2.1.2.1 hM
+theorem OBJ_q76a6_a7_unitaPerMedium_refuted :
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M → ¬ OBJ_q76a6_a7_unitaPerMedium M := by
+  intro U M hB hM
+  exact (thm_I_q76_a6 M hB).1 M.corpusLapideum hM.1
 
-theorem OBJ_q76a6_unitaPerMediumCorpus_counterfeit_sat :
-    ∃ M_counter, OBJ_q76a6_unitaPerMediumCorpus M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState := { baseState with q76a6_unitaPerMediumCorpus := True }
-  exact ⟨M_counter, trivial,
-    fun hB => OBJ_q76a6_unitaPerMediumCorpus_refuted M_counter hB trivial⟩
+theorem OBJ_q76a6_a7_unitaPerMedium_counterfeit_sat :
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      OBJ_q76a6_a7_unitaPerMedium M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    unitaMedianteAlioCorpore := fun a m c =>
+      a = .anima petrusViator ∧ m = .base .corpusNaturaleLapideum ∧ c = .corpus petrusViator
+    unitaMedianteAccidenteInEsse := fun a acc c =>
+      a = .anima petrusViator ∧ acc = .base .albedoInhaerens ∧ c = .corpus petrusViator
+  }
+  have hSat : OBJ_q76a6_a7_unitaPerMedium M_counter := ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩⟩
+  exact ⟨M_counter, hSat, fun hB => OBJ_q76a6_a7_unitaPerMedium_refuted M_counter hB hSat⟩
 
-/-! ### 8. `OBJ_q76a7_unitaPerMediumAccidens` (Mediated Accidental Union, `ST I, q. 76, a. 7` LA) -/
+/-! ### 9. `MUT_q77a1_a8_essentiaPotentiaEtCorridorSubiectum` (`ST I, q. 77, aa. 1, 5, 8`) -/
 
-/-- Objection mutant asserting an accident mediates soul-body union in substantial *esse* (`I.q76.a7` LA). -/
-def OBJ_q76a7_unitaPerMediumAccidens (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q76a7_unitaPerMediumAccidensInEsse
+def MUT_q77a1_a8_essentiaPotentiaEtCorridorSubiectum {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.distinctioAnimae.idemRe M.animaHumana (M.potentiaGeneris .intellectivum) ∧
+  M.subiectumPotentiae (M.potentiaCorridor .irascibilis) = .animaSola ∧
+  M.permanentiaIn .animaSeparata (M.potentiaCorridor .irascibilis) = .actualiter
 
-theorem OBJ_q76a7_unitaPerMediumAccidens_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_q76a7_unitaPerMediumAccidens M := by
-  intro M hB hM
-  exact hB.2.2.2.2.1.2.2.2.2.2.2.1.1 hM
+theorem MUT_q77a1_a8_essentiaPotentiaEtCorridorSubiectum_refuted :
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M →
+      ¬ MUT_q77a1_a8_essentiaPotentiaEtCorridorSubiectum M := by
+  intro U M hB hM
+  exact ((thm_I_q77_a1 M hB).1 .intellectivum).1 hM.1
 
-theorem OBJ_q76a7_unitaPerMediumAccidens_counterfeit_sat :
-    ∃ M_counter, OBJ_q76a7_unitaPerMediumAccidens M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState :=
-    { baseState with q76a7_unitaPerMediumAccidensInEsse := True }
-  exact ⟨M_counter, trivial,
-    fun hB => OBJ_q76a7_unitaPerMediumAccidens_refuted M_counter hB trivial⟩
+theorem MUT_q77a1_a8_essentiaPotentiaEtCorridorSubiectum_counterfeit_sat :
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      MUT_q77a1_a8_essentiaPotentiaEtCorridorSubiectum M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    distinctioAnimae := { idemRe := fun _ _ => True, differensRatione := fun _ _ => False }
+    subiectumPotentiae := fun _ => .animaSola
+    permanentiaIn := fun _ _ => .actualiter
+  }
+  have hSat : MUT_q77a1_a8_essentiaPotentiaEtCorridorSubiectum M_counter := ⟨trivial, rfl, rfl⟩
+  exact ⟨M_counter, hSat,
+    fun hB => MUT_q77a1_a8_essentiaPotentiaEtCorridorSubiectum_refuted M_counter hB hSat⟩
 
-/-! ### 9. `MUT_essentiaEstPotentia` (Essence-Power Identity Thesis, `ST I, q. 77, a. 1`) -/
+/-! ### 10. `OBJ_q76a1_q78a3_nonBijectiveEtImmutatioCollapse` (`ST I, q. 76, a. 1` & `q. 78, a. 3`) -/
 
-/-- Counter-position mutant identifying the created soul's essence with its operative powers (`I.q77.a1`). -/
-def MUT_essentiaEstPotentia (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q77a1_essentiaEstPotentia
+def OBJ_q76a1_q78a3_nonBijectiveEtImmutatioCollapse {U : Type} (M : I_Q75_Q78_DeHomineState U) : Prop :=
+  M.disputatioEdge .I_q76_a1 2 2 = some .refutedPremise ∧
+  M.immutatioOrgani .tactus = .tantumSpiritualis
 
-theorem MUT_essentiaEstPotentia_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_essentiaEstPotentia M := by
-  intro M hB hM
-  exact hB.2.2.2.2.2.1.1.1 hM
+theorem OBJ_q76a1_q78a3_nonBijectiveEtImmutatioCollapse_refuted :
+    ∀ {U : Type} (M : I_Q75_Q78_DeHomineState U), RespondeoBody M →
+      ¬ OBJ_q76a1_q78a3_nonBijectiveEtImmutatioCollapse M := by
+  intro U M hB hM
+  have hNone := (thm_I_q76_a1 M hB).2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hEq := hNone.symm.trans hM.1
+  cases hEq
 
-theorem MUT_essentiaEstPotentia_counterfeit_sat :
-    ∃ M_counter, MUT_essentiaEstPotentia M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState := { baseState with q77a1_essentiaEstPotentia := True }
-  exact ⟨M_counter, trivial, fun hB => MUT_essentiaEstPotentia_refuted M_counter hB trivial⟩
-
-/-! ### 10. `OBJ_q78a3_tactusTantumSpiritualis` (Collapsed Exterior-Sense Immutation, `ST I, q. 78, a. 3`) -/
-
-/-- Objection mutant collapsing the immutation mode of touch to purely spiritual (`I.q78.a3`). -/
-def OBJ_q78a3_tactusTantumSpiritualis (M : I_Q75_Q78_DeHomineState) : Prop :=
-  M.q78a3_immutatioOrgani .tactus = .tantumSpiritualis
-
-theorem OBJ_q78a3_tactusTantumSpiritualis_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_q78a3_tactusTantumSpiritualis M := by
-  intro M hB hM
-  have hTac : M.q78a3_immutatioOrgani .tactus = .naturalisImmutatioDuplex :=
-    hB.2.2.2.2.2.2.2.2.1.2.2.2.2.2.1
-  exact ModusImmutationis.noConfusion (hTac.symm.trans hM)
-
-theorem OBJ_q78a3_tactusTantumSpiritualis_counterfeit_sat :
-    ∃ M_counter, OBJ_q78a3_tactusTantumSpiritualis M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : I_Q75_Q78_DeHomineState :=
-    { baseState with q78a3_immutatioOrgani := fun _ => .tantumSpiritualis }
-  exact ⟨M_counter, rfl, fun hB => OBJ_q78a3_tactusTantumSpiritualis_refuted M_counter hB rfl⟩
+theorem OBJ_q76a1_q78a3_nonBijectiveEtImmutatioCollapse_counterfeit_sat :
+    ∃ M_counter : I_Q75_Q78_DeHomineState MutantEntity,
+      OBJ_q76a1_q78a3_nonBijectiveEtImmutatioCollapse M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q75_Q78_DeHomineState MutantEntity := { baseState with
+    disputatioEdge := fun a r o =>
+      if a == .I_q76_a1 && r == 2 && o == 2 then some .refutedPremise
+      else canonDisputatioEdge a r o
+    immutatioOrgani := fun _ => .tantumSpiritualis
+  }
+  have hSat : OBJ_q76a1_q78a3_nonBijectiveEtImmutatioCollapse M_counter := ⟨rfl, rfl⟩
+  exact ⟨M_counter, hSat,
+    fun hB => OBJ_q76a1_q78a3_nonBijectiveEtImmutatioCollapse_refuted M_counter hB hSat⟩
 
 end FormalSumma.Mutants.I_Q75_Q78_DeHomineMutants

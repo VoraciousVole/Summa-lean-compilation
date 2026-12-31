@@ -3,8 +3,8 @@ import FormalSumma.Adjudicated.TertiaPars.III_Q15_Q17_DeIncarnatione
 
 /-!
 @provenance st_id="III.q15.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
-@latin_terms ["Peccatum", "FomesPeccati", "Passibilis", "DolorSensibilis", "Tristitia", "Suppositum", "Hypostasis", "Natura", "Simpliciter", "SecundumQuid", "Esse"]
-@english_summary "Adversarial objection and historical counter-position mutants (8 dual-proven mutants) refuting Nestorian, Eutychian, Adoptionist, Docetist, two-esse, sin-in-Christ, vicious-passion, and non-bijective Disputatio violations of III_Q15_Q17_DeIncarnatione."
+@latin_terms ["Peccatum", "FomesPeccati", "Passibilis", "DolorSensibilis", "Tristitia", "Viator", "Beatitudo", "Suppositum", "Hypostasis", "Natura", "Simpliciter", "SecundumQuid", "Esse"]
+@english_summary "Phase 5B.1 D3_FIRST_ORDER_DEEP adversarial mutant suite for cluster III_Q15_Q17_DeIncarnatione (8 dual-proven mutants: 4 historical MUT_* heresies and 4 Scholastic OBJ_* counter-positions). Every mutant is refuted by RespondeoBody and proven counterfeit-satisfiable via 100% structural first-order countermodels over a standalone Ω₀-grounded carrier with zero *Model imports and zero bare-Prop flips."
 -/
 
 namespace FormalSumma.Mutants.III_Q15_Q17_DeIncarnationeMutants
@@ -14,248 +14,370 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.III_Q15_Q17_DeIncarnatione
 open FormalSumma.Adjudicated.III_Q15_Q17_DeIncarnatione
 
-/-- Independent counterfeit seed state grounded in `Ω₀` (does not import the Model module). -/
-private def counterfeitSeed : III_Q15_Q17_DeIncarnationeState where
-  ip                                 := defaultIP
-  unioInHypostasi                    := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  unioSecundumEssentiam              := EntitasUniversi.deusActusPurus = EntitasUniversi.homo petrusViator
-  unioAccidentalis                   := omega0Ontologia.aptitudoAdSubiectum (.homo petrusViator)
-  duaeNaturaeDistinctae              := EntitasUniversi.deusActusPurus ≠ EntitasUniversi.homo petrusViator
-  unusSuppositus                     := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  suppositumEstAeternum              := ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus
-  naturaDivinaImmutabilis            := ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus
-  naturaHumanaCreata                 := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  plenitudoGratiaeEtVirtutum         := petrusViator.graceAndHabits.sanctifyingGrace = true
-  peccatumSimpliciter                := petrusViator = paulusViator
-  peccatumSecundumQuidCulpa          := paulusViator.graceAndHabits.sanctifyingGrace = true
-  peccatumSecundumQuidPoena          := omega0Ontologia.materiaPrima (.homo petrusViator)
-  peccatumSecundumQuidSacrificium    := petrusViator.graceAndHabits.charity = true
-  appetitusInferiorSubiectus         := petrusViator.graceAndHabits.synderesis = true
-  fomesPeccatiInChristo              := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  scientiaPlena                      := fun _ => petrusViator.graceAndHabits.infusedVirtues = true
-  ignorantiaSimpliciter              := omega0Ontologia.esseIdemCumEssentia (.homo petrusViator)
-  ignorantiaSecundumQuidDivina       := paulusViator.characters.confirmation = true
-  experientiaCrescitPossibile        := petrusViator ≠ paulusViator
-  animaPassibilis                    := fun m => m ≠ .passioVitiosa
-  passionesRegulataeRatione          := petrusViator.graceAndHabits.acquiredJustice = true
-  animaPassibilisSecundumQuid        := omega0Ontologia.materiaPrima (.homo petrusViator)
-  disputatioQ15A4                    := {
-    obj       := fun _ => False
-    sedContra := Ω₀.eucharistia = true
-    respondet := fun r o => match r, o with
-      | .res1, .obj1 => True
-      | .res2, _     => True
-      | .res3, .obj3 => True
-      | _, _         => False
-    modus     := fun _ _ m => m = .refutedPremise
-  }
-  dispensatioNonRedundat             := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  corpusPassibileEtMortale           := omega0Ontologia.materiaPrima (.homo petrusViator)
-  dolorSensibilisInChristo           := omega0Ontologia.materiaPrima (.homo petrusViator)
-  gaudiumFruitionis                  := petrusViator.graceAndHabits.charity = true
-  tristitiaInChristo                 := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  timorInChristo                     := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  incertitudoRationis                := paulusViator.graceAndHabits.charity = true
-  timorExPeccato                     := petrusViator = paulusViator
-  admiratioSimpliciter               := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  admiratioSecundumQuid              := fun g => g = .scientiaAcquisita
-  iraSecundumQuid                    := fun g => g = .iraPerZelum
-  statusViaeChristi                  := fun s => s = petrusViator.statusViae ∨ s = .comprehensorBeatus
-  beatitudoInAnima                   := petrusViator.graceAndHabits.sanctifyingGrace = true
-  veraDeusEstHomo                    := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  modusDeusEstHomo                   := fun m => m = .identitasSuppositi
-  veraHomoEstDeus                    := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  modusHomoEstDeus                   := fun m => m = .identitasSuppositi
-  diciturHomoDominicus               := petrusViator.ecclesialBonds.matrimony = true
-  homoDominicusImplicatDivisionem    := petrusViator ≠ paulusViator
-  praedicatioConcretaHumanaDeDeo     := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  praedicatioConcretaDivinaDeHomine  := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  praedicatioAbstractaHumanaDeDivina := EntitasUniversi.deusActusPurus = EntitasUniversi.homo petrusViator
-  praedicatioAbstractaDivinaDeHumana := EntitasUniversi.deusActusPurus = EntitasUniversi.homo paulusViator
-  filiusDeiFactusEstHomo             := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  mutatioInNaturaDivina              := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  relatioAssumptionisInHumana        := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  homoFactusEstDeusSimpliciter       := paulusViator.graceAndHabits.acquiredJustice = true
-  homoFactusEstDeusSecundum          := fun s => s = .terminusAssumptionisSecundumQuid
-  disputatioQ16A7                    := {
-    obj                := fun _ => False
-    sedContra          := petrusViator ≠ paulusViator
-    respondet          := fun r o =>
-      (r = .res1 ∧ o = .obj1) ∨ (r = .res2 ∧ o = .obj2) ∨ (r = .res3 ∧ o = .obj4)
-    directRespondeoObj := fun o => o = .obj3
-    modus              := fun _ _ m => m = .refutedPremise
-  }
-  christusCreaturaSimpliciter        := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  christusCreaturaSecundumQuid       := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  isteHomoIncoepitEsseSimpliciter    := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  isteHomoIncoepitEsseSecundumQuid   := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  isteHomoFuitSemper                 := ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus
-  reduplicatioCreatura               := fun m => m = .rationeNaturae
-  reduplicatioDeus                   := fun m => m = .rationeSuppositi
-  reduplicatioHypostasis             := fun m => m = .rationeSuppositi
-  christusUnumSimpliciter            := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  christusDuoSimpliciter             := petrusViator = paulusViator
-  christusDuoSecundumQuidSuppositi   := EntitasUniversi.deusActusPurus = EntitasUniversi.panisSubstantia
-  christusDuoSecundumQuidNaturarum   := EntitasUniversi.deusActusPurus ≠ EntitasUniversi.homo petrusViator
-  numerusNaturarum                   := Ω₀.agents.length
-  numerusSuppositorum                := petrusViator.personId
-  esseChristi                        := fun a => match a with
-    | .essePersonaleSimpliciter => omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-    | .esseSecundumQuidNaturae  => omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  duoEssePersonalia                  := petrusViator = paulusViator
-  essePertinetPerSeAdSuppositum      := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  numerusEsseSimpliciter             := petrusViator.personId
+/-! ## Standalone First-Order Countermodel Carrier (`ZERO` `*Model` Imports) -/
 
-/-! ## Mutant 1: Nestorian Two Supposita (`III.q17.a1`) -/
+/-- Minimal standalone Christological countermodel carrier grounded in `EntitasUniversi` (`Ω₀`). -/
+inductive MutantCarrier where
+  | ent (e : EntitasUniversi)
+  | christusSubiectum
+  | animaAssumpta
+  | corpusAssumptum
+  | esseHumanumSecundum
+  deriving DecidableEq, Repr
 
-def MUT_NestorianTwoSupposita (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  M.christusDuoSimpliciter ∧ M.numerusSuppositorum = 2
+private def toEnt : MutantCarrier → EntitasUniversi
+  | .ent e              => e
+  | .christusSubiectum  => .homo christusComprehensorHumanitas
+  | .animaAssumpta      => .homo christusComprehensorHumanitas
+  | .corpusAssumptum    => .homo christusComprehensorHumanitas
+  | .esseHumanumSecundum => .homo petrusViator
+
+private def baseOntologia : OntologiaPrima MutantCarrier where
+  gradus              := fun x => omega0Ontologia.gradus (toEnt x)
+  esseIdemCumEssentia := fun x => omega0Ontologia.esseIdemCumEssentia (toEnt x)
+  habetPotentiamPass  := fun x => omega0Ontologia.habetPotentiamPass (toEnt x)
+  materiaPrima        := fun x => omega0Ontologia.materiaPrima (toEnt x)
+  formaSubstantialis  := fun x => omega0Ontologia.formaSubstantialis (toEnt x)
+  aptitudoAdSubiectum := fun x => omega0Ontologia.aptitudoAdSubiectum (toEnt x)
+  inhaerentiaActualis := fun x => omega0Ontologia.inhaerentiaActualis (toEnt x)
+  actusPurus_simplicitas := fun x hx => omega0Ontologia.actusPurus_simplicitas (toEnt x) hx
+  accidens_aptitudo      := fun x hx => omega0Ontologia.accidens_aptitudo (toEnt x) hx
+  inhaerens_actualis     := fun x hx => omega0Ontologia.inhaerens_actualis (toEnt x) hx
+  species_sine_subiecto  := fun x hx => omega0Ontologia.species_sine_subiecto (toEnt x) hx
+
+private def baseHabitus (u : MutantCarrier) :
+    HabitusCorridorSpec MutantCarrier FacultasAnimaeChristi Ratio :=
+  { subiectum       := u
+    facultas        := .voluntasSuperior
+    ratioFormalis   := Ratio.mk "plenitudoVirtutis"
+    origo           := .infususADeo
+    medium          := .mediumRationis
+    habetCaritatem  := christusComprehensorHumanitas.graceAndHabits.charity
+    habetPrudentiam := christusComprehensorHumanitas.graceAndHabits.infusedVirtues }
+
+/-- Standalone baseline state grounded in `Ω₀` (`christusComprehensorHumanitas`, `petrusViator`, `paulusViator`). -/
+private def counterfeitSeed : III_Q15_Q17_DeIncarnationeState MutantCarrier where
+  ip             := defaultIP
+  ontologia      := baseOntologia
+  ordoModalis    := omega0OrdoModalis
+  numObjections  := canonNumObjections
+  numSedContra   := canonNumSedContra
+  numResolutions := canonNumResolutions
+  disputatioEdge := canonDisputatioEdge
+
+  personaVerbi       := .ent .deusActusPurus
+  christus           := .christusSubiectum
+  animaChristi       := .animaAssumpta
+  corpusChristi      := .corpusAssumptum
+  suppositumUnicum   := ⟨.ent .deusActusPurus⟩
+  naturaDivina       := ⟨.ent .deusActusPurus⟩
+  naturaHumana       := ⟨.ent (.homo christusComprehensorHumanitas)⟩
+  essePersonaleVerbi := ⟨.ent .deusActusPurus⟩
+
+  distinctioHypostatica :=
+    { idemRe          := fun x y => x = y ∨
+        ((x = .ent .deusActusPurus ∨ x = .christusSubiectum) ∧
+         (y = .ent .deusActusPurus ∨ y = .christusSubiectum))
+      differensRatione := fun x y => x ≠ y }
+  subsistitInNatura := fun s n =>
+    s = ⟨.ent .deusActusPurus⟩ ∧
+    (n = ⟨.ent .deusActusPurus⟩ ∨ n = ⟨.ent (.homo christusComprehensorHumanitas)⟩)
+  unioInNaturaConfusa := fun n1 n2 => n1 = n2
+
+  habetGratiamPlenam := fun u => u = .christusSubiectum ∨ u = .animaAssumpta
+  habitusAnimae := baseHabitus
+  habetPeccatum :=
+    { simpliciter  := fun u => u = .ent (.homo paulusViator)
+      secundumQuid := fun r u =>
+        r ≠ .ratioCulpae ∧ u = .christusSubiectum }
+  causalitasDefectusAssumpti := fun _ => .perSe
+  appetitusSubiectusRationi := fun u => u = .christusSubiectum ∨ u = .animaAssumpta
+  habetFomitemPeccati := fun u => u = .ent (.homo paulusViator)
+  habetScientiamPlenam := fun u _ => u = .christusSubiectum
+  habetIgnorantiam :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun g u => g = .scientiaAcquisita ∧ u = .christusSubiectum }
+  profectusExperientiae := fun u g => u = .christusSubiectum ∧ g = .scientiaAcquisita
+
+  patiturAnimaSecundum := fun u m =>
+    u = .animaAssumpta ∧ m ≠ .passioVitiosaContraRationem
+  causalitasPassionisCorporalis := fun _ => .perAccidens
+  passionesRegulataeRatione := fun u => u = .animaAssumpta
+  redundantiaBeatitudinisSuspensa := fun u => u = .christusSubiectum
+  estCorpusPassibileEtMortale := fun u => u = .christusSubiectum ∨ u = .corpusAssumptum
+  habetDoloremSensibilem := fun u => u = .christusSubiectum
+  habetGaudiumFruitionis := fun u => u = .animaAssumpta
+  habetTristitiamVeram := fun u => u = .christusSubiectum
+  habetTimoremSecundum := fun u m => u = .christusSubiectum ∧ m = .timorNaturalisMaliApprehensi
+  admiratioInChristo :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun g u => g = .scientiaAcquisita ∧ u = .christusSubiectum }
+  iraQualificata :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun g u => g = .iraPerZelumRationis ∧ u = .christusSubiectum }
+  habetStatumViae := fun u s =>
+    if u = .christusSubiectum then s = .inVia ∨ s = .comprehensorBeatus
+    else s = petrusViator.statusViae
+  statusSecundumRespectum := fun _ r =>
+    match r with
+    | .secundumCorporisPassibilitatem => .inVia
+    | .secundumAnimaeFruitionem       => .comprehensorBeatus
+
+  praedicaturConcreteDeSupposito := fun u m p =>
+    (u = .ent .deusActusPurus ∨ u = .christusSubiectum) ∧
+    m = .identitasSuppositi ∧
+    p ≠ .homoDominicusExtrinsecus
+  praedicaturAbstracteDeNatura := fun n p =>
+    (n = ⟨.ent .deusActusPurus⟩ ∧ p = .divinaAeternaImmutabilis) ∨
+    (n = ⟨.ent (.homo christusComprehensorHumanitas)⟩ ∧ p = .humanaCreataPassibilis)
+  factusEstInNatura := fun s n =>
+    s = ⟨.ent .deusActusPurus⟩ ∧ n = ⟨.ent (.homo christusComprehensorHumanitas)⟩
+  subitMutationemIntrinsecam := fun _ => False
+  relatioRealisAssumptionis := fun n s =>
+    n = ⟨.ent (.homo christusComprehensorHumanitas)⟩ ∧ s = ⟨.ent .deusActusPurus⟩
+  homoFactusDeusQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun s u =>
+        s = .significatTerminumAssumptionisIncarnationem ∧ u = .christusSubiectum }
+  estCreaturaQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r u => r = .rationeNaturaeHumanaeAssumptae ∧ u = .christusSubiectum }
+  incoepitEsseQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r u => r = .rationeNaturaeHumanaeAssumptae ∧ u = .christusSubiectum }
+  fuitAbAeterno := fun u => u = .ent .deusActusPurus ∨ u = .christusSubiectum
+  reduplicatioCreaturaQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun m u => m = .rationeNaturae ∧ u = .christusSubiectum }
+  reduplicatioDeusQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun m u => m = .rationeSuppositi ∧ u = .christusSubiectum }
+  reduplicatioHypostasisQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun m u => m = .rationeSuppositi ∧ u = .christusSubiectum }
+
+  estUnumSimpliciter := fun u => u = .christusSubiectum
+  estDuoQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r u => r = .rationeNaturaeHumanaeAssumptae ∧ u = .christusSubiectum }
+  naturaeInChristo := [⟨.ent .deusActusPurus⟩, ⟨.ent (.homo christusComprehensorHumanitas)⟩]
+  suppositaInChristo := [⟨.ent .deusActusPurus⟩]
+  essePertinetPerSeAdSuppositum := fun e s =>
+    e = ⟨.ent .deusActusPurus⟩ ∧ s = ⟨.ent .deusActusPurus⟩
+  pluralitasEsseQual :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun a u => a = .esseSecundumQuidNaturae ∧ u = .christusSubiectum }
+  esseSimpliciterInChristo := [⟨.ent .deusActusPurus⟩]
+
+/-! ## Mutant 1: Nestorian Dual Supposita & *Homo Dominicus* (`III.q16.a3`, `III.q17.a1`) -/
+
+def MUT_NestorianTwoSupposita {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.estDuoQual.simpliciter M.christus ∧
+  M.suppositaInChristo.length = 2 ∧
+  M.praedicaturConcreteDeSupposito M.christus .denominatioParticipata .homoDominicusExtrinsecus
 
 theorem MUT_NestorianTwoSupposita_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_NestorianTwoSupposita M := by
-  intro M hB hM
+    ∀ {U : Type} (M : III_Q15_Q17_DeIncarnationeState U),
+      RespondeoBody M → ¬ MUT_NestorianTwoSupposita M := by
+  intro U M hB hM
   exact (thm_III_q17_a1 M hB).2.1 hM.1
 
 theorem MUT_NestorianTwoSupposita_counterfeit_sat :
-    ∃ M_counter, MUT_NestorianTwoSupposita M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : III_Q15_Q17_DeIncarnationeState :=
+    ∃ (U : Type) (M_counter : III_Q15_Q17_DeIncarnationeState U),
+      MUT_NestorianTwoSupposita M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : III_Q15_Q17_DeIncarnationeState MutantCarrier :=
     { counterfeitSeed with
-      christusDuoSimpliciter := petrusViator ≠ paulusViator
-      numerusSuppositorum    := Ω₀.agents.length }
-  have hMut : MUT_NestorianTwoSupposita M_counter := ⟨omega0_non_trivial_agents, rfl⟩
-  exact ⟨M_counter, hMut, fun hB => MUT_NestorianTwoSupposita_refuted M_counter hB hMut⟩
+      estDuoQual :=
+        { simpliciter  := fun u => u = .christusSubiectum ∧ petrusViator ≠ paulusViator
+          secundumQuid := fun _ u => u = .christusSubiectum }
+      suppositaInChristo := [⟨.ent .deusActusPurus⟩, ⟨.ent (.homo petrusViator)⟩]
+      praedicaturConcreteDeSupposito := fun u m p =>
+        u = .christusSubiectum ∧ m = .denominatioParticipata ∧ p = .homoDominicusExtrinsecus }
+  have hMut : MUT_NestorianTwoSupposita M_counter :=
+    ⟨⟨rfl, omega0_non_trivial_agents⟩, rfl, ⟨rfl, rfl, rfl⟩⟩
+  exact ⟨MutantCarrier, M_counter, hMut,
+    fun hB => MUT_NestorianTwoSupposita_refuted M_counter hB hMut⟩
 
-/-! ## Mutant 2: Eutychian Confusion of Natures (`III.q16.a5`, `III.q17.a1`) -/
+/-! ## Mutant 2: Eutychian / Monophysite Confusion of Abstract Natures (`III.q16.a5`, `III.q17.a1`) -/
 
-def MUT_EutychianConfusionOfNatures (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  M.unioSecundumEssentiam ∧ M.praedicatioAbstractaHumanaDeDivina
+def MUT_EutychianConfusionOfNatures {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.unioInNaturaConfusa M.naturaDivina M.naturaHumana ∧
+  M.praedicaturAbstracteDeNatura M.naturaDivina .humanaCreataPassibilis
 
 theorem MUT_EutychianConfusionOfNatures_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_EutychianConfusionOfNatures M := by
-  intro M hB hM
-  exact hB.2.2.2.2.2.2.1 hM.1
+    ∀ {U : Type} (M : III_Q15_Q17_DeIncarnationeState U),
+      RespondeoBody M → ¬ MUT_EutychianConfusionOfNatures M := by
+  intro U M hB hM
+  exact (thm_III_q16_a5 M hB).1 hM.2
 
 theorem MUT_EutychianConfusionOfNatures_counterfeit_sat :
-    ∃ M_counter, MUT_EutychianConfusionOfNatures M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : III_Q15_Q17_DeIncarnationeState :=
+    ∃ (U : Type) (M_counter : III_Q15_Q17_DeIncarnationeState U),
+      MUT_EutychianConfusionOfNatures M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : III_Q15_Q17_DeIncarnationeState MutantCarrier :=
     { counterfeitSeed with
-      unioSecundumEssentiam              := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-      praedicatioAbstractaHumanaDeDivina := omega0Ontologia.esseIdemCumEssentia .deusActusPurus }
+      unioInNaturaConfusa := fun _ _ => Ω₀.eucharistia = true
+      praedicaturAbstracteDeNatura := fun _ _ => Ω₀.eucharistia = true }
   have hMut : MUT_EutychianConfusionOfNatures M_counter := ⟨rfl, rfl⟩
-  exact ⟨M_counter, hMut, fun hB => MUT_EutychianConfusionOfNatures_refuted M_counter hB hMut⟩
+  exact ⟨MutantCarrier, M_counter, hMut,
+    fun hB => MUT_EutychianConfusionOfNatures_refuted M_counter hB hMut⟩
 
-/-! ## Mutant 3: Adoptionist / Arian Creature Simpliciter (`III.q16.a8`) -/
+/-! ## Mutant 3: Adoptionist / Arian Creature *Simpliciter* & Reduplication *Ratione Suppositi* (`III.q16.aa.8, 10`) -/
 
-def MUT_AdoptionistCreatureSimpliciter (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  M.christusCreaturaSimpliciter
+def MUT_AdoptionistCreatureSimpliciter {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.estCreaturaQual.simpliciter M.christus ∧
+  M.reduplicatioCreaturaQual.secundumQuid .rationeSuppositi M.christus
 
 theorem MUT_AdoptionistCreatureSimpliciter_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_AdoptionistCreatureSimpliciter M := by
-  intro M hB hM
-  exact (thm_III_q16_a8 M hB).1 hM
+    ∀ {U : Type} (M : III_Q15_Q17_DeIncarnationeState U),
+      RespondeoBody M → ¬ MUT_AdoptionistCreatureSimpliciter M := by
+  intro U M hB hM
+  exact (thm_III_q16_a8 M hB).1 hM.1
 
 theorem MUT_AdoptionistCreatureSimpliciter_counterfeit_sat :
-    ∃ M_counter, MUT_AdoptionistCreatureSimpliciter M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : III_Q15_Q17_DeIncarnationeState :=
+    ∃ (U : Type) (M_counter : III_Q15_Q17_DeIncarnationeState U),
+      MUT_AdoptionistCreatureSimpliciter M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : III_Q15_Q17_DeIncarnationeState MutantCarrier :=
     { counterfeitSeed with
-      christusCreaturaSimpliciter := omega0Ontologia.habetPotentiamPass (.homo petrusViator) }
-  have hMut : MUT_AdoptionistCreatureSimpliciter M_counter := fun h => by cases h
-  exact ⟨M_counter, hMut, fun hB => MUT_AdoptionistCreatureSimpliciter_refuted M_counter hB hMut⟩
+      estCreaturaQual :=
+        { simpliciter  := fun u => u = .christusSubiectum
+          secundumQuid := fun _ u => u = .christusSubiectum }
+      reduplicatioCreaturaQual :=
+        { simpliciter  := fun u => u = .christusSubiectum
+          secundumQuid := fun m u => m = .rationeSuppositi ∧ u = .christusSubiectum } }
+  have hMut : MUT_AdoptionistCreatureSimpliciter M_counter := ⟨rfl, ⟨rfl, rfl⟩⟩
+  exact ⟨MutantCarrier, M_counter, hMut,
+    fun hB => MUT_AdoptionistCreatureSimpliciter_refuted M_counter hB hMut⟩
 
-/-! ## Mutant 4: Docetic / Apollinarian Impassible Soul (`III.q15.aa.5-6`) -/
+/-! ## Mutant 4: Dual Personal `Esse U` in Christ (`III.q17.a2`, First Opinion in *Sent.* III d.6) -/
 
-def MUT_ApollinarianImpassibleSoul (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  ¬ M.dolorSensibilisInChristo ∧ ¬ M.tristitiaInChristo
-
-theorem MUT_ApollinarianImpassibleSoul_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_ApollinarianImpassibleSoul M := by
-  intro M hB hM
-  exact hM.1 (thm_III_q15_a5 M hB).1
-
-theorem MUT_ApollinarianImpassibleSoul_counterfeit_sat :
-    ∃ M_counter, MUT_ApollinarianImpassibleSoul M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : III_Q15_Q17_DeIncarnationeState :=
-    { counterfeitSeed with
-      dolorSensibilisInChristo := petrusViator = paulusViator
-      tristitiaInChristo       := petrusViator = paulusViator }
-  have hMut : MUT_ApollinarianImpassibleSoul M_counter :=
-    ⟨omega0_non_trivial_agents, omega0_non_trivial_agents⟩
-  exact ⟨M_counter, hMut, fun hB => MUT_ApollinarianImpassibleSoul_refuted M_counter hB hMut⟩
-
-/-! ## Mutant 5: Two Personal Esse in Christ (`III.q17.a2`) -/
-
-def MUT_TwoPersonalEsse (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  M.duoEssePersonalia ∧ M.numerusEsseSimpliciter = 2
+def MUT_TwoPersonalEsse {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  (∃ e1 e2 : Esse U, e1 ≠ e2 ∧
+    M.essePertinetPerSeAdSuppositum e1 M.suppositumUnicum ∧
+    M.essePertinetPerSeAdSuppositum e2 M.suppositumUnicum) ∧
+  M.esseSimpliciterInChristo.length = 2
 
 theorem MUT_TwoPersonalEsse_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_TwoPersonalEsse M := by
-  intro M hB hM
-  exact (thm_III_q17_a2 M hB).2.2.1 hM.1
+    ∀ {U : Type} (M : III_Q15_Q17_DeIncarnationeState U),
+      RespondeoBody M → ¬ MUT_TwoPersonalEsse M := by
+  intro U M hB hM
+  exact (thm_III_q17_a2 M hB).2.1 hM.1
 
 theorem MUT_TwoPersonalEsse_counterfeit_sat :
-    ∃ M_counter, MUT_TwoPersonalEsse M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : III_Q15_Q17_DeIncarnationeState :=
+    ∃ (U : Type) (M_counter : III_Q15_Q17_DeIncarnationeState U),
+      MUT_TwoPersonalEsse M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : III_Q15_Q17_DeIncarnationeState MutantCarrier :=
     { counterfeitSeed with
-      duoEssePersonalia      := petrusViator ≠ paulusViator
-      numerusEsseSimpliciter := Ω₀.agents.length }
-  have hMut : MUT_TwoPersonalEsse M_counter := ⟨omega0_non_trivial_agents, rfl⟩
-  exact ⟨M_counter, hMut, fun hB => MUT_TwoPersonalEsse_refuted M_counter hB hMut⟩
+      essePertinetPerSeAdSuppositum := fun e s =>
+        (e = ⟨.ent .deusActusPurus⟩ ∨ e = ⟨.esseHumanumSecundum⟩) ∧
+        s = ⟨.ent .deusActusPurus⟩
+      esseSimpliciterInChristo := [⟨.ent .deusActusPurus⟩, ⟨.esseHumanumSecundum⟩] }
+  have hMut : MUT_TwoPersonalEsse M_counter :=
+    ⟨⟨⟨.ent .deusActusPurus⟩, ⟨.esseHumanumSecundum⟩, by decide,
+      ⟨Or.inl rfl, rfl⟩, ⟨Or.inr rfl, rfl⟩⟩, rfl⟩
+  exact ⟨MutantCarrier, M_counter, hMut,
+    fun hB => MUT_TwoPersonalEsse_refuted M_counter hB hMut⟩
 
-/-! ## Mutant 6: Objection `III.q15.a1`/`a2` Attributing Sin or Fomes to Christ -/
+/-! ## Mutant 5: Docetist / Apollinarian Denial of Pain, Sorrow, and Wayfarer Status (`III.q15.aa.5–6, 10`) -/
 
-def OBJ_III_q15_a1_PeccatumInChristo (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  M.peccatumSimpliciter ∨ M.fomesPeccatiInChristo
+def OBJ_DocetistImpassibleNonViator {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  ¬ M.habetDoloremSensibilem M.christus ∧
+  ¬ M.habetTristitiamVeram M.christus ∧
+  ¬ M.habetStatumViae M.christus .inVia
 
-theorem OBJ_III_q15_a1_PeccatumInChristo_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_III_q15_a1_PeccatumInChristo M := by
-  intro M hB hM
-  rcases hM with hP | hF
-  · exact (thm_III_q15_a1 M hB).1 hP
-  · exact (thm_III_q15_a2 M hB).2.2 hF
+theorem OBJ_DocetistImpassibleNonViator_refuted :
+    ∀ {U : Type} (M : III_Q15_Q17_DeIncarnationeState U),
+      RespondeoBody M → ¬ OBJ_DocetistImpassibleNonViator M := by
+  intro U M hB hM
+  exact hM.1 (thm_III_q15_a5 M hB).1
 
-theorem OBJ_III_q15_a1_PeccatumInChristo_counterfeit_sat :
-    ∃ M_counter, OBJ_III_q15_a1_PeccatumInChristo M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : III_Q15_Q17_DeIncarnationeState :=
+theorem OBJ_DocetistImpassibleNonViator_counterfeit_sat :
+    ∃ (U : Type) (M_counter : III_Q15_Q17_DeIncarnationeState U),
+      OBJ_DocetistImpassibleNonViator M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : III_Q15_Q17_DeIncarnationeState MutantCarrier :=
     { counterfeitSeed with
-      peccatumSimpliciter := petrusViator ≠ paulusViator }
-  have hMut : OBJ_III_q15_a1_PeccatumInChristo M_counter := Or.inl omega0_non_trivial_agents
-  exact ⟨M_counter, hMut, fun hB => OBJ_III_q15_a1_PeccatumInChristo_refuted M_counter hB hMut⟩
+      habetDoloremSensibilem := fun u => u = .ent (.homo petrusViator)
+      habetTristitiamVeram   := fun u => u = .ent (.homo petrusViator)
+      habetStatumViae        := fun _ s => s = christusComprehensorHumanitas.statusViae }
+  have hMut : OBJ_DocetistImpassibleNonViator M_counter :=
+    ⟨(fun h => nomatch h), (fun h => nomatch h), (fun h => nomatch h)⟩
+  exact ⟨MutantCarrier, M_counter, hMut,
+    fun hB => OBJ_DocetistImpassibleNonViator_refuted M_counter hB hMut⟩
 
-/-! ## Mutant 7: Objection `III.q15.a4` Vicious Passion in Christ's Soul -/
+/-! ## Mutant 6: Objection `III.q15.aa.1–2` Attributing Guilt (*Culpa*) or *Fomes* to Christ -/
 
-def OBJ_III_q15_a4_ViciousPassion (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  M.animaPassibilis .passioVitiosa
+def OBJ_Q15A1_CulpaVelFomesInChristo {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.habetPeccatum.secundumQuid .ratioCulpae M.christus ∧
+  M.habetFomitemPeccati M.christus
 
-theorem OBJ_III_q15_a4_ViciousPassion_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_III_q15_a4_ViciousPassion M := by
-  intro M hB hM
-  exact (thm_III_q15_a4 M hB).1.2.2.2.1 hM
+theorem OBJ_Q15A1_CulpaVelFomesInChristo_refuted :
+    ∀ {U : Type} (M : III_Q15_Q17_DeIncarnationeState U),
+      RespondeoBody M → ¬ OBJ_Q15A1_CulpaVelFomesInChristo M := by
+  intro U M hB hM
+  exact (thm_III_q15_a1 M hB).2.1 hM.1
 
-theorem OBJ_III_q15_a4_ViciousPassion_counterfeit_sat :
-    ∃ M_counter, OBJ_III_q15_a4_ViciousPassion M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : III_Q15_Q17_DeIncarnationeState :=
+theorem OBJ_Q15A1_CulpaVelFomesInChristo_counterfeit_sat :
+    ∃ (U : Type) (M_counter : III_Q15_Q17_DeIncarnationeState U),
+      OBJ_Q15A1_CulpaVelFomesInChristo M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : III_Q15_Q17_DeIncarnationeState MutantCarrier :=
     { counterfeitSeed with
-      animaPassibilis := fun m => m = .passioVitiosa }
-  have hMut : OBJ_III_q15_a4_ViciousPassion M_counter := rfl
-  exact ⟨M_counter, hMut, fun hB => OBJ_III_q15_a4_ViciousPassion_refuted M_counter hB hMut⟩
+      habetPeccatum :=
+        { simpliciter  := fun u => u = .christusSubiectum
+          secundumQuid := fun r u => r = .ratioCulpae ∧ u = .christusSubiectum }
+      habetFomitemPeccati := fun u => u = .christusSubiectum ∨ u = .ent (.homo paulusViator) }
+  have hMut : OBJ_Q15A1_CulpaVelFomesInChristo M_counter := ⟨⟨rfl, rfl⟩, Or.inl rfl⟩
+  exact ⟨MutantCarrier, M_counter, hMut,
+    fun hB => OBJ_Q15A1_CulpaVelFomesInChristo_refuted M_counter hB hMut⟩
 
-/-! ## Mutant 8: Non-Bijective Disputatio `III.q16.a7` Reply Targeting `OBJ_3` -/
+/-! ## Mutant 7: Objection `III.q15.aa.4, 9` Vicious Passion & Unregulated Anger in Christ -/
 
-def OBJ_III_q16_a7_ResAnswersObj3 (M : III_Q15_Q17_DeIncarnationeState) : Prop :=
-  ∃ r : ResIIIq16a7, M.disputatioQ16A7.respondet r .obj3
+def OBJ_Q15A4_PassioEtIraVitiosa {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.patiturAnimaSecundum M.animaChristi .passioVitiosaContraRationem ∧
+  M.iraQualificata.secundumQuid .iraPerVitiumContraRationem M.christus
 
-theorem OBJ_III_q16_a7_ResAnswersObj3_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_III_q16_a7_ResAnswersObj3 M := by
-  intro M hB ⟨r, hr⟩
-  exact (thm_III_q16_a7 M hB).2.2.2.2.1 r hr
+theorem OBJ_Q15A4_PassioEtIraVitiosa_refuted :
+    ∀ {U : Type} (M : III_Q15_Q17_DeIncarnationeState U),
+      RespondeoBody M → ¬ OBJ_Q15A4_PassioEtIraVitiosa M := by
+  intro U M hB hM
+  exact (thm_III_q15_a4 M hB).2.2.2.1 hM.1
 
-theorem OBJ_III_q16_a7_ResAnswersObj3_counterfeit_sat :
-    ∃ M_counter, OBJ_III_q16_a7_ResAnswersObj3 M_counter ∧ ¬ RespondeoBody M_counter := by
-  let M_counter : III_Q15_Q17_DeIncarnationeState :=
+theorem OBJ_Q15A4_PassioEtIraVitiosa_counterfeit_sat :
+    ∃ (U : Type) (M_counter : III_Q15_Q17_DeIncarnationeState U),
+      OBJ_Q15A4_PassioEtIraVitiosa M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : III_Q15_Q17_DeIncarnationeState MutantCarrier :=
     { counterfeitSeed with
-      disputatioQ16A7 := { counterfeitSeed.disputatioQ16A7 with
-        respondet := fun r o => r = .res3 ∧ o = .obj3 } }
-  have hMut : OBJ_III_q16_a7_ResAnswersObj3 M_counter := ⟨.res3, rfl, rfl⟩
-  exact ⟨M_counter, hMut, fun hB => OBJ_III_q16_a7_ResAnswersObj3_refuted M_counter hB hMut⟩
+      patiturAnimaSecundum := fun u m =>
+        u = .animaAssumpta ∧ m = .passioVitiosaContraRationem
+      iraQualificata :=
+        { simpliciter  := fun u => u = .christusSubiectum
+          secundumQuid := fun g u => g = .iraPerVitiumContraRationem ∧ u = .christusSubiectum } }
+  have hMut : OBJ_Q15A4_PassioEtIraVitiosa M_counter := ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
+  exact ⟨MutantCarrier, M_counter, hMut,
+    fun hB => OBJ_Q15A4_PassioEtIraVitiosa_refuted M_counter hB hMut⟩
+
+/-! ## Mutant 8: Non-Bijective *Disputatio* `III.q16.a7` Standalone *Ad 3* Reply Targeting `OBJ_3` -/
+
+def OBJ_Q16A7_StandaloneResTargetsObj3 {U : Type} (M : III_Q15_Q17_DeIncarnationeState U) : Prop :=
+  M.disputatioEdge .q16_a7 .res3 .obj3 = some .refutedPremise
+
+theorem OBJ_Q16A7_StandaloneResTargetsObj3_refuted :
+    ∀ {U : Type} (M : III_Q15_Q17_DeIncarnationeState U),
+      RespondeoBody M → ¬ OBJ_Q16A7_StandaloneResTargetsObj3 M := by
+  intro U M hB hM
+  unfold OBJ_Q16A7_StandaloneResTargetsObj3 at hM
+  have hNone := (thm_III_q16_a7 M hB).2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  rw [hNone] at hM
+  cases hM
+
+theorem OBJ_Q16A7_StandaloneResTargetsObj3_counterfeit_sat :
+    ∃ (U : Type) (M_counter : III_Q15_Q17_DeIncarnationeState U),
+      OBJ_Q16A7_StandaloneResTargetsObj3 M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : III_Q15_Q17_DeIncarnationeState MutantCarrier :=
+    { counterfeitSeed with
+      disputatioEdge := fun a src tgt =>
+        if a = .q16_a7 ∧ src = .res3 ∧ tgt = .obj3 then some .refutedPremise
+        else canonDisputatioEdge a src tgt }
+  have hMut : OBJ_Q16A7_StandaloneResTargetsObj3 M_counter := rfl
+  exact ⟨MutantCarrier, M_counter, hMut,
+    fun hB => OBJ_Q16A7_StandaloneResTargetsObj3_refuted M_counter hB hMut⟩
 
 end FormalSumma.Mutants.III_Q15_Q17_DeIncarnationeMutants

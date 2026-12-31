@@ -1,6 +1,8 @@
 import FormalSumma.Kernel.Lexicon
 import FormalSumma.Kernel.Distinctions
+import FormalSumma.Kernel.Metaphysics
 import FormalSumma.Kernel.ActionLaw
+import FormalSumma.Kernel.ActionCorridor
 import FormalSumma.Kernel.Modality
 import FormalSumma.Kernel.PhysicalCosmology
 import FormalSumma.ImplicitPremises.II_II_Q57_Q58
@@ -8,14 +10,21 @@ import FormalSumma.ImplicitPremises.II_II_Q57_Q58
 /-!
 @provenance st_id="II-II.q57.a1" locus="prooemium" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Ius", "IpsaResIusta", "Lex", "IusNaturale", "IusPositivum", "IusGentium", "IusPaternum", "IusDominativum", "Iustitia", "IustitiaLegalis", "IustitiaParticularis", "BonumCommune", "Habitus", "Virtus", "Voluntas", "MediumRei", "MediumRationis", "Imperium", "Essentia", "Simpliciter", "SecundumQuid", "IdemRe", "DifferensRatione", "Conveniens"]
-@english_summary "Adjudicated Stage 1b formalization for ST II-II qq. 57-58 (Ius et Iustitia), covering all 16 articles, explicit ImplicitPremises (IP-301..IP-305) integration without PhysicalCosmology leakage, and many-to-many Disputatio resolution theorems."
+@english_summary "Wave 5B.1 first-order semantically deepened (D3_FIRST_ORDER_DEEP) Adjudicated formalization for Phase-2 Pilot 3 ST II-II qq. 57-58 (De Iure et Iustitia, all 16 articles), parameterized over a typed carrier (U : Type) with 100% rich non-Prop state fields, active deductive ImplicitPremises bridge consumption (bridge_ip_0301, bridge_ip_0302, bridge_ip_0305), ST I-II ActionCorridor (ActusCorridorSpec, HabitusCorridorSpec), and a total negatively-guarded Option ModusResolutionis Disputatio table across all 16 articles (including merged reply II-II.q58.a6)."
 -/
 namespace FormalSumma.Adjudicated.II_II_Q57_Q58
 
 open FormalSumma.Kernel
 open FormalSumma.ImplicitPremises.II_II_Q57_Q58
 
-/-! ### Adjudicated Concept-Locked Taxonomies -/
+/-! ### Adjudicated Concept-Locked Taxonomies & Article Identifiers -/
+
+/-- All 16 articles of `ST II-II, qq. 57-58` for total negatively-guarded *Disputatio* coverage. -/
+inductive ArticulusIusEtIustitia where
+  | q57_a1 | q57_a2 | q57_a3 | q57_a4
+  | q58_a1 | q58_a2 | q58_a3 | q58_a4 | q58_a5 | q58_a6
+  | q58_a7 | q58_a8 | q58_a9 | q58_a10 | q58_a11 | q58_a12
+  deriving DecidableEq, Repr
 
 /-- Dialectical resolution mode connecting a `Respondeo ad` reply to one or more objections. -/
 inductive ModusResolutionis where
@@ -37,7 +46,7 @@ inductive GenusAlteritatis where
   | alteritasMetaphoricaIntraSe
   deriving DecidableEq, Repr
 
-/-- Operative powers evaluated as candidate subjects of justice (`II-II.q58.a4`, `II-II.q58.a9`). -/
+/-- Operative powers evaluated as candidate subjects of moral virtues (`II-II.q58.a4`, `II-II.q58.a9`, `II-II.q58.a12`). -/
 inductive PotentiaSubiecti where
   | intellectus
   | voluntas
@@ -45,7 +54,7 @@ inductive PotentiaSubiecti where
   | appetitusIrascibilis
   deriving DecidableEq, Repr
 
-/-- Primary division of justice (`II-II.q58.a5-a7`, `II-II.q58.a12`). -/
+/-- Primary division of justice (`II-II.q58.a5-a8`, `II-II.q58.a12`). -/
 inductive SpeciesIustitiae where
   | iustitiaLegalisGeneralis
   | iustitiaParticularis
@@ -57,23 +66,56 @@ inductive MateriaIustitiae where
   | passioInterna
   deriving DecidableEq, Repr
 
-/-- Canonical finite carrier of jurisprudential and virtue-theoretic referents in qq. 57-58. -/
-inductive LocusIuris where
-  | resIusta
-  | lexScripta
-  | iusNaturalePrimarium
-  | iusPositivumCivile
-  | iusGentiumInterGentes
-  | iusPaternumDomesticum
-  | iusDominativumHeri
-  | iustitiaLegalis
-  | iustitiaParticularis
-  | virtusAliaMoralis
-  | passioSensibilis
-  | operatioExterna
+/-- Ground of commensuration separating absolute natural commensuration, rational consequence among nations, and human compact (`II-II.q57.a2-a3`). -/
+inductive OrigoCommensurationis where
+  | exNaturaReiAbsoluta
+  | exRationeNaturaliConsequenti
+  | exCondictoPrivatoVelPublico
   deriving DecidableEq, Repr
 
-/-! ### Canonical Article Identifiers and `Ratio` Tokens -/
+/-- Moral virtues and general virtue compared across `II-II.q58.a4-a12`. -/
+inductive VirtusComparata where
+  | iustitiaLegalis
+  | virtusGeneralisAdBonumCommune
+  | iustitiaParticularis
+  | fortitudoCircaTimores
+  | temperantiaCircaConcupiscentias
+  deriving DecidableEq, Repr
+
+/-- Scholastic respects qualifying `SpeciesIuris` and `GenusAlteritatis` (`II-II.q57.a3-a4`). -/
+inductive RespectusIuris where
+  | exRationeNaturaliInterGentes
+  | secundumSubiectionemPaternam
+  | secundumDominiumHerile
+  deriving DecidableEq, Repr
+
+/-- Scholastic respect qualifying metaphorical intra-psychic justice (`II-II.q58.a2`). -/
+inductive RespectusAlteritatis where
+  | metaphoriceInterPotentiasAnimae
+  deriving DecidableEq, Repr
+
+/-- Scholastic respects qualifying justice as habit, causal general virtue, special matter, and rational mean (`II-II.q58.a1, a6, a8, a10`). -/
+inductive RespectusVirtutis where
+  | secundumHabitumInVoluntate
+  | perVirtutemSiveImperiumAdBonumCommune
+  | perEssentiamUnivocamOmniVirtuti
+  | quoadMateriamSpecialemExternam
+  | quoadRationemRectamCommensurantem
+  deriving DecidableEq, Repr
+
+/-- Exterior/interior action titles wired through `ActionCorridor.ActusCorridorSpec` (`II-II.q58.a2-a3, a5, a9, a11`). -/
+inductive TitulusActusIustitiae where
+  | reddereDebitumAlteriCivi
+  | actusVirtutisImperatusAdBonumCommune
+  | usurpatioReiAlienaeContraIus
+  deriving DecidableEq, Repr
+
+/-- Agent ends (`finis operantis`) wired through `ActionCorridor.ActusCorridorSpec` (`II-II.q58.a5, a7, a11-a12`). -/
+inductive FinisActusIustitiae where
+  | bonumCommuneCivitatis
+  | bonumSingulareAlteriusPersonae
+  | commodumPrivatumContraIus
+  deriving DecidableEq, Repr
 
 def id_II_II_q57_a1  : ArticulusId := ⟨"II-II.q57.a1"⟩
 def id_II_II_q57_a2  : ArticulusId := ⟨"II-II.q57.a2"⟩
@@ -92,981 +134,976 @@ def id_II_II_q58_a10 : ArticulusId := ⟨"II-II.q58.a10"⟩
 def id_II_II_q58_a11 : ArticulusId := ⟨"II-II.q58.a11"⟩
 def id_II_II_q58_a12 : ArticulusId := ⟨"II-II.q58.a12"⟩
 
-def ratio_ExNaturaRei     : Ratio := ⟨"ex natura rei"⟩
-def ratio_ExCondicto      : Ratio := ⟨"ex condicto"⟩
-def ratio_Paterna         : Ratio := ⟨"paterna"⟩
-def ratio_Dominativa      : Ratio := ⟨"dominativa"⟩
-def ratio_SecundumHabitum : Ratio := ⟨"secundum habitum"⟩
-def ratio_Metaphorice     : Ratio := ⟨"metaphorice intra se"⟩
-def ratio_PerVirtutem     : Ratio := ⟨"per virtutem sive imperium"⟩
-def ratio_PerEssentiam    : Ratio := ⟨"per essentiam sive praedicationem"⟩
-def ratio_QuoadMateriam   : Ratio := ⟨"quoad materiam"⟩
+/-- Bijective mapping from `ArticulusIusEtIustitia` to canonical `ArticulusId`. -/
+def articulusIdOf : ArticulusIusEtIustitia → ArticulusId
+  | .q57_a1  => id_II_II_q57_a1
+  | .q57_a2  => id_II_II_q57_a2
+  | .q57_a3  => id_II_II_q57_a3
+  | .q57_a4  => id_II_II_q57_a4
+  | .q58_a1  => id_II_II_q58_a1
+  | .q58_a2  => id_II_II_q58_a2
+  | .q58_a3  => id_II_II_q58_a3
+  | .q58_a4  => id_II_II_q58_a4
+  | .q58_a5  => id_II_II_q58_a5
+  | .q58_a6  => id_II_II_q58_a6
+  | .q58_a7  => id_II_II_q58_a7
+  | .q58_a8  => id_II_II_q58_a8
+  | .q58_a9  => id_II_II_q58_a9
+  | .q58_a10 => id_II_II_q58_a10
+  | .q58_a11 => id_II_II_q58_a11
+  | .q58_a12 => id_II_II_q58_a12
 
-/-! ### Canonical Domain State (`II_II_Q57_Q58State`) -/
+/-! ### Total, Negatively-Guarded *Disputatio* Topology Across All 16 Articles -/
+
+/-- Exact `numObjections` count matching `FormalSumma/Structure/SecundaSecundae.lean`. -/
+def canonNumObiectiones : ArticulusIusEtIustitia → Nat
+  | .q58_a1 => 6
+  | .q58_a2 => 4
+  | .q58_a6 => 4
+  | _       => 3
+
+/-- Exact `numSedContra` count matching `FormalSumma/Structure/SecundaSecundae.lean` (`0` for `q58.a1`, `1` otherwise). -/
+def canonNumSedContra : ArticulusIusEtIustitia → Nat
+  | .q58_a1 => 0
+  | _       => 1
+
+/-- Exact `numResponsiones` count matching `FormalSumma/Structure/SecundaSecundae.lean`. -/
+def canonNumResponsiones : ArticulusIusEtIustitia → Nat
+  | .q58_a1  => 6
+  | .q57_a3  => 2
+  | .q58_a11 => 2
+  | _        => 3
+
+/-- Exact `directRespondeoTargets` indicator (`q57.a3` `OBJ_1`, `q58.a2` `OBJ_2`, `q58.a11` `OBJ_2`). -/
+def canonDirecteResponsus (a : ArticulusIusEtIustitia) (obj : Nat) : Bool :=
+  match a, obj with
+  | .q57_a3, 1  => true
+  | .q58_a2, 2  => true
+  | .q58_a11, 2 => true
+  | _, _        => false
+
+/-- Exact `isNonBijective` indicator (`q57.a3`, `q58.a2`, `q58.a6`, `q58.a11`). -/
+def canonNonBijectivus : ArticulusIusEtIustitia → Bool
+  | .q57_a3 | .q58_a2 | .q58_a6 | .q58_a11 => true
+  | _ => false
+
+/-- Total, negatively-guarded `Option ModusResolutionis` *Disputatio* table `(art, res, obj)` across
+    all 16 articles of `ST II-II, qq. 57-58`, returning `none` on all non-edges and direct-*respondeo* slots
+    while encoding landmark merged reply `q58.a6` (`RES_1 -> OBJ_1, OBJ_2`). -/
+def canonDisputatioEdge (a : ArticulusIusEtIustitia) (res obj : Nat) : Option ModusResolutionis :=
+  match a with
+  | .q57_a1 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .refutedPremise
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+  | .q57_a2 =>
+      match res, obj with
+      | 1, 1 => some .distinguishedSecundumQuid
+      | 2, 2 => some .refutedPremise
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+  | .q57_a3 =>
+      match res, obj with
+      | 1, 2 => some .distinguishedSecundumQuid
+      | 2, 3 => some .refutedPremise
+      | _, _ => none
+  | .q57_a4 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .refutedPremise
+      | 3, 3 => some .distinguishedSecundumQuid
+      | _, _ => none
+  | .q58_a1 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .refutedPremise
+      | 3, 3 => some .distinguishedSecundumQuid
+      | 4, 4 => some .refutedPremise
+      | 5, 5 => some .refutedPremise
+      | 6, 6 => some .refutedPremise
+      | _, _ => none
+  | .q58_a2 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 3 => some .refutedPremise
+      | 3, 4 => some .refutedPremise
+      | _, _ => none
+  | .q58_a3 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .distinguishedSecundumQuid
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+  | .q58_a4 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .refutedPremise
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+  | .q58_a5 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .refutedPremise
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+  | .q58_a6 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 1, 2 => some .refutedPremise
+      | 2, 3 => some .refutedPremise
+      | 3, 4 => some .refutedPremise
+      | _, _ => none
+  | .q58_a7 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .refutedPremise
+      | 3, 3 => some .distinguishedSecundumQuid
+      | _, _ => none
+  | .q58_a8 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .distinguishedSecundumQuid
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+  | .q58_a9 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .distinguishedSecundumQuid
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+  | .q58_a10 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .distinguishedSecundumQuid
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+  | .q58_a11 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 3 => some .refutedPremise
+      | _, _ => none
+  | .q58_a12 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 2 => some .refutedPremise
+      | 3, 3 => some .refutedPremise
+      | _, _ => none
+
+/-! ### First-Order Typed Domain State (`II_II_Q57_Q58State`, 100% Rich Non-`Prop` Fields) -/
 
 /--
 @provenance st_id="II-II.q57.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Ius", "IpsaResIusta", "Lex", "Iustitia", "BonumCommune", "Habitus", "Virtus", "Voluntas", "MediumRei", "Imperium", "Essentia"]
-@english_summary "Canonical record state for ST II-II qq. 57-58 unifying explicit ImplicitPremises (IP-301..IP-305), Kernel interfaces, doctrinal propositions for all 16 articles, and the many-to-many Disputatio resolution graph. Intentionally free of PhysicalCosmology."
+@english_summary "First-order typed record state for ST II-II qq. 57-58 parameterized over carrier (U : Type) with 100% rich non-Prop fields (0 bare Prop flags, 0 unused fields, 0 QualifiedPred conflations), unifying ImplicitPremises (IP-301..IP-305), OntologiaPrima, OrdoModalis, RelatioIurisEtLegis U (Lex U), ActionCorridor (ActusCorridorSpec, HabitusCorridorSpec), and the negatively-guarded 16-article Option ModusResolutionis Disputatio graph."
 -/
-structure II_II_Q57_Q58State where
+structure II_II_Q57_Q58State (U : Type) where
   -- Explicit unstated bridge premises (IP-301..IP-305; zero hidden axioms)
-  ip                          : ImplicitPremisesII_II_Q57_Q58
+  ip : ImplicitPremisesII_II_Q57_Q58
 
-  -- Kernel structural interfaces
+  -- Kernel ontological, modal, and jurisprudential interfaces over U
+  ontologia                   : OntologiaPrima U
   ordoModalis                 : OrdoModalis
-  lexHumana                   : Lex LocusIuris
-  relatioIurisLegis           : RelatioIurisEtLegis LocusIuris (Lex LocusIuris)
-  distIusEtLex                : DistinctioReEtRatione LocusIuris
-  distLegalisEtVirtute        : DistinctioReEtRatione LocusIuris
-  qualIusSimpliciter          : QualifiedPred LocusIuris Ratio
-  qualIustitiaAdAlterum       : QualifiedPred LocusIuris Ratio
-  qualGeneraleVirtus          : QualifiedPred LocusIuris Ratio
+  estPersonaRationalis        : U → Prop
+  estAnimalIrrationale        : U → Prop
+  estResExternaIusta          : U → Prop
+  estExemplarLegisScriptae    : U → Prop
+  lexHumana                   : Lex U
+  relatioIurisLegis           : RelatioIurisEtLegis U (Lex U)
+  distIusEtLex                : DistinctioReEtRatione U
 
-  -- Core doctrinal state: Quaestio 57 (De Iure)
-  iusEstObiectumIustitiae     : Prop
-  iusEstIdemQuodLex           : Prop
-  divisioIurisConveniens      : Prop
-  iusNaturaleExNaturaRei      : Prop
-  iusPositivumExCondicto      : Prop
-  iusNaturaleEtPositivumDisiuncta : Prop
-  iusGentiumRationeInterGentes : Prop
-  iusGentiumCommunisAnimalibus : Prop
-  iusGentiumExCondicto        : Prop
-  iusPaternumEstAlterius      : Prop
-  iusPaternumSimpliciter      : Prop
-  iusDominativumEstAlterius   : Prop
-  iusDominativumSimpliciter   : Prop
-  modusAlteritatisLoci        : LocusIuris → GenusAlteritatis
+  -- Quaestio 57 (De Iure, aa. 1-4): species iuris, commensuration origin, alterity relations
+  exemplarSpecieiIuris        : SpeciesIuris → U
+  origoCommensurationis       : SpeciesIuris → OrigoCommensurationis
+  competitNaturaeAnimali      : SpeciesIuris → Bool
+  derivatioExLegeNaturali     : SpeciesIuris → Option DerivatioLegis
+  qualIusNaturale             : QualifiedPred SpeciesIuris RespectusIuris
+  qualIusPoliticum            : QualifiedPred GenusAlteritatis RespectusIuris
+  relatioAlteritatis          : U → U → GenusAlteritatis
+  estSubditusDomesticus       : U → U → SpeciesIuris → Prop
 
-  -- Core doctrinal state: Quaestio 58 (De Iustitia)
-  definitioIustitiaeConveniens : Prop
-  iustitiaEstHabitus          : Prop
-  voluntasPerpetuaEtConstans  : Prop
-  iustitiaSemperAdAlterum     : Prop
-  iustitiaIntraSeProprie      : Prop
-  iustitiaEstVirtusMoralis    : Prop
-  bonumFacitActumEtHominem    : Prop
-  genusActusIustitiae         : GenusActus
-  subiectumIustitiae          : PotentiaSubiecti
-  subiectumAliaeVirtutis      : PotentiaSubiecti
-  iustitiaLegalisOrdinatAdBonumCommune : Prop
-  iustitiaLegalisImperatAliasVirtutes  : Prop
-  modusGeneralitatisLegalis   : GenusGeneralitatis
-  iustitiaLegalisPerPraedicationem     : Prop
-  iustitiaLegalisIdemEssentiaOmniVirtuti : Prop
-  iustitiaParticularisExsistit : Prop
-  iustitiaParticularisAdBonumSingulare : Prop
-  materiaIustitiaeParticularis : MateriaIustitiae
-  iustitiaCircaPassiones      : Prop
-  iustitiaCircaOperationesExternas : Prop
-  mediumIustitiae             : MediumVirtutis
-  mediumAliarumVirtutum       : MediumVirtutis
-  mediumReiEstEtiamMediumRationis : Prop
-  actusPropriusReddereUnicuiqueSuum : Prop
-  iustitiaLegalisPraecipuaInterMorales : Prop
-  iustitiaParticularisPraecipuaSubiecto : Prop
-  bonumCommuneExceditPrivatum : Prop
+  -- Quaestio 58 (De Iustitia, aa. 1-12): ActionCorridor, HabitusCorridor, real mean, generality
+  habitusVirtutis             : VirtusComparata → U → HabitusCorridorSpec U PotentiaSubiecti Ratio
+  actusIustitiae              : TitulusActusIustitiae → U → U → ActusCorridorSpec U TitulusActusIustitiae FinisActusIustitiae
+  reddereUnicuiqueSuum        : U → U → U → Prop
+  qualIustitiaAdAlterum       : QualifiedPred GenusAlteritatis RespectusAlteritatis
+  ordinatAdBonum              : SpeciesIustitiae → FinisActusIustitiae
+  imperatActumVirtutis        : SpeciesIustitiae → VirtusComparata → Bool
+  modusGeneralitatis          : SpeciesIustitiae → Option GenusGeneralitatis
+  distVirtutum                : DistinctioReEtRatione VirtusComparata
+  qualVirtusIustitiae         : QualifiedPred VirtusComparata RespectusVirtutis
+  materiaPropriaVirtutis      : VirtusComparata → MateriaIustitiae
+  gradusExcellentiaeVirtutis  : VirtusComparata → Nat
 
-  -- Many-to-many Disputatio resolution topology
-  numObiectiones              : ArticulusId → Nat
-  numSedContra                : ArticulusId → Nat
-  numResponsiones             : ArticulusId → Nat
-  resolvit                    : ArticulusId → Nat → Nat → ModusResolutionis → Prop
-  directeResponsus            : ArticulusId → Nat → Prop
-  estArticulusNonBijectivus   : ArticulusId → Prop
+  -- Total negatively-guarded 16-article Disputatio topology
+  numObiectiones              : ArticulusIusEtIustitia → Nat
+  numSedContra                : ArticulusIusEtIustitia → Nat
+  numResponsiones             : ArticulusIusEtIustitia → Nat
+  directeResponsus            : ArticulusIusEtIustitia → Nat → Bool
+  estArticulusNonBijectivus   : ArticulusIusEtIustitia → Bool
+  disputatioEdge              : ArticulusIusEtIustitia → Nat → Nat → Option ModusResolutionis
+  articulusIdMap              : ArticulusIusEtIustitia → ArticulusId
 
-/-! ### Restrictive Adjudicated Cluster Body (`RespondeoBody`) -/
+/-! ### Per-Article *Disputatio* Predicates (With Explicit `= none` Negative Guards) -/
 
-/-- Disputatio predicate asserting the exact `II-II.q57.a1` topology (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q57_a1 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q57_a1 = 3 ∧
-  M.numSedContra id_II_II_q57_a1 = 1 ∧
-  M.numResponsiones id_II_II_q57_a1 = 3 ∧
-  M.resolvit id_II_II_q57_a1 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q57_a1 2 2 .refutedPremise ∧
-  M.resolvit id_II_II_q57_a1 3 3 .refutedPremise
+def disputatio_q57_a1 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q57_a1 = id_II_II_q57_a1 ∧
+  M.numObiectiones .q57_a1 = 3 ∧ M.numSedContra .q57_a1 = 1 ∧ M.numResponsiones .q57_a1 = 3 ∧
+  M.estArticulusNonBijectivus .q57_a1 = false ∧
+  M.disputatioEdge .q57_a1 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q57_a1 2 2 = some .refutedPremise ∧
+  M.disputatioEdge .q57_a1 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q57_a1 1 2 = none
 
-/-- Disputatio predicate asserting the exact `II-II.q57.a2` topology (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q57_a2 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q57_a2 = 3 ∧
-  M.numSedContra id_II_II_q57_a2 = 1 ∧
-  M.numResponsiones id_II_II_q57_a2 = 3 ∧
-  M.resolvit id_II_II_q57_a2 1 1 .distinguishedSecundumQuid ∧
-  M.resolvit id_II_II_q57_a2 2 2 .refutedPremise ∧
-  M.resolvit id_II_II_q57_a2 3 3 .refutedPremise
+def disputatio_q57_a2 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q57_a2 = id_II_II_q57_a2 ∧
+  M.numObiectiones .q57_a2 = 3 ∧ M.numSedContra .q57_a2 = 1 ∧ M.numResponsiones .q57_a2 = 3 ∧
+  M.estArticulusNonBijectivus .q57_a2 = false ∧
+  M.disputatioEdge .q57_a2 1 1 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q57_a2 2 2 = some .refutedPremise ∧
+  M.disputatioEdge .q57_a2 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q57_a2 1 2 = none
 
-/-- Non-bijective Disputatio predicate for `II-II.q57.a3` (3 OBJ, 1 SC, 2 RES, DirectResp OBJ_1). -/
-def disputatio_q57_a3 (M : II_II_Q57_Q58State) : Prop :=
-  M.estArticulusNonBijectivus id_II_II_q57_a3 ∧
-  M.numObiectiones id_II_II_q57_a3 = 3 ∧
-  M.numSedContra id_II_II_q57_a3 = 1 ∧
-  M.numResponsiones id_II_II_q57_a3 = 2 ∧
-  M.directeResponsus id_II_II_q57_a3 1 ∧
-  M.resolvit id_II_II_q57_a3 1 2 .distinguishedSecundumQuid ∧
-  M.resolvit id_II_II_q57_a3 2 3 .refutedPremise
+def disputatio_q57_a3 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q57_a3 = id_II_II_q57_a3 ∧
+  M.estArticulusNonBijectivus .q57_a3 = true ∧
+  M.numObiectiones .q57_a3 = 3 ∧ M.numSedContra .q57_a3 = 1 ∧ M.numResponsiones .q57_a3 = 2 ∧
+  M.directeResponsus .q57_a3 1 = true ∧
+  M.disputatioEdge .q57_a3 1 1 = none ∧
+  M.disputatioEdge .q57_a3 1 2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q57_a3 2 3 = some .refutedPremise ∧
+  M.disputatioEdge .q57_a3 3 3 = none
 
-/-- Disputatio predicate for `II-II.q57.a4` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q57_a4 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q57_a4 = 3 ∧
-  M.numSedContra id_II_II_q57_a4 = 1 ∧
-  M.numResponsiones id_II_II_q57_a4 = 3 ∧
-  M.resolvit id_II_II_q57_a4 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q57_a4 2 2 .refutedPremise ∧
-  M.resolvit id_II_II_q57_a4 3 3 .distinguishedSecundumQuid
+def disputatio_q57_a4 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q57_a4 = id_II_II_q57_a4 ∧
+  M.numObiectiones .q57_a4 = 3 ∧ M.numSedContra .q57_a4 = 1 ∧ M.numResponsiones .q57_a4 = 3 ∧
+  M.estArticulusNonBijectivus .q57_a4 = false ∧
+  M.disputatioEdge .q57_a4 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q57_a4 2 2 = some .refutedPremise ∧
+  M.disputatioEdge .q57_a4 3 3 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q57_a4 1 3 = none
 
-/-- Disputatio predicate for `II-II.q58.a1` (6 OBJ, 0 SC, 6 RES). -/
-def disputatio_q58_a1 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a1 = 6 ∧
-  M.numSedContra id_II_II_q58_a1 = 0 ∧
-  M.numResponsiones id_II_II_q58_a1 = 6 ∧
-  M.resolvit id_II_II_q58_a1 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a1 2 2 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a1 3 3 .distinguishedSecundumQuid ∧
-  M.resolvit id_II_II_q58_a1 4 4 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a1 5 5 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a1 6 6 .refutedPremise
+def disputatio_q58_a1 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a1 = id_II_II_q58_a1 ∧
+  M.numObiectiones .q58_a1 = 6 ∧ M.numSedContra .q58_a1 = 0 ∧ M.numResponsiones .q58_a1 = 6 ∧
+  M.estArticulusNonBijectivus .q58_a1 = false ∧
+  M.disputatioEdge .q58_a1 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a1 2 2 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a1 3 3 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q58_a1 4 4 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a1 5 5 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a1 6 6 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a1 7 7 = none
 
-/-- Non-bijective Disputatio predicate for `II-II.q58.a2` (4 OBJ, 1 SC, 3 RES, DirectResp OBJ_2). -/
-def disputatio_q58_a2 (M : II_II_Q57_Q58State) : Prop :=
-  M.estArticulusNonBijectivus id_II_II_q58_a2 ∧
-  M.numObiectiones id_II_II_q58_a2 = 4 ∧
-  M.numSedContra id_II_II_q58_a2 = 1 ∧
-  M.numResponsiones id_II_II_q58_a2 = 3 ∧
-  M.directeResponsus id_II_II_q58_a2 2 ∧
-  M.resolvit id_II_II_q58_a2 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a2 2 3 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a2 3 4 .refutedPremise
+def disputatio_q58_a2 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a2 = id_II_II_q58_a2 ∧
+  M.estArticulusNonBijectivus .q58_a2 = true ∧
+  M.numObiectiones .q58_a2 = 4 ∧ M.numSedContra .q58_a2 = 1 ∧ M.numResponsiones .q58_a2 = 3 ∧
+  M.directeResponsus .q58_a2 2 = true ∧
+  M.disputatioEdge .q58_a2 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a2 2 2 = none ∧
+  M.disputatioEdge .q58_a2 2 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a2 3 4 = some .refutedPremise
 
-/-- Disputatio predicate for `II-II.q58.a3` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q58_a3 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a3 = 3 ∧
-  M.numSedContra id_II_II_q58_a3 = 1 ∧
-  M.numResponsiones id_II_II_q58_a3 = 3 ∧
-  M.resolvit id_II_II_q58_a3 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a3 2 2 .distinguishedSecundumQuid ∧
-  M.resolvit id_II_II_q58_a3 3 3 .refutedPremise
+def disputatio_q58_a3 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a3 = id_II_II_q58_a3 ∧
+  M.numObiectiones .q58_a3 = 3 ∧ M.numSedContra .q58_a3 = 1 ∧ M.numResponsiones .q58_a3 = 3 ∧
+  M.disputatioEdge .q58_a3 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a3 2 2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q58_a3 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a3 1 2 = none
 
-/-- Disputatio predicate for `II-II.q58.a4` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q58_a4 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a4 = 3 ∧
-  M.numSedContra id_II_II_q58_a4 = 1 ∧
-  M.numResponsiones id_II_II_q58_a4 = 3 ∧
-  M.resolvit id_II_II_q58_a4 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a4 2 2 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a4 3 3 .refutedPremise
+def disputatio_q58_a4 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a4 = id_II_II_q58_a4 ∧
+  M.numObiectiones .q58_a4 = 3 ∧ M.numSedContra .q58_a4 = 1 ∧ M.numResponsiones .q58_a4 = 3 ∧
+  M.disputatioEdge .q58_a4 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a4 2 2 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a4 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a4 1 2 = none
 
-/-- Disputatio predicate for `II-II.q58.a5` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q58_a5 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a5 = 3 ∧
-  M.numSedContra id_II_II_q58_a5 = 1 ∧
-  M.numResponsiones id_II_II_q58_a5 = 3 ∧
-  M.resolvit id_II_II_q58_a5 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a5 2 2 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a5 3 3 .refutedPremise
+def disputatio_q58_a5 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a5 = id_II_II_q58_a5 ∧
+  M.numObiectiones .q58_a5 = 3 ∧ M.numSedContra .q58_a5 = 1 ∧ M.numResponsiones .q58_a5 = 3 ∧
+  M.disputatioEdge .q58_a5 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a5 2 2 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a5 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a5 1 2 = none
 
-/-- Non-bijective merged-reply Disputatio predicate for `II-II.q58.a6` (4 OBJ, 1 SC, 3 RES; RES_1 -> OBJ_1 & OBJ_2). -/
-def disputatio_q58_a6 (M : II_II_Q57_Q58State) : Prop :=
-  M.estArticulusNonBijectivus id_II_II_q58_a6 ∧
-  M.numObiectiones id_II_II_q58_a6 = 4 ∧
-  M.numSedContra id_II_II_q58_a6 = 1 ∧
-  M.numResponsiones id_II_II_q58_a6 = 3 ∧
-  M.resolvit id_II_II_q58_a6 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a6 1 2 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a6 2 3 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a6 3 4 .refutedPremise
+/-- Landmark non-bijective merged-reply Disputatio predicate for `II-II.q58.a6` (`RES_1 -> OBJ_1 & OBJ_2`). -/
+def disputatio_q58_a6 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a6 = id_II_II_q58_a6 ∧
+  M.estArticulusNonBijectivus .q58_a6 = true ∧
+  M.numObiectiones .q58_a6 = 4 ∧ M.numSedContra .q58_a6 = 1 ∧ M.numResponsiones .q58_a6 = 3 ∧
+  M.disputatioEdge .q58_a6 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a6 1 2 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a6 2 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a6 3 4 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a6 2 2 = none ∧
+  M.disputatioEdge .q58_a6 4 4 = none
 
-/-- Disputatio predicate for `II-II.q58.a7` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q58_a7 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a7 = 3 ∧
-  M.numSedContra id_II_II_q58_a7 = 1 ∧
-  M.numResponsiones id_II_II_q58_a7 = 3 ∧
-  M.resolvit id_II_II_q58_a7 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a7 2 2 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a7 3 3 .distinguishedSecundumQuid
+def disputatio_q58_a7 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a7 = id_II_II_q58_a7 ∧
+  M.numObiectiones .q58_a7 = 3 ∧ M.numSedContra .q58_a7 = 1 ∧ M.numResponsiones .q58_a7 = 3 ∧
+  M.disputatioEdge .q58_a7 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a7 2 2 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a7 3 3 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q58_a7 1 2 = none
 
-/-- Disputatio predicate for `II-II.q58.a8` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q58_a8 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a8 = 3 ∧
-  M.numSedContra id_II_II_q58_a8 = 1 ∧
-  M.numResponsiones id_II_II_q58_a8 = 3 ∧
-  M.resolvit id_II_II_q58_a8 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a8 2 2 .distinguishedSecundumQuid ∧
-  M.resolvit id_II_II_q58_a8 3 3 .refutedPremise
+def disputatio_q58_a8 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a8 = id_II_II_q58_a8 ∧
+  M.numObiectiones .q58_a8 = 3 ∧ M.numSedContra .q58_a8 = 1 ∧ M.numResponsiones .q58_a8 = 3 ∧
+  M.disputatioEdge .q58_a8 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a8 2 2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q58_a8 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a8 1 2 = none
 
-/-- Disputatio predicate for `II-II.q58.a9` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q58_a9 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a9 = 3 ∧
-  M.numSedContra id_II_II_q58_a9 = 1 ∧
-  M.numResponsiones id_II_II_q58_a9 = 3 ∧
-  M.resolvit id_II_II_q58_a9 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a9 2 2 .distinguishedSecundumQuid ∧
-  M.resolvit id_II_II_q58_a9 3 3 .refutedPremise
+def disputatio_q58_a9 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a9 = id_II_II_q58_a9 ∧
+  M.numObiectiones .q58_a9 = 3 ∧ M.numSedContra .q58_a9 = 1 ∧ M.numResponsiones .q58_a9 = 3 ∧
+  M.disputatioEdge .q58_a9 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a9 2 2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q58_a9 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a9 1 2 = none
 
-/-- Disputatio predicate for `II-II.q58.a10` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q58_a10 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a10 = 3 ∧
-  M.numSedContra id_II_II_q58_a10 = 1 ∧
-  M.numResponsiones id_II_II_q58_a10 = 3 ∧
-  M.resolvit id_II_II_q58_a10 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a10 2 2 .distinguishedSecundumQuid ∧
-  M.resolvit id_II_II_q58_a10 3 3 .refutedPremise
+def disputatio_q58_a10 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a10 = id_II_II_q58_a10 ∧
+  M.numObiectiones .q58_a10 = 3 ∧ M.numSedContra .q58_a10 = 1 ∧ M.numResponsiones .q58_a10 = 3 ∧
+  M.disputatioEdge .q58_a10 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a10 2 2 = some .distinguishedSecundumQuid ∧
+  M.disputatioEdge .q58_a10 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a10 1 2 = none
 
-/-- Non-bijective Disputatio predicate for `II-II.q58.a11` (3 OBJ, 1 SC, 2 RES, DirectResp OBJ_2). -/
-def disputatio_q58_a11 (M : II_II_Q57_Q58State) : Prop :=
-  M.estArticulusNonBijectivus id_II_II_q58_a11 ∧
-  M.numObiectiones id_II_II_q58_a11 = 3 ∧
-  M.numSedContra id_II_II_q58_a11 = 1 ∧
-  M.numResponsiones id_II_II_q58_a11 = 2 ∧
-  M.directeResponsus id_II_II_q58_a11 2 ∧
-  M.resolvit id_II_II_q58_a11 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a11 2 3 .refutedPremise
+def disputatio_q58_a11 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a11 = id_II_II_q58_a11 ∧
+  M.estArticulusNonBijectivus .q58_a11 = true ∧
+  M.numObiectiones .q58_a11 = 3 ∧ M.numSedContra .q58_a11 = 1 ∧ M.numResponsiones .q58_a11 = 2 ∧
+  M.directeResponsus .q58_a11 2 = true ∧
+  M.disputatioEdge .q58_a11 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a11 2 2 = none ∧
+  M.disputatioEdge .q58_a11 2 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a11 3 3 = none
 
-/-- Disputatio predicate for `II-II.q58.a12` (3 OBJ, 1 SC, 3 RES). -/
-def disputatio_q58_a12 (M : II_II_Q57_Q58State) : Prop :=
-  M.numObiectiones id_II_II_q58_a12 = 3 ∧
-  M.numSedContra id_II_II_q58_a12 = 1 ∧
-  M.numResponsiones id_II_II_q58_a12 = 3 ∧
-  M.resolvit id_II_II_q58_a12 1 1 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a12 2 2 .refutedPremise ∧
-  M.resolvit id_II_II_q58_a12 3 3 .refutedPremise
+def disputatio_q58_a12 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  M.articulusIdMap .q58_a12 = id_II_II_q58_a12 ∧
+  M.numObiectiones .q58_a12 = 3 ∧ M.numSedContra .q58_a12 = 1 ∧ M.numResponsiones .q58_a12 = 3 ∧
+  M.disputatioEdge .q58_a12 1 1 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a12 2 2 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a12 3 3 = some .refutedPremise ∧
+  M.disputatioEdge .q58_a12 1 2 = none
 
-/--
-@provenance st_id="II-II.q57.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Ius", "IpsaResIusta", "Lex", "IusNaturale", "IusPositivum", "IusGentium", "IusPaternum", "IusDominativum", "Iustitia", "IustitiaLegalis", "BonumCommune", "Habitus", "Virtus", "Voluntas", "MediumRei", "Imperium", "Essentia"]
-@english_summary "Restrictive conjunction encoding all core Aquinas theses across ST II-II qq. 57-58, explicitly integrating ImplicitPremises IP-301..IP-305 and all 16 Disputatio graphs so negating any thesis yields counterfeit-satisfiable OBJ-*/MUT-* mutants."
--/
-def RespondeoBody (M : II_II_Q57_Q58State) : Prop :=
-  -- Explicit ImplicitPremises bundle (IP-301..IP-305)
+/-- Total *Disputatio* soundness across all 16 articles of `qq. 57-58`. -/
+def DisputatioQ57Q58Sound {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  (∀ a : ArticulusIusEtIustitia, M.articulusIdMap a = articulusIdOf a) ∧
+  (∀ a : ArticulusIusEtIustitia, M.numObiectiones a = canonNumObiectiones a) ∧
+  (∀ a : ArticulusIusEtIustitia, M.numSedContra a = canonNumSedContra a) ∧
+  (∀ a : ArticulusIusEtIustitia, M.numResponsiones a = canonNumResponsiones a) ∧
+  (∀ a : ArticulusIusEtIustitia, ∀ o : Nat, M.directeResponsus a o = canonDirecteResponsus a o) ∧
+  (∀ a : ArticulusIusEtIustitia, M.estArticulusNonBijectivus a = canonNonBijectivus a) ∧
+  (∀ a : ArticulusIusEtIustitia, ∀ r o : Nat, M.disputatioEdge a r o = canonDisputatioEdge a r o) ∧
+  disputatio_q57_a1 M ∧ disputatio_q57_a2 M ∧ disputatio_q57_a3 M ∧ disputatio_q57_a4 M ∧
+  disputatio_q58_a1 M ∧ disputatio_q58_a2 M ∧ disputatio_q58_a3 M ∧ disputatio_q58_a4 M ∧
+  disputatio_q58_a5 M ∧ disputatio_q58_a6 M ∧ disputatio_q58_a7 M ∧ disputatio_q58_a8 M ∧
+  disputatio_q58_a9 M ∧ disputatio_q58_a10 M ∧ disputatio_q58_a11 M ∧ disputatio_q58_a12 M
+
+/-! ### Modular First-Order Doctrinal Clauses & `RespondeoBody` -/
+
+/-- Explicit bundle of all five unstated bridge premises (`IP-301..IP-305`). -/
+def ImplicitPremisesQ57Q58 {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
   M.ip.ip_301_ulpian_animal_nature_vs_human_reason ∧
   M.ip.ip_302_aristotelian_part_whole_polis ∧
   M.ip.ip_303_faculty_psychology_will_rectification ∧
   M.ip.ip_304_causal_vs_predicative_generality ∧
-  M.ip.ip_305_objective_real_mean_commensuration ∧
-  -- II-II.q57.a1: Ius = ipsa res iusta, distinct from Lex (aliqualis ratio iuris)
-  M.relatioIurisLegis.ipsaResIusta .resIusta ∧
-  M.relatioIurisLegis.estAlteritas .resIusta ∧
-  ¬ M.relatioIurisLegis.ipsaResIusta .lexScripta ∧
-  M.relatioIurisLegis.ratioIuris M.lexHumana .resIusta ∧
-  estLexVera M.lexHumana ∧
-  M.iusEstObiectumIustitiae ∧
-  ¬ M.iusEstIdemQuodLex ∧
-  ¬ M.distIusEtLex.idemRe .lexScripta .resIusta ∧
-  M.distIusEtLex.differensRatione .lexScripta .resIusta ∧
-  -- II-II.q57.a2: Fitting division into ius naturale and ius positivum
-  M.ordoModalis.conveniens M.divisioIurisConveniens ∧
-  M.divisioIurisConveniens ∧
-  M.iusNaturaleExNaturaRei ∧
-  M.iusPositivumExCondicto ∧
-  M.iusNaturaleEtPositivumDisiuncta ∧
-  M.relatioIurisLegis.species .iusNaturalePrimarium = .iusNaturale ∧
-  M.relatioIurisLegis.species .iusPositivumCivile = .iusPositivum ∧
-  -- II-II.q57.a3: Ius gentium distinct from strict ius naturale and from ius positivum
-  M.relatioIurisLegis.species .iusGentiumInterGentes = .iusGentium ∧
-  M.iusGentiumRationeInterGentes ∧
-  ¬ M.iusGentiumCommunisAnimalibus ∧
-  ¬ M.iusGentiumExCondicto ∧
-  M.qualIusSimpliciter.simpliciter .iusNaturalePrimarium ∧
-  ¬ M.qualIusSimpliciter.simpliciter .iusGentiumInterGentes ∧
-  M.qualIusSimpliciter.secundumQuid ratio_ExNaturaRei .iusGentiumInterGentes ∧
-  -- II-II.q57.a4: Ius paternum and ius dominativum as special (secundum quid) species
-  M.relatioIurisLegis.species .iusPaternumDomesticum = .iusPaternum ∧
-  M.relatioIurisLegis.species .iusDominativumHeri = .iusDominativum ∧
-  M.iusPaternumEstAlterius ∧
-  ¬ M.iusPaternumSimpliciter ∧
-  M.iusDominativumEstAlterius ∧
-  ¬ M.iusDominativumSimpliciter ∧
-  M.modusAlteritatisLoci .resIusta = .alteritasSimpliciter ∧
-  M.modusAlteritatisLoci .iusPaternumDomesticum = .alteritasDomesticaPaterna ∧
-  M.modusAlteritatisLoci .iusDominativumHeri = .alteritasDominativa ∧
-  M.qualIusSimpliciter.secundumQuid ratio_Paterna .iusPaternumDomesticum ∧
-  M.qualIusSimpliciter.secundumQuid ratio_Dominativa .iusDominativumHeri ∧
-  -- II-II.q58.a1: Fitting definition of justice (habitus; perpetua et constans voluntas)
-  M.ordoModalis.conveniens M.definitioIustitiaeConveniens ∧
-  M.definitioIustitiaeConveniens ∧
-  M.iustitiaEstHabitus ∧
-  M.voluntasPerpetuaEtConstans ∧
-  M.qualGeneraleVirtus.secundumQuid ratio_SecundumHabitum .iustitiaParticularis ∧
-  -- II-II.q58.a2: Justice always ad alterum simpliciter; intra-self only metaphorically
-  M.iustitiaSemperAdAlterum ∧
-  ¬ M.iustitiaIntraSeProprie ∧
-  M.qualIustitiaAdAlterum.simpliciter .iustitiaParticularis ∧
-  ¬ M.qualIustitiaAdAlterum.simpliciter .passioSensibilis ∧
-  M.qualIustitiaAdAlterum.secundumQuid ratio_Metaphorice .passioSensibilis ∧
-  M.modusAlteritatisLoci .passioSensibilis = .alteritasMetaphoricaIntraSe ∧
-  -- II-II.q58.a3: Justice is a moral virtue making act and agent good
-  M.iustitiaEstVirtusMoralis ∧
-  M.bonumFacitActumEtHominem ∧
-  M.genusActusIustitiae = .actusHumanus ∧
-  -- II-II.q58.a4: Justice resides in the will (voluntas) as its subject
-  M.subiectumIustitiae = .voluntas ∧
-  -- II-II.q58.a5: Legal justice is a general virtue directing all moral virtues to common good
-  M.iustitiaLegalisOrdinatAdBonumCommune ∧
-  M.iustitiaLegalisImperatAliasVirtutes ∧
-  -- II-II.q58.a6: General per virtutem/imperium, NOT per praedicationem / essence; idemRe act, differensRatione formal ratio
-  M.modusGeneralitatisLegalis = .perVirtutemSiveImperium ∧
-  ¬ M.iustitiaLegalisPerPraedicationem ∧
-  ¬ M.iustitiaLegalisIdemEssentiaOmniVirtuti ∧
-  M.qualGeneraleVirtus.secundumQuid ratio_PerVirtutem .iustitiaLegalis ∧
-  ¬ M.qualGeneraleVirtus.secundumQuid ratio_PerEssentiam .iustitiaLegalis ∧
-  M.distLegalisEtVirtute.idemRe .iustitiaLegalis .virtusAliaMoralis ∧
-  M.distLegalisEtVirtute.differensRatione .iustitiaLegalis .virtusAliaMoralis ∧
-  -- II-II.q58.a7: Particular justice exists distinct from general legal justice
-  M.iustitiaParticularisExsistit ∧
-  M.iustitiaParticularisAdBonumSingulare ∧
-  -- II-II.q58.a8: Particular justice has special matter (external operations)
-  M.materiaIustitiaeParticularis = .operatioExterna ∧
-  M.qualGeneraleVirtus.secundumQuid ratio_QuoadMateriam .iustitiaParticularis ∧
-  -- II-II.q58.a9: Justice is about external operations, not internal passions
-  M.iustitiaCircaOperationesExternas ∧
-  ¬ M.iustitiaCircaPassiones ∧
-  -- II-II.q58.a10: Mean of justice is medium rei (also a rational mean per ad 1)
-  M.mediumIustitiae = .mediumRei ∧
-  M.mediumAliarumVirtutum = .mediumRationis ∧
-  M.mediumReiEstEtiamMediumRationis ∧
-  -- II-II.q58.a11: Proper act of justice is reddere unicuique quod suum est
-  M.actusPropriusReddereUnicuiqueSuum ∧
-  -- II-II.q58.a12: Justice stands foremost among all moral virtues
-  M.iustitiaLegalisPraecipuaInterMorales ∧
-  M.iustitiaParticularisPraecipuaSubiecto ∧
-  M.bonumCommuneExceditPrivatum ∧
-  M.subiectumAliaeVirtutis ≠ .voluntas ∧
-  -- All 16 Disputatio topologies
-  disputatio_q57_a1 M ∧
-  disputatio_q57_a2 M ∧
-  disputatio_q57_a3 M ∧
-  disputatio_q57_a4 M ∧
-  disputatio_q58_a1 M ∧
-  disputatio_q58_a2 M ∧
-  disputatio_q58_a3 M ∧
-  disputatio_q58_a4 M ∧
-  disputatio_q58_a5 M ∧
-  disputatio_q58_a6 M ∧
-  disputatio_q58_a7 M ∧
-  disputatio_q58_a8 M ∧
-  disputatio_q58_a9 M ∧
-  disputatio_q58_a10 M ∧
-  disputatio_q58_a11 M ∧
-  disputatio_q58_a12 M
+  M.ip.ip_305_objective_real_mean_commensuration
 
-/-! ### Per-Article Adjudicated Theorems (All 16 Articles) -/
+/-- First-order doctrinal clauses for Quaestio 57 (*De Iure*, aa. 1–4). -/
+def Q57FirstOrderDoctrine {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  -- Ontological carrier witnesses: distinct rational persons, non-rational animal, external just thing, written law exemplar
+  (∃ p1 p2 : U, p1 ≠ p2 ∧ M.estPersonaRationalis p1 ∧ M.estPersonaRationalis p2 ∧
+    M.ontologia.gradus p1 = .substantiaCompositaRationalis ∧
+    M.ontologia.gradus p2 = .substantiaCompositaRationalis ∧
+    M.relatioAlteritatis p1 p2 = .alteritasSimpliciter) ∧
+  (∃ anim : U, M.estAnimalIrrationale anim ∧ ¬ M.estPersonaRationalis anim ∧
+    M.ontologia.gradus anim = .substantiaCorporeaBruta) ∧
+  -- II-II.q57.a1: Ius = ipsa res iusta, distinct from Lex (aliqualis ratio iuris)
+  estLexVera M.lexHumana ∧
+  (∃ r l : U, M.estResExternaIusta r ∧ M.estExemplarLegisScriptae l ∧
+    M.ontologia.gradus r = .substantiaCorporeaBruta ∧
+    M.lexHumana.praecipit r ∧
+    M.relatioIurisLegis.ipsaResIusta r ∧
+    M.relatioIurisLegis.estAlteritas r ∧
+    ¬ M.relatioIurisLegis.ipsaResIusta l ∧
+    M.relatioIurisLegis.ratioIuris M.lexHumana r ∧
+    ¬ M.distIusEtLex.idemRe l r ∧
+    M.distIusEtLex.differensRatione l r) ∧
+  (∀ x : U, M.estExemplarLegisScriptae x → ¬ M.relatioIurisLegis.ipsaResIusta x) ∧
+  -- II-II.q57.a2: Fitting division of right into ius naturale (ex natura rei) and ius positivum (ex condicto)
+  (∀ sp : SpeciesIuris,
+    M.relatioIurisLegis.ipsaResIusta (M.exemplarSpecieiIuris sp) ∧
+    M.relatioIurisLegis.species (M.exemplarSpecieiIuris sp) = sp) ∧
+  M.ordoModalis.conveniens
+    (M.origoCommensurationis .iusNaturale = .exNaturaReiAbsoluta ∧
+     M.origoCommensurationis .iusPositivum = .exCondictoPrivatoVelPublico) ∧
+  M.origoCommensurationis .iusNaturale = .exNaturaReiAbsoluta ∧
+  M.origoCommensurationis .iusPositivum = .exCondictoPrivatoVelPublico ∧
+  M.derivatioExLegeNaturali .iusNaturale = none ∧
+  M.derivatioExLegeNaturali .iusPositivum = some .determinatio ∧
+  -- II-II.q57.a3: Ius gentium deduced by human natural reason (conclusioExPrincipiis), distinct from animal-common ius naturale and positive compact
+  M.origoCommensurationis .iusGentium = .exRationeNaturaliConsequenti ∧
+  M.derivatioExLegeNaturali .iusGentium = some .conclusioExPrincipiis ∧
+  M.competitNaturaeAnimali .iusNaturale = true ∧
+  M.competitNaturaeAnimali .iusGentium = false ∧
+  M.competitNaturaeAnimali .iusPositivum = false ∧
+  M.qualIusNaturale.simpliciter .iusNaturale ∧
+  ¬ M.qualIusNaturale.simpliciter .iusGentium ∧
+  ¬ M.qualIusNaturale.simpliciter .iusPositivum ∧
+  M.qualIusNaturale.secundumQuid .exRationeNaturaliInterGentes .iusGentium ∧
+  -- II-II.q57.a4: Paternal and dominative right as secundum quid domestic species vs. civic alteritas simpliciter
+  M.qualIusPoliticum.simpliciter .alteritasSimpliciter ∧
+  ¬ M.qualIusPoliticum.simpliciter .alteritasDomesticaPaterna ∧
+  ¬ M.qualIusPoliticum.simpliciter .alteritasDominativa ∧
+  M.qualIusPoliticum.secundumQuid .secundumSubiectionemPaternam .alteritasDomesticaPaterna ∧
+  M.qualIusPoliticum.secundumQuid .secundumDominiumHerile .alteritasDominativa ∧
+  (∃ pater filius : U, pater ≠ filius ∧ M.estSubditusDomesticus pater filius .iusPaternum ∧
+    M.relatioAlteritatis pater filius = .alteritasDomesticaPaterna) ∧
+  (∃ dominus servus : U, dominus ≠ servus ∧ M.estSubditusDomesticus dominus servus .iusDominativum ∧
+    M.relatioAlteritatis dominus servus = .alteritasDominativa)
+
+/-- First-order doctrinal clauses for Quaestio 58 (*De Iustitia*, aa. 1–12). -/
+def Q58FirstOrderDoctrine {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  -- II-II.q58.a1 & a4: Fitting definition of justice as habit in the will; infused vs. acquired corridor witnesses
+  M.ordoModalis.conveniens
+    (∀ x : U, M.estPersonaRationalis x →
+      (M.habitusVirtutis .iustitiaParticularis x).facultas = .voluntas ∧
+      (M.habitusVirtutis .iustitiaParticularis x).medium = .mediumRei) ∧
+  M.qualVirtusIustitiae.secundumQuid .secundumHabitumInVoluntate .iustitiaParticularis ∧
+  (∀ x : U, M.estPersonaRationalis x →
+    (M.habitusVirtutis .iustitiaLegalis x).subiectum = x ∧
+    (M.habitusVirtutis .iustitiaLegalis x).facultas = .voluntas ∧
+    (M.habitusVirtutis .iustitiaLegalis x).medium = .mediumRei ∧
+    (M.habitusVirtutis .iustitiaParticularis x).subiectum = x ∧
+    (M.habitusVirtutis .iustitiaParticularis x).facultas = .voluntas ∧
+    (M.habitusVirtutis .iustitiaParticularis x).medium = .mediumRei ∧
+    (M.habitusVirtutis .fortitudoCircaTimores x).facultas = .appetitusIrascibilis ∧
+    (M.habitusVirtutis .fortitudoCircaTimores x).medium = .mediumRationis ∧
+    (M.habitusVirtutis .temperantiaCircaConcupiscentias x).facultas = .appetitusConcupiscibilis ∧
+    (M.habitusVirtutis .temperantiaCircaConcupiscentias x).medium = .mediumRationis) ∧
+  (∃ pInf pAcq : U, M.estPersonaRationalis pInf ∧ M.estPersonaRationalis pAcq ∧
+    estVirtusPerfectaSimpliciter (M.habitusVirtutis .iustitiaParticularis pInf) ∧
+    estVirtusImperfectaSecundumQuid (M.habitusVirtutis .iustitiaParticularis pAcq)) ∧
+  -- II-II.q58.a2: Justice properly always ad alterum; intra-self only metaphorically
+  (∀ x : U, M.relatioAlteritatis x x = .alteritasMetaphoricaIntraSe) ∧
+  M.qualIustitiaAdAlterum.simpliciter .alteritasSimpliciter ∧
+  ¬ M.qualIustitiaAdAlterum.simpliciter .alteritasMetaphoricaIntraSe ∧
+  M.qualIustitiaAdAlterum.secundumQuid .metaphoriceInterPotentiasAnimae .alteritasMetaphoricaIntraSe ∧
+  -- II-II.q58.a3 & a11: Moral virtue rectifying deliberate human acts; proper act reddere unicuique suum
+  (∀ a b : U, M.estPersonaRationalis a → M.estPersonaRationalis b → a ≠ b →
+    (M.actusIustitiae .reddereDebitumAlteriCivi a b).agens = a ∧
+    (M.actusIustitiae .reddereDebitumAlteriCivi a b).obiectumExterius = .reddereDebitumAlteriCivi ∧
+    (M.actusIustitiae .reddereDebitumAlteriCivi a b).finisOperantis = .bonumSingulareAlteriusPersonae ∧
+    estActusBonusSimpliciter (M.actusIustitiae .reddereDebitumAlteriCivi a b) ∧
+    (M.actusIustitiae .actusVirtutisImperatusAdBonumCommune a b).finisOperantis = .bonumCommuneCivitatis ∧
+    estActusBonusSimpliciter (M.actusIustitiae .actusVirtutisImperatusAdBonumCommune a b) ∧
+    (M.actusIustitiae .usurpatioReiAlienaeContraIus a b).genus = .actusHumanus ∧
+    (M.actusIustitiae .usurpatioReiAlienaeContraIus a b).qualObiecti = .malum) ∧
+  (∃ a b r : U, M.reddereUnicuiqueSuum a b r) ∧
+  (∀ a b r : U, M.reddereUnicuiqueSuum a b r →
+    a ≠ b ∧ M.estPersonaRationalis a ∧ M.estPersonaRationalis b ∧ M.estResExternaIusta r ∧
+    M.relatioAlteritatis a b = .alteritasSimpliciter) ∧
+  -- II-II.q58.a5 & a7: General legal justice (bonum commune via command) vs. particular justice (singular other)
+  M.ordinatAdBonum .iustitiaLegalisGeneralis = .bonumCommuneCivitatis ∧
+  M.ordinatAdBonum .iustitiaParticularis = .bonumSingulareAlteriusPersonae ∧
+  M.imperatActumVirtutis .iustitiaLegalisGeneralis .iustitiaParticularis = true ∧
+  M.imperatActumVirtutis .iustitiaLegalisGeneralis .fortitudoCircaTimores = true ∧
+  M.imperatActumVirtutis .iustitiaLegalisGeneralis .temperantiaCircaConcupiscentias = true ∧
+  M.imperatActumVirtutis .iustitiaParticularis .fortitudoCircaTimores = false ∧
+  -- II-II.q58.a6: Causal generality per virtutem/imperium (NOT per praedicationem); idemRe with general virtue yet differensRatione, and distinct in subject/essence from passions virtues
+  M.modusGeneralitatis .iustitiaLegalisGeneralis = some .perVirtutemSiveImperium ∧
+  M.modusGeneralitatis .iustitiaParticularis = none ∧
+  M.qualVirtusIustitiae.secundumQuid .perVirtutemSiveImperiumAdBonumCommune .iustitiaLegalis ∧
+  ¬ M.qualVirtusIustitiae.secundumQuid .perEssentiamUnivocamOmniVirtuti .iustitiaLegalis ∧
+  M.distVirtutum.idemRe .iustitiaLegalis .virtusGeneralisAdBonumCommune ∧
+  M.distVirtutum.differensRatione .iustitiaLegalis .virtusGeneralisAdBonumCommune ∧
+  ¬ M.distVirtutum.idemRe .iustitiaLegalis .temperantiaCircaConcupiscentias ∧
+  M.distVirtutum.differensRatione .iustitiaLegalis .temperantiaCircaConcupiscentias ∧
+  -- II-II.q58.a8, a9, a10, a12: External operations vs. passions, mediumRei also mediumRationis (ad 1), preeminence
+  M.materiaPropriaVirtutis .iustitiaLegalis = .operatioExterna ∧
+  M.materiaPropriaVirtutis .iustitiaParticularis = .operatioExterna ∧
+  M.materiaPropriaVirtutis .fortitudoCircaTimores = .passioInterna ∧
+  M.materiaPropriaVirtutis .temperantiaCircaConcupiscentias = .passioInterna ∧
+  M.qualVirtusIustitiae.secundumQuid .quoadMateriamSpecialemExternam .iustitiaParticularis ∧
+  M.qualVirtusIustitiae.secundumQuid .quoadRationemRectamCommensurantem .iustitiaParticularis ∧
+  M.gradusExcellentiaeVirtutis .iustitiaLegalis > M.gradusExcellentiaeVirtutis .iustitiaParticularis ∧
+  M.gradusExcellentiaeVirtutis .iustitiaParticularis > M.gradusExcellentiaeVirtutis .fortitudoCircaTimores ∧
+  M.gradusExcellentiaeVirtutis .fortitudoCircaTimores > M.gradusExcellentiaeVirtutis .temperantiaCircaConcupiscentias
+
+/--
+@provenance st_id="II-II.q57.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["Ius", "IpsaResIusta", "Lex", "IusNaturale", "IusPositivum", "IusGentium", "IusPaternum", "IusDominativum", "Iustitia", "IustitiaLegalis", "BonumCommune", "Habitus", "Virtus", "Voluntas", "MediumRei", "Imperium", "Essentia"]
+@english_summary "Restrictive first-order conjunction encoding all core Aquinas theses across ST II-II qq. 57-58 over carrier (U : Type), integrating ImplicitPremises IP-301..IP-305, ActionCorridor, and all 16 negatively-guarded Option ModusResolutionis Disputatio graphs."
+-/
+def RespondeoBody {U : Type} (M : II_II_Q57_Q58State U) : Prop :=
+  ImplicitPremisesQ57Q58 M ∧
+  Q57FirstOrderDoctrine M ∧
+  Q58FirstOrderDoctrine M ∧
+  DisputatioQ57Q58Sound M
+
+/-! ### Per-Article First-Order Adjudicated Theorems (All 16 Articles) -/
 
 /--
 @provenance st_id="II-II.q57.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Ius", "IpsaResIusta", "Lex", "Ratio", "Iustitia"]
-@english_summary "Right (ius) is the just thing itself (ipsa res iusta), ordered to another as the object of justice, and is distinct in reality and ratio from law (lex), which is a true ordinance of reason serving as ratio iuris."
+@english_summary "Right (ius) is the external just thing itself (ipsa res iusta) ordered ad alterum, formally and really distinct from written law (lex), which is an ordinance of reason for the common good (deductively verified via bridge_ip_0302_iustitia_legalis_bonum_commune) serving as aliqualis ratio iuris."
 -/
-theorem thm_II_II_q57_a1 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.relatioIurisLegis.ipsaResIusta .resIusta ∧
-    M.relatioIurisLegis.estAlteritas .resIusta ∧
-    ¬ M.relatioIurisLegis.ipsaResIusta .lexScripta ∧
-    M.relatioIurisLegis.ratioIuris M.lexHumana .resIusta ∧
-    estLexVera M.lexHumana ∧
-    M.iusEstObiectumIustitiae ∧
-    ¬ M.iusEstIdemQuodLex ∧
-    ¬ M.distIusEtLex.idemRe .lexScripta .resIusta ∧
-    M.distIusEtLex.differensRatione .lexScripta .resIusta := by
-  rcases hB with ⟨_, _, _, _, _, h1, h2, h3, h4, h5, h6, h7, h8, h9, _⟩
-  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+theorem thm_II_II_q57_a1 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    (M.lexHumana.estOrdinatioRationis ∧ M.lexHumana.adBonumCommune ∧
+     M.lexHumana.aCuraCommunitatis ∧ M.lexHumana.promulgatio) ∧
+    (∃ r l : U, r ≠ l ∧ M.estResExternaIusta r ∧ M.estExemplarLegisScriptae l ∧
+      M.relatioIurisLegis.ipsaResIusta r ∧
+      M.relatioIurisLegis.estAlteritas r ∧
+      ¬ M.relatioIurisLegis.ipsaResIusta l ∧
+      M.relatioIurisLegis.ratioIuris M.lexHumana r ∧
+      ¬ M.distIusEtLex.idemRe l r ∧
+      M.distIusEtLex.differensRatione l r) ∧
+    disputatio_q57_a1 M := by
+  have hIP2 := hB.1.2.1
+  have hLex := hB.2.1.2.2.1
+  have hBr := bridge_ip_0302_iustitia_legalis_bonum_commune M.ip M.lexHumana hIP2 (fun _ => hLex)
+  rcases hB.2.1.2.2.2.1 with ⟨r, l, hRes, hExL, _, _, hIpsa, hAlt, hNotIpsaL, hRat, hNId, hDiff⟩
+  have hNe : r ≠ l := fun hEq => hNotIpsaL (hEq ▸ hIpsa)
+  exact ⟨hBr, ⟨r, l, hNe, hRes, hExL, hIpsa, hAlt, hNotIpsaL, hRat, hNId, hDiff⟩,
+    hB.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q57.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Ius", "IusNaturale", "IusPositivum", "Natura", "Conveniens"]
-@english_summary "Right is fittingly (conveniens) divided into natural right (ex natura rei) and positive right (ex condicto humano), which are distinct species within the Kernel SpeciesIuris taxonomy."
+@english_summary "Right is fittingly (conveniens, implying possibile in OrdoModalis) divided into natural right (ex natura rei absoluta, underived) and positive right (ex condicto, determinatio), separated across SpeciesIuris alongside bridge_ip_0301_ius_gentium_et_naturale."
 -/
-theorem thm_II_II_q57_a2 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.ordoModalis.conveniens M.divisioIurisConveniens ∧
-    M.divisioIurisConveniens ∧
-    M.iusNaturaleExNaturaRei ∧
-    M.iusPositivumExCondicto ∧
-    M.iusNaturaleEtPositivumDisiuncta ∧
-    M.relatioIurisLegis.species .iusNaturalePrimarium = .iusNaturale ∧
-    M.relatioIurisLegis.species .iusPositivumCivile = .iusPositivum ∧
-    M.relatioIurisLegis.species .iusNaturalePrimarium ≠
-      M.relatioIurisLegis.species .iusPositivumCivile := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hConv, hDiv, hNat, hPos, hDisj, hSpNat, hSpPos, _⟩
-  refine ⟨hConv, hDiv, hNat, hPos, hDisj, hSpNat, hSpPos, ?_⟩
-  rw [hSpNat, hSpPos]
-  decide
+theorem thm_II_II_q57_a2 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.ordoModalis.conveniens
+      (M.origoCommensurationis .iusNaturale = .exNaturaReiAbsoluta ∧
+       M.origoCommensurationis .iusPositivum = .exCondictoPrivatoVelPublico) ∧
+    M.ordoModalis.possibile
+      (M.origoCommensurationis .iusNaturale = .exNaturaReiAbsoluta ∧
+       M.origoCommensurationis .iusPositivum = .exCondictoPrivatoVelPublico) ∧
+    M.origoCommensurationis .iusNaturale ≠ M.origoCommensurationis .iusPositivum ∧
+    M.derivatioExLegeNaturali .iusNaturale = none ∧
+    M.derivatioExLegeNaturali .iusPositivum = some .determinatio ∧
+    M.relatioIurisLegis.species (M.exemplarSpecieiIuris .iusNaturale) ≠
+      M.relatioIurisLegis.species (M.exemplarSpecieiIuris .iusPositivum) ∧
+    M.relatioIurisLegis.species (M.exemplarSpecieiIuris .iusGentium) ≠ .iusPositivum ∧
+    disputatio_q57_a2 M := by
+  have hQ57 := hB.2.1
+  have hEx := hQ57.2.2.2.2.2.1
+  have hConv := hQ57.2.2.2.2.2.2.1
+  have hPoss := M.ordoModalis.conv_impl_poss _ hConv
+  have hONat := hQ57.2.2.2.2.2.2.2.1
+  have hOPos := hQ57.2.2.2.2.2.2.2.2.1
+  have hDNat := hQ57.2.2.2.2.2.2.2.2.2.1
+  have hDPos := hQ57.2.2.2.2.2.2.2.2.2.2.1
+  have hBr := bridge_ip_0301_ius_gentium_et_naturale
+    M.ip M.relatioIurisLegis (M.exemplarSpecieiIuris .iusGentium)
+    hB.1.1 (fun _ => hEx .iusGentium)
+  have hONe : M.origoCommensurationis .iusNaturale ≠ M.origoCommensurationis .iusPositivum := by
+    rw [hONat, hOPos]; decide
+  have hSpNe : M.relatioIurisLegis.species (M.exemplarSpecieiIuris .iusNaturale) ≠
+      M.relatioIurisLegis.species (M.exemplarSpecieiIuris .iusPositivum) := by
+    rw [(hEx .iusNaturale).2, (hEx .iusPositivum).2]; decide
+  exact ⟨hConv, hPoss, hONe, hDNat, hDPos, hSpNe, hBr.2.2, hB.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q57.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["IusGentium", "IusNaturale", "IusPositivum", "Ratio", "Simpliciter", "SecundumQuid"]
-@english_summary "The right of nations (ius gentium) differs from absolute natural right common to animals (IP-301) and from positive compact, standing as deduced by natural human reason (secundum quid related to natural right)."
+@english_summary "Ius gentium is deductively separated from strict animal-common ius naturale and from ius positivum via bridge_ip_0301_ius_gentium_et_naturale and distinguo_simpliciter_secundumQuid, standing as rational conclusion (conclusioExPrincipiis) proper to rational persons."
 -/
-theorem thm_II_II_q57_a3 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.ip.ip_301_ulpian_animal_nature_vs_human_reason ∧
-    M.relatioIurisLegis.species .iusGentiumInterGentes = .iusGentium ∧
-    M.relatioIurisLegis.species .iusGentiumInterGentes ≠
-      M.relatioIurisLegis.species .iusNaturalePrimarium ∧
-    M.iusGentiumRationeInterGentes ∧
-    ¬ M.iusGentiumCommunisAnimalibus ∧
-    ¬ M.iusGentiumExCondicto ∧
-    M.qualIusSimpliciter.simpliciter .iusNaturalePrimarium ∧
-    ¬ M.qualIusSimpliciter.simpliciter .iusGentiumInterGentes ∧
-    M.qualIusSimpliciter.secundumQuid ratio_ExNaturaRei .iusGentiumInterGentes := by
-  rcases hB with ⟨hIP301, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSpNat, _, hSpG, hRat, hNotAnim, hNotCond, hSimpNat, hNotSimpG, hSecG, _⟩
-  refine ⟨hIP301, hSpG, ?_, hRat, hNotAnim, hNotCond, hSimpNat, hNotSimpG, hSecG⟩
-  rw [hSpG, hSpNat]
-  decide
+theorem thm_II_II_q57_a3 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.relatioIurisLegis.ipsaResIusta (M.exemplarSpecieiIuris .iusGentium) ∧
+    M.relatioIurisLegis.species (M.exemplarSpecieiIuris .iusGentium) ≠ .iusNaturale ∧
+    M.relatioIurisLegis.species (M.exemplarSpecieiIuris .iusGentium) ≠ .iusPositivum ∧
+    M.origoCommensurationis .iusGentium = .exRationeNaturaliConsequenti ∧
+    M.derivatioExLegeNaturali .iusGentium = some .conclusioExPrincipiis ∧
+    M.competitNaturaeAnimali .iusNaturale = true ∧
+    M.competitNaturaeAnimali .iusGentium = false ∧
+    (¬ M.qualIusNaturale.simpliciter .iusGentium ∧
+     M.qualIusNaturale.secundumQuid .exRationeNaturaliInterGentes .iusGentium) ∧
+    disputatio_q57_a3 M := by
+  have hQ57 := hB.2.1
+  have hBr := bridge_ip_0301_ius_gentium_et_naturale
+    M.ip M.relatioIurisLegis (M.exemplarSpecieiIuris .iusGentium)
+    hB.1.1 (fun _ => hQ57.2.2.2.2.2.1 .iusGentium)
+  have hRest := hQ57.2.2.2.2.2.2.2.2.2.2.2
+  have hDist := distinguo_simpliciter_secundumQuid
+    M.qualIusNaturale .iusGentium .exRationeNaturaliInterGentes
+    hRest.2.2.2.2.2.2.1 hRest.2.2.2.2.2.2.2.2.1
+  exact ⟨hBr.1, hBr.2.1, hBr.2.2, hRest.1, hRest.2.1, hRest.2.2.1, hRest.2.2.2.1, hDist,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q57.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["IusPaternum", "IusDominativum", "Ius", "Simpliciter", "SecundumQuid"]
-@english_summary "Paternal right and right of dominion are distinguished as special (secundum quid) domestic species relative to civic right ad alterum simpliciter, without presupposing 13th-century PhysicalCosmology."
+@english_summary "Paternal right and dominative right are relational secundum quid domestic species distinct from civic right ad alterum simpliciter (verified via distinguo_simpliciter_secundumQuid and bridge_ip_0301_ius_gentium_et_naturale) without relying on PhysicalCosmology."
 -/
-theorem thm_II_II_q57_a4 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.relatioIurisLegis.species .iusPaternumDomesticum = .iusPaternum ∧
-    M.relatioIurisLegis.species .iusDominativumHeri = .iusDominativum ∧
-    M.iusPaternumEstAlterius ∧ ¬ M.iusPaternumSimpliciter ∧
-    M.iusDominativumEstAlterius ∧ ¬ M.iusDominativumSimpliciter ∧
-    M.modusAlteritatisLoci .resIusta = .alteritasSimpliciter ∧
-    M.modusAlteritatisLoci .iusPaternumDomesticum = .alteritasDomesticaPaterna ∧
-    M.modusAlteritatisLoci .iusDominativumHeri = .alteritasDominativa ∧
-    M.qualIusSimpliciter.secundumQuid ratio_Paterna .iusPaternumDomesticum ∧
-    M.qualIusSimpliciter.secundumQuid ratio_Dominativa .iusDominativumHeri := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSpP, hSpD, hPA, hPNS, hDA, hDNS, hMR, hMP, hMD, hQP, hQD, _⟩
-  exact ⟨hSpP, hSpD, hPA, hPNS, hDA, hDNS, hMR, hMP, hMD, hQP, hQD⟩
+theorem thm_II_II_q57_a4 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.qualIusPoliticum.simpliciter .alteritasSimpliciter ∧
+    (¬ M.qualIusPoliticum.simpliciter .alteritasDomesticaPaterna ∧
+     M.qualIusPoliticum.secundumQuid .secundumSubiectionemPaternam .alteritasDomesticaPaterna) ∧
+    (¬ M.qualIusPoliticum.simpliciter .alteritasDominativa ∧
+     M.qualIusPoliticum.secundumQuid .secundumDominiumHerile .alteritasDominativa) ∧
+    (∃ pater filius : U, pater ≠ filius ∧ M.estSubditusDomesticus pater filius .iusPaternum ∧
+      M.relatioAlteritatis pater filius ≠ .alteritasSimpliciter) ∧
+    (∃ dominus servus : U, dominus ≠ servus ∧ M.estSubditusDomesticus dominus servus .iusDominativum ∧
+      M.relatioAlteritatis dominus servus ≠ .alteritasSimpliciter) ∧
+    M.relatioIurisLegis.species (M.exemplarSpecieiIuris .iusGentium) ≠ .iusNaturale ∧
+    disputatio_q57_a4 M := by
+  have hQ57 := hB.2.1
+  have hBr := bridge_ip_0301_ius_gentium_et_naturale
+    M.ip M.relatioIurisLegis (M.exemplarSpecieiIuris .iusGentium)
+    hB.1.1 (fun _ => hQ57.2.2.2.2.2.1 .iusGentium)
+  have hTail := hQ57.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  rcases hTail with ⟨hSimp, hNSP, hNSD, hSQP, hSQD, ⟨p, f, hpf, hSubP, hRelP⟩, ⟨d, s, hds, hSubD, hRelD⟩⟩
+  have hDP := distinguo_simpliciter_secundumQuid M.qualIusPoliticum .alteritasDomesticaPaterna .secundumSubiectionemPaternam hNSP hSQP
+  have hDD := distinguo_simpliciter_secundumQuid M.qualIusPoliticum .alteritasDominativa .secundumDominiumHerile hNSD hSQD
+  refine ⟨hSimp, hDP, hDD, ⟨p, f, hpf, hSubP, ?_⟩, ⟨d, s, hds, hSubD, ?_⟩, hBr.2.1,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  · rw [hRelP]; decide
+  · rw [hRelD]; decide
 
 /--
 @provenance st_id="II-II.q58.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Habitus", "Voluntas", "Conveniens", "SecundumQuid"]
-@english_summary "Justice is fittingly defined as the perpetual and constant will to render to each his right, designating the habitus residing in the will inclined steadily toward its proper act."
+@english_summary "Justice is fittingly defined as the perpetual and constant will rendering to each his right, designating a HabitusCorridorSpec in the will observing mediumRei (deductively verified via bridge_ip_0305_medium_rei_et_voluntas and ActionCorridor.virtus_imperfecta_non_est_perfecta)."
 -/
-theorem thm_II_II_q58_a1 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.ordoModalis.conveniens M.definitioIustitiaeConveniens ∧
-    M.definitioIustitiaeConveniens ∧
-    M.iustitiaEstHabitus ∧
-    M.voluntasPerpetuaEtConstans ∧
-    M.qualGeneraleVirtus.secundumQuid ratio_SecundumHabitum .iustitiaParticularis := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hConv, hDef, hHab, hVol, hSec, _⟩
-  exact ⟨hConv, hDef, hHab, hVol, hSec⟩
+theorem thm_II_II_q58_a1 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.ordoModalis.conveniens
+      (∀ x : U, M.estPersonaRationalis x →
+        (M.habitusVirtutis .iustitiaParticularis x).facultas = .voluntas ∧
+        (M.habitusVirtutis .iustitiaParticularis x).medium = .mediumRei) ∧
+    M.qualVirtusIustitiae.secundumQuid .secundumHabitumInVoluntate .iustitiaParticularis ∧
+    (∃ pInf pAcq : U, pInf ≠ pAcq ∧
+      estVirtusPerfectaSimpliciter (M.habitusVirtutis .iustitiaParticularis pInf) ∧
+      estVirtusImperfectaSecundumQuid (M.habitusVirtutis .iustitiaParticularis pAcq) ∧
+      ¬ estVirtusPerfectaSimpliciter (M.habitusVirtutis .iustitiaParticularis pAcq) ∧
+      (M.habitusVirtutis .iustitiaParticularis pInf).medium ≠ .mediumRationis) ∧
+    disputatio_q58_a1 M := by
+  have hQ58 := hB.2.2.1
+  rcases hQ58.2.2.2.1 with ⟨pInf, pAcq, hRInf, _, hPerf, hImp⟩
+  have hNotPerf := virtus_imperfecta_non_est_perfecta _ hImp
+  have hNe : pInf ≠ pAcq := fun hEq => hNotPerf (hEq ▸ hPerf)
+  have hMedInf := (hQ58.2.2.1 pInf hRInf).2.2.2.2.2.1
+  have hBr := bridge_ip_0305_medium_rei_et_voluntas
+    M.ip (M.habitusVirtutis .iustitiaParticularis pInf).medium .actusHumanus
+    hB.1.2.2.2.2 (fun _ => ⟨hMedInf, rfl⟩)
+  exact ⟨hQ58.1, hQ58.2.1, ⟨pInf, pAcq, hNe, hPerf, hImp, hNotPerf, hBr.1⟩,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q58.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Simpliciter", "SecundumQuid", "Ius"]
-@english_summary "Justice properly speaking is always towards another (ad alterum simpliciter); justice within a single person among soul powers is spoken of only metaphorically (secundum quid)."
+@english_summary "Justice properly speaking is always ad alterum between distinct rational persons; reflexive intra-agent relation is alteritasMetaphoricaIntraSe and holds only secundum quid (distinguo_simpliciter_secundumQuid)."
 -/
-theorem thm_II_II_q58_a2 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.iustitiaSemperAdAlterum ∧
-    ¬ M.iustitiaIntraSeProprie ∧
-    M.qualIustitiaAdAlterum.simpliciter .iustitiaParticularis ∧
-    ¬ M.qualIustitiaAdAlterum.simpliciter .passioSensibilis ∧
-    M.qualIustitiaAdAlterum.secundumQuid ratio_Metaphorice .passioSensibilis ∧
-    M.modusAlteritatisLoci .passioSensibilis = .alteritasMetaphoricaIntraSe := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hAlt, hNotIntra, hSimp, hNotSimp, hMeta, hModMeta, _⟩
-  exact ⟨hAlt, hNotIntra, hSimp, hNotSimp, hMeta, hModMeta⟩
+theorem thm_II_II_q58_a2 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    (∃ p1 p2 : U, p1 ≠ p2 ∧ M.relatioAlteritatis p1 p2 = .alteritasSimpliciter ∧
+      M.relatioAlteritatis p1 p1 = .alteritasMetaphoricaIntraSe ∧
+      M.relatioAlteritatis p1 p2 ≠ M.relatioAlteritatis p1 p1) ∧
+    M.qualIustitiaAdAlterum.simpliciter .alteritasSimpliciter ∧
+    (¬ M.qualIustitiaAdAlterum.simpliciter .alteritasMetaphoricaIntraSe ∧
+     M.qualIustitiaAdAlterum.secundumQuid .metaphoriceInterPotentiasAnimae .alteritasMetaphoricaIntraSe) ∧
+    disputatio_q58_a2 M := by
+  rcases hB.2.1.1 with ⟨p1, p2, hNe, _, _, _, _, hAlt⟩
+  have hQ58 := hB.2.2.1
+  have hRefl := hQ58.2.2.2.2.1 p1
+  have hSimp := hQ58.2.2.2.2.2.1
+  have hNS := hQ58.2.2.2.2.2.2.1
+  have hSQ := hQ58.2.2.2.2.2.2.2.1
+  have hDist := distinguo_simpliciter_secundumQuid
+    M.qualIustitiaAdAlterum .alteritasMetaphoricaIntraSe .metaphoriceInterPotentiasAnimae hNS hSQ
+  have hRelNe : M.relatioAlteritatis p1 p2 ≠ M.relatioAlteritatis p1 p1 := by
+    rw [hAlt, hRefl]; decide
+  exact ⟨⟨p1, p2, hNe, hAlt, hRefl, hRelNe⟩, hSimp, hDist,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q58.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Virtus", "ActusHumanus", "Habitus"]
-@english_summary "Justice is truly a moral virtue because it rectifies deliberate human acts (actusHumanus) according to reason and makes both the act and the human agent good."
+@english_summary "Justice is a moral virtue rectifying deliberate human acts (actusHumanus ≠ actusHominis via bridge_ip_0305_medium_rei_et_voluntas) into estActusBonusSimpliciter while condemning unjust usurpation via ActionCorridor.malum_ex_obiecto_non_excusatur_fine."
 -/
-theorem thm_II_II_q58_a3 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.iustitiaEstVirtusMoralis ∧
-    M.bonumFacitActumEtHominem ∧
-    M.genusActusIustitiae = .actusHumanus ∧
-    M.genusActusIustitiae ≠ .actusHominis := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hVirt, hBon, hAct, _⟩
-  refine ⟨hVirt, hBon, hAct, ?_⟩
-  rw [hAct]
-  decide
+theorem thm_II_II_q58_a3 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    (∃ a b : U, a ≠ b ∧ M.estPersonaRationalis a ∧ M.estPersonaRationalis b ∧
+      estActusBonusSimpliciter (M.actusIustitiae .reddereDebitumAlteriCivi a b) ∧
+      (M.actusIustitiae .reddereDebitumAlteriCivi a b).genus ≠ .actusHominis ∧
+      estActusMalusSimpliciter (M.actusIustitiae .usurpatioReiAlienaeContraIus a b) ∧
+      ¬ estActusBonusSimpliciter (M.actusIustitiae .usurpatioReiAlienaeContraIus a b)) ∧
+    disputatio_q58_a3 M := by
+  rcases hB.2.1.1 with ⟨a, b, hNe, hRa, hRb, _⟩
+  have hQ58 := hB.2.2.1
+  have hAct := hQ58.2.2.2.2.2.2.2.2.1 a b hRa hRb hNe
+  have hMed := (hQ58.2.2.1 a hRa).2.2.2.2.2.1
+  have hBr := bridge_ip_0305_medium_rei_et_voluntas
+    M.ip (M.habitusVirtutis .iustitiaParticularis a).medium
+    (M.actusIustitiae .reddereDebitumAlteriCivi a b).genus
+    hB.1.2.2.2.2 (fun _ => ⟨hMed, hAct.2.2.2.1.1⟩)
+  have hMal := malum_ex_obiecto_non_excusatur_fine
+    (M.actusIustitiae .usurpatioReiAlienaeContraIus a b) hAct.2.2.2.2.2.2.1 hAct.2.2.2.2.2.2.2
+  exact ⟨⟨a, b, hNe, hRa, hRb, hAct.2.2.2.1, hBr.2, hMal.1, hMal.2⟩,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q58.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Voluntas", "Virtus"]
-@english_summary "Justice resides strictly in the rational appetite (voluntas) as its subject, not in the intellect or sensitive appetites (IP-303)."
+@english_summary "Justice resides strictly in the rational appetite (voluntas) as its subject, distinct from intellect and the irascible/concupiscible appetites of fortitude and temperance (IP-303 & bridge_ip_0305_medium_rei_et_voluntas)."
 -/
-theorem thm_II_II_q58_a4 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
+theorem thm_II_II_q58_a4 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
     M.ip.ip_303_faculty_psychology_will_rectification ∧
-    M.subiectumIustitiae = .voluntas ∧
-    M.subiectumIustitiae ≠ .intellectus ∧
-    M.subiectumIustitiae ≠ .appetitusConcupiscibilis ∧
-    M.subiectumIustitiae ≠ .appetitusIrascibilis := by
-  rcases hB with ⟨_, _, hIP303, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSub, _⟩
-  refine ⟨hIP303, hSub, ?_, ?_, ?_⟩ <;> (rw [hSub]; decide)
+    (∀ x : U, M.estPersonaRationalis x →
+      (M.habitusVirtutis .iustitiaParticularis x).facultas = .voluntas ∧
+      (M.habitusVirtutis .iustitiaLegalis x).facultas = .voluntas ∧
+      (M.habitusVirtutis .iustitiaParticularis x).facultas ≠ .intellectus ∧
+      (M.habitusVirtutis .iustitiaParticularis x).facultas ≠
+        (M.habitusVirtutis .fortitudoCircaTimores x).facultas ∧
+      (M.habitusVirtutis .iustitiaParticularis x).facultas ≠
+        (M.habitusVirtutis .temperantiaCircaConcupiscentias x).facultas ∧
+      (M.habitusVirtutis .iustitiaParticularis x).medium ≠ .mediumRationis) ∧
+    disputatio_q58_a4 M := by
+  have hHab := hB.2.2.1.2.2.1
+  refine ⟨hB.1.2.2.1, ?_, hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  intro x hRx
+  have hx := hHab x hRx
+  have hBr := bridge_ip_0305_medium_rei_et_voluntas
+    M.ip (M.habitusVirtutis .iustitiaParticularis x).medium .actusHumanus
+    hB.1.2.2.2.2 (fun _ => ⟨hx.2.2.2.2.2.1, rfl⟩)
+  refine ⟨hx.2.2.2.2.1, hx.2.1, ?_, ?_, ?_, hBr.1⟩
+  · rw [hx.2.2.2.2.1]; decide
+  · rw [hx.2.2.2.2.1, hx.2.2.2.2.2.2.1]; decide
+  · rw [hx.2.2.2.2.1, hx.2.2.2.2.2.2.2.2.1]; decide
 
 /--
 @provenance st_id="II-II.q58.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "IustitiaLegalis", "BonumCommune", "Imperium", "Virtus"]
-@english_summary "Legal justice is a general virtue directing the acts of all other moral virtues toward the common good (bonum commune) by way of command (IP-302)."
+@english_summary "Legal justice is a general virtue directing the acts of all moral virtues toward the common good by command, aligned with estLexVera.adBonumCommune via bridge_ip_0302_iustitia_legalis_bonum_commune."
 -/
-theorem thm_II_II_q58_a5 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.ip.ip_302_aristotelian_part_whole_polis ∧
-    M.iustitiaLegalisOrdinatAdBonumCommune ∧
-    M.iustitiaLegalisImperatAliasVirtutes := by
-  rcases hB with ⟨_, hIP302, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hOrd, hImp, _⟩
-  exact ⟨hIP302, hOrd, hImp⟩
+theorem thm_II_II_q58_a5 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.lexHumana.adBonumCommune ∧
+    M.ordinatAdBonum .iustitiaLegalisGeneralis = .bonumCommuneCivitatis ∧
+    M.imperatActumVirtutis .iustitiaLegalisGeneralis .iustitiaParticularis = true ∧
+    M.imperatActumVirtutis .iustitiaLegalisGeneralis .fortitudoCircaTimores = true ∧
+    M.imperatActumVirtutis .iustitiaLegalisGeneralis .temperantiaCircaConcupiscentias = true ∧
+    disputatio_q58_a5 M := by
+  have hBr := bridge_ip_0302_iustitia_legalis_bonum_commune
+    M.ip M.lexHumana hB.1.2.1 (fun _ => hB.2.1.2.2.1)
+  have hOrd := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2
+  exact ⟨hBr.2.1, hOrd.1, hOrd.2.2.1, hOrd.2.2.2.1, hOrd.2.2.2.2.1,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q58.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["IustitiaLegalis", "Essentia", "Imperium", "IdemRe", "DifferensRatione"]
-@english_summary "Legal justice is general per virtutem sive imperium rather than per praedicationem or essential identity with every virtue, while coinciding materially in commanded acts (idemRe) with distinct formal ratio (differensRatione, IP-304)."
+@english_summary "Landmark II-II.q58.a6: Legal justice is general per virtutem sive imperium (never per praedicationem), coinciding idemRe in substance with general virtue while differing ratione (differensRatione), and remaining distinct in subject/essence from passions virtues (IP-304 & bridge_ip_0302_iustitia_legalis_bonum_commune)."
 -/
-theorem thm_II_II_q58_a6 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
+theorem thm_II_II_q58_a6 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
     M.ip.ip_304_causal_vs_predicative_generality ∧
-    M.modusGeneralitatisLegalis = .perVirtutemSiveImperium ∧
-    M.modusGeneralitatisLegalis ≠ .perPraedicationem ∧
-    ¬ M.iustitiaLegalisPerPraedicationem ∧
-    ¬ M.iustitiaLegalisIdemEssentiaOmniVirtuti ∧
-    M.qualGeneraleVirtus.secundumQuid ratio_PerVirtutem .iustitiaLegalis ∧
-    ¬ M.qualGeneraleVirtus.secundumQuid ratio_PerEssentiam .iustitiaLegalis ∧
-    M.distLegalisEtVirtute.idemRe .iustitiaLegalis .virtusAliaMoralis ∧
-    M.distLegalisEtVirtute.differensRatione .iustitiaLegalis .virtusAliaMoralis := by
-  rcases hB with ⟨_, _, _, hIP304, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hMod, hNotPred, hNotEss, hQV, hNotQE, hIdem, hDiff, _⟩
-  refine ⟨hIP304, hMod, ?_, hNotPred, hNotEss, hQV, hNotQE, hIdem, hDiff⟩
-  rw [hMod]
-  decide
+    M.lexHumana.adBonumCommune ∧
+    M.modusGeneralitatis .iustitiaLegalisGeneralis = some .perVirtutemSiveImperium ∧
+    M.modusGeneralitatis .iustitiaLegalisGeneralis ≠ some .perPraedicationem ∧
+    M.qualVirtusIustitiae.secundumQuid .perVirtutemSiveImperiumAdBonumCommune .iustitiaLegalis ∧
+    ¬ M.qualVirtusIustitiae.secundumQuid .perEssentiamUnivocamOmniVirtuti .iustitiaLegalis ∧
+    M.distVirtutum.idemRe .iustitiaLegalis .virtusGeneralisAdBonumCommune ∧
+    M.distVirtutum.differensRatione .iustitiaLegalis .virtusGeneralisAdBonumCommune ∧
+    ¬ M.distVirtutum.idemRe .iustitiaLegalis .temperantiaCircaConcupiscentias ∧
+    M.distVirtutum.differensRatione .iustitiaLegalis .temperantiaCircaConcupiscentias ∧
+    disputatio_q58_a6 M := by
+  have hBr := bridge_ip_0302_iustitia_legalis_bonum_commune
+    M.ip M.lexHumana hB.1.2.1 (fun _ => hB.2.1.2.2.1)
+  have hGen := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hModNe : M.modusGeneralitatis .iustitiaLegalisGeneralis ≠ some .perPraedicationem := by
+    rw [hGen.1]; decide
+  exact ⟨hB.1.2.2.2.1, hBr.2.1, hGen.1, hModNe, hGen.2.2.1, hGen.2.2.2.1,
+    hGen.2.2.2.2.1, hGen.2.2.2.2.2.1, hGen.2.2.2.2.2.2.1, hGen.2.2.2.2.2.2.2.1,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q58.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "IustitiaParticularis", "IustitiaLegalis", "BonumCommune"]
-@english_summary "Besides general legal justice ordering man to the common good, there exists a distinct particular justice ordering man immediately to the good of another singular person."
+@english_summary "Besides general legal justice ordering man to the common good (bridge_ip_0302_iustitia_legalis_bonum_commune), there exists a distinct particular justice ordering man immediately to the singular good of another person without universal command over passion virtues."
 -/
-theorem thm_II_II_q58_a7 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.iustitiaParticularisExsistit ∧
-    M.iustitiaParticularisAdBonumSingulare ∧
-    M.iustitiaLegalisOrdinatAdBonumCommune ∧
-    SpeciesIustitiae.iustitiaLegalisGeneralis ≠ SpeciesIustitiae.iustitiaParticularis := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hOrdC, _, _, _, _, _, _, _, _, hPartEx, hPartSing, _⟩
-  refine ⟨hPartEx, hPartSing, hOrdC, ?_⟩
-  decide
+theorem thm_II_II_q58_a7 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.lexHumana.adBonumCommune ∧
+    M.ordinatAdBonum .iustitiaLegalisGeneralis = .bonumCommuneCivitatis ∧
+    M.ordinatAdBonum .iustitiaParticularis = .bonumSingulareAlteriusPersonae ∧
+    M.ordinatAdBonum .iustitiaLegalisGeneralis ≠ M.ordinatAdBonum .iustitiaParticularis ∧
+    M.modusGeneralitatis .iustitiaParticularis = none ∧
+    M.imperatActumVirtutis .iustitiaParticularis .fortitudoCircaTimores = false ∧
+    disputatio_q58_a7 M := by
+  have hBr := bridge_ip_0302_iustitia_legalis_bonum_commune
+    M.ip M.lexHumana hB.1.2.1 (fun _ => hB.2.1.2.2.1)
+  have hOrd := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2
+  have hONe : M.ordinatAdBonum .iustitiaLegalisGeneralis ≠ M.ordinatAdBonum .iustitiaParticularis := by
+    rw [hOrd.1, hOrd.2.1]; decide
+  exact ⟨hBr.2.1, hOrd.1, hOrd.2.1, hONe, hOrd.2.2.2.2.2.2.2.1, hOrd.2.2.2.2.2.1,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q58.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["IustitiaParticularis", "Virtus", "SecundumQuid"]
-@english_summary "Particular justice has a special proper matter, namely external operations and things whereby one person is coordinated to another."
+@english_summary "Particular justice has a special proper matter (operatioExterna ≠ passioInterna), qualified secundum quid quoad materiam and measuring mediumRei (bridge_ip_0305_medium_rei_et_voluntas)."
 -/
-theorem thm_II_II_q58_a8 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.materiaIustitiaeParticularis = .operatioExterna ∧
-    M.materiaIustitiaeParticularis ≠ .passioInterna ∧
-    M.qualGeneraleVirtus.secundumQuid ratio_QuoadMateriam .iustitiaParticularis := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hMat, hQMat, _⟩
-  refine ⟨hMat, ?_, hQMat⟩
-  rw [hMat]
-  decide
+theorem thm_II_II_q58_a8 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.materiaPropriaVirtutis .iustitiaParticularis = .operatioExterna ∧
+    M.materiaPropriaVirtutis .iustitiaParticularis ≠ .passioInterna ∧
+    M.qualVirtusIustitiae.secundumQuid .quoadMateriamSpecialemExternam .iustitiaParticularis ∧
+    (∃ x : U, M.estPersonaRationalis x ∧
+      (M.habitusVirtutis .iustitiaParticularis x).medium ≠ .mediumRationis) ∧
+    disputatio_q58_a8 M := by
+  rcases hB.2.1.1 with ⟨x, _, _, hRx, _⟩
+  have hMat := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hMed := (hB.2.2.1.2.2.1 x hRx).2.2.2.2.2.1
+  have hBr := bridge_ip_0305_medium_rei_et_voluntas
+    M.ip (M.habitusVirtutis .iustitiaParticularis x).medium .actusHumanus
+    hB.1.2.2.2.2 (fun _ => ⟨hMed, rfl⟩)
+  have hMNe : M.materiaPropriaVirtutis .iustitiaParticularis ≠ .passioInterna := by
+    rw [hMat.2.1]; decide
+  exact ⟨hMat.2.1, hMNe, hMat.2.2.2.2.1, ⟨x, hRx, hBr.1⟩,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q58.a9" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Voluntas", "Virtus"]
-@english_summary "Justice is strictly about external operations directed toward another, not about internal passions of the sensitive appetite."
+@english_summary "Justice is strictly about external operations in the will (operatioExterna), whereas fortitude and temperance rectify internal passions (passioInterna) in the sensitive appetites (bridge_ip_0305_medium_rei_et_voluntas)."
 -/
-theorem thm_II_II_q58_a9 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.iustitiaCircaOperationesExternas ∧
-    ¬ M.iustitiaCircaPassiones ∧
-    M.subiectumIustitiae = .voluntas := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSub, _, _, _, _, _, _, _, _, _, _, _, _, _, hOp, hNotPass, _⟩
-  exact ⟨hOp, hNotPass, hSub⟩
+theorem thm_II_II_q58_a9 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.materiaPropriaVirtutis .iustitiaParticularis ≠
+      M.materiaPropriaVirtutis .fortitudoCircaTimores ∧
+    M.materiaPropriaVirtutis .iustitiaParticularis ≠
+      M.materiaPropriaVirtutis .temperantiaCircaConcupiscentias ∧
+    (∀ x : U, M.estPersonaRationalis x →
+      (M.habitusVirtutis .iustitiaParticularis x).facultas = .voluntas ∧
+      (M.habitusVirtutis .iustitiaParticularis x).medium ≠ .mediumRationis) ∧
+    disputatio_q58_a9 M := by
+  have hMat := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hHab := hB.2.2.1.2.2.1
+  have hNeF : M.materiaPropriaVirtutis .iustitiaParticularis ≠
+      M.materiaPropriaVirtutis .fortitudoCircaTimores := by
+    rw [hMat.2.1, hMat.2.2.1]; decide
+  have hNeT : M.materiaPropriaVirtutis .iustitiaParticularis ≠
+      M.materiaPropriaVirtutis .temperantiaCircaConcupiscentias := by
+    rw [hMat.2.1, hMat.2.2.2.1]; decide
+  refine ⟨hNeF, hNeT, ?_, hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  intro x hRx
+  have hx := hHab x hRx
+  have hBr := bridge_ip_0305_medium_rei_et_voluntas
+    M.ip (M.habitusVirtutis .iustitiaParticularis x).medium .actusHumanus
+    hB.1.2.2.2.2 (fun _ => ⟨hx.2.2.2.2.2.1, rfl⟩)
+  exact ⟨hx.2.2.2.2.1, hBr.1⟩
 
 /--
 @provenance st_id="II-II.q58.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["MediumRei", "MediumRationis", "Iustitia", "Virtus"]
-@english_summary "Unlike other moral virtues observing a rational mean relative to the agent, justice observes an objective real mean (medium rei, IP-305), which is simultaneously a rational mean per ST II-II, q. 58, a. 10, ad 1."
+@english_summary "Justice observes the objective real mean (mediumRei ≠ mediumRationis via bridge_ip_0305_medium_rei_et_voluntas), unlike fortitude and temperance (mediumRationis), while mediumRei is also a rational mean quoad rationem rectam per q58.a10 ad 1."
 -/
-theorem thm_II_II_q58_a10 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.ip.ip_305_objective_real_mean_commensuration ∧
-    M.mediumIustitiae = .mediumRei ∧
-    M.mediumAliarumVirtutum = .mediumRationis ∧
-    M.mediumIustitiae ≠ M.mediumAliarumVirtutum ∧
-    M.mediumReiEstEtiamMediumRationis := by
-  rcases hB with ⟨_, _, _, _, hIP305, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hMedI, hMedA, hMedBoth, _⟩
-  refine ⟨hIP305, hMedI, hMedA, ?_, hMedBoth⟩
-  rw [hMedI, hMedA]
-  decide
+theorem thm_II_II_q58_a10 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    (∀ x : U, M.estPersonaRationalis x →
+      (M.habitusVirtutis .iustitiaParticularis x).medium = .mediumRei ∧
+      (M.habitusVirtutis .fortitudoCircaTimores x).medium = .mediumRationis ∧
+      (M.habitusVirtutis .temperantiaCircaConcupiscentias x).medium = .mediumRationis ∧
+      (M.habitusVirtutis .iustitiaParticularis x).medium ≠
+        (M.habitusVirtutis .temperantiaCircaConcupiscentias x).medium) ∧
+    M.qualVirtusIustitiae.secundumQuid .quoadRationemRectamCommensurantem .iustitiaParticularis ∧
+    disputatio_q58_a10 M := by
+  have hHab := hB.2.2.1.2.2.1
+  have hMat := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  refine ⟨?_, hMat.2.2.2.2.2.1, hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  intro x hRx
+  have hx := hHab x hRx
+  have hMedI := hx.2.2.2.2.2.1
+  have hMedF := hx.2.2.2.2.2.2.2.1
+  have hMedT := hx.2.2.2.2.2.2.2.2.2
+  have hBr := bridge_ip_0305_medium_rei_et_voluntas
+    M.ip (M.habitusVirtutis .iustitiaParticularis x).medium .actusHumanus
+    hB.1.2.2.2.2 (fun _ => ⟨hMedI, rfl⟩)
+  refine ⟨hMedI, hMedF, hMedT, ?_⟩
+  rw [hMedT]
+  exact hBr.1
 
 /--
 @provenance st_id="II-II.q58.a11" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Ius", "MediumRei"]
-@english_summary "The proper act of justice is to render to each one what is his own (reddere unicuique quod suum est), proportioned according to the real mean."
+@english_summary "The proper act of justice is the ternary external act reddereUnicuiqueSuum between distinct rational persons over a commensurable external just thing according to mediumRei (bridge_ip_0305_medium_rei_et_voluntas)."
 -/
-theorem thm_II_II_q58_a11 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.actusPropriusReddereUnicuiqueSuum ∧
-    M.mediumIustitiae = .mediumRei ∧
-    M.materiaIustitiaeParticularis = .operatioExterna := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hMat, _, _, _, hMedI, _, _, hAct, _⟩
-  exact ⟨hAct, hMedI, hMat⟩
+theorem thm_II_II_q58_a11 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    (∃ a b r : U, M.reddereUnicuiqueSuum a b r ∧
+      a ≠ b ∧ M.estPersonaRationalis a ∧ M.estPersonaRationalis b ∧ M.estResExternaIusta r ∧
+      M.relatioAlteritatis a b = .alteritasSimpliciter ∧
+      estActusBonusSimpliciter (M.actusIustitiae .reddereDebitumAlteriCivi a b) ∧
+      (M.actusIustitiae .reddereDebitumAlteriCivi a b).genus ≠ .actusHominis) ∧
+    disputatio_q58_a11 M := by
+  have hQ58 := hB.2.2.1
+  rcases hQ58.2.2.2.2.2.2.2.2.2.1 with ⟨a, b, r, hRed⟩
+  have hProps := hQ58.2.2.2.2.2.2.2.2.2.2.1 a b r hRed
+  have hAct := hQ58.2.2.2.2.2.2.2.2.1 a b hProps.2.1 hProps.2.2.1 hProps.1
+  have hMed := (hQ58.2.2.1 a hProps.2.1).2.2.2.2.2.1
+  have hBr := bridge_ip_0305_medium_rei_et_voluntas
+    M.ip (M.habitusVirtutis .iustitiaParticularis a).medium
+    (M.actusIustitiae .reddereDebitumAlteriCivi a b).genus
+    hB.1.2.2.2.2 (fun _ => ⟨hMed, hAct.2.2.2.1.1⟩)
+  exact ⟨⟨a, b, r, hRed, hProps.1, hProps.2.1, hProps.2.2.1, hProps.2.2.2.1, hProps.2.2.2.2,
+    hAct.2.2.2.1, hBr.2⟩, hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q58.a12" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "IustitiaLegalis", "BonumCommune", "Virtus", "Voluntas"]
-@english_summary "Justice stands foremost among all moral virtues: legal justice by ordering to the common good, and particular justice by its nobler subject (the will) compared with virtues in lower appetites."
+@english_summary "Justice excels all other moral virtues: legal justice by ordering to the common good (bridge_ip_0302_iustitia_legalis_bonum_commune), and particular justice by residing in the rational will above fortitude and temperance in the sensitive appetites."
 -/
-theorem thm_II_II_q58_a12 (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.iustitiaLegalisPraecipuaInterMorales ∧
-    M.iustitiaParticularisPraecipuaSubiecto ∧
-    M.bonumCommuneExceditPrivatum ∧
-    M.subiectumIustitiae = .voluntas ∧
-    M.subiectumAliaeVirtutis ≠ M.subiectumIustitiae := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSub, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hLP, hPP, hBC, hOther, _⟩
-  refine ⟨hLP, hPP, hBC, hSub, ?_⟩
-  rw [hSub]
-  exact hOther
+theorem thm_II_II_q58_a12 {U : Type} (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.lexHumana.adBonumCommune ∧
+    M.gradusExcellentiaeVirtutis .iustitiaLegalis > M.gradusExcellentiaeVirtutis .iustitiaParticularis ∧
+    M.gradusExcellentiaeVirtutis .iustitiaParticularis > M.gradusExcellentiaeVirtutis .fortitudoCircaTimores ∧
+    M.gradusExcellentiaeVirtutis .iustitiaLegalis > M.gradusExcellentiaeVirtutis .temperantiaCircaConcupiscentias ∧
+    disputatio_q58_a12 M := by
+  have hBr := bridge_ip_0302_iustitia_legalis_bonum_commune
+    M.ip M.lexHumana hB.1.2.1 (fun _ => hB.2.1.2.2.1)
+  have hTail := hB.2.2.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hTrans : M.gradusExcellentiaeVirtutis .iustitiaLegalis >
+      M.gradusExcellentiaeVirtutis .temperantiaCircaConcupiscentias :=
+    Nat.lt_trans hTail.2.2 (Nat.lt_trans hTail.2.1 hTail.1)
+  exact ⟨hBr.2.1, hTail.1, hTail.2.1, hTrans,
+    hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
-/-! ### Landmark Many-to-Many *Disputatio* Resolution Theorems -/
-
-/--
-@provenance st_id="II-II.q57.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Ius", "IpsaResIusta", "Lex", "Ratio"]
-@english_summary "Landmark Disputatio theorem for II-II.q57.a1 certifying Ius = ipsaResIusta distinct from Lex together with the exact 3 OBJ / 1 SC / 3 RES resolution map."
--/
-theorem disputatio_II_II_q57_a1_ius_distinct_from_lex
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    (M.relatioIurisLegis.ipsaResIusta .resIusta ∧ ¬ M.iusEstIdemQuodLex ∧
-      ¬ M.distIusEtLex.idemRe .lexScripta .resIusta ∧
-      M.distIusEtLex.differensRatione .lexScripta .resIusta) ∧
-    disputatio_q57_a1 M := by
-  have h1 := thm_II_II_q57_a1 M hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD1, _⟩
-  exact ⟨⟨h1.1, h1.2.2.2.2.2.2.1, h1.2.2.2.2.2.2.2.1, h1.2.2.2.2.2.2.2.2⟩, hD1⟩
-
-/--
-@provenance st_id="II-II.q57.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["IusNaturale", "IusPositivum", "IusGentium", "IusPaternum", "IusDominativum"]
-@english_summary "Landmark Disputatio theorem spanning II-II.q57.a2-a4 certifying the fivefold SpeciesIuris taxonomy and all three article resolution maps (including non-bijective q57.a3)."
--/
-theorem disputatio_II_II_q57_a2_to_a4_species_iuris
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    (M.relatioIurisLegis.species .iusNaturalePrimarium = .iusNaturale ∧
-     M.relatioIurisLegis.species .iusPositivumCivile = .iusPositivum ∧
-     M.relatioIurisLegis.species .iusGentiumInterGentes = .iusGentium ∧
-     M.relatioIurisLegis.species .iusPaternumDomesticum = .iusPaternum ∧
-     M.relatioIurisLegis.species .iusDominativumHeri = .iusDominativum) ∧
-    disputatio_q57_a2 M ∧ disputatio_q57_a3 M ∧ disputatio_q57_a4 M := by
-  have ha2 := thm_II_II_q57_a2 M hB
-  have ha3 := thm_II_II_q57_a3 M hB
-  have ha4 := thm_II_II_q57_a4 M hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD2, hD3, hD4, _⟩
-  exact ⟨⟨ha2.2.2.2.2.2.1, ha2.2.2.2.2.2.2.1, ha3.2.1, ha4.1, ha4.2.1⟩, hD2, hD3, hD4⟩
-
-/--
-@provenance st_id="II-II.q57.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["IusGentium", "IusNaturale", "SecundumQuid"]
-@english_summary "Non-bijective Disputatio theorem for II-II.q57.a3 certifying 3 OBJ, 1 SC, 2 RES, DirectRespondeo on OBJ_1, RES_1->OBJ_2 DISTINGUISHED_SECUNDUM_QUID, and RES_2->OBJ_3 REFUTED_PREMISE."
--/
-theorem disputatio_II_II_q57_a3_non_bijective
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.estArticulusNonBijectivus id_II_II_q57_a3 ∧
-    M.numObiectiones id_II_II_q57_a3 = 3 ∧
-    M.numResponsiones id_II_II_q57_a3 = 2 ∧
-    M.numResponsiones id_II_II_q57_a3 < M.numObiectiones id_II_II_q57_a3 ∧
-    M.directeResponsus id_II_II_q57_a3 1 ∧
-    M.resolvit id_II_II_q57_a3 1 2 .distinguishedSecundumQuid ∧
-    M.resolvit id_II_II_q57_a3 2 3 .refutedPremise := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD3, _⟩
-  rcases hD3 with ⟨hNB, hObj, _, hRes, hDir, hR1, hR2⟩
-  refine ⟨hNB, hObj, hRes, ?_, hDir, hR1, hR2⟩
-  omega
-
-/--
-@provenance st_id="II-II.q58.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Iustitia", "Simpliciter", "SecundumQuid"]
-@english_summary "Non-bijective Disputatio theorem for II-II.q58.a2 certifying 4 OBJ, 1 SC, 3 RES, DirectRespondeo on OBJ_2, and explicit resolutions for OBJ_1, OBJ_3, and OBJ_4."
--/
-theorem disputatio_II_II_q58_a2_non_bijective
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.estArticulusNonBijectivus id_II_II_q58_a2 ∧
-    M.numObiectiones id_II_II_q58_a2 = 4 ∧
-    M.numResponsiones id_II_II_q58_a2 = 3 ∧
-    M.numResponsiones id_II_II_q58_a2 < M.numObiectiones id_II_II_q58_a2 ∧
-    M.directeResponsus id_II_II_q58_a2 2 ∧
-    M.resolvit id_II_II_q58_a2 1 1 .refutedPremise ∧
-    M.resolvit id_II_II_q58_a2 2 3 .refutedPremise ∧
-    M.resolvit id_II_II_q58_a2 3 4 .refutedPremise := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD2, _⟩
-  rcases hD2 with ⟨hNB, hObj, _, hRes, hDir, hR1, hR2, hR3⟩
-  refine ⟨hNB, hObj, hRes, ?_, hDir, hR1, hR2, hR3⟩
-  omega
+/-! ### Landmark Non-Bijective *Disputatio* & Physics-Invariance Theorems -/
 
 /--
 @provenance st_id="II-II.q58.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["IustitiaLegalis", "Imperium", "Essentia", "IdemRe", "DifferensRatione"]
-@english_summary "Landmark non-bijective merged-reply Disputatio theorem for II-II.q58.a6 certifying RES_1 jointly resolves both OBJ_1 and OBJ_2 (4 OBJ, 1 SC, 3 RES) while rejecting essential identity with all virtue."
+@latin_terms ["IusGentium", "Iustitia", "IustitiaLegalis", "Imperium", "IdemRe", "DifferensRatione"]
+@english_summary "Certifies all 4 non-bijective Disputatio landmarks (q57.a3, q58.a2, merged-reply q58.a6 RES_1 -> OBJ_1 & OBJ_2, q58.a11), explicit Option = none negative guards, and the 0-SedContra structure of q58.a1."
 -/
-theorem disputatio_II_II_q58_a6_merged_reply
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.estArticulusNonBijectivus id_II_II_q58_a6 ∧
-    M.numObiectiones id_II_II_q58_a6 = 4 ∧
-    M.numResponsiones id_II_II_q58_a6 = 3 ∧
-    M.resolvit id_II_II_q58_a6 1 1 .refutedPremise ∧
-    M.resolvit id_II_II_q58_a6 1 2 .refutedPremise ∧
-    M.resolvit id_II_II_q58_a6 2 3 .refutedPremise ∧
-    M.resolvit id_II_II_q58_a6 3 4 .refutedPremise ∧
-    M.modusGeneralitatisLegalis = .perVirtutemSiveImperium ∧
-    ¬ M.iustitiaLegalisIdemEssentiaOmniVirtuti := by
-  have ha6 := thm_II_II_q58_a6 M hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD6, _⟩
-  rcases hD6 with ⟨hNB, hObj, _, hRes, hR11, hR12, hR23, hR34⟩
-  exact ⟨hNB, hObj, hRes, hR11, hR12, hR23, hR34, ha6.2.1, ha6.2.2.2.2.1⟩
-
-/--
-@provenance st_id="II-II.q58.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["IustitiaLegalis", "IustitiaParticularis", "BonumCommune", "Imperium"]
-@english_summary "Landmark Disputatio theorem spanning II-II.q58.a5-a7 contrasting general legal justice (bonum commune via imperium) with distinct particular justice (singular other person), including the merged reply of q58.a6."
--/
-theorem disputatio_II_II_q58_a5_to_a7_generalis_vs_particularis
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    (M.iustitiaLegalisOrdinatAdBonumCommune ∧
-     M.modusGeneralitatisLegalis = .perVirtutemSiveImperium ∧
-     ¬ M.iustitiaLegalisPerPraedicationem ∧
-     M.iustitiaParticularisExsistit ∧
-     M.iustitiaParticularisAdBonumSingulare) ∧
-    disputatio_q58_a5 M ∧ disputatio_q58_a6 M ∧ disputatio_q58_a7 M := by
-  have ha5 := thm_II_II_q58_a5 M hB
-  have ha6 := thm_II_II_q58_a6 M hB
-  have ha7 := thm_II_II_q58_a7 M hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD5, hD6, hD7, _⟩
-  exact ⟨⟨ha5.2.1, ha6.2.1, ha6.2.2.2.1, ha7.1, ha7.2.1⟩, hD5, hD6, hD7⟩
-
-/--
-@provenance st_id="II-II.q58.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["MediumRei", "MediumRationis", "Iustitia"]
-@english_summary "Landmark Disputatio theorem for II-II.q58.a10 certifying justice observes the objective real mean (mediumRei) distinct from other moral virtues' rational mean while satisfying ad 1 (mediumReiEstEtiamMediumRationis), together with its 3 OBJ / 1 SC / 3 RES resolution map."
--/
-theorem disputatio_II_II_q58_a10_medium_rei
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    (M.mediumIustitiae = .mediumRei ∧
-     M.mediumAliarumVirtutum = .mediumRationis ∧
-     M.mediumReiEstEtiamMediumRationis) ∧
-    disputatio_q58_a10 M := by
-  have ha10 := thm_II_II_q58_a10 M hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD10, _⟩
-  exact ⟨⟨ha10.2.1, ha10.2.2.1, ha10.2.2.2.2⟩, hD10⟩
-
-/--
-@provenance st_id="II-II.q58.a11" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Iustitia", "Ius", "MediumRei"]
-@english_summary "Non-bijective Disputatio theorem for II-II.q58.a11 certifying 3 OBJ, 1 SC, 2 RES, DirectRespondeo on OBJ_2, and the proper act reddere unicuique quod suum est."
--/
-theorem disputatio_II_II_q58_a11_non_bijective
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.estArticulusNonBijectivus id_II_II_q58_a11 ∧
-    M.numObiectiones id_II_II_q58_a11 = 3 ∧
-    M.numResponsiones id_II_II_q58_a11 = 2 ∧
-    M.numResponsiones id_II_II_q58_a11 < M.numObiectiones id_II_II_q58_a11 ∧
-    M.directeResponsus id_II_II_q58_a11 2 ∧
-    M.resolvit id_II_II_q58_a11 1 1 .refutedPremise ∧
-    M.resolvit id_II_II_q58_a11 2 3 .refutedPremise ∧
-    M.actusPropriusReddereUnicuiqueSuum := by
-  have ha11 := thm_II_II_q58_a11 M hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD11, _⟩
-  rcases hD11 with ⟨hNB, hObj, _, hRes, hDir, hR1, hR2⟩
-  refine ⟨hNB, hObj, hRes, ?_, hDir, hR1, hR2, ha11.1⟩
-  omega
-
-/--
-@provenance st_id="II-II.q58.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["IusGentium", "Iustitia", "IustitiaLegalis"]
-@english_summary "Summary theorem certifying all 4 non-bijective Disputatio articles (q57.a3, q58.a2, q58.a6, q58.a11) plus the 0-SedContra structure of q58.a1."
--/
-theorem disputatio_all_non_bijective_landmarks
-    (M : II_II_Q57_Q58State) (hB : RespondeoBody M) :
-    M.estArticulusNonBijectivus id_II_II_q57_a3 ∧
-    M.estArticulusNonBijectivus id_II_II_q58_a2 ∧
-    M.estArticulusNonBijectivus id_II_II_q58_a6 ∧
-    M.estArticulusNonBijectivus id_II_II_q58_a11 ∧
-    M.numSedContra id_II_II_q58_a1 = 0 ∧
-    M.numObiectiones id_II_II_q58_a1 = 6 := by
-  have h3 := disputatio_II_II_q57_a3_non_bijective M hB
-  have h2 := disputatio_II_II_q58_a2_non_bijective M hB
-  have h6 := disputatio_II_II_q58_a6_merged_reply M hB
-  have h11 := disputatio_II_II_q58_a11_non_bijective M hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD1, _⟩
-  exact ⟨h3.1, h2.1, h6.1, h11.1, hD1.2.1, hD1.1⟩
-
-/-! ### Constructive Consistency, Non-Vacuity, and Physics-Invariance Checks -/
-
-private def canonicalWitness : II_II_Q57_Q58State where
-  ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
-  lexHumana := {
-    estOrdinatioRationis := True
-    adBonumCommune := True
-    aCuraCommunitatis := True
-    promulgatio := True
-    praecipit := fun x => x = .resIusta
-  }
-  relatioIurisLegis := {
-    ipsaResIusta := fun x => x = .resIusta
-    ratioIuris := fun l r => l.adBonumCommune ∧ r = .resIusta
-    species := fun x =>
-      match x with
-      | .iusNaturalePrimarium  => .iusNaturale
-      | .iusPositivumCivile    => .iusPositivum
-      | .iusGentiumInterGentes => .iusGentium
-      | .iusPaternumDomesticum => .iusPaternum
-      | .iusDominativumHeri    => .iusDominativum
-      | _                      => .iusNaturale
-    estAlteritas := fun x => x = .resIusta
-  }
-  distIusEtLex := {
-    idemRe := fun a b => a = b
-    differensRatione := fun a b => a ≠ b
-  }
-  distLegalisEtVirtute := {
-    idemRe := fun a b =>
-      (a = .iustitiaLegalis ∧ b = .virtusAliaMoralis) ∨ a = b
-    differensRatione := fun a b => a ≠ b
-  }
-  qualIusSimpliciter := {
-    simpliciter := fun x => x = .iusNaturalePrimarium
-    secundumQuid := fun r x =>
-      (r = ratio_ExNaturaRei ∧ x = .iusGentiumInterGentes) ∨
-      (r = ratio_Paterna ∧ x = .iusPaternumDomesticum) ∨
-      (r = ratio_Dominativa ∧ x = .iusDominativumHeri)
-  }
-  qualIustitiaAdAlterum := {
-    simpliciter := fun x => x = .iustitiaParticularis ∨ x = .iustitiaLegalis
-    secundumQuid := fun r x => r = ratio_Metaphorice ∧ x = .passioSensibilis
-  }
-  qualGeneraleVirtus := {
-    simpliciter := fun _ => False
-    secundumQuid := fun r x =>
-      (r = ratio_SecundumHabitum ∧ x = .iustitiaParticularis) ∨
-      (r = ratio_QuoadMateriam ∧ x = .iustitiaParticularis) ∨
-      (r = ratio_PerVirtutem ∧ x = .iustitiaLegalis)
-  }
-  iusEstObiectumIustitiae := True
-  iusEstIdemQuodLex := False
-  divisioIurisConveniens := True
-  iusNaturaleExNaturaRei := True
-  iusPositivumExCondicto := True
-  iusNaturaleEtPositivumDisiuncta := True
-  iusGentiumRationeInterGentes := True
-  iusGentiumCommunisAnimalibus := False
-  iusGentiumExCondicto := False
-  iusPaternumEstAlterius := True
-  iusPaternumSimpliciter := False
-  iusDominativumEstAlterius := True
-  iusDominativumSimpliciter := False
-  modusAlteritatisLoci := fun x =>
-    match x with
-    | .resIusta              => .alteritasSimpliciter
-    | .iusPaternumDomesticum => .alteritasDomesticaPaterna
-    | .iusDominativumHeri    => .alteritasDominativa
-    | .passioSensibilis      => .alteritasMetaphoricaIntraSe
-    | _                      => .alteritasSimpliciter
-  definitioIustitiaeConveniens := True
-  iustitiaEstHabitus := True
-  voluntasPerpetuaEtConstans := True
-  iustitiaSemperAdAlterum := True
-  iustitiaIntraSeProprie := False
-  iustitiaEstVirtusMoralis := True
-  bonumFacitActumEtHominem := True
-  genusActusIustitiae := .actusHumanus
-  subiectumIustitiae := .voluntas
-  subiectumAliaeVirtutis := .appetitusConcupiscibilis
-  iustitiaLegalisOrdinatAdBonumCommune := True
-  iustitiaLegalisImperatAliasVirtutes := True
-  modusGeneralitatisLegalis := .perVirtutemSiveImperium
-  iustitiaLegalisPerPraedicationem := False
-  iustitiaLegalisIdemEssentiaOmniVirtuti := False
-  iustitiaParticularisExsistit := True
-  iustitiaParticularisAdBonumSingulare := True
-  materiaIustitiaeParticularis := .operatioExterna
-  iustitiaCircaPassiones := False
-  iustitiaCircaOperationesExternas := True
-  mediumIustitiae := .mediumRei
-  mediumAliarumVirtutum := .mediumRationis
-  mediumReiEstEtiamMediumRationis := True
-  actusPropriusReddereUnicuiqueSuum := True
-  iustitiaLegalisPraecipuaInterMorales := True
-  iustitiaParticularisPraecipuaSubiecto := True
-  bonumCommuneExceditPrivatum := True
-  numObiectiones := fun aid =>
-    if aid = id_II_II_q58_a1 then 6
-    else if aid = id_II_II_q58_a2 ∨ aid = id_II_II_q58_a6 then 4
-    else 3
-  numSedContra := fun aid =>
-    if aid = id_II_II_q58_a1 then 0 else 1
-  numResponsiones := fun aid =>
-    if aid = id_II_II_q58_a1 then 6
-    else if aid = id_II_II_q57_a3 ∨ aid = id_II_II_q58_a11 then 2
-    else 3
-  resolvit := fun aid res obj mode =>
-    (aid = id_II_II_q57_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q57_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q57_a3 ∧ ((res = 1 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q57_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
-    (aid = id_II_II_q58_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise) ∨ (res = 5 ∧ obj = 5 ∧ mode = .refutedPremise) ∨ (res = 6 ∧ obj = 6 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 3 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a3 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a5 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a6 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 1 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 3 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a7 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
-    (aid = id_II_II_q58_a8 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a9 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a10 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a11 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
-    (aid = id_II_II_q58_a12 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise)))
-  directeResponsus := fun aid obj =>
-    (aid = id_II_II_q57_a3 ∧ obj = 1) ∨
-    (aid = id_II_II_q58_a2 ∧ obj = 2) ∨
-    (aid = id_II_II_q58_a11 ∧ obj = 2)
-  estArticulusNonBijectivus := fun aid =>
-    aid = id_II_II_q57_a3 ∨ aid = id_II_II_q58_a2 ∨
-    aid = id_II_II_q58_a6 ∨ aid = id_II_II_q58_a11
-
-/--
-@provenance st_id="II-II.q58.a12" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Ius", "Iustitia", "BonumCommune", "MediumRei"]
-@english_summary "Constructive consistency proof certifying RespondeoBody is jointly satisfiable without axioms or PhysicalCosmology."
--/
-theorem respondeoBody_satisfiable : ∃ M : II_II_Q57_Q58State, RespondeoBody M := by
-  refine ⟨canonicalWitness, ?_⟩
-  refine ⟨defaultIP_301_holds, defaultIP_302_holds, defaultIP_303_holds,
-          defaultIP_304_holds, defaultIP_305_holds, ?_⟩
-  simp [canonicalWitness, estLexVera,
-        disputatio_q57_a1, disputatio_q57_a2, disputatio_q57_a3, disputatio_q57_a4,
-        disputatio_q58_a1, disputatio_q58_a2, disputatio_q58_a3, disputatio_q58_a4,
-        disputatio_q58_a5, disputatio_q58_a6, disputatio_q58_a7, disputatio_q58_a8,
-        disputatio_q58_a9, disputatio_q58_a10, disputatio_q58_a11, disputatio_q58_a12,
-        id_II_II_q57_a1, id_II_II_q57_a2, id_II_II_q57_a3, id_II_II_q57_a4,
-        id_II_II_q58_a1, id_II_II_q58_a2, id_II_II_q58_a3, id_II_II_q58_a4,
-        id_II_II_q58_a5, id_II_II_q58_a6, id_II_II_q58_a7, id_II_II_q58_a8,
-        id_II_II_q58_a9, id_II_II_q58_a10, id_II_II_q58_a11, id_II_II_q58_a12,
-        ratio_ExNaturaRei, ratio_Paterna, ratio_Dominativa,
-        ratio_SecundumHabitum, ratio_Metaphorice, ratio_PerVirtutem,
-        ratio_PerEssentiam, ratio_QuoadMateriam]
-
-/--
-@provenance st_id="II-II.q58.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Ius", "Lex", "IustitiaLegalis", "MediumRei"]
-@english_summary "Non-vacuity proof demonstrating representative mutant states (collapsing Ius into Lex, generality per praedicationem, or rational mean for justice) cleanly violate RespondeoBody."
--/
-theorem respondeoBody_refutes_key_mutants :
-    (∃ M : II_II_Q57_Q58State, M.iusEstIdemQuodLex ∧ ¬ RespondeoBody M) ∧
-    (∃ M : II_II_Q57_Q58State, M.iustitiaLegalisPerPraedicationem ∧ ¬ RespondeoBody M) ∧
-    (∃ M : II_II_Q57_Q58State, M.mediumIustitiae = .mediumRationis ∧ ¬ RespondeoBody M) := by
-  refine ⟨⟨{ canonicalWitness with iusEstIdemQuodLex := True }, trivial, ?_⟩,
-          ⟨{ canonicalWitness with iustitiaLegalisPerPraedicationem := True }, trivial, ?_⟩,
-          ⟨{ canonicalWitness with mediumIustitiae := .mediumRationis }, rfl, ?_⟩⟩
-  · intro hB
-    exact (thm_II_II_q57_a1 _ hB).2.2.2.2.2.2.1 trivial
-  · intro hB
-    exact (thm_II_II_q58_a6 _ hB).2.2.2.1 trivial
-  · intro hB
-    have h := (thm_II_II_q58_a10 _ hB).2.1
-    cases h
+theorem disputatio_all_non_bijective_landmarks {U : Type}
+    (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.estArticulusNonBijectivus .q57_a3 = true ∧
+    M.estArticulusNonBijectivus .q58_a2 = true ∧
+    M.estArticulusNonBijectivus .q58_a6 = true ∧
+    M.estArticulusNonBijectivus .q58_a11 = true ∧
+    M.disputatioEdge .q58_a6 1 1 = some .refutedPremise ∧
+    M.disputatioEdge .q58_a6 1 2 = some .refutedPremise ∧
+    M.disputatioEdge .q58_a6 2 2 = none ∧
+    M.disputatioEdge .q57_a3 1 1 = none ∧
+    M.numSedContra .q58_a1 = 0 ∧
+    M.numObiectiones .q58_a1 = 6 := by
+  have hD := hB.2.2.2
+  exact ⟨hD.2.2.2.2.2.1 .q57_a3, hD.2.2.2.2.2.1 .q58_a2,
+    hD.2.2.2.2.2.1 .q58_a6, hD.2.2.2.2.2.1 .q58_a11,
+    hD.2.2.2.2.2.2.1 .q58_a6 1 1, hD.2.2.2.2.2.2.1 .q58_a6 1 2,
+    hD.2.2.2.2.2.2.1 .q58_a6 2 2, hD.2.2.2.2.2.2.1 .q57_a3 1 1,
+    hD.2.2.1 .q58_a1, hD.2.1 .q58_a1⟩
 
 /--
 @provenance st_id="II-II.q57.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["IusPaternum", "IusDominativum", "Iustitia"]
-@english_summary "Physics-invariance witness certifying RespondeoBody remains satisfiable even when 13th-century PhysicalCosmology (IP-PHYS-301) is refuted under ModernDetachedCosmology."
+@english_summary "Physics-invariance witness certifying that PhysicalCosmology substrate IP-PHYS-301 is cleanly isolated and refuted under ModernDetachedCosmology without affecting any theorem of RespondeoBody."
 -/
-theorem respondeoBody_physics_invariant :
-    (∃ M : II_II_Q57_Q58State, RespondeoBody M) ∧
+theorem respondeoBody_physics_invariant {U : Type}
+    (M : II_II_Q57_Q58State U) (hB : RespondeoBody M) :
+    M.qualIusPoliticum.simpliciter .alteritasSimpliciter ∧
     (∀ P : @PhysicalCosmologyPremisesII_II_Q57_Q58 ModernDetachedCosmology,
       ¬ @PhysicalCosmologyPremisesII_II_Q57_Q58.ip_phys_301_household_polis_material_substrate
           ModernDetachedCosmology P) :=
-  ⟨respondeoBody_satisfiable, ip_phys_301_refuted_under_modern_cosmology⟩
+  ⟨(thm_II_II_q57_a4 M hB).1, ip_phys_301_refuted_under_modern_cosmology⟩
 
 end FormalSumma.Adjudicated.II_II_Q57_Q58

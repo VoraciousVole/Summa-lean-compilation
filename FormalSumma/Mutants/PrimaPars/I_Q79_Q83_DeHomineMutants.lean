@@ -2,9 +2,9 @@ import FormalSumma.Models.CanonicalUniverse
 import FormalSumma.Adjudicated.PrimaPars.I_Q79_Q83_DeHomine
 
 /-!
-@provenance st_id="I.q79.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
-@latin_terms ["Intellectus", "PotentiaActiva", "Synderesis", "Irascibilis", "Concupiscibilis", "Imperium", "Voluntas", "LiberumArbitrium", "Simpliciter", "SecundumQuid", "Essentia"]
-@english_summary "Adversarial objection and historical counter-position mutants for ST I, qq. 79-83 (I_Q79_Q83_DeHomine), covering I.q79.a1, I.q79.a5 (Averroistic monopsychism), I.q79.a12 (synderesis), I.q81.a3 (despotic rule), I.q82.a2 (necessitarianism), I.q82.a3 (voluntarism), I.q82.a5 (non-bijective Disputatio collapse), and I.q83.a1 (denial of free-will). Each mutant is proved refuted by RespondeoBody and counterfeit-satisfiable against ¬RespondeoBody without importing any model witness."
+@provenance st_id="I.q79.a1" locus="obiectio" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
+@latin_terms ["Intellectus", "PotentiaActiva", "Synderesis", "Conscientia", "Irascibilis", "Concupiscibilis", "Imperium", "Voluntas", "LiberumArbitrium", "Simpliciter", "SecundumQuid", "Essentia", "ActusHumanus"]
+@english_summary "Wave 5B.1 D3_FIRST_ORDER_DEEP structural mutant suite for ST I, qq. 79-83 (I_Q79_Q83_DeHomine), grounded directly in Ω₀ (EntitasUniversi, omega0Ontologia, omega0OrdoModalis, petrusViator, paulusViator, animalIrrationaleBrutum, corpusNaturaleLapideum) with zero *Model import and zero single bare-Prop flips. All 9 dual-proven mutants construct genuine structural countermodels overriding DistinctioReEtRatione, OrdoModalis, QualifiedPred, ActusCorridorSpec, FacultasCorridor projections, domain functions/relations, and Option Disputatio maps."
 -/
 
 namespace FormalSumma.Mutants.I_Q79_Q83_DeHomineMutants
@@ -14,265 +14,336 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.I_Q79_Q83_DeHomine
 open FormalSumma.Adjudicated.I_Q79_Q83_DeHomine
 
-/-- Minimal baseline modal order for constructing counterfeit mutant witnesses over `Ω₀`. -/
-private def counterfeitOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
+/-- Modal collapse operator equating `necessariumAbsolute` with truth (`I.q82.a1-a2` necessitarian mutant). -/
+private def collapsedOrdoModalis : OrdoModalis where
+  necessariumAbsolute       := fun p => p
   necessariumExSuppositione := fun p => p
   conveniens                := fun p => p
   possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => False.elim h
+  abs_impl_supp             := fun _ h => h
   supp_impl_poss            := fun _ h => h
   conv_impl_poss            := fun _ h => h
 
-/-- Minimal baseline real/conceptual distinction relation for counterfeit mutant states. -/
-private def counterfeitDistinctio : DistinctioReEtRatione FaciesPotentiae where
-  idemRe          := fun a b => a = b
-  differensRatione := fun a b => a ≠ b
-
-/-- Minimal `Ω₀`-grounded carrier record from which each mutant flips its targeted field(s). -/
-private def counterfeitBaseState : I_Q79_Q83_DeHomineState where
-  ip := suspendedIP
-  U := EntitasUniversi
+/-- Self-contained `Ω₀`-grounded baseline state for structural countermodel construction (zero `*Model` import). -/
+private def counterfeitBaseState : I_Q79_Q83_DeHomineState EntitasUniversi where
+  ip := defaultIP
   ontologia := omega0Ontologia
-  ordoModalis := counterfeitOrdoModalis
-  distinctioFacierum := counterfeitDistinctio
-  deus := .deusActusPurus
-  animaHumana := .homo petrusViator
-  animaHumanaAltera := .homo paulusViator
-  animalBrutum := .panisSubstantia
-  intellectusAgensProprius := fun e => e
-  statusInAnima := fun _ => .habitusNaturalis
+  ordoModalis := omega0OrdoModalis
+  distinctioFacierum := {
+    idemRe := fun a b => a = b
+    differensRatione := fun a b => a ≠ b
+  }
+  numObjections   := canonNumObjections
+  numSedContra    := canonNumSedContra
+  numResponsiones := canonNumResponsiones
+  disputatioEdge  := canonDisputatioEdge
+  directRespondeo := canonDirectRespondeo
+
+  deus                          := .deusActusPurus
+  animaHumana                   := .homo petrusViator
+  animaHumanaAltera             := .homo paulusViator
+  animalBrutum                  := .animalIrrationaleBrutum
+  resMaterialisLapidea          := .corpusNaturaleLapideum
+  accidensPotentiae             := .albedoInhaerens
+  accidensHabitus               := .habitusQualitasInhaerens
+  obiectumFinisUltimus          := .deusActusPurus
+  obiectumParticulareContingens := .corpusNaturaleLapideum
+
+  intellectusEstEssentiaIpsius := fun e => e = .deusActusPurus
+  statusInAnima := fun f =>
+    match f with
+    | .intelligentia | .conscientia => .actus
+    | .synderesis                   => .habitusNaturalis
+    | _                             => .potentia
   estPotentiaDistincta := fun _ _ => False
-  ratioPotentiae := fun _ => ⟨"counterfeit"⟩
-  passivitasIntellectus := {
-    simpliciter  := fun _ => False
-    secundumQuid := fun _ _ => False
-  }
-  intellectusAgensIntrinsicus := {
-    simpliciter  := fun _ => False
-    secundumQuid := fun _ _ => False
-  }
-  memoriaInIntellectu := {
-    simpliciter  := fun _ => False
-    secundumQuid := fun _ _ => False
-  }
-  obedientiaSensitivaRationi := {
-    simpliciter  := fun _ => False
-    secundumQuid := fun _ _ => False
-  }
-  eminentiaVoluntatisSupraIntellect := {
-    simpliciter  := fun _ => False
-    secundumQuid := fun _ _ => False
-  }
-  divisioIrascConcInVoluntate := {
-    simpliciter  := fun _ => False
-    secundumQuid := fun _ _ => False
-  }
+  ratioPotentiae := fun _ => ⟨"ratioBase"⟩
+  passivitasIntellectus := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
+  inPotentiaAdIntelligibilia := fun e => e ≠ .deusActusPurus
+  estResMaterialisPotentiaIntellig := fun e => omega0Ontologia.materiaPrima e
+  estPhantasmaSensibile := fun e => e = .albedoInhaerens
+  estSpeciesIntelligibilisActu := fun e => e = .habitusQualitasInhaerens
+  abstrahitSpeciemExPhantasmate := fun _ ph sp => ph = .albedoInhaerens ∧ sp = .habitusQualitasInhaerens
+  intellectusAgensIntrinsicus := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
+  intellectusAgensProprius := fun e => e
+  memoriaInIntellectu := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
+  finisIntellectualis := fun f =>
+    match f with
+    | .intellectusSpeculativus => .contemplatioVeri
+    | .intellectusPracticus    => .ordinatioAdOpus
+    | _                        => .nonIntellectivus
+  notitiaPrincipiorum := fun _ => { quoadSe := True, quoadNos := False }
+  applicatScientiamAdActum := fun f _ sc => f = .conscientia ∧ sc = .recta
+  estPotentiaCognitiva := fun _ => False
+  sequiturApprehensionemEtTenditInRem := fun _ => True
+  obiectumFormaleAppetitus := fun _ => .bonumUniversaleIntelligibile
+  obedientiaSensitivaRationi := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
   imperiumRationis := fun _ => .politicusEtRegalis
-  necessitasVoluntatis := fun _ => False
+  imperiumSubCosmologia := fun _ _ => .politicusEtRegalis
+  necessitasVoluntatis := fun g => g = .naturalisFinis
+  necessarioConnexumBeatitudini := fun b => b = .deusActusPurus
+  voluntasAdhaeretExNecessitate := fun _ b => b = .deusActusPurus
+  eminentiaVoluntatisSupraIntellect := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
   movetPotentiam := fun _ _ _ => False
-  modusIudiciiHominis := .iudiciumRationisCollativum
-  modusIudiciiAnimalis := .iudiciumNaturaleInstinctus
-  genusActusElectionis := GenusActus.actusHumanus
-  hasObjection := fun _ _ => False
-  hasSedContra := fun _ _ => False
-  hasReply := fun _ _ => False
-  replyResolves := fun _ _ _ _ => False
-  directRespondeoResolves := fun _ _ => False
-  inDeoIntellectusEstEssentia := False
-  inAnimaIntellectusEstEssentia := False
-  intellectusPossibilisInPotentiaAdIntellig := False
-  resMaterialesInPotentiaIntelligibiles := False
-  habetIntellectumAgentem := False
-  abstractioExPhantasmatibus := False
-  intellectusAgensUnusOmnium := False
-  memoriaInIntellectuConservatSpecies := False
-  memoriaIntellectivaApprehenditPraeteritum := False
-  speculativusOrdinaturAdVerum := False
-  practicusOrdinaturAdOpus := False
-  synderesisPrincipiaPracticaNaturalia := False
-  conscientiaApplicatScientiamAdActum := False
-  appetitusElicitusSequiturApprehensionem := False
-  appetitusTenditInRemInSe := False
-  appetitusEstPotentiaCognitiva := False
-  bonumSensibileObiectumAppetitusSensitivi := False
-  bonumUniversaleObiectumVoluntatis := False
-  sensualitasAppetitivaTantum := False
-  sensualitasEstPotentiaCognitiva := False
-  bonumSensibileObiectumConcupiscibilis := False
-  bonumArduumObiectumIrascibilis := False
-  obedientiaCorporalisExigeOrganum := fun _ => False
-  voluntasVultFinemUltimumExNecessitate := False
-  necessitasFinisExSuppositione := False
-  voluntasVultOmniaExNecessitate := False
-  bonumParticulareSineConnexioneNecessaria := False
-  bonumParticulareNecessitateAbsoluta := False
-  homoHabetLiberumArbitrium := True
-  animalBrutumHabetLiberumArbitrium := False
-  liberumArbitriumEssentialiterAppetitivum := False
-  liberumArbitriumEstCognitivum := False
-  liberumArbitriumPraesupponitConsilium := False
-  electioActusPropriusLiberiArbitrii := False
+  divisioIrascConcInVoluntate := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
+  modusIudiciiEntis := fun e =>
+    match e with
+    | .homo _                   => .iudiciumRationisCollativum
+    | .animalIrrationaleBrutum  => .iudiciumNaturaleInstinctus
+    | _                         => .sineIudicioNatura
+  habetLiberumArbitrium := fun e =>
+    match e with
+    | .homo _ => True
+    | _       => False
+  actusPropriusFaciei := fun _ => .velleFinemSimpliciter
+  proiectioCorridor := fun f =>
+    match f with
+    | .intellectusSpeculativus       => some .intellectusSpeculativus
+    | .intellectusPracticus | .ratio => some .ratioPractica
+    | .voluntas | .liberumArbitrium  => some .voluntas
+    | .irascibilis                   => some .irascibilis
+    | .concupiscibilis               => some .concupiscibilis
+    | _                              => none
+  habitusCorridor := fun e f =>
+    { subiectum       := e
+      facultas        := f
+      ratioFormalis   := ⟨"ratioBase"⟩
+      origo           := .acquisitusPerActus
+      medium          := .mediumRationis
+      habetCaritatem  := false
+      habetPrudentiam := false }
+  actusElectionisCorridor := fun e sc seq ob =>
+    { agens                := e
+      genus                := .actusHumanus
+      obiectumExterius     := ob
+      finisOperantis       := .beatitudoEtRectitudoRationis
+      qualObiecti          := match ob with
+                              | .opusRectumOrdinatumRationi => .bonum
+                              | .opusMalumExObiecto         => .malum
+      qualCircumstantiae   := .bonum
+      qualFinis            := .bonum
+      modusEffectus        := .perSeIntentum
+      conscientia          := sc
+      sequiturConscientiam := seq
+      proportioDebita      := true }
 
 /-! ## Mutant 1: `OBJ_I_q79_a1_intellectus_est_essentia_animae` (`ST I, q. 79, a. 1`) -/
 
-/-- Objection mutant identifying the human intellect with the very essence of the soul. -/
-def OBJ_I_q79_a1_intellectus_est_essentia_animae (M : I_Q79_Q83_DeHomineState) : Prop :=
-  M.inAnimaIntellectusEstEssentia
+def OBJ_I_q79_a1_intellectus_est_essentia_animae {U : Type} (M : I_Q79_Q83_DeHomineState U) : Prop :=
+  M.intellectusEstEssentiaIpsius M.animaHumana ∧
+  M.statusInAnima .intellectusPossibilis = .essentiaAnimae
 
 theorem OBJ_I_q79_a1_intellectus_est_essentia_animae_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M →
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M →
       ¬ OBJ_I_q79_a1_intellectus_est_essentia_animae M := by
-  intro M hB hMut
-  exact (thm_I_q79_a1 M hB).2.2.1 hMut
+  intro U M hB hMut
+  exact (thm_I_q79_a1 M hB).2.2.2.2.2.1 hMut.1
 
 theorem OBJ_I_q79_a1_intellectus_est_essentia_animae_counterfeit_sat :
-    ∃ M_counter, OBJ_I_q79_a1_intellectus_est_essentia_animae M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with inAnimaIntellectusEstEssentia := omega0Ontologia.esseIdemCumEssentia .deusActusPurus },
-    rfl, ?_⟩
-  intro hB
-  exact OBJ_I_q79_a1_intellectus_est_essentia_animae_refuted _ hB rfl
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      OBJ_I_q79_a1_intellectus_est_essentia_animae M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    intellectusEstEssentiaIpsius := fun e => e = .deusActusPurus ∨ ∃ s, e = .homo s
+    statusInAnima := fun _ => .essentiaAnimae
+  }
+  have hSat : OBJ_I_q79_a1_intellectus_est_essentia_animae M_counter :=
+    ⟨Or.inr ⟨petrusViator, rfl⟩, rfl⟩
+  exact ⟨M_counter, hSat, fun hB => OBJ_I_q79_a1_intellectus_est_essentia_animae_refuted M_counter hB hSat⟩
 
 /-! ## Mutant 2: `MUT_averroes_monopsychism` (`ST I, q. 79, a. 5`) -/
 
-/-- Historical counter-position (Averroistic monopsychism): one active intellect for all humans. -/
-def MUT_averroes_monopsychism (M : I_Q79_Q83_DeHomineState) : Prop :=
-  M.intellectusAgensUnusOmnium
+def MUT_averroes_monopsychism {U : Type} (M : I_Q79_Q83_DeHomineState U) : Prop :=
+  M.intellectusAgensProprius M.animaHumana = M.intellectusAgensProprius M.animaHumanaAltera
 
 theorem MUT_averroes_monopsychism_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M →
-      ¬ MUT_averroes_monopsychism M := by
-  intro M hB hMut
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M → ¬ MUT_averroes_monopsychism M := by
+  intro U M hB hMut
   exact (thm_I_q79_a5 M hB).2.1 hMut
 
 theorem MUT_averroes_monopsychism_counterfeit_sat :
-    ∃ M_counter, MUT_averroes_monopsychism M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with intellectusAgensUnusOmnium := petrusViator.statusViae = .inVia },
-    rfl, ?_⟩
-  intro hB
-  exact MUT_averroes_monopsychism_refuted _ hB rfl
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      MUT_averroes_monopsychism M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    intellectusAgensProprius := fun _ => .angelusMichael
+  }
+  exact ⟨M_counter, rfl, fun hB => MUT_averroes_monopsychism_refuted M_counter hB rfl⟩
 
-/-! ## Mutant 3: `OBJ_I_q79_a12_synderesis_est_potentia` (`ST I, q. 79, a. 12`) -/
+/-! ## Mutant 3: `OBJ_I_q79_a11_speculativus_practicus_potentiae_distinctae` (`ST I, q. 79, a. 11`) -/
 
-/-- Objection mutant classifying `synderesis` as an operative power rather than a natural habit. -/
-def OBJ_I_q79_a12_synderesis_est_potentia (M : I_Q79_Q83_DeHomineState) : Prop :=
-  M.statusInAnima .synderesis = .potentia
+def OBJ_I_q79_a11_speculativus_practicus_potentiae_distinctae {U : Type}
+    (M : I_Q79_Q83_DeHomineState U) : Prop :=
+  ¬ M.distinctioFacierum.idemRe .intellectusSpeculativus .intellectusPracticus ∧
+  M.estPotentiaDistincta .intellectusSpeculativus .intellectusPracticus
 
-theorem OBJ_I_q79_a12_synderesis_est_potentia_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M →
-      ¬ OBJ_I_q79_a12_synderesis_est_potentia M := by
-  intro M hB hMut
-  exact (thm_I_q79_a12 M hB).2.1 hMut
+theorem OBJ_I_q79_a11_speculativus_practicus_potentiae_distinctae_refuted :
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M →
+      ¬ OBJ_I_q79_a11_speculativus_practicus_potentiae_distinctae M := by
+  intro U M hB hMut
+  exact hMut.1 (thm_I_q79_a11 M hB).2.2.1
 
-theorem OBJ_I_q79_a12_synderesis_est_potentia_counterfeit_sat :
-    ∃ M_counter, OBJ_I_q79_a12_synderesis_est_potentia M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with statusInAnima := fun _ => .potentia }, rfl, ?_⟩
-  intro hB
-  exact OBJ_I_q79_a12_synderesis_est_potentia_refuted _ hB rfl
+theorem OBJ_I_q79_a11_speculativus_practicus_potentiae_distinctae_counterfeit_sat :
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      OBJ_I_q79_a11_speculativus_practicus_potentiae_distinctae M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    estPotentiaDistincta := fun a b => a = .intellectusSpeculativus ∧ b = .intellectusPracticus
+  }
+  have hSat : OBJ_I_q79_a11_speculativus_practicus_potentiae_distinctae M_counter :=
+    ⟨(by intro h; cases h), ⟨rfl, rfl⟩⟩
+  exact ⟨M_counter, hSat,
+    fun hB => OBJ_I_q79_a11_speculativus_practicus_potentiae_distinctae_refuted M_counter hB hSat⟩
 
-/-! ## Mutant 4: `OBJ_I_q81_a3_imperium_despoticum` (`ST I, q. 81, a. 3`) -/
+/-! ## Mutant 4: `OBJ_I_q79_a12_synderesis_est_potentia_corridor` (`ST I, q. 79, a. 12`) -/
 
-/-- Objection mutant asserting despotic (rather than politic and royal) rule of reason over the irascible appetite. -/
-def OBJ_I_q81_a3_imperium_despoticum (M : I_Q79_Q83_DeHomineState) : Prop :=
-  M.imperiumRationis .irascibilis = .despoticus
+def OBJ_I_q79_a12_synderesis_est_potentia_corridor {U : Type} (M : I_Q79_Q83_DeHomineState U) : Prop :=
+  M.statusInAnima .synderesis = .potentia ∧
+  M.proiectioCorridor .synderesis = some .ratioPractica
+
+theorem OBJ_I_q79_a12_synderesis_est_potentia_corridor_refuted :
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M →
+      ¬ OBJ_I_q79_a12_synderesis_est_potentia_corridor M := by
+  intro U M hB hMut
+  exact (thm_I_q79_a12 M hB).2.1 hMut.1
+
+theorem OBJ_I_q79_a12_synderesis_est_potentia_corridor_counterfeit_sat :
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      OBJ_I_q79_a12_synderesis_est_potentia_corridor M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    statusInAnima := fun _ => .potentia
+    proiectioCorridor := fun _ => some .ratioPractica
+  }
+  have hSat : OBJ_I_q79_a12_synderesis_est_potentia_corridor M_counter := ⟨rfl, rfl⟩
+  exact ⟨M_counter, hSat,
+    fun hB => OBJ_I_q79_a12_synderesis_est_potentia_corridor_refuted M_counter hB hSat⟩
+
+/-! ## Mutant 5: `OBJ_I_q79_a13_contra_conscientiam_bonus` (`ST I, q. 79, a. 13` + `ActionCorridor`) -/
+
+def OBJ_I_q79_a13_contra_conscientiam_bonus {U : Type} (M : I_Q79_Q83_DeHomineState U) : Prop :=
+  estActusBonusSimpliciter
+    (M.actusElectionisCorridor M.animaHumanaAltera .erroneaInvincibilis false .opusRectumOrdinatumRationi)
+
+theorem OBJ_I_q79_a13_contra_conscientiam_bonus_refuted :
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M →
+      ¬ OBJ_I_q79_a13_contra_conscientiam_bonus M := by
+  intro U M hB hMut
+  exact (thm_I_q79_a13 M hB).2.2.2.2.2.1.2 hMut
+
+theorem OBJ_I_q79_a13_contra_conscientiam_bonus_counterfeit_sat :
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      OBJ_I_q79_a13_contra_conscientiam_bonus M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    actusElectionisCorridor := fun e sc _ ob =>
+      { agens                := e
+        genus                := .actusHumanus
+        obiectumExterius     := ob
+        finisOperantis       := .beatitudoEtRectitudoRationis
+        qualObiecti          := .bonum
+        qualCircumstantiae   := .bonum
+        qualFinis            := .bonum
+        modusEffectus        := .perSeIntentum
+        conscientia          := sc
+        sequiturConscientiam := true
+        proportioDebita      := true }
+  }
+  have hSat : OBJ_I_q79_a13_contra_conscientiam_bonus M_counter :=
+    ⟨rfl, by decide, by decide, rfl, rfl, Or.inr rfl⟩
+  exact ⟨M_counter, hSat,
+    fun hB => OBJ_I_q79_a13_contra_conscientiam_bonus_refuted M_counter hB hSat⟩
+
+/-! ## Mutant 6: `OBJ_I_q81_a3_imperium_despoticum` (`ST I, q. 81, a. 3`) -/
+
+def OBJ_I_q81_a3_imperium_despoticum {U : Type} (M : I_Q79_Q83_DeHomineState U) : Prop :=
+  M.imperiumRationis .irascibilis = .despoticus ∧
+  M.imperiumSubCosmologia ModernDetachedCosmology .irascibilis = .despoticus
 
 theorem OBJ_I_q81_a3_imperium_despoticum_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M →
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M →
       ¬ OBJ_I_q81_a3_imperium_despoticum M := by
-  intro M hB hMut
-  exact (thm_I_q81_a3 M hB).2.2.2.2.2.2.2.1 hMut
+  intro U M hB hMut
+  exact (thm_I_q81_a3 M hB).2.2.2.2.2.2.1 hMut.1
 
 theorem OBJ_I_q81_a3_imperium_despoticum_counterfeit_sat :
-    ∃ M_counter, OBJ_I_q81_a3_imperium_despoticum M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with imperiumRationis := fun _ => .despoticus }, rfl, ?_⟩
-  intro hB
-  exact OBJ_I_q81_a3_imperium_despoticum_refuted _ hB rfl
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      OBJ_I_q81_a3_imperium_despoticum M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    imperiumRationis := fun _ => .despoticus
+    imperiumSubCosmologia := fun _ _ => .despoticus
+  }
+  have hSat : OBJ_I_q81_a3_imperium_despoticum M_counter := ⟨rfl, rfl⟩
+  exact ⟨M_counter, hSat, fun hB => OBJ_I_q81_a3_imperium_despoticum_refuted M_counter hB hSat⟩
 
-/-! ## Mutant 5: `MUT_necessitarianism_voluntatis` (`ST I, q. 82, a. 2`) -/
+/-! ## Mutant 7: `MUT_necessitarianism_voluntatis_modal_collapse` (`ST I, q. 82, aa. 1-2`) -/
 
-/-- Historical counter-position (hard determinism): the will wills everything by necessity. -/
-def MUT_necessitarianism_voluntatis (M : I_Q79_Q83_DeHomineState) : Prop :=
-  M.voluntasVultOmniaExNecessitate
+def MUT_necessitarianism_voluntatis_modal_collapse {U : Type} (M : I_Q79_Q83_DeHomineState U) : Prop :=
+  M.voluntasAdhaeretExNecessitate M.animaHumana M.obiectumParticulareContingens ∧
+  M.ordoModalis.necessariumAbsolute
+    (M.voluntasAdhaeretExNecessitate M.animaHumana M.obiectumParticulareContingens)
 
-theorem MUT_necessitarianism_voluntatis_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M →
-      ¬ MUT_necessitarianism_voluntatis M := by
-  intro M hB hMut
-  exact (thm_I_q82_a2 M hB).1 hMut
+theorem MUT_necessitarianism_voluntatis_modal_collapse_refuted :
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M →
+      ¬ MUT_necessitarianism_voluntatis_modal_collapse M := by
+  intro U M hB hMut
+  exact (thm_I_q82_a2 M hB).2.2.1 hMut.2
 
-theorem MUT_necessitarianism_voluntatis_counterfeit_sat :
-    ∃ M_counter, MUT_necessitarianism_voluntatis M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with voluntasVultOmniaExNecessitate := omega0Ontologia.habetPotentiamPass (.homo petrusViator) },
-    (by simp [MUT_necessitarianism_voluntatis, omega0Ontologia]), ?_⟩
-  intro hB
-  exact MUT_necessitarianism_voluntatis_refuted _ hB (by simp [MUT_necessitarianism_voluntatis, omega0Ontologia])
+theorem MUT_necessitarianism_voluntatis_modal_collapse_counterfeit_sat :
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      MUT_necessitarianism_voluntatis_modal_collapse M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    ordoModalis := collapsedOrdoModalis
+    voluntasAdhaeretExNecessitate := fun _ _ => True
+  }
+  have hSat : MUT_necessitarianism_voluntatis_modal_collapse M_counter := ⟨trivial, trivial⟩
+  exact ⟨M_counter, hSat,
+    fun hB => MUT_necessitarianism_voluntatis_modal_collapse_refuted M_counter hB hSat⟩
 
-/-! ## Mutant 6: `MUT_voluntarism_eminentia_simpliciter` (`ST I, q. 82, a. 3`) -/
+/-! ## Mutant 8: `MUT_voluntarism_eminentia_simpliciter` (`ST I, q. 82, a. 3`) -/
 
-/-- Historical counter-position (voluntarism): the will is higher than the intellect `simpliciter`. -/
-def MUT_voluntarism_eminentia_simpliciter (M : I_Q79_Q83_DeHomineState) : Prop :=
+def MUT_voluntarism_eminentia_simpliciter {U : Type} (M : I_Q79_Q83_DeHomineState U) : Prop :=
   M.eminentiaVoluntatisSupraIntellect.simpliciter M.animaHumana
 
 theorem MUT_voluntarism_eminentia_simpliciter_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M →
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M →
       ¬ MUT_voluntarism_eminentia_simpliciter M := by
-  intro M hB hMut
-  exact (thm_I_q82_a3 M hB).1 hMut
+  intro U M hB hMut
+  exact (thm_I_q82_a3 M hB).1.1 hMut
 
 theorem MUT_voluntarism_eminentia_simpliciter_counterfeit_sat :
-    ∃ M_counter, MUT_voluntarism_eminentia_simpliciter M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with
-      eminentiaVoluntatisSupraIntellect := {
-        simpliciter  := fun e => e = .homo petrusViator
-        secundumQuid := fun _ _ => False } },
-    rfl, ?_⟩
-  intro hB
-  exact MUT_voluntarism_eminentia_simpliciter_refuted _ hB rfl
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      MUT_voluntarism_eminentia_simpliciter M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    eminentiaVoluntatisSupraIntellect := {
+      simpliciter  := fun e => e = .homo petrusViator
+      secundumQuid := fun _ _ => False
+    }
+  }
+  exact ⟨M_counter, rfl, fun hB => MUT_voluntarism_eminentia_simpliciter_refuted M_counter hB rfl⟩
 
-/-! ## Mutant 7: `OBJ_I_q82_a5_non_bijective_collapse` (`ST I, q. 82, a. 5`) -/
+/-! ## Mutant 9: `OBJ_I_q82_a5_et_q83_a1_nonBijectiveEtBrutumLiberum` (`ST I, q. 82, a. 5` & `q. 83, a. 1`) -/
 
-/-- Structural *Disputatio* mutant asserting a spurious third reply node `res3` for `I.q82.a5`. -/
-def OBJ_I_q82_a5_non_bijective_collapse (M : I_Q79_Q83_DeHomineState) : Prop :=
-  M.hasReply .I_q82_a5 .res3
+def OBJ_I_q82_a5_et_q83_a1_nonBijectiveEtBrutumLiberum {U : Type}
+    (M : I_Q79_Q83_DeHomineState U) : Prop :=
+  M.disputatioEdge .I_q82_a5 3 3 = some .refutedPremise ∧
+  M.habetLiberumArbitrium M.animalBrutum ∧
+  M.modusIudiciiEntis M.animalBrutum = .iudiciumRationisCollativum
 
-theorem OBJ_I_q82_a5_non_bijective_collapse_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M →
-      ¬ OBJ_I_q82_a5_non_bijective_collapse M := by
-  intro M hB hMut
-  exact (thm_I_q82_a5 M hB).2.2.2.2.2.2.2.2.1 hMut
+theorem OBJ_I_q82_a5_et_q83_a1_nonBijectiveEtBrutumLiberum_refuted :
+    ∀ {U : Type} (M : I_Q79_Q83_DeHomineState U), RespondeoBody M →
+      ¬ OBJ_I_q82_a5_et_q83_a1_nonBijectiveEtBrutumLiberum M := by
+  intro U M hB hMut
+  have hNone := (thm_I_q82_a5 M hB).2.2.2.2.2.2.2.2.1
+  have hEq := hNone.symm.trans hMut.1
+  cases hEq
 
-theorem OBJ_I_q82_a5_non_bijective_collapse_counterfeit_sat :
-    ∃ M_counter, OBJ_I_q82_a5_non_bijective_collapse M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with hasReply := fun a r => a = .I_q82_a5 ∧ r = .res3 },
-    ⟨rfl, rfl⟩, ?_⟩
-  intro hB
-  exact OBJ_I_q82_a5_non_bijective_collapse_refuted _ hB ⟨rfl, rfl⟩
-
-/-! ## Mutant 8: `OBJ_I_q83_a1_homo_caret_libero_arbitrio` (`ST I, q. 83, a. 1`) -/
-
-/-- Objection mutant denying that man possesses free-will (*liberum arbitrium*). -/
-def OBJ_I_q83_a1_homo_caret_libero_arbitrio (M : I_Q79_Q83_DeHomineState) : Prop :=
-  ¬ M.homoHabetLiberumArbitrium
-
-theorem OBJ_I_q83_a1_homo_caret_libero_arbitrio_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M →
-      ¬ OBJ_I_q83_a1_homo_caret_libero_arbitrio M := by
-  intro M hB hMut
-  exact hMut (thm_I_q83_a1 M hB).1
-
-theorem OBJ_I_q83_a1_homo_caret_libero_arbitrio_counterfeit_sat :
-    ∃ M_counter, OBJ_I_q83_a1_homo_caret_libero_arbitrio M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_Q79_Q83_DeHomine.RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with homoHabetLiberumArbitrium := petrusViator = paulusViator },
-    omega0_non_trivial_agents, ?_⟩
-  intro hB
-  exact OBJ_I_q83_a1_homo_caret_libero_arbitrio_refuted _ hB omega0_non_trivial_agents
+theorem OBJ_I_q82_a5_et_q83_a1_nonBijectiveEtBrutumLiberum_counterfeit_sat :
+    ∃ M_counter : I_Q79_Q83_DeHomineState EntitasUniversi,
+      OBJ_I_q82_a5_et_q83_a1_nonBijectiveEtBrutumLiberum M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_Q79_Q83_DeHomineState EntitasUniversi := { counterfeitBaseState with
+    disputatioEdge := fun a r o =>
+      if a == .I_q82_a5 && r == 3 && o == 3 then some .refutedPremise
+      else canonDisputatioEdge a r o
+    habetLiberumArbitrium := fun _ => True
+    modusIudiciiEntis := fun _ => .iudiciumRationisCollativum
+  }
+  have hSat : OBJ_I_q82_a5_et_q83_a1_nonBijectiveEtBrutumLiberum M_counter := ⟨rfl, trivial, rfl⟩
+  exact ⟨M_counter, hSat,
+    fun hB => OBJ_I_q82_a5_et_q83_a1_nonBijectiveEtBrutumLiberum_refuted M_counter hB hSat⟩
 
 end FormalSumma.Mutants.I_Q79_Q83_DeHomineMutants

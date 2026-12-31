@@ -212,10 +212,10 @@
   ],
   "core_invariance_module": "FormalSumma/PhysicsInvariance.lean",
   "mutants_dual_proven_by_part": {
-    "PrimaPars": 164,
-    "PrimaSecundae": 186,
-    "SecundaSecundae": 280,
-    "TertiaPars": 125
+    "PrimaPars": 165,
+    "PrimaSecundae": 184,
+    "SecundaSecundae": 286,
+    "TertiaPars": 127
   },
-  "mutants_dual_proven_total": 755
+  "mutants_dual_proven_total": 762
 }

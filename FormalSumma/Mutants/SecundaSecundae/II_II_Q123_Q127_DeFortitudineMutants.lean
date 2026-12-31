@@ -3,8 +3,8 @@ import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q123_Q127_DeFortitudine
 
 /-!
 @provenance st_id="II-II.q123.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["Virtus", "VirtusCardinalis", "Fortitudo", "Timor", "Audacia", "Sustinere", "Aggredi", "Martyrium", "Caritas", "Fides", "Intimiditas", "PeccatumMortale", "PeccatumVeniale", "Voluntarium", "BonumCommune", "Beatitudo", "Habitus", "Habitualiter", "Imperium", "Ratio", "Simpliciter", "SecundumSe", "Vitium", "Iustitia", "Esse", "Essentia", "Motus", "Persona"]
-@english_summary "Adversarial mutant suite (6 distinct OBJ/MUT counter-positions) independently verifying FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody without importing the Model file; each mutant is proven both refuted by RespondeoBody and counterfeit-satisfiable."
+@latin_terms ["Virtus", "VirtusCardinalis", "Fortitudo", "Timor", "Audacia", "Sustinere", "Aggredi", "Martyrium", "Caritas", "Fides", "Intimiditas", "PeccatumMortale", "PeccatumVeniale", "Voluntarium", "BonumCommune", "Beatitudo", "Habitus", "Habitualiter", "Imperium", "Ratio", "Simpliciter", "SecundumSe", "Vitium", "Iustitia", "MediumRationis", "MediumRei"]
+@english_summary "Wave 5B.1 D3_FIRST_ORDER_DEEP adversarial mutant suite for ST II-II, qq. 123–127 (De Fortitudine), defining 8 independent first-order structural countermodels over EntitasUniversi (Ω₀, omega0Ontologia, omega0OrdoModalis) with zero bare-Prop flips and zero Model import, each dual-proven refuted by RespondeoBody and counterfeit-satisfiable."
 -/
 namespace FormalSumma.Mutants.II_II_Q123_Q127_DeFortitudineMutants
 
@@ -13,7 +13,7 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.II_II_Q123_Q127_DeFortitudine
 open FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine
 
-/-! ### Self-Contained Counterfeit Base State (No Model Import) -/
+/-! ### Self-Contained Counterfeit Base State over `EntitasUniversi` (Zero `*Model` Import) -/
 
 private def baseOrdo : CardinalVirtue → Nat
   | .prudentia   => 1
@@ -21,229 +21,480 @@ private def baseOrdo : CardinalVirtue → Nat
   | .fortitudo   => 3
   | .temperantia => 4
 
-private def baseDisp_q123_a3 : SchemaDisputatio 3 1 3 where
-  obiectum
-    | ⟨0, _⟩ => petrusViator = paulusViator
-    | ⟨1, _⟩ => MediumVirtutis.mediumRationis = MediumVirtutis.mediumRei
-    | ⟨2, _⟩ => ActusFortitudinis.sustinere = ActusFortitudinis.aggredi
-  sedContra   := fun _ => petrusViator.statusViae = .inVia
-  responsio   := fun _ => petrusViator ≠ paulusViator
-  directeResp := fun _ => petrusViator = paulusViator
+private def counterLexDivina : Lex EntitasUniversi where
+  estOrdinatioRationis := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  adBonumCommune       := petrusViator ∈ Ω₀.agents ∧ paulusViator ∈ Ω₀.agents
+  aCuraCommunitatis    := petrusViator.characters.baptism = true
+  promulgatio          := paulusViator.graceAndHabits.synderesis = true
+  praecipit            := fun a => a = .homo petrusViator
 
-private def baseDisp_q123_a7 : SchemaDisputatio 3 1 0 where
-  obiectum    := fun _ => petrusViator = paulusViator
-  sedContra   := fun _ => petrusViator.statusViae = .inVia
-  responsio   := fun i => Fin.elim0 i
-  directeResp := fun _ => petrusViator.personId < paulusViator.personId
+private def counterBase : II_II_Q123_Q127_DeFortitudineState EntitasUniversi where
+  ip          := defaultIP
+  ontologia   := omega0Ontologia
+  ordoModalis := omega0OrdoModalis
+  lexDivina   := counterLexDivina
+  regestum    := RegestumLogicum.S3_ACTION_LAW_VIRTUE
 
-private def baseDisp_q123_a9 : SchemaDisputatio 3 1 0 where
-  obiectum    := fun _ => paulusViator = petrusViator
-  sedContra   := fun _ => paulusViator.statusViae = .inVia
-  responsio   := fun i => Fin.elim0 i
-  directeResp := fun _ => petrusViator.personId < paulusViator.personId
+  numObjections   := canonNumObjections
+  numSedContra    := canonNumSedContra
+  numResponsiones := canonNumResponsiones
+  disputatioEdge  := canonDisputatioEdge
+  directRespondeo := canonDirectRespondeo
 
-private def baseDisp_q123_a12 : SchemaDisputatio 3 2 4 where
-  obiectum
-    | ⟨0, _⟩ => CardinalVirtue.fortitudo = CardinalVirtue.prudentia
-    | ⟨1, _⟩ => CardinalVirtue.fortitudo = CardinalVirtue.iustitia
-    | ⟨2, _⟩ => petrusViator.statusViae = .inVia
-  sedContra
-    | ⟨0, _⟩ => petrusViator.graceAndHabits.acquiredJustice = true
-    | ⟨1, _⟩ => paulusViator.graceAndHabits.synderesis = true
-  responsio   := fun _ => petrusViator ≠ paulusViator
-  directeResp := fun _ => petrusViator = paulusViator
+  habitusFortitudinisInfusus    := .habitusQualitasInhaerens
+  habitusFortitudinisAcquisitus := .albedoInhaerens
+  habitusIustitiaeCardinalis    := .panisSubstantia
+  habitusCaritatisImperans      := .speciesEucharisticaSineSubiecto
+  estHabitusFortitudinis        := fun h => h = .habitusQualitasInhaerens ∨ h = .albedoInhaerens
+  habitusCorridor := fun h =>
+    match h with
+    | .albedoInhaerens =>
+      { subiectum       := .homo paulusViator
+        facultas        := .appetitusIrascibilis
+        ratioFormalis   := ⟨"fortitudoCounter"⟩
+        origo           := .acquisitusPerActus
+        medium          := .mediumRationis
+        habetCaritatem  := false
+        habetPrudentiam := false }
+    | .panisSubstantia =>
+      { subiectum       := .homo paulusViator
+        facultas        := .voluntas
+        ratioFormalis   := ⟨"iustitiaCounter"⟩
+        origo           := .acquisitusPerActus
+        medium          := .mediumRei
+        habetCaritatem  := false
+        habetPrudentiam := false }
+    | .speciesEucharisticaSineSubiecto =>
+      { subiectum       := .homo petrusViator
+        facultas        := .voluntas
+        ratioFormalis   := ⟨"caritasCounter"⟩
+        origo           := .infususADeo
+        medium          := .mediumRationis
+        habetCaritatem  := true
+        habetPrudentiam := true }
+    | _ =>
+      { subiectum       := .homo petrusViator
+        facultas        := .appetitusIrascibilis
+        ratioFormalis   := ⟨"fortitudoCounter"⟩
+        origo           := .infususADeo
+        medium          := .mediumRationis
+        habetCaritatem  := true
+        habetPrudentiam := true }
 
-private def baseDisp_q125_a4 : SchemaDisputatio 3 1 3 where
-  obiectum
-    | ⟨0, _⟩ => petrusViator = paulusViator
-    | ⟨1, _⟩ => StatusViae.inVia = StatusViae.comprehensorBeatus
-    | ⟨2, _⟩ => omega0Ontologia.esseIdemCumEssentia .angelusMichael
-  sedContra   := fun _ => petrusViator.statusViae = .inVia
-  responsio   := fun _ => petrusViator ≠ paulusViator
-  directeResp := fun _ => petrusViator = paulusViator
+  actusSustinendiBellicus     := .homo petrusViator
+  actusAggrediendiModeratus   := .angelusMichael
+  actusMartyriiConsummatus    := .homo christusComprehensorHumanitas
+  passioConfessorisSineMorte  := .corpusNaturaleLapideum
+  actusTransgressionisExMetu  := .homo paulusViator
+  actusTimorisVenialis        := .albedoInhaerens
+  actusExMetuTollenteRationem := .animalIrrationaleBrutum
+  actusIntimiditatisSuperbae  := .panisSubstantia
+  actusFiduciaeSpei           := .habitusQualitasInhaerens
+  actusAudaciaeExcessivae     := .speciesEucharisticaSineSubiecto
+  actusCorridor := fun a =>
+    match a with
+    | .homo s =>
+      if s == paulusViator then
+        { agens                := .homo paulusViator
+          genus                := .actusHumanus
+          obiectumExterius     := .transgressioLegisDivinaeExMetuMortis
+          finisOperantis       := .evasioMortisCorporalis
+          qualObiecti          := .malum
+          qualCircumstantiae   := .bonum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := false }
+      else
+        { agens                := .homo petrusViator
+          genus                := .actusHumanus
+          obiectumExterius     := .sustinentiaPericuliMortisBoniCommunis
+          finisOperantis       := .bonumHabitusEtBeatitudoDivina
+          qualObiecti          := .bonum
+          qualCircumstantiae   := .bonum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := true }
+    | .animalIrrationaleBrutum =>
+      { agens                := .homo paulusViator
+        genus                := .actusHominis
+        obiectumExterius     := .recessusInordinatusCitraLegem
+        finisOperantis       := .evasioMortisCorporalis
+        qualObiecti          := .indifferensInSpecie
+        qualCircumstantiae   := .indifferensInSpecie
+        qualFinis            := .indifferensInSpecie
+        modusEffectus        := .praeterIntentionem
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := false }
+    | .panisSubstantia | .speciesEucharisticaSineSubiecto =>
+      { agens                := .homo paulusViator
+        genus                := .actusHumanus
+        obiectumExterius     := .incursusTemerariusUltraRationem
+        finisOperantis       := .ostentatioSuperbiaeVelPraesumptio
+        qualObiecti          := .malum
+        qualCircumstantiae   := .malum
+        qualFinis            := .malum
+        modusEffectus        := .perSeIntentum
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := false }
+    | _ =>
+      { agens                := .homo petrusViator
+        genus                := .actusHumanus
+        obiectumExterius     := .aggressioModerataHostis
+        finisOperantis       := .bonumHabitusEtBeatitudoDivina
+        qualObiecti          := .bonum
+        qualCircumstantiae   := .bonum
+        qualFinis            := .bonum
+        modusEffectus        := .perSeIntentum
+        conscientia          := .recta
+        sequiturConscientiam := true
+        proportioDebita      := true }
 
-private def counterBase : II_II_Q123_Q127_DeFortitudineState where
-  ip                 := defaultIP
-  regestum           := RegestumLogicum.S3_ACTION_LAW_VIRTUE
-  mediumFortitudinis := MediumVirtutis.mediumRationis
-  ordoCardinalium    := baseOrdo
+  firmitasAnimiInBonoRationis := fun _ => True
+  bonumFacitHabentemEtOpus    := fun _ => True
+  fortitudoPraedicata :=
+    { simpliciter  := fun h => h = .habitusQualitasInhaerens ∨ h = .albedoInhaerens
+      secundumQuid := fun _ _ => True }
+  periculumMortis     := .corpusNaturaleLapideum
+  malumCorporaleMinus := .albedoInhaerens
+  circaPericulaModo := fun _ p m =>
+    match m with
+    | .perSe       => p = .corpusNaturaleLapideum
+    | .perAccidens => p = .albedoInhaerens
+  principaliterCircaPassio := fun _ p => p = .timor
+  secundarioCircaPassio    := fun _ p => p = .audacia
+  ambitusBellicusQual :=
+    { simpliciter  := fun a => a = .homo petrusViator
+      secundumQuid := fun _ _ => True }
+  actusPericuliPrivati    := .albedoInhaerens
+  ordinaturAdBonumCommune := fun a => a = .homo petrusViator
 
-  fortitudoEstVirtus                            := petrusViator.graceAndHabits.acquiredJustice = true
-  fortitudoGeneralisEtSpecialis                 := CardinalVirtue.fortitudo ≠ CardinalVirtue.prudentia
-  fortitudoCircaTimoresEtAudacias               := ActusFortitudinis.sustinere ≠ ActusFortitudinis.aggredi
-  fortitudoCircaPericulaMortis                  := StatusViae.inVia ≠ StatusViae.comprehensorBeatus
-  fortitudoInRebusBellicisEtAnalogis            := omega0Ontologia.gradus (.homo petrusViator) = GradusEntis.substantiaCompositaRationalis
-  sustinereEstPraecipuusActus                   := ActusFortitudinis.sustinere ≠ ActusFortitudinis.aggredi
-  duplexFinisActusFortitudinis                  := petrusViator.graceAndHabits.charity = true
-  delectatioSpiritualisCumTristitiaSensibili    := petrusViator.graceAndHabits.sanctifyingGrace = true
-  repentinaManifestantHabitumCumPraemeditatione := petrusViator.graceAndHabits.synderesis = true
-  iraModerataInstrumentalisInAggredi            := ActusFortitudinis.aggredi ≠ ActusFortitudinis.sustinere
-  fortitudoEstVirtusCardinalis                  := CardinalVirtue.fortitudo ≠ CardinalVirtue.temperantia
-  fortitudoExcellitSecundumQuidNonSimpliciter   := CardinalVirtue.iustitia ≠ CardinalVirtue.fortitudo
+  estActusFortitudinis := fun a => a = .homo petrusViator ∨ a = .angelusMichael
+  speciesActusFortitudinis := fun a =>
+    match a with
+    | .homo _         => some .sustinere
+    | .angelusMichael => some .aggredi
+    | _               => none
+  praecipuusActusSpeciei := fun s => s = .sustinere
+  difficiliusEtNobilius  := fun a b => a = .homo petrusViator ∧ b = .angelusMichael
+  finisActus := fun _ o f =>
+    match o with
+    | .finisProximus => f = .habitusQualitasInhaerens
+    | .finisUltimus  => f = .deusActusPurus
+  estBonumPropriumHabitus := fun f => f = .habitusQualitasInhaerens
+  estDeusIpse             := fun f => f = .deusActusPurus
+  estBeatitudoUltima      := fun f => f = .deusActusPurus
+  distinctioActusEtFinis  := { idemRe := fun a b => a = b, differensRatione := fun a b => a ≠ b }
+  habetDelectationemSpiritualem := fun _ => True
+  patiturDoloremCorporalem      := fun _ => True
+  delectatioVincitTristitiam    := fun _ => True
+  impeditFruitionemSensibilem   := fun _ => True
+  operatioRepentina             := .homo petrusViator
+  operatioPraemeditata          := .angelusMichael
+  sinePraemeditatione           := fun x => x = .homo petrusViator
+  exDeliberataElectione         := fun x => x = .angelusMichael
+  valetSubAspectuRepentino      := fun _ _ => True
+  manifestatHabitumPraeexistentem := fun _ => True
+  praeparatioAnimi                := fun _ => True
+  secundumRationemRectam          := fun _ => True
+  passioIraeModeratae   := .habitusQualitasInhaerens
+  passioIraeImmoderatae := .panisSubstantia
+  estIraModerataRatione := fun i => i = .habitusQualitasInhaerens
+  subImperioRationis    := fun a i => a = .angelusMichael ∧ i = .habitusQualitasInhaerens
+  utiturIraInstrumentali := fun a i => a = .angelusMichael ∧ i = .habitusQualitasInhaerens
 
-  martyriumEstActusVirtutis                       := petrusViator.characters.baptism = true
-  martyriumElicitumAFortitudineImperatumACaritate := petrusViator.graceAndHabits.infusedVirtues = true
-  martyriumMaximaPerfectioSecundumQuid            := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  morsActualisDeRationeMartyrii                   := (stepMors petrusViator .comprehensorBeatus).statusViae ≠ petrusViator.statusViae
-  fidesCausaPropriaMartyriiEtBonumAdDeum          := petrusViator.ecclesialBonds.vows = true
+  estVirtusCardinalis            := fun _ => True
+  ordoCardinalium                := baseOrdo
+  habetDirectionemRationis       := fun c => c = .prudentia
+  habetOrdinationemAdBonumCommune := fun c => c = .iustitia
+  excellitCardinalisSubiectum :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r s =>
+        r = Ratio.mk "firmitasContraTimoremMortis" ∧
+        s = SubiectumFortitudinis.mk "fortitudoExcellitOmnesVirtutes" }
 
-  timorEstPeccatumIffInordinatus             := paulusViator.statusViae = .inVia
-  timorInordinatusOpponiturFortitudini       := petrusViator.graceAndHabits.charity = true
-  timorPeccatumMortaleVelVeniale             := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
-  timorNonExcusatSimpliciterDiminuitPeccatum := paulusViator.personId = 2
+  estActusMartyrii     := fun m => m = .homo christusComprehensorHumanitas
+  eliciturAFortitudine := fun m => m = .homo christusComprehensorHumanitas
+  imperaturACaritate   := fun m => m = .homo christusComprehensorHumanitas
+  distinctioRationum   := { idemRe := fun a b => a = b, differensRatione := fun a b => a ≠ b }
+  perfectioMartyriiAxis := fun _ _ => True
+  praestatCaritatiSubiectum :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r s =>
+        r = Ratio.mk "excellensGenusActusFortitudinis" ∧
+        s = SubiectumFortitudinis.mk "martyriumPraestatCaritati" }
+  martyriumSecundumMortem :=
+    { simpliciter  := fun m => m = .homo christusComprehensorHumanitas
+      secundumQuid := fun _ _ => True }
+  habetMortemActualem       := fun m => m = .homo christusComprehensorHumanitas
+  causaVeritatisFideiAdDeum := fun _ => True
 
-  intimiditasPeccatumExDefectuAmorisNonSpe := petrusViator.graceAndHabits.charity ≠ paulusViator.graceAndHabits.charity
-  intimiditasOpponiturFortitudini          := Ω₀.agents.length = 2
+  passioTimorisOrdinati        := .habitusQualitasInhaerens
+  passioTimorisMortalis        := .panisSubstantia
+  passioTimorisVenialis        := .albedoInhaerens
+  passioTimorisTollensRationem := .animalIrrationaleBrutum
+  estPassioTimoris := fun t =>
+    t = .habitusQualitasInhaerens ∨ t = .panisSubstantia ∨
+    t = .albedoInhaerens ∨ t = .animalIrrationaleBrutum
+  estInordinatusContraRationem := fun t => t = .panisSubstantia ∨ t = .albedoInhaerens
+  estPeccatumPassioVelActus := fun x =>
+    x = .panisSubstantia ∨ x = .albedoInhaerens ∨
+    x = .homo paulusViator ∨ x = .speciesEucharisticaSineSubiecto
+  opponiturFortitudiniSubAxe := fun _ _ => True
+  gravitasTimorisActus := fun a =>
+    match a with
+    | .homo _          => some .mortaleContraCaritatemEtLegem
+    | .albedoInhaerens => some .venialeCitraLegemDivinam
+    | _                => none
+  agiturExMetu := fun act t =>
+    (act = .homo paulusViator ∧ t = .panisSubstantia) ∨
+    (act = .animalIrrationaleBrutum ∧ t = .animalIrrationaleBrutum)
+  voluntariumExMetu :=
+    { simpliciter  := fun a => a = .homo paulusViator
+      secundumQuid := fun _ a => a = .homo paulusViator }
+  excusatAPeccatoExMetu :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r a => r = .cumTollitUsumRationis ∧ a = .animalIrrationaleBrutum }
+  diminuitVoluntarium := fun a => a = .homo paulusViator
+  diminuitPeccatum    := fun a => a = .homo paulusViator
+  tollitUsumRationis  := fun t => t = .animalIrrationaleBrutum
 
-  audaciaIndifferensSecundumSePeccatumExExcessu := (stepGratia paulusViator).graceAndHabits.charity = true
-  audaciaInordinataOpponiturFortitudini         := MediumVirtutis.mediumRationis ≠ MediumVirtutis.mediumRei
+  causaIntimiditatisActus := fun a =>
+    match a with
+    | .panisSubstantia          => some .superbiaPraesumptuosa
+    | .habitusQualitasInhaerens => some .fiduciaSpeiDivinae
+    | _                         => none
+  passioAudaciaeSecundumSe := .corpusNaturaleLapideum
+  estPassioAudaciae        := fun p => p = .corpusNaturaleLapideum
+  audaciaPeccatumSubiectum :=
+    { simpliciter  := fun _ => False
+      secundumQuid := fun r s =>
+        r = Ratio.mk "excessusUltraMediumRationis" ∧
+        s = SubiectumFortitudinis.mk "audaciaPassioEstPeccatum" }
 
-  vincula_q123_a3  := disputatio_II_II_q123_a3
-  vincula_q123_a7  := disputatio_II_II_q123_a7
-  vincula_q123_a9  := disputatio_II_II_q123_a9
-  vincula_q123_a12 := disputatio_II_II_q123_a12
-  vincula_q125_a4  := disputatio_II_II_q125_a4
+/-! ### Mutant 1: Confusing Fortitude's `mediumRationis` with Justice's `mediumRei` (`ST II-II, q. 123, aa. 1–2`) -/
 
-  disp_q123_a3  := baseDisp_q123_a3
-  disp_q123_a7  := baseDisp_q123_a7
-  disp_q123_a9  := baseDisp_q123_a9
-  disp_q123_a12 := baseDisp_q123_a12
-  disp_q125_a4  := baseDisp_q125_a4
+def MUT_q123_a1_mediumReiProMediumRationis {U : Type}
+    (M : II_II_Q123_Q127_DeFortitudineState U) : Prop :=
+  (M.habitusCorridor M.habitusFortitudinisInfusus).medium = .mediumRei
 
-/-! ### Mutant 1: `OBJ_q123_a1_fortitudo_non_est_virtus` -/
-
-/-- `II-II.q123.a1` objection position: fortitude is not a virtue. -/
-def OBJ_q123_a1_fortitudo_non_est_virtus (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
-  ¬ M.fortitudoEstVirtus
-
-theorem OBJ_q123_a1_fortitudo_non_est_virtus_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M →
-      ¬ OBJ_q123_a1_fortitudo_non_est_virtus M := by
+theorem MUT_q123_a1_mediumReiProMediumRationis_refuted {U : Type} :
+    ∀ (M : II_II_Q123_Q127_DeFortitudineState U), RespondeoBody M →
+      ¬ MUT_q123_a1_mediumReiProMediumRationis M := by
   intro M hB hMut
-  exact hMut hB.2.2.1.1
+  have hMed := (thm_II_II_q123_a1 M hB).2.2.2.1
+  change (M.habitusCorridor M.habitusFortitudinisInfusus).medium = .mediumRei at hMut
+  rw [hMed] at hMut
+  cases hMut
 
-theorem OBJ_q123_a1_fortitudo_non_est_virtus_counterfeit_sat :
-    ∃ M_counter, OBJ_q123_a1_fortitudo_non_est_virtus M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M_counter := by
-  let M_c : II_II_Q123_Q127_DeFortitudineState :=
-    { counterBase with fortitudoEstVirtus := petrusViator = paulusViator }
-  have hMut : OBJ_q123_a1_fortitudo_non_est_virtus M_c := by
-    intro h; cases h
-  exact ⟨M_c, hMut, fun hB => OBJ_q123_a1_fortitudo_non_est_virtus_refuted M_c hB hMut⟩
+theorem MUT_q123_a1_mediumReiProMediumRationis_counterfeit_sat :
+    ∃ (M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi),
+      MUT_q123_a1_mediumReiProMediumRationis M_c ∧ ¬ RespondeoBody M_c := by
+  let M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi :=
+    { counterBase with
+      habitusCorridor := fun _ =>
+        { subiectum       := .homo petrusViator
+          facultas        := .appetitusIrascibilis
+          ratioFormalis   := ⟨"fortitudoMediumRei"⟩
+          origo           := .infususADeo
+          medium          := .mediumRei
+          habetCaritatem  := true
+          habetPrudentiam := true } }
+  have hMut : MUT_q123_a1_mediumReiProMediumRationis M_c := rfl
+  exact ⟨M_c, hMut, fun hB => MUT_q123_a1_mediumReiProMediumRationis_refuted M_c hB hMut⟩
 
-/-! ### Mutant 2: `OBJ_q123_a6_aggredi_praecipuus_quam_sustinere` -/
+/-! ### Mutant 2: Attack (`aggredi`) as Chief and Harder Act Over Endurance (`ST II-II, q. 123, a. 6, obj. 1–3`) -/
 
-/-- `II-II.q123.a6` objection position: endurance is not the chief act of fortitude. -/
-def OBJ_q123_a6_aggredi_praecipuus_quam_sustinere (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
-  ¬ M.sustinereEstPraecipuusActus
+def OBJ_q123_a6_aggrediPraecipuusQuamSustinere {U : Type}
+    (M : II_II_Q123_Q127_DeFortitudineState U) : Prop :=
+  M.praecipuusActusSpeciei .aggredi ∧
+  M.difficiliusEtNobilius M.actusAggrediendiModeratus M.actusSustinendiBellicus
 
-theorem OBJ_q123_a6_aggredi_praecipuus_quam_sustinere_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M →
-      ¬ OBJ_q123_a6_aggredi_praecipuus_quam_sustinere M := by
-  intro M hB hMut
-  exact hMut hB.2.2.1.2.2.2.2.2.1
+theorem OBJ_q123_a6_aggrediPraecipuusQuamSustinere_refuted {U : Type} :
+    ∀ (M : II_II_Q123_Q127_DeFortitudineState U), RespondeoBody M →
+      ¬ OBJ_q123_a6_aggrediPraecipuusQuamSustinere M := by
+  intro M hB ⟨hAgg, _⟩
+  exact (thm_II_II_q123_a6 M hB).2.1 hAgg
 
-theorem OBJ_q123_a6_aggredi_praecipuus_quam_sustinere_counterfeit_sat :
-    ∃ M_counter, OBJ_q123_a6_aggredi_praecipuus_quam_sustinere M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M_counter := by
-  let M_c : II_II_Q123_Q127_DeFortitudineState :=
-    { counterBase with sustinereEstPraecipuusActus := ActusFortitudinis.sustinere = ActusFortitudinis.aggredi }
-  have hMut : OBJ_q123_a6_aggredi_praecipuus_quam_sustinere M_c := by
-    intro h; cases h
-  exact ⟨M_c, hMut, fun hB => OBJ_q123_a6_aggredi_praecipuus_quam_sustinere_refuted M_c hB hMut⟩
+theorem OBJ_q123_a6_aggrediPraecipuusQuamSustinere_counterfeit_sat :
+    ∃ (M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi),
+      OBJ_q123_a6_aggrediPraecipuusQuamSustinere M_c ∧ ¬ RespondeoBody M_c := by
+  let M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi :=
+    { counterBase with
+      praecipuusActusSpeciei := fun s => s = .aggredi
+      difficiliusEtNobilius := fun a b => a = .angelusMichael ∧ b = .homo petrusViator }
+  have hMut : OBJ_q123_a6_aggrediPraecipuusQuamSustinere M_c := ⟨rfl, ⟨rfl, rfl⟩⟩
+  exact ⟨M_c, hMut, fun hB => OBJ_q123_a6_aggrediPraecipuusQuamSustinere_refuted M_c hB hMut⟩
 
-/-! ### Mutant 3: `OBJ_q123_a12_fortitudo_praestat_iustitiae_simpliciter` -/
+/-! ### Mutant 3: Unmoderated or Endurance-Mode Instrumental Anger (`ST II-II, q. 123, a. 10`) -/
 
-/-- `II-II.q123.a12` objection position: fortitude ranks equal to or above justice *simpliciter*. -/
-def OBJ_q123_a12_fortitudo_praestat_iustitiae_simpliciter (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
-  M.ordoCardinalium .fortitudo ≤ M.ordoCardinalium .iustitia
+def OBJ_q123_a10_iraInSustinereEtImmoderata {U : Type}
+    (M : II_II_Q123_Q127_DeFortitudineState U) : Prop :=
+  M.utiturIraInstrumentali M.actusSustinendiBellicus M.passioIraeModeratae ∧
+  M.utiturIraInstrumentali M.actusAggrediendiModeratus M.passioIraeImmoderatae
 
-theorem OBJ_q123_a12_fortitudo_praestat_iustitiae_simpliciter_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M →
-      ¬ OBJ_q123_a12_fortitudo_praestat_iustitiae_simpliciter M := by
-  intro M hB hMut
-  have hlt : M.ordoCardinalium .iustitia < M.ordoCardinalium .fortitudo := hB.2.1.2.2.2.1
-  change M.ordoCardinalium .fortitudo ≤ M.ordoCardinalium .iustitia at hMut
+theorem OBJ_q123_a10_iraInSustinereEtImmoderata_refuted {U : Type} :
+    ∀ (M : II_II_Q123_Q127_DeFortitudineState U), RespondeoBody M →
+      ¬ OBJ_q123_a10_iraInSustinereEtImmoderata M := by
+  intro M hB ⟨hSust, _⟩
+  exact (thm_II_II_q123_a10 M hB).2.2.2.2.1 hSust
+
+theorem OBJ_q123_a10_iraInSustinereEtImmoderata_counterfeit_sat :
+    ∃ (M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi),
+      OBJ_q123_a10_iraInSustinereEtImmoderata M_c ∧ ¬ RespondeoBody M_c := by
+  let M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi :=
+    { counterBase with
+      utiturIraInstrumentali := fun a _ => a = .homo petrusViator ∨ a = .angelusMichael }
+  have hMut : OBJ_q123_a10_iraInSustinereEtImmoderata M_c := ⟨Or.inl rfl, Or.inr rfl⟩
+  exact ⟨M_c, hMut, fun hB => OBJ_q123_a10_iraInSustinereEtImmoderata_refuted M_c hB hMut⟩
+
+/-! ### Mutant 4: Fortitude Above Justice *Simpliciter* & Collapsed Multi-`SC` `q123.a12` (`ST II-II, q. 123, a. 12`) -/
+
+def OBJ_q123_a12_fortitudoPraestatIustitiaeEtMultiScCollapsus {U : Type}
+    (M : II_II_Q123_Q127_DeFortitudineState U) : Prop :=
+  M.ordoCardinalium .fortitudo ≤ M.ordoCardinalium .iustitia ∧
+  M.disputatioEdge .q123_a12 4 (.sc 2) = none
+
+theorem OBJ_q123_a12_fortitudoPraestatIustitiaeEtMultiScCollapsus_refuted {U : Type} :
+    ∀ (M : II_II_Q123_Q127_DeFortitudineState U), RespondeoBody M →
+      ¬ OBJ_q123_a12_fortitudoPraestatIustitiaeEtMultiScCollapsus M := by
+  intro M hB ⟨hLe, _⟩
+  have hLt := (thm_II_II_q123_a12 M hB).2.1
   omega
 
-theorem OBJ_q123_a12_fortitudo_praestat_iustitiae_simpliciter_counterfeit_sat :
-    ∃ M_counter, OBJ_q123_a12_fortitudo_praestat_iustitiae_simpliciter M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M_counter := by
+theorem OBJ_q123_a12_fortitudoPraestatIustitiaeEtMultiScCollapsus_counterfeit_sat :
+    ∃ (M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi),
+      OBJ_q123_a12_fortitudoPraestatIustitiaeEtMultiScCollapsus M_c ∧ ¬ RespondeoBody M_c := by
   let flippedOrdo : CardinalVirtue → Nat
     | .prudentia   => 1
     | .fortitudo   => 2
     | .iustitia    => 3
     | .temperantia => 4
-  let M_c : II_II_Q123_Q127_DeFortitudineState :=
-    { counterBase with ordoCardinalium := flippedOrdo }
-  have hMut : OBJ_q123_a12_fortitudo_praestat_iustitiae_simpliciter M_c := by
-    change 2 ≤ 3
-    omega
-  exact ⟨M_c, hMut, fun hB => OBJ_q123_a12_fortitudo_praestat_iustitiae_simpliciter_refuted M_c hB hMut⟩
+  let M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi :=
+    { counterBase with
+      ordoCardinalium := flippedOrdo
+      numSedContra := fun _ => 1
+      disputatioEdge := fun a r t =>
+        if a == .q123_a12 && r == 4 then none else canonDisputatioEdge a r t }
+  have hMut : OBJ_q123_a12_fortitudoPraestatIustitiaeEtMultiScCollapsus M_c := ⟨by decide, rfl⟩
+  exact ⟨M_c, hMut, fun hB =>
+    OBJ_q123_a12_fortitudoPraestatIustitiaeEtMultiScCollapsus_refuted M_c hB hMut⟩
 
-/-! ### Mutant 4: `OBJ_q124_a4_martyrium_sine_morte` -/
+/-! ### Mutant 5: Martyrdom Surpassing Charity *Simpliciter* (`ST II-II, q. 124, a. 3, obj. 1–3`) -/
 
-/-- `II-II.q124.a4` objection position: actual death is not essential to martyrdom *simpliciter*. -/
-def OBJ_q124_a4_martyrium_sine_morte (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
-  ¬ M.morsActualisDeRationeMartyrii
+def OBJ_q124_a3_martyriumPraestatCaritatiSimpliciter {U : Type}
+    (M : II_II_Q123_Q127_DeFortitudineState U) : Prop :=
+  M.praestatCaritatiSubiectum.simpliciter (SubiectumFortitudinis.mk "martyriumPraestatCaritati")
 
-theorem OBJ_q124_a4_martyrium_sine_morte_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M →
-      ¬ OBJ_q124_a4_martyrium_sine_morte M := by
+theorem OBJ_q124_a3_martyriumPraestatCaritatiSimpliciter_refuted {U : Type} :
+    ∀ (M : II_II_Q123_Q127_DeFortitudineState U), RespondeoBody M →
+      ¬ OBJ_q124_a3_martyriumPraestatCaritatiSimpliciter M := by
   intro M hB hMut
-  exact hMut hB.2.2.2.1.2.2.2.1
+  exact (thm_II_II_q124_a3 M hB).2.2.1.1 hMut
 
-theorem OBJ_q124_a4_martyrium_sine_morte_counterfeit_sat :
-    ∃ M_counter, OBJ_q124_a4_martyrium_sine_morte M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M_counter := by
-  let M_c : II_II_Q123_Q127_DeFortitudineState :=
-    { counterBase with morsActualisDeRationeMartyrii := StatusViae.inVia = StatusViae.comprehensorBeatus }
-  have hMut : OBJ_q124_a4_martyrium_sine_morte M_c := by
-    intro h; cases h
-  exact ⟨M_c, hMut, fun hB => OBJ_q124_a4_martyrium_sine_morte_refuted M_c hB hMut⟩
+theorem OBJ_q124_a3_martyriumPraestatCaritatiSimpliciter_counterfeit_sat :
+    ∃ (M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi),
+      OBJ_q124_a3_martyriumPraestatCaritatiSimpliciter M_c ∧ ¬ RespondeoBody M_c := by
+  let M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi :=
+    { counterBase with
+      praestatCaritatiSubiectum :=
+        { simpliciter  := fun s => s = SubiectumFortitudinis.mk "martyriumPraestatCaritati"
+          secundumQuid := fun _ s => s = SubiectumFortitudinis.mk "martyriumPraestatCaritati" } }
+  have hMut : OBJ_q124_a3_martyriumPraestatCaritatiSimpliciter M_c := rfl
+  exact ⟨M_c, hMut, fun hB => OBJ_q124_a3_martyriumPraestatCaritatiSimpliciter_refuted M_c hB hMut⟩
 
-/-! ### Mutant 5: `OBJ_q125_a4_timor_excusat_simpliciter` -/
+/-! ### Mutant 6: Martyrdom *Simpliciter* Without Actual Death (`ST II-II, q. 124, a. 4, obj. 1–4`) -/
 
-/-- `II-II.q125.a4` objection position: fear excuses from sin *simpliciter*. -/
-def OBJ_q125_a4_timor_excusat_simpliciter (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
-  ¬ M.timorNonExcusatSimpliciterDiminuitPeccatum
+def OBJ_q124_a4_martyriumSimpliciterSineMorteActuali {U : Type}
+    (M : II_II_Q123_Q127_DeFortitudineState U) : Prop :=
+  M.martyriumSecundumMortem.simpliciter M.passioConfessorisSineMorte ∧
+  ¬ M.habetMortemActualem M.passioConfessorisSineMorte
 
-theorem OBJ_q125_a4_timor_excusat_simpliciter_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M →
-      ¬ OBJ_q125_a4_timor_excusat_simpliciter M := by
-  intro M hB hMut
-  exact hMut hB.2.2.2.2.1.2.2.2
+theorem OBJ_q124_a4_martyriumSimpliciterSineMorteActuali_refuted {U : Type} :
+    ∀ (M : II_II_Q123_Q127_DeFortitudineState U), RespondeoBody M →
+      ¬ OBJ_q124_a4_martyriumSimpliciterSineMorteActuali M := by
+  intro M hB ⟨hSimp, _⟩
+  exact (thm_II_II_q124_a4 M hB).2.1.1 hSimp
 
-theorem OBJ_q125_a4_timor_excusat_simpliciter_counterfeit_sat :
-    ∃ M_counter, OBJ_q125_a4_timor_excusat_simpliciter M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M_counter := by
-  let M_c : II_II_Q123_Q127_DeFortitudineState :=
-    { counterBase with timorNonExcusatSimpliciterDiminuitPeccatum := petrusViator.personId = paulusViator.personId }
-  have hMut : OBJ_q125_a4_timor_excusat_simpliciter M_c := by
-    intro h; cases h
-  exact ⟨M_c, hMut, fun hB => OBJ_q125_a4_timor_excusat_simpliciter_refuted M_c hB hMut⟩
+theorem OBJ_q124_a4_martyriumSimpliciterSineMorteActuali_counterfeit_sat :
+    ∃ (M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi),
+      OBJ_q124_a4_martyriumSimpliciterSineMorteActuali M_c ∧ ¬ RespondeoBody M_c := by
+  let M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi :=
+    { counterBase with
+      martyriumSecundumMortem :=
+        { simpliciter  := fun m => m = .homo christusComprehensorHumanitas ∨ m = .corpusNaturaleLapideum
+          secundumQuid := fun _ _ => True } }
+  have hMut : OBJ_q124_a4_martyriumSimpliciterSineMorteActuali M_c :=
+    ⟨Or.inr rfl, fun h => by cases h⟩
+  exact ⟨M_c, hMut, fun hB => OBJ_q124_a4_martyriumSimpliciterSineMorteActuali_refuted M_c hB hMut⟩
 
-/-! ### Mutant 6: `MUT_medium_rei_pro_rationis` -/
+/-! ### Mutant 7: Fear Excusing Transgression of Divine Law *Simpliciter* (`ST II-II, q. 125, a. 4, obj. 1–3`) -/
 
-/-- Historical/conceptual error confusing fortitude's rational mean with justice's real mean (`mediumRei`). -/
-def MUT_medium_rei_pro_rationis (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
-  M.mediumFortitudinis = MediumVirtutis.mediumRei
+def OBJ_q125_a4_timorExcusatTransgressionemSimpliciter {U : Type}
+    (M : II_II_Q123_Q127_DeFortitudineState U) : Prop :=
+  estActusBonusSimpliciter (M.actusCorridor M.actusTransgressionisExMetu) ∧
+  M.excusatAPeccatoExMetu.simpliciter M.actusTransgressionisExMetu
 
-theorem MUT_medium_rei_pro_rationis_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M →
-      ¬ MUT_medium_rei_pro_rationis M := by
-  intro M hB hMut
-  have hRat : M.mediumFortitudinis = MediumVirtutis.mediumRationis := hB.2.1.2.1
-  change M.mediumFortitudinis = MediumVirtutis.mediumRei at hMut
-  rw [hRat] at hMut
-  exact MediumVirtutis.noConfusion hMut
+theorem OBJ_q125_a4_timorExcusatTransgressionemSimpliciter_refuted {U : Type} :
+    ∀ (M : II_II_Q123_Q127_DeFortitudineState U), RespondeoBody M →
+      ¬ OBJ_q125_a4_timorExcusatTransgressionemSimpliciter M := by
+  intro M hB ⟨hBon, _⟩
+  exact (thm_II_II_q125_a4 M hB).2.2.1.2 hBon
 
-theorem MUT_medium_rei_pro_rationis_counterfeit_sat :
-    ∃ M_counter, MUT_medium_rei_pro_rationis M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q123_Q127_DeFortitudine.RespondeoBody M_counter := by
-  let M_c : II_II_Q123_Q127_DeFortitudineState :=
-    { counterBase with mediumFortitudinis := MediumVirtutis.mediumRei }
-  have hMut : MUT_medium_rei_pro_rationis M_c := rfl
-  exact ⟨M_c, hMut, fun hB => MUT_medium_rei_pro_rationis_refuted M_c hB hMut⟩
+theorem OBJ_q125_a4_timorExcusatTransgressionemSimpliciter_counterfeit_sat :
+    ∃ (M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi),
+      OBJ_q125_a4_timorExcusatTransgressionemSimpliciter M_c ∧ ¬ RespondeoBody M_c := by
+  let M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi :=
+    { counterBase with
+      actusCorridor := fun _ =>
+        { agens                := .homo paulusViator
+          genus                := .actusHumanus
+          obiectumExterius     := .transgressioLegisDivinaeExMetuMortis
+          finisOperantis       := .evasioMortisCorporalis
+          qualObiecti          := .bonum
+          qualCircumstantiae   := .bonum
+          qualFinis            := .bonum
+          modusEffectus        := .perSeIntentum
+          conscientia          := .recta
+          sequiturConscientiam := true
+          proportioDebita      := true }
+      excusatAPeccatoExMetu :=
+        { simpliciter  := fun a => a = .homo paulusViator
+          secundumQuid := fun _ a => a = .homo paulusViator } }
+  have hBon : estActusBonusSimpliciter (M_c.actusCorridor M_c.actusTransgressionisExMetu) :=
+    ⟨rfl, by decide, by decide, rfl, rfl, Or.inl rfl⟩
+  have hMut : OBJ_q125_a4_timorExcusatTransgressionemSimpliciter M_c := ⟨hBon, rfl⟩
+  exact ⟨M_c, hMut, fun hB =>
+    OBJ_q125_a4_timorExcusatTransgressionemSimpliciter_refuted M_c hB hMut⟩
+
+/-! ### Mutant 8: Stoic Condemnation of Daring Passion *Simpliciter* (`ST II-II, q. 127, a. 1, obj. 1–3`) -/
+
+def OBJ_q127_a1_audaciaPassioMalaSimpliciter {U : Type}
+    (M : II_II_Q123_Q127_DeFortitudineState U) : Prop :=
+  M.audaciaPeccatumSubiectum.simpliciter (SubiectumFortitudinis.mk "audaciaPassioEstPeccatum") ∧
+  M.estPeccatumPassioVelActus M.passioAudaciaeSecundumSe
+
+theorem OBJ_q127_a1_audaciaPassioMalaSimpliciter_refuted {U : Type} :
+    ∀ (M : II_II_Q123_Q127_DeFortitudineState U), RespondeoBody M →
+      ¬ OBJ_q127_a1_audaciaPassioMalaSimpliciter M := by
+  intro M hB ⟨hSimp, _⟩
+  exact (thm_II_II_q127_a1 M hB).2.2.2.2.1.1 hSimp
+
+theorem OBJ_q127_a1_audaciaPassioMalaSimpliciter_counterfeit_sat :
+    ∃ (M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi),
+      OBJ_q127_a1_audaciaPassioMalaSimpliciter M_c ∧ ¬ RespondeoBody M_c := by
+  let M_c : II_II_Q123_Q127_DeFortitudineState EntitasUniversi :=
+    { counterBase with
+      estPeccatumPassioVelActus := fun _ => True
+      audaciaPeccatumSubiectum :=
+        { simpliciter  := fun s => s = SubiectumFortitudinis.mk "audaciaPassioEstPeccatum"
+          secundumQuid := fun _ s => s = SubiectumFortitudinis.mk "audaciaPassioEstPeccatum" } }
+  have hMut : OBJ_q127_a1_audaciaPassioMalaSimpliciter M_c := ⟨rfl, trivial⟩
+  exact ⟨M_c, hMut, fun hB => OBJ_q127_a1_audaciaPassioMalaSimpliciter_refuted M_c hB hMut⟩
 
 end FormalSumma.Mutants.II_II_Q123_Q127_DeFortitudineMutants

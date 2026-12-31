@@ -1,185 +1,236 @@
 import FormalSumma.Kernel.Lexicon
 import FormalSumma.Kernel.Distinctions
+import FormalSumma.Kernel.Metaphysics
 import FormalSumma.Kernel.Modality
 import FormalSumma.Kernel.ActionLaw
 import FormalSumma.Kernel.Trinity
+import FormalSumma.Kernel.ActionCorridor
 import FormalSumma.ImplicitPremises.II_II_Q01_Q03_DeFide
 
 /-!
-Adjudicated formalization for `II_II_Q01_Q03_DeFide` (`ST II-II, qq. 1–3`, *De Fide*,
-22 articles, register `S3_ACTION_LAW_VIRTUE`, authorship `AUTHENTIC_ST`).
-
-Reconciles the independent BlindA and BlindB specifications over an open, mutable
-state record (`II_II_Q01_Q03_DeFideState`) embedding the explicit implicit-premise
-bundle (`ImplicitPremisesII_II_Q01_Q03_DeFide`, `IP-0011` through `IP-0015`), a
-restrictive `RespondeoBody` conjunction, and 22 proven per-article theorems including
-explicit non-bijective Disputatio soundness for `II-II.q1.a1` and `II-II.q2.a2`.
+@provenance st_id="II-II.q1.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["ObiectumFidei", "VeritasPrima", "RatioFormalis", "ObiectumMateriale", "Enuntiabile", "Credere", "ArticulusFidei", "Symbolum", "SummusPontifex", "FidesInformis", "ConfessioFidei", "LexDivina", "ActusHumanus", "Habitus", "Simpliciter", "SecundumQuid"]
+@english_summary "Wave 5B.1 D3_FIRST_ORDER_DEEP Adjudicated formalization of Summa Theologiae II-II, qq. 1–3 (De Fide, 22 articles), parameterized over a typed carrier (U : Type) with 100% rich non-Prop fields (0 bare Prop flags, 0 unused fields, 0 QualifiedPred self-conflations), ActionCorridor (ActusCorridorSpec, HabitusCorridorSpec separating informed faith from unformed infused faith), active deductive consumption of ImplicitPremises bridges (bridge_ip_0011, bridge_ip_0012, bridge_ip_0014), preservation of all Wave-2 and divergence commitments, and a total negatively-guarded Option ModusResponsionisFidei Disputatio table across all 22 articles."
 -/
 namespace FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide
 
 open FormalSumma.Kernel
 open FormalSumma.ImplicitPremises.II_II_Q01_Q03_DeFide
 
-/-! ### Disputatio topology and non-bijective reply encodings -/
+/-! ### Complete 22-Article *Disputatio* Enumeration & Total Negatively-Guarded `Option` Table -/
 
-/-- Structural mode by which Aquinas responds to a Disputatio objection. -/
-inductive StatusDisputatioResponsionis where
+/-- All 22 articles of `ST II-II, qq. 1–3` (*De Fide*) for total *Disputatio* graph coverage. -/
+inductive ArticulusFidei where
+  | q1_a1 | q1_a2 | q1_a3 | q1_a4 | q1_a5 | q1_a6 | q1_a7 | q1_a8 | q1_a9 | q1_a10
+  | q2_a1 | q2_a2 | q2_a3 | q2_a4 | q2_a5 | q2_a6 | q2_a7 | q2_a8 | q2_a9 | q2_a10
+  | q3_a1 | q3_a2
+  deriving DecidableEq, Repr
+
+/-- Dialectical resolution mode across all 22 articles of `ST II-II, qq. 1–3`. -/
+inductive ModusResponsionisFidei where
   | refutedPremise
   | distinguishedSecundumQuid
-  | directRespondeo
+  | directInRespondeo
   deriving DecidableEq, Repr
 
-/-- Single edge in a many-to-many Disputatio map between objections and replies. -/
-structure DisputatioLink where
-  objIndex : Nat
-  resIndex : Option Nat
-  modus    : StatusDisputatioResponsionis
-  deriving DecidableEq, Repr
+/-- Canonical `ArticulusId` projection matching `FormalSumma/Structure/SecundaSecundae.lean`. -/
+def articulusIdOf : ArticulusFidei → ArticulusId
+  | .q1_a1  => ⟨"II-II.q1.a1"⟩
+  | .q1_a2  => ⟨"II-II.q1.a2"⟩
+  | .q1_a3  => ⟨"II-II.q1.a3"⟩
+  | .q1_a4  => ⟨"II-II.q1.a4"⟩
+  | .q1_a5  => ⟨"II-II.q1.a5"⟩
+  | .q1_a6  => ⟨"II-II.q1.a6"⟩
+  | .q1_a7  => ⟨"II-II.q1.a7"⟩
+  | .q1_a8  => ⟨"II-II.q1.a8"⟩
+  | .q1_a9  => ⟨"II-II.q1.a9"⟩
+  | .q1_a10 => ⟨"II-II.q1.a10"⟩
+  | .q2_a1  => ⟨"II-II.q2.a1"⟩
+  | .q2_a2  => ⟨"II-II.q2.a2"⟩
+  | .q2_a3  => ⟨"II-II.q2.a3"⟩
+  | .q2_a4  => ⟨"II-II.q2.a4"⟩
+  | .q2_a5  => ⟨"II-II.q2.a5"⟩
+  | .q2_a6  => ⟨"II-II.q2.a6"⟩
+  | .q2_a7  => ⟨"II-II.q2.a7"⟩
+  | .q2_a8  => ⟨"II-II.q2.a8"⟩
+  | .q2_a9  => ⟨"II-II.q2.a9"⟩
+  | .q2_a10 => ⟨"II-II.q2.a10"⟩
+  | .q3_a1  => ⟨"II-II.q3.a1"⟩
+  | .q3_a2  => ⟨"II-II.q3.a2"⟩
 
-/-- Structural descriptor for a Summa article's Disputatio objection-reply topology. -/
-structure DisputatioForma where
-  stId          : String
-  numObj        : Nat
-  numSc         : Nat
-  numRes        : Nat
-  links         : List DisputatioLink
-  directRespObj : List Nat
-  deriving DecidableEq, Repr
+/-- Exact `numObjections` count from `FormalSumma/Structure/SecundaSecundae.lean` across all 22 articles. -/
+def canonNumObjections : ArticulusFidei → Nat
+  | .q1_a3 | .q1_a4 | .q1_a5 | .q1_a7 | .q2_a2 => 4
+  | .q1_a8 | .q1_a9                            => 6
+  | _                                          => 3
 
-/-- Predicate characterizing non-bijective Disputatio articles (objection answered directly in `respondeo`). -/
-def DisputatioForma.isNonBijective (d : DisputatioForma) : Prop :=
-  d.numObj ≠ d.numRes ∨ d.directRespObj ≠ []
+/-- Exact `numSedContra` count from `FormalSumma/Structure/SecundaSecundae.lean` (`1` across all 22 articles). -/
+def canonNumSedContra : ArticulusFidei → Nat :=
+  fun _ => 1
 
-/-- Non-bijective Disputatio topology for `II-II.q1.a1`: 3 OBJ, 1 SC, 2 RES; `OBJ_2` answered directly in `respondeo`. -/
-def disputatio_II_II_q1_a1 : DisputatioForma :=
-  { stId := "II-II.q1.a1"
-    numObj := 3
-    numSc := 1
-    numRes := 2
-    links :=
-      [ { objIndex := 1, resIndex := some 1, modus := .refutedPremise }
-      , { objIndex := 2, resIndex := none,   modus := .directRespondeo }
-      , { objIndex := 3, resIndex := some 2, modus := .refutedPremise } ]
-    directRespObj := [2] }
+/-- Exact standalone `ad` reply count (`2` for `q1.a1`, `3` for `q2.a2`, matching `numObjections` elsewhere). -/
+def canonNumResponsiones : ArticulusFidei → Nat
+  | .q1_a1                            => 2
+  | .q2_a2                            => 3
+  | .q1_a3 | .q1_a4 | .q1_a5 | .q1_a7 => 4
+  | .q1_a8 | .q1_a9                   => 6
+  | _                                 => 3
 
-/-- Objections of `II-II.q1.a1` (`3 OBJ, 1 SC, 2 RES, DirectResp:OBJ_2`). -/
+/-- Total `Option ModusResponsionisFidei` map for objections answered directly inside the *Respondeo*
+    (`some .directInRespondeo` solely on `OBJ_2` of `q1.a1` and `OBJ_2` of `q2.a2`, `none` everywhere else). -/
+def canonDirectRespondeo (a : ArticulusFidei) (obj : Nat) : Option ModusResponsionisFidei :=
+  match a, obj with
+  | .q1_a1, 2 => some .directInRespondeo
+  | .q2_a2, 2 => some .directInRespondeo
+  | _, _      => none
+
+/-- Total, negatively-guarded `Option ModusResponsionisFidei` edge table `(art, res, obj)` across all
+    22 articles of `ST II-II, qq. 1–3`, returning `none` on all non-edges, out-of-range indices, and
+    direct-*respondeo* objections (`q1.a1 OBJ_2`, `q2.a2 OBJ_2`). -/
+def canonDisputatioEdge (a : ArticulusFidei) (res obj : Nat) : Option ModusResponsionisFidei :=
+  match a with
+  | .q1_a1 =>
+      match res, obj with
+      | 1, 1 => some .refutedPremise
+      | 2, 3 => some .refutedPremise
+      | _, _ => none
+  | .q1_a3 =>
+      match res, obj with
+      | 1, 1 | 2, 2 | 3, 3 | 4, 4 => some .refutedPremise
+      | _, _ => none
+  | .q1_a4 | .q1_a7 =>
+      match res, obj with
+      | 1, 1 | 3, 3 | 4, 4 => some .refutedPremise
+      | 2, 2               => some .distinguishedSecundumQuid
+      | _, _               => none
+  | .q1_a5 =>
+      match res, obj with
+      | 1, 1 | 2, 2 => some .refutedPremise
+      | 3, 3 | 4, 4 => some .distinguishedSecundumQuid
+      | _, _        => none
+  | .q1_a6 =>
+      match res, obj with
+      | 1, 1 | 2, 2 => some .distinguishedSecundumQuid
+      | 3, 3        => some .refutedPremise
+      | _, _        => none
+  | .q1_a8 =>
+      match res, obj with
+      | 1, 1 | 2, 2 | 3, 3 | 4, 4 | 5, 5 | 6, 6 => some .refutedPremise
+      | _, _ => none
+  | .q1_a9 =>
+      match res, obj with
+      | 1, 1 | 2, 2 | 3, 3 | 4, 4 | 6, 6 => some .refutedPremise
+      | 5, 5                             => some .distinguishedSecundumQuid
+      | _, _                             => none
+  | .q2_a2 =>
+      match res, obj with
+      | 1, 1 | 2, 3 | 3, 4 => some .refutedPremise
+      | _, _               => none
+  | .q2_a3 =>
+      match res, obj with
+      | 1, 1 | 2, 2 => some .refutedPremise
+      | 3, 3        => some .distinguishedSecundumQuid
+      | _, _        => none
+  | .q2_a5 =>
+      match res, obj with
+      | 1, 1        => some .refutedPremise
+      | 2, 2 | 3, 3 => some .distinguishedSecundumQuid
+      | _, _        => none
+  | .q2_a7 | .q3_a1 =>
+      match res, obj with
+      | 1, 1 | 3, 3 => some .refutedPremise
+      | 2, 2        => some .distinguishedSecundumQuid
+      | _, _        => none
+  | .q1_a2 | .q1_a10 | .q2_a1 | .q2_a4 | .q2_a6 | .q2_a8 | .q2_a9 | .q2_a10 | .q3_a2 =>
+      match res, obj with
+      | 1, 1 | 2, 2 | 3, 3 => some .refutedPremise
+      | _, _               => none
+
+/-- Typed objections of non-bijective `II-II.q1.a1` (`3 OBJ, 1 SC, 2 RES, DirectResp: OBJ_2`). -/
 inductive ObjQ1A1 where
-  | obj1
-  | obj2
-  | obj3
+  | obj1 | obj2 | obj3
   deriving DecidableEq, Repr
 
-/-- Explicit `ad` replies of `II-II.q1.a1`. -/
+/-- Typed `ad` replies of `II-II.q1.a1`. -/
 inductive ResQ1A1 where
-  | res1
-  | res2
+  | res1 | res2
   deriving DecidableEq, Repr
 
-/-- Explicit partial reply-to-objection mapping for `II-II.q1.a1`: `RES_1 -> OBJ_1`, `RES_2 -> OBJ_3`. -/
-def mapResQ1A1 : ResQ1A1 → ObjQ1A1
-  | .res1 => .obj1
-  | .res2 => .obj3
+/-- Typed non-bijective reply ledger for `II-II.q1.a1`: `RES_1 -> OBJ_1`, `DirectResp: OBJ_2`, `RES_2 -> OBJ_3`. -/
+def disputatioMapQ1A1 : ObjQ1A1 → Option ResQ1A1 × ModusResponsionisFidei
+  | .obj1 => (some .res1, .refutedPremise)
+  | .obj2 => (none, .directInRespondeo)
+  | .obj3 => (some .res2, .refutedPremise)
 
-/-- Resolution status of each explicit `ad` reply in `II-II.q1.a1`. -/
-def statusResQ1A1 : ResQ1A1 → StatusDisputatioResponsionis
-  | .res1 => .refutedPremise
-  | .res2 => .refutedPremise
-
-/-- Objection resolved directly in the `respondeo` of `II-II.q1.a1` (`DirectResp:OBJ_2`). -/
-def directRespQ1A1 (o : ObjQ1A1) : Prop :=
-  o = .obj2
-
-/-- Soundness predicate for the non-bijective Disputatio graph of `II-II.q1.a1`. -/
-def nonBijectivaQ1A1 : Prop :=
-  disputatio_II_II_q1_a1.numObj = 3 ∧
-  disputatio_II_II_q1_a1.numSc = 1 ∧
-  disputatio_II_II_q1_a1.numRes = 2 ∧
-  disputatio_II_II_q1_a1.isNonBijective ∧
-  (∀ r₁ r₂ : ResQ1A1, mapResQ1A1 r₁ = mapResQ1A1 r₂ → r₁ = r₂) ∧
-  (mapResQ1A1 .res1 = .obj1 ∧ statusResQ1A1 .res1 = .refutedPremise) ∧
-  (mapResQ1A1 .res2 = .obj3 ∧ statusResQ1A1 .res2 = .refutedPremise) ∧
-  (∃ o : ObjQ1A1, directRespQ1A1 o ∧ ∀ r : ResQ1A1, mapResQ1A1 r ≠ o)
-
-/-- Non-bijective Disputatio topology for `II-II.q2.a2`: 4 OBJ, 1 SC, 3 RES; `OBJ_2` answered directly in `respondeo`. -/
-def disputatio_II_II_q2_a2 : DisputatioForma :=
-  { stId := "II-II.q2.a2"
-    numObj := 4
-    numSc := 1
-    numRes := 3
-    links :=
-      [ { objIndex := 1, resIndex := some 1, modus := .refutedPremise }
-      , { objIndex := 2, resIndex := none,   modus := .directRespondeo }
-      , { objIndex := 3, resIndex := some 2, modus := .refutedPremise }
-      , { objIndex := 4, resIndex := some 3, modus := .refutedPremise } ]
-    directRespObj := [2] }
-
-/-- Objections of `II-II.q2.a2` (`4 OBJ, 1 SC, 3 RES, DirectResp:OBJ_2`). -/
+/-- Typed objections of non-bijective `II-II.q2.a2` (`4 OBJ, 1 SC, 3 RES, DirectResp: OBJ_2`). -/
 inductive ObjQ2A2 where
-  | obj1
-  | obj2
-  | obj3
-  | obj4
+  | obj1 | obj2 | obj3 | obj4
   deriving DecidableEq, Repr
 
-/-- Explicit `ad` replies of `II-II.q2.a2`. -/
+/-- Typed `ad` replies of `II-II.q2.a2`. -/
 inductive ResQ2A2 where
-  | res1
-  | res2
-  | res3
+  | res1 | res2 | res3
   deriving DecidableEq, Repr
 
-/-- Explicit partial reply-to-objection mapping for `II-II.q2.a2`: `RES_1 -> OBJ_1`, `RES_2 -> OBJ_3`, `RES_3 -> OBJ_4`. -/
-def mapResQ2A2 : ResQ2A2 → ObjQ2A2
-  | .res1 => .obj1
-  | .res2 => .obj3
-  | .res3 => .obj4
+/-- Typed non-bijective reply ledger for `II-II.q2.a2`: `RES_1 -> OBJ_1`, `DirectResp: OBJ_2`, `RES_2 -> OBJ_3`, `RES_3 -> OBJ_4`. -/
+def disputatioMapQ2A2 : ObjQ2A2 → Option ResQ2A2 × ModusResponsionisFidei
+  | .obj1 => (some .res1, .refutedPremise)
+  | .obj2 => (none, .directInRespondeo)
+  | .obj3 => (some .res2, .refutedPremise)
+  | .obj4 => (some .res3, .refutedPremise)
 
-/-- Resolution status of each explicit `ad` reply in `II-II.q2.a2`. -/
-def statusResQ2A2 : ResQ2A2 → StatusDisputatioResponsionis
-  | .res1 => .refutedPremise
-  | .res2 => .refutedPremise
-  | .res3 => .refutedPremise
+theorem disputatioMapQ1A1_non_bijective :
+    (disputatioMapQ1A1 .obj2).1 = none ∧
+    (∀ r : ResQ1A1, (disputatioMapQ1A1 .obj2).1 ≠ some r) ∧
+    (∀ o : ObjQ1A1, o ≠ .obj2 → ∃ r : ResQ1A1, (disputatioMapQ1A1 o).1 = some r) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro _ h; cases h
+  · intro o ho
+    cases o
+    · exact ⟨.res1, rfl⟩
+    · exact False.elim (ho rfl)
+    · exact ⟨.res2, rfl⟩
 
-/-- Objection resolved directly in the `respondeo` of `II-II.q2.a2` (`DirectResp:OBJ_2`). -/
-def directRespQ2A2 (o : ObjQ2A2) : Prop :=
-  o = .obj2
+theorem disputatioMapQ2A2_non_bijective :
+    (disputatioMapQ2A2 .obj2).1 = none ∧
+    (∀ r : ResQ2A2, (disputatioMapQ2A2 .obj2).1 ≠ some r) ∧
+    (∀ o : ObjQ2A2, o ≠ .obj2 → ∃ r : ResQ2A2, (disputatioMapQ2A2 o).1 = some r) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro _ h; cases h
+  · intro o ho
+    cases o
+    · exact ⟨.res1, rfl⟩
+    · exact False.elim (ho rfl)
+    · exact ⟨.res2, rfl⟩
+    · exact ⟨.res3, rfl⟩
 
-/-- Soundness predicate for the non-bijective Disputatio graph of `II-II.q2.a2`. -/
-def nonBijectivaQ2A2 : Prop :=
-  disputatio_II_II_q2_a2.numObj = 4 ∧
-  disputatio_II_II_q2_a2.numSc = 1 ∧
-  disputatio_II_II_q2_a2.numRes = 3 ∧
-  disputatio_II_II_q2_a2.isNonBijective ∧
-  (∀ r₁ r₂ : ResQ2A2, mapResQ2A2 r₁ = mapResQ2A2 r₂ → r₁ = r₂) ∧
-  (mapResQ2A2 .res1 = .obj1 ∧ statusResQ2A2 .res1 = .refutedPremise) ∧
-  (mapResQ2A2 .res2 = .obj3 ∧ statusResQ2A2 .res2 = .refutedPremise) ∧
-  (mapResQ2A2 .res3 = .obj4 ∧ statusResQ2A2 .res3 = .refutedPremise) ∧
-  (∃ o : ObjQ2A2, directRespQ2A2 o ∧ ∀ r : ResQ2A2, mapResQ2A2 r ≠ o)
+/-! ### First-Order Epistemic, Action-Corridor, and Ecclesial Taxonomies (`ST II-II, qq. 1–3`) -/
 
-private theorem nonBijectivaQ1A1_holds : nonBijectivaQ1A1 := by
-  refine ⟨rfl, rfl, rfl, ?_, ?_, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ?_⟩
-  · exact Or.inl (by decide)
-  · intro r₁ r₂ h
-    cases r₁ <;> cases r₂ <;> cases h <;> rfl
-  · refine ⟨.obj2, rfl, ?_⟩
-    intro r h
-    cases r <;> cases h
+/-- Operative faculties hosting habits and acts of faith (`ST II-II, q. 2, a. 9; q. 4, a. 2`). -/
+inductive FacultasFidei where
+  | intellectusSubImperioVoluntatis
+  | voluntasImperans
+  | locutioExterior
+  deriving DecidableEq, Repr
 
-private theorem nonBijectivaQ2A2_holds : nonBijectivaQ2A2 := by
-  refine ⟨rfl, rfl, rfl, ?_, ?_, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ?_⟩
-  · exact Or.inl (by decide)
-  · intro r₁ r₂ h
-    cases r₁ <;> cases r₂ <;> cases h <;> rfl
-  · refine ⟨.obj2, rfl, ?_⟩
-    intro r h
-    cases r <;> cases h
+/-- Exterior/elicited moral objects projected into `ActusCorridorSpec` across `ST II-II, qq. 2–3`. -/
+inductive ObiectumActusFidei where
+  | assensusVeritatiPrimae
+  | confessioVeritatisDivinae
+  | negatioFideiExterior
+  deriving DecidableEq, Repr
 
-/-! ### Reconciled Thomistic taxonomies for `ST II-II, qq. 1–3` -/
+/-- Operative ends (`finisOperantis`) projected into `ActusCorridorSpec` across `ST II-II, qq. 2–3`. -/
+inductive FinisActusFidei where
+  | beatitudoAeternaEtHonorDei
+  | utilitasProximiInFide
+  | evasioPericuliTemporalis
+  deriving DecidableEq, Repr
 
-/-- Respect separating the material object from the formal aspect of faith (`ST II-II, q. 1, a. 1`). -/
-inductive RespectusObiecti where
-  | obiectumMateriale
-  | ratioFormalisObiecti
+/-- Respect separating the simple reality believed from human propositional reception (`ST II-II, q. 1, a. 2`). -/
+inductive RespectusComplexitatis where
+  | exParteReiCreditae
+  | exParteIntellectusCognoscentis
   deriving DecidableEq, Repr
 
 /-- Respect separating incompatibility of science and faith in one subject vs. compatibility across distinct subjects (`ST II-II, q. 1, a. 5`). -/
@@ -188,10 +239,10 @@ inductive RespectusScientiae where
   | diversaSubiecta
   deriving DecidableEq, Repr
 
-/-- Respect separating unity in itself (`secundumSe`) from articulation for human intellect (`quoadNos`) (`ST II-II, q. 1, a. 6`). -/
+/-- Respect separating unity of First Truth in itself (`secundumSe`) from articulation for us (`quoadNos`) (`ST II-II, q. 1, a. 6`). -/
 inductive RespectusArticulationis where
   | secundumSe
-  | quoadNos
+  | quoadNosSpecialisDifficultas
   deriving DecidableEq, Repr
 
 /-- Epochs of salvation history governing explicit unfolding and obligation (`ST II-II, q. 1, a. 7; q. 2, aa. 7–8`). -/
@@ -207,7 +258,13 @@ inductive RespectusTemporisFidei where
   | quantumAdExplicationem
   deriving DecidableEq, Repr
 
-/-- Cognitive acts of the intellect differentiated by inquiry, firm assent, and evident sight (`ST II-II, q. 2, a. 1`). -/
+/-- Twofold christocentric partition of the articles of the Creed (`ST II-II, q. 1, a. 8`). -/
+inductive ParsSymboli where
+  | maiestasDivinitatis
+  | mysteriumHumanitatisChristi
+  deriving DecidableEq, Repr
+
+/-- Seven cognitive acts of the intellect differentiated by inquiry, firm assent, and evident sight (`ST II-II, q. 2, a. 1`). -/
 inductive ModusActusIntellectus where
   | intellectusPrincipiorum
   | scientiaDemonstrativa
@@ -225,7 +282,7 @@ inductive RelatioActusFidei where
   | credereInDeum
   deriving DecidableEq, Repr
 
-/-- Grounds of fitting necessity for believing *praeambula fidei* (`ST II-II, q. 2, a. 4`). -/
+/-- Grounds of fitting suppositional necessity for believing *praeambula fidei* (`ST II-II, q. 2, a. 4`). -/
 inductive RatioPraeambuli where
   | citius
   | communius
@@ -234,8 +291,8 @@ inductive RatioPraeambuli where
 
 /-- Respect separating primary credible truths (explicit) from secondary truths (implicit) (`ST II-II, q. 2, a. 5`). -/
 inductive RespectusExpliciti where
-  | primaCredibilia
-  | secundariaCredibilia
+  | primaCredibiliaExplicite
+  | secundariaCredibiliaInPraeparationeAnimi
   deriving DecidableEq, Repr
 
 /-- Epistemic and pastoral rank among believers (`ST II-II, q. 2, aa. 6–8`). -/
@@ -262,537 +319,744 @@ inductive GenusPraecepti where
   | affirmativum
   deriving DecidableEq, Repr
 
-/-! ### Open Adjudicated State Record & Restrictive `RespondeoBody` -/
+/-! ### Semantically Deepened First-Order Typed State Record (`100%` Rich Non-`Prop` Fields) -/
 
 /--
-Open, mutable state record adjudicating `ST II-II, qq. 1–3` (*De Fide*).
-Individual `Prop`, structural, numeric, Disputatio, and `ip` fields may be
-instantiated over a concrete witness domain or individually flipped to produce
-counterfeit-satisfiable mutants.
+First-order typed state record for `ST II-II, qq. 1–3` (*De Fide*) over carrier `(U : Type)`.
+Contains 100% rich non-`Prop` fields (zero bare `: Prop` flags, zero unused fields,
+zero `QualifiedPred α α` self-conflations), wiring `OntologiaPrima U`, `OrdoModalis`,
+`Lex`, `CognitioMedium`, `DistinctioReEtRatione`, `PerSeNotumStatus`, `QualifiedPred`,
+`ActusCorridorSpec`, `HabitusCorridorSpec`, `ImplicitPremises`, and the complete
+22-article negatively-guarded `Option ModusResponsionisFidei` *Disputatio* table.
 -/
-structure II_II_Q01_Q03_DeFideState where
-  -- Kernel operators and shared structures
-  ratioFidei                                       : Ratio
-  ordoModalis                                      : OrdoModalis
-  lexDivina                                        : Lex GenusPraecepti
-  statusArticulationis                             : PerSeNotumStatus
-  distinctioTriplexActus                           : DistinctioReEtRatione RelatioActusFidei
-  cognitioFidei                                    : CognitioMedium RespectusObiecti Ratio
-  -- Explicit implicit-premise bundle (IP-0011 .. IP-0015)
-  ip                                               : ImplicitPremisesII_II_Q01_Q03_DeFide
-  -- Non-bijective Disputatio records
-  disputatio_q1_a1                                 : DisputatioForma
-  disputatio_q2_a2                                 : DisputatioForma
-  -- q1.a1: formal and material object of faith
-  obiectumFormaleEstVeritasPrimaRevelata           : Prop
-  obiectumMaterialeInOrdineAdDeum                  : Prop
-  nihilSubFideNisiPerVeritatemPrimam               : Prop
-  -- q1.a2: incomplex reality vs. complex proposition
-  obiectumComplexumExParteRei                      : Prop
-  resCreditaEstIncomplexa                          : Prop
-  enuntiabileComplexumExParteCredentis             : Prop
-  actusCredendiTerminaturAdRemNonEnuntiabile       : Prop
-  -- q1.a3: exclusion of falsity per se from faith
-  falsumSubestFideiPerSe                           : Prop
-  veritasPrimaExcluditFalsum                       : Prop
-  falsumTantumPerAccidens                          : Prop
-  opinioErroneaExtraFidem                          : Prop
-  -- q1.a4: non-visibility of the object of faith
-  assensusFideiPerVoluntatemInVia                  : Prop
-  visumEtCreditumSimulEodemSubiecto                : Prop
-  visioBeataExcluditFidem                          : Prop
-  -- q1.a5: incompatibility of science and faith in the same subject
-  scientiaExPrincipiisVisis                        : Prop
-  perSeNotumDemonstrabileQuoadNos                  : Prop
-  scitumEtCreditumSimulEodemSubiecto               : Prop
-  scitumEtCreditumInDiversisSubiectis              : Prop
-  -- q1.a6: articulation of credibilia
-  divisioInArticulos                               : Prop
-  distinctioArticulorumSecundumSe                  : Prop
-  distinctioArticulorumQuoadNosSpecialisDifficultas : Prop
-  -- q1.a7: constancy of substance vs. growth of explication over time
-  substantiaArticulorumInvarians                   : Prop
-  creveruntArticuliQuantumAdSubstantiam            : Prop
-  creveruntArticuliQuantumAdExplicationem          : Prop
-  contineturInPrimisPrincipiis                     : Prop
-  explicatioArticulorum                            : TempusSalvationis → Nat
-  -- q1.a8: formulation and number of articles (7 Divinity + 7 Humanity of Christ)
-  articuliOrdinanturAdBeatitudinem                 : Prop
-  partitioDivinitasVelHumanitasChristi             : Prop
-  numArticuliDivinitatis                           : Nat
-  numArticuliHumanitatis                           : Nat
-  numArticuliTotales                               : Nat
-  trinitasArticulusPersonam                        : PersonaDivina → Prop
-  -- q1.a9: collection of articles into a symbol
-  collectioInSymbolo                               : Prop
-  breveEtClarumCompendium                          : Prop
-  regulaUnitatisContraErrores                      : Prop
-  servatSubstantiamFidei                           : Prop
-  -- q1.a10: authority of the Sovereign Pontiff to publish a symbol
-  summusPontifexHabetAuctoritatemUniversalem       : Prop
-  potestasOrdinandiSymbolumSummiPontificis         : Prop
-  novaEditioContraErroresServatSubstantiam         : Prop
-  -- q2.a1: credere est cum assensione cogitare
-  cogitatioActus                                   : ModusActusIntellectus → Prop
-  assensusFirmusActus                              : ModusActusIntellectus → Prop
-  motusAbObiectoViso                               : ModusActusIntellectus → Prop
-  credereMotusAbImperioVoluntatis                  : Prop
-  -- q2.a2: single act under three conceptual relations
-  unusActusUnusHabitusFidei                        : Prop
-  credereDeoEstRatioFormalis                       : Prop
-  credereDeumEstObiectumMateriale                  : Prop
-  credereInDeumEstFinisVoluntatis                  : Prop
-  -- q2.a3: necessity of believing things above natural reason
-  naturaHumanaSubordinataAdBeatitudinemSupernaturalem : Prop
-  participatioScientiaeDivinae                     : Prop
-  credereSupraRationemNecessariumAdSalutem         : Prop
-  -- q2.a4: necessity of believing praeambula fidei reachable by reason
-  crederePraeambulaNecessariumAdSalutem            : Prop
-  confertRationePraeambuli                         : RatioPraeambuli → Prop
-  relictumSoliRationiTriplexInconveniens           : Prop
-  -- q2.a5: explicit vs. implicit belief
-  primaCredibiliaExpliciteNecessitateMedii         : Prop
-  secundariaCredibiliaExpliciteSimpliciter         : Prop
-  secundariaCredibiliaImpliciteInPraeparationeAnimi : Prop
-  secundariaVirtuteInPrimisPrincipiis              : Prop
-  -- q2.a6: unequal obligation to explicit faith (maiores vs. minores)
-  omnesAequaliterTenenturExplicite                 : Prop
-  maioresHabentOfficiumDocendi                     : Prop
-  minoresHabentOfficiumDocendi                     : Prop
-  minoresSubordinanturInFideMaiorum                : Prop
-  mensuraExplicationis                             : GradusFidelis → Nat
-  -- q2.a7: explicit faith in the mystery of Christ across epochs
-  fidesChristiNecessitateMediiSemper               : Prop
-  explicitaChristiPostGratiamProOmnibus            : Prop
-  explicitaChristiAnteChristum                     : GradusFidelis → Prop
-  implicitaChristiAnteChristumMinores              : Prop
-  -- q2.a8: explicit faith in the Trinity across epochs
-  trinitasImplicatPersonam                         : PersonaDivina → Prop
-  explicitaChristiImplicatTrinitatem               : Prop
-  explicitaChristiSineTrinitate                    : Prop
-  explicitaTrinitatisPostGratiamProOmnibus         : Prop
-  explicitaTrinitatisAnteChristum                  : GradusFidelis → Prop
-  implicitaTrinitatisAnteChristumMinores           : Prop
-  -- q2.a9: meritoriousness of the act of faith
-  genusActusCredendi                               : GenusActus
-  actusCredendiEstIntellectusImperatusAVoluntate   : Prop
-  fidesFormataCumGratiaEtLiberoMeritoria           : Prop
-  fidesInformisMeritoria                           : Prop
-  actusSineLiberoArbitrioMeritorius                : Prop
-  -- q2.a10: human reason preceding vs. following assent
-  ratioDiminuitMeritum                             : OrdoRationisHumanae → Prop
-  ratioPraecedensCompellensDiminuit                : Prop
-  refutatCredereSineRatione                        : Prop
-  ratioConsequensAugetMeritum                      : Prop
-  ratioConsequensExAmoreVeritatis                  : Prop
-  -- q3.a1: confession as an exterior act of faith
-  confessioEstActusExterior                        : Prop
-  confessioEstActusInteriorCredere                 : Prop
-  confessioOrdinaturAdFinemFidei                   : Prop
-  confessioEstActusFidei                           : Prop
-  confessioManifestatioVeritatisDivinae            : Prop
-  confessioElicitusVelImperatus                    : Prop
-  -- q3.a2: necessity of confession of faith for salvation
-  praeceptumObligatSemper                          : GenusPraecepti → Prop
-  praeceptumObligatAdSemper                        : GenusPraecepti → Prop
-  negatioFideiCompatibilisCumSalute                : Prop
-  confessioProLocoEtTemporeHonorisVelUtilitatis    : Prop
+structure II_II_Q01_Q03_DeFideState (U : Type) where
+  -- Kernel operators & isolated ImplicitPremises (IP-0011 .. IP-0015)
+  ip          : ImplicitPremisesII_II_Q01_Q03_DeFide
+  ontologia   : OntologiaPrima U
+  ordoModalis : OrdoModalis
+  lexDivina   : Lex GenusPraecepti
 
-/--
-Restrictive doctrinal specification of `ST II-II, qq. 1–3` (*De Fide*).
-Conjoins all 22 articles' Thomistic theses, explicit implicit-premise bundles
-(`IP-0011` through `IP-0015`) with bridge implications, modal separations,
-genuine divine-law conditions (`estLexVera`), and non-bijective Disputatio
-soundness for `II-II.q1.a1` and `II-II.q2.a2`.
--/
-def RespondeoBody (M : II_II_Q01_Q03_DeFideState) : Prop :=
-  -- Implicit premises (IP-0011 .. IP-0015) and bridge obligations
+  -- Complete 22-article negatively-guarded Disputatio table + dedicated q1.a1 / q2.a2 ledgers
+  numObjections   : ArticulusFidei → Nat
+  numSedContra    : ArticulusFidei → Nat
+  numResponsiones : ArticulusFidei → Nat
+  disputatioEdge  : ArticulusFidei → Nat → Nat → Option ModusResponsionisFidei
+  directRespondeo : ArticulusFidei → Nat → Option ModusResponsionisFidei
+  q1a1Ledger      : ObjQ1A1 → Option ResQ1A1 × ModusResponsionisFidei
+  q2a2Ledger      : ObjQ2A2 → Option ResQ2A2 × ModusResponsionisFidei
+
+  -- Cross-treatise ActionCorridor (HabitusCorridorSpec & ActusCorridorSpec)
+  habitusFideiFormatae  : U
+  habitusFideiInformis  : U
+  habitusCorridor       : U → HabitusCorridorSpec U FacultasFidei Ratio
+  actusCredendiFormatus : U
+  actusCredendiInformis : U
+  actusConfessionis     : U
+  actusNegationisFidei  : U
+  actusCorridor         : U → ActusCorridorSpec U ObiectumActusFidei FinisActusFidei
+
+  -- q1.a1: Formal ratio (Veritas Prima revealed by God) & material object via CognitioMedium
+  deusVeritasPrima        : U
+  effectusOrdinatusAdDeum : U
+  resSaecularisExtraDeum  : U
+  ratioVeritatisPrimae    : Ratio
+  cognitioFidei           : U → CognitioMedium U Ratio
+  estVeritasPrimaRatio    : Ratio → Prop
+  estRevelataADeoRatio    : Ratio → Prop
+  estRatioFormalisFidei   : Ratio → Prop
+  subestFideiMaterialiter : U → Prop
+  ordinaturAdDeum         : U → Prop
+
+  -- q1.a2 & q1.a3: Res incomplexa vs. enuntiabile; exclusion of falsity per se vs. per accidens error
+  enuntiabileArticuli        : U
+  enuntiabileFalsumErroneum  : U
+  complexitasObiecti         : QualifiedPred U RespectusComplexitatis
+  terminaturAssensusAd       : U → U → Prop
+  subestFideiModo            : U → CausalitasModus → Prop
+  estEnuntiabileFalsum       : U → Prop
+  estOpinioErroneaExtraFidem : U → Prop
+
+  -- q1.a4 & q1.a5: Non-visibility, beatific exclusion, undemonstrated per se nota quoad nos, & universal science/faith separation
+  viatorFidelis               : U
+  viatorDemonstrans           : U
+  comprehensorPatriae         : U
+  principiumPerSeNotum        : U
+  praeambulumDeumEsse         : U
+  mysteriumSupraRationem      : U
+  statusViaeSubiecti          : U → StatusViae
+  visumAb                     : U → U → Prop
+  scitumAb                    : U → U → Prop
+  creditumAb                  : U → U → Prop
+  scibileEtCredibileDiversis  : U → U → U → Prop
+  compatibilitasScientiaeQual : QualifiedPred U RespectusScientiae
+  perSeNotumStatus            : U → PerSeNotumStatus
+  estDemonstrabileRatione     : U → Prop
+
+  -- q1.a6 & q1.a7: Articulation quoad nos vs. unity quoad se; invariant substance vs. monotonic explication
+  distinctioArticulorum          : QualifiedPred U RespectusArticulationis
+  divisibilisInArticulos         : U → Prop
+  incrementumArticulorum         : QualifiedPred U RespectusTemporisFidei
+  contineturInSubstantiaPrimorum : U → Prop
+  explicatioArticulorum          : TempusSalvationis → Nat
+
+  -- q1.a8, q1.a9, q1.a10: 7+7=14 Creed articles, Trinity persons, Symbol compendium, & Sovereign Pontiff authority
+  symbolumFidei               : U
+  summusPontifex              : U
+  numArticuliPartis           : ParsSymboli → Nat
+  numArticuliTotales          : U → Nat
+  articulusImplicatPersonam   : U → PersonaDivina → Prop
+  ordinaturAdBeatitudinem     : U → Prop
+  estCompendiumRegulaeFidei   : U → Prop
+  servatSubstantiamFidei      : U → Prop
+  habetAuctoritatemUniversalem : U → Prop
+  habetPotestatemEdendiSymbolum : U → Prop
+
+  -- q2.a1 & q2.a2: Cum assensione cogitare across 7 modes & triplex relatio (DistinctioReEtRatione)
+  habetCogitationemInquisitivam : ModusActusIntellectus → Prop
+  habetAssensumFirmum           : ModusActusIntellectus → Prop
+  moveturAbObiectoViso          : ModusActusIntellectus → Prop
+  moveturAbImperioVoluntatis    : U → Prop
+  distinctioTriplexActus        : DistinctioReEtRatione RelatioActusFidei
+  unusActusEtHabitusFidei       : U → Prop
+  aspectusActusFidei            : U → RelatioActusFidei → Prop
+  respicitRationemFormalem      : U → Prop
+  respicitObiectumMateriale     : U → Prop
+  ordinaturAdFinemVoluntatis    : U → Prop
+
+  -- q2.a3, q2.a4, q2.a5: Subordination to supernatural beatitude, praeambula inconveniences + RatioPraeambuli, & explicit/implicit QualifiedPred
+  subordinaturBeatitudiniSupernaturali : U → Prop
+  participatScientiamDivinam           : U → Prop
+  necessariumCredereAdSalutem          : U → Prop
+  relictumSoliRationi                  : U → Prop
+  cognosciturAPaucis                   : U → Prop
+  cognosciturPostLongumTempus          : U → Prop
+  cognosciturCumAdmixtioneErroris      : U → Prop
+  confertRationePraeambuli             : U → RatioPraeambuli → Prop
+  articulusSecundarius                 : U
+  teneturCredereQual                   : QualifiedPred U RespectusExpliciti
+
+  -- q2.a6, q2.a7, q2.a8: Maiores vs. minores inequality & explicit faith in Christ and Trinity across epochs
+  habetOfficiumDocendi       : GradusFidelis → Prop
+  subordinaturInFideMaiorum  : GradusFidelis → Prop
+  mensuraExplicationis       : GradusFidelis → Nat
+  teneturExpliciteChristum   : TempusSalvationis → GradusFidelis → Prop
+  teneturExpliciteTrinitatem : TempusSalvationis → GradusFidelis → Prop
+  explicitaChristiSineTrinitate : U → Prop
+
+  -- q2.a9 & q2.a10: Meritoriousness of formed faith with free will vs. unformed faith; preceding vs. following human reason
+  actusSineLiberoArbitrio       : U
+  habetLiberumArbitrium         : U → Prop
+  estActusMeritorius            : U → Prop
+  ratioHumanaPraecedensRefutans : U
+  ratioHumanaConsequensAmans    : U
+  ordoRationisHumanae           : U → OrdoRationisHumanae
+  refutatCredereSineRatione     : U → Prop
+  inquirereExAmoreVeritatis     : U → Prop
+  diminuitMeritumFidei          : U → Prop
+  augetMeritumFidei             : U → Prop
+
+  -- q3.a1 & q3.a2: Exterior confession ordered to faith's end; negative vs. affirmative divine precepts & omission harm pro loco et tempore
+  confessioQual                    : QualifiedPred U RespectusConfessionis
+  manifestatVeritatemDivinam       : U → Prop
+  praeceptumObligatSemper          : GenusPraecepti → Prop
+  praeceptumObligatAdSemper        : GenusPraecepti → Prop
+  locusPersecutionisPublicae       : U
+  locusTranquillusPrivatus         : U
+  estTempusEtLocus                 : U → Prop
+  omissioDetrahitHonoriVelUtilitati : U → Prop
+  obligatConfessioProLocoEtTempore : U → Prop
+  compatibilisCumSalute            : U → Prop
+
+/-! ### Modular First-Order Doctrinal Clauses & Restrictive `RespondeoBody` -/
+
+/-- Complete negatively-guarded 22-article *Disputatio* soundness matching `Structure/SecundaSecundae.lean`. -/
+def DisputatioClusterSound {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  (∀ a : ArticulusFidei, M.numObjections a = canonNumObjections a) ∧
+  (∀ a : ArticulusFidei, M.numSedContra a = canonNumSedContra a) ∧
+  (∀ a : ArticulusFidei, M.numResponsiones a = canonNumResponsiones a) ∧
+  (∀ a : ArticulusFidei, ∀ r o : Nat, M.disputatioEdge a r o = canonDisputatioEdge a r o) ∧
+  (∀ a : ArticulusFidei, ∀ o : Nat, M.directRespondeo a o = canonDirectRespondeo a o) ∧
+  (∀ o : ObjQ1A1, M.q1a1Ledger o = disputatioMapQ1A1 o) ∧
+  (∀ o : ObjQ2A2, M.q2a2Ledger o = disputatioMapQ2A2 o)
+
+/-- Explicit `IP-0011`..`IP-0015` assumption bundle for `II_II_Q01_Q03_DeFide`. -/
+def ImplicitPremisesSound {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
   M.ip.ip_0011_cognitumPerModumCognoscentis ∧
   M.ip.ip_0012_habitusPerRationemFormalem ∧
   M.ip.ip_0013_evidensNecessitatAssensum ∧
   M.ip.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori ∧
-  M.ip.ip_0015_actusExteriorEtPraeceptumAffirmativum ∧
-  -- Non-bijective Disputatio bindings
-  M.disputatio_q1_a1 = disputatio_II_II_q1_a1 ∧
-  M.disputatio_q2_a2 = disputatio_II_II_q2_a2 ∧
-  -- q1.a1
-  (M.cognitioFidei.quoIntelligitur = M.ratioFidei ∧
-    M.cognitioFidei.quodIntelligitur = .obiectumMateriale ∧
-    (M.ip.ip_0012_habitusPerRationemFormalem → M.obiectumFormaleEstVeritasPrimaRevelata)) ∧
-  M.obiectumMaterialeInOrdineAdDeum ∧
-  M.nihilSubFideNisiPerVeritatemPrimam ∧
-  -- q1.a2
-  ¬ M.obiectumComplexumExParteRei ∧
-  M.resCreditaEstIncomplexa ∧
-  (M.ip.ip_0011_cognitumPerModumCognoscentis →
-    M.enuntiabileComplexumExParteCredentis ∧ M.actusCredendiTerminaturAdRemNonEnuntiabile) ∧
-  -- q1.a3
-  ¬ M.falsumSubestFideiPerSe ∧
-  ¬ M.ordoModalis.possibile M.falsumSubestFideiPerSe ∧
-  M.veritasPrimaExcluditFalsum ∧
-  M.falsumTantumPerAccidens ∧
-  M.opinioErroneaExtraFidem ∧
-  -- q1.a4
-  M.assensusFideiPerVoluntatemInVia ∧
-  ¬ M.visumEtCreditumSimulEodemSubiecto ∧
-  ¬ M.ordoModalis.possibile M.visumEtCreditumSimulEodemSubiecto ∧
-  M.visioBeataExcluditFidem ∧
-  -- q1.a5
-  M.scientiaExPrincipiisVisis ∧
-  ¬ M.perSeNotumDemonstrabileQuoadNos ∧
-  ¬ M.scitumEtCreditumSimulEodemSubiecto ∧
-  ¬ M.ordoModalis.possibile M.scitumEtCreditumSimulEodemSubiecto ∧
-  M.scitumEtCreditumInDiversisSubiectis ∧
-  -- q1.a6
-  M.ordoModalis.conveniens M.divisioInArticulos ∧
-  ¬ M.distinctioArticulorumSecundumSe ∧
-  M.distinctioArticulorumQuoadNosSpecialisDifficultas ∧
-  M.statusArticulationis.quoadSe ∧
-  ¬ M.statusArticulationis.quoadNos ∧
-  -- q1.a7
-  M.substantiaArticulorumInvarians ∧
-  ¬ M.creveruntArticuliQuantumAdSubstantiam ∧
-  M.creveruntArticuliQuantumAdExplicationem ∧
-  M.contineturInPrimisPrincipiis ∧
-  M.explicatioArticulorum .antePeccatum ≤ M.explicatioArticulorum .postPeccatumAnteChristum ∧
-  M.explicatioArticulorum .postPeccatumAnteChristum ≤ M.explicatioArticulorum .postGratiamRevelatam ∧
-  M.explicatioArticulorum .antePeccatum < M.explicatioArticulorum .postGratiamRevelatam ∧
-  -- q1.a8
-  M.articuliOrdinanturAdBeatitudinem ∧
-  M.partitioDivinitasVelHumanitasChristi ∧
-  M.numArticuliDivinitatis = 7 ∧
-  M.numArticuliHumanitatis = 7 ∧
-  M.numArticuliTotales = M.numArticuliDivinitatis + M.numArticuliHumanitatis ∧
-  M.ordoModalis.conveniens (M.numArticuliDivinitatis = 7 ∧ M.numArticuliHumanitatis = 7 ∧ M.numArticuliTotales = 14) ∧
-  (∀ p : PersonaDivina, M.trinitasArticulusPersonam p) ∧
-  -- q1.a9
-  M.ordoModalis.conveniens M.collectioInSymbolo ∧
-  M.breveEtClarumCompendium ∧
-  M.regulaUnitatisContraErrores ∧
-  M.servatSubstantiamFidei ∧
-  -- q1.a10
-  M.summusPontifexHabetAuctoritatemUniversalem ∧
-  (M.summusPontifexHabetAuctoritatemUniversalem → M.potestasOrdinandiSymbolumSummiPontificis) ∧
-  (M.potestasOrdinandiSymbolumSummiPontificis → M.summusPontifexHabetAuctoritatemUniversalem) ∧
-  M.novaEditioContraErroresServatSubstantiam ∧
-  -- q2.a1
-  M.cogitatioActus .dubitatio ∧ ¬ M.assensusFirmusActus .dubitatio ∧ ¬ M.motusAbObiectoViso .dubitatio ∧
-  M.cogitatioActus .suspicio ∧ ¬ M.assensusFirmusActus .suspicio ∧ ¬ M.motusAbObiectoViso .suspicio ∧
-  M.cogitatioActus .opinio ∧ ¬ M.assensusFirmusActus .opinio ∧ ¬ M.motusAbObiectoViso .opinio ∧
-  ¬ M.cogitatioActus .intellectusPrincipiorum ∧ M.assensusFirmusActus .intellectusPrincipiorum ∧ M.motusAbObiectoViso .intellectusPrincipiorum ∧
-  ¬ M.cogitatioActus .scientiaDemonstrativa ∧ M.assensusFirmusActus .scientiaDemonstrativa ∧ M.motusAbObiectoViso .scientiaDemonstrativa ∧
-  ¬ M.cogitatioActus .visioBeata ∧ M.assensusFirmusActus .visioBeata ∧ M.motusAbObiectoViso .visioBeata ∧
-  M.cogitatioActus .fides ∧ M.assensusFirmusActus .fides ∧ ¬ M.motusAbObiectoViso .fides ∧
-  M.credereMotusAbImperioVoluntatis ∧
-  -- q2.a2
-  M.unusActusUnusHabitusFidei ∧
-  (∀ r₁ r₂ : RelatioActusFidei, M.distinctioTriplexActus.idemRe r₁ r₂) ∧
-  (∀ r₁ r₂ : RelatioActusFidei, r₁ ≠ r₂ → M.distinctioTriplexActus.differensRatione r₁ r₂) ∧
-  M.credereDeoEstRatioFormalis ∧
-  M.credereDeumEstObiectumMateriale ∧
-  M.credereInDeumEstFinisVoluntatis ∧
-  -- q2.a3
-  M.naturaHumanaSubordinataAdBeatitudinemSupernaturalem ∧
-  (M.ip.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori → M.participatioScientiaeDivinae) ∧
-  M.ordoModalis.necessariumExSuppositione M.credereSupraRationemNecessariumAdSalutem ∧
-  ¬ M.ordoModalis.necessariumAbsolute M.credereSupraRationemNecessariumAdSalutem ∧
-  -- q2.a4
-  M.ordoModalis.necessariumExSuppositione M.crederePraeambulaNecessariumAdSalutem ∧
-  (∀ r : RatioPraeambuli, M.confertRationePraeambuli r) ∧
-  M.relictumSoliRationiTriplexInconveniens ∧
-  -- q2.a5
-  estLexVera M.lexDivina ∧
-  M.primaCredibiliaExpliciteNecessitateMedii ∧
-  ¬ M.secundariaCredibiliaExpliciteSimpliciter ∧
-  M.secundariaCredibiliaImpliciteInPraeparationeAnimi ∧
-  M.secundariaVirtuteInPrimisPrincipiis ∧
-  -- q2.a6
-  ¬ M.omnesAequaliterTenenturExplicite ∧
-  M.maioresHabentOfficiumDocendi ∧
-  ¬ M.minoresHabentOfficiumDocendi ∧
-  M.minoresSubordinanturInFideMaiorum ∧
-  M.mensuraExplicationis .minorSimplex < M.mensuraExplicationis .maiorPraelatus ∧
-  -- q2.a7
-  M.fidesChristiNecessitateMediiSemper ∧
-  M.ordoModalis.necessariumExSuppositione M.explicitaChristiPostGratiamProOmnibus ∧
-  M.explicitaChristiAnteChristum .maiorPraelatus ∧
-  ¬ M.explicitaChristiAnteChristum .minorSimplex ∧
-  M.implicitaChristiAnteChristumMinores ∧
-  -- q2.a8
-  (∀ p : PersonaDivina, M.trinitasImplicatPersonam p) ∧
-  M.explicitaChristiImplicatTrinitatem ∧
-  ¬ M.explicitaChristiSineTrinitate ∧
-  ¬ M.ordoModalis.possibile M.explicitaChristiSineTrinitate ∧
-  M.ordoModalis.necessariumExSuppositione M.explicitaTrinitatisPostGratiamProOmnibus ∧
-  M.explicitaTrinitatisAnteChristum .maiorPraelatus ∧
-  ¬ M.explicitaTrinitatisAnteChristum .minorSimplex ∧
-  M.implicitaTrinitatisAnteChristumMinores ∧
-  -- q2.a9
-  M.genusActusCredendi = GenusActus.actusHumanus ∧
-  M.actusCredendiEstIntellectusImperatusAVoluntate ∧
-  M.fidesFormataCumGratiaEtLiberoMeritoria ∧
-  ¬ M.fidesInformisMeritoria ∧
-  ¬ M.actusSineLiberoArbitrioMeritorius ∧
-  -- q2.a10
-  M.ratioDiminuitMeritum .praecedensAssensum ∧
-  ¬ M.ratioDiminuitMeritum .consequensAssensum ∧
-  M.ratioPraecedensCompellensDiminuit ∧
-  M.ratioConsequensAugetMeritum ∧
-  (M.refutatCredereSineRatione ∧
-    (M.refutatCredereSineRatione → M.ratioDiminuitMeritum .praecedensAssensum) ∧
-    M.ratioConsequensExAmoreVeritatis ∧
-    (M.ratioConsequensExAmoreVeritatis →
-      ¬ M.ratioDiminuitMeritum .consequensAssensum ∧ M.ratioConsequensAugetMeritum)) ∧
-  -- q3.a1
-  M.confessioEstActusExterior ∧
-  ¬ M.confessioEstActusInteriorCredere ∧
-  M.confessioOrdinaturAdFinemFidei ∧
-  (M.ip.ip_0015_actusExteriorEtPraeceptumAffirmativum ∧ M.confessioOrdinaturAdFinemFidei →
-    M.confessioEstActusFidei) ∧
-  M.confessioManifestatioVeritatisDivinae ∧
-  M.confessioElicitusVelImperatus ∧
-  -- q3.a2
-  (∀ g : GenusPraecepti, M.praeceptumObligatSemper g) ∧
-  M.praeceptumObligatAdSemper .negativum ∧
-  ¬ M.praeceptumObligatAdSemper .affirmativum ∧
-  ¬ M.negatioFideiCompatibilisCumSalute ∧
-  ¬ M.ordoModalis.possibile M.negatioFideiCompatibilisCumSalute ∧
-  M.ordoModalis.necessariumExSuppositione M.confessioProLocoEtTemporeHonorisVelUtilitatis ∧
-  M.lexDivina.praecipit .negativum ∧
-  M.lexDivina.praecipit .affirmativum
+  M.ip.ip_0015_actusExteriorEtPraeceptumAffirmativum
 
-/-! ### Helper projections from `RespondeoBody` -/
+/-- Cross-treatise `ActionCorridor` coupling (`HabitusCorridorSpec` for formed vs. unformed infused faith;
+    `ActusCorridorSpec` for interior believing, exterior confession, and exterior denial of faith). -/
+def CorridorFideiSound {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  -- Informed theological faith vs. unformed infused faith (ST II-II, q. 2, a. 9; q. 4, aa. 4-5)
+  ((M.habitusCorridor M.habitusFideiFormatae).facultas = .intellectusSubImperioVoluntatis ∧
+   (M.habitusCorridor M.habitusFideiFormatae).ratioFormalis = M.ratioVeritatisPrimae ∧
+   (M.habitusCorridor M.habitusFideiFormatae).origo = .infususADeo ∧
+   (M.habitusCorridor M.habitusFideiFormatae).habetCaritatem = true ∧
+   (M.habitusCorridor M.habitusFideiFormatae).habetPrudentiam = true ∧
+   (M.habitusCorridor M.habitusFideiInformis).facultas = .intellectusSubImperioVoluntatis ∧
+   (M.habitusCorridor M.habitusFideiInformis).ratioFormalis = M.ratioVeritatisPrimae ∧
+   (M.habitusCorridor M.habitusFideiInformis).origo = .infususADeo ∧
+   (M.habitusCorridor M.habitusFideiInformis).habetCaritatem = false) ∧
+  -- Interior act of formed faith, unformed act, upright confession, and intrinsically evil denial of faith
+  ((M.actusCorridor M.actusCredendiFormatus).genus = .actusHumanus ∧
+   (M.actusCorridor M.actusCredendiFormatus).obiectumExterius = .assensusVeritatiPrimae ∧
+   (M.actusCorridor M.actusCredendiFormatus).finisOperantis = .beatitudoAeternaEtHonorDei ∧
+   (M.actusCorridor M.actusCredendiFormatus).qualObiecti = .bonum ∧
+   (M.actusCorridor M.actusCredendiFormatus).qualCircumstantiae = .bonum ∧
+   (M.actusCorridor M.actusCredendiFormatus).qualFinis = .bonum ∧
+   (M.actusCorridor M.actusCredendiFormatus).conscientia = .recta ∧
+   (M.actusCorridor M.actusCredendiFormatus).sequiturConscientiam = true ∧
+   (M.actusCorridor M.actusCredendiInformis).genus = .actusHumanus ∧
+   (M.actusCorridor M.actusConfessionis).genus = .actusHumanus ∧
+   (M.actusCorridor M.actusConfessionis).obiectumExterius = .confessioVeritatisDivinae ∧
+   (M.actusCorridor M.actusConfessionis).finisOperantis = .utilitasProximiInFide ∧
+   (M.actusCorridor M.actusConfessionis).qualObiecti = .bonum ∧
+   (M.actusCorridor M.actusConfessionis).qualCircumstantiae = .bonum ∧
+   (M.actusCorridor M.actusConfessionis).qualFinis = .bonum ∧
+   (M.actusCorridor M.actusConfessionis).conscientia = .recta ∧
+   (M.actusCorridor M.actusConfessionis).sequiturConscientiam = true ∧
+   (M.actusCorridor M.actusNegationisFidei).genus = .actusHumanus ∧
+   (M.actusCorridor M.actusNegationisFidei).obiectumExterius = .negatioFideiExterior ∧
+   (M.actusCorridor M.actusNegationisFidei).finisOperantis = .evasioPericuliTemporalis ∧
+   (M.actusCorridor M.actusNegationisFidei).qualObiecti = .malum ∧
+   (M.actusCorridor M.actusNegationisFidei).qualFinis = .bonum)
 
-private theorem resp_ip_0011 {M : II_II_Q01_Q03_DeFideState} (hB : RespondeoBody M) :
-    M.ip.ip_0011_cognitumPerModumCognoscentis := hB.1
+/-- First-order doctrinal specification for `ST II-II, q. 1` (`aa. 1–10`: *De Obiecto Fidei*). -/
+def Q1Doctrina {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  -- q1.a1: CognitioMedium (quoIntelligitur/quodIntelligitur) + biconditional ratioFormalisFidei
+  (M.ontologia.gradus M.deusVeritasPrima = .actusPurusDeus ∧
+   (∀ r : Ratio, M.estRatioFormalisFidei r ↔ (M.estVeritasPrimaRatio r ∧ M.estRevelataADeoRatio r)) ∧
+   M.estRatioFormalisFidei M.ratioVeritatisPrimae ∧
+   (∀ x : U, M.subestFideiMaterialiter x ↔
+      ((M.cognitioFidei x).quodIntelligitur = x ∧
+       M.estRatioFormalisFidei (M.cognitioFidei x).quoIntelligitur ∧
+       (x = M.deusVeritasPrima ∨ M.ordinaturAdDeum x))) ∧
+   M.subestFideiMaterialiter M.deusVeritasPrima ∧
+   M.subestFideiMaterialiter M.effectusOrdinatusAdDeum ∧
+   ¬ M.ordinaturAdDeum M.resSaecularisExtraDeum ∧
+   M.resSaecularisExtraDeum ≠ M.deusVeritasPrima) ∧
+  -- q1.a2: Res incomplexa vs. enuntiabile complexum (QualifiedPred U RespectusComplexitatis)
+  ((M.cognitioFidei M.deusVeritasPrima).quodIntelligitur = M.deusVeritasPrima ∧
+   ¬ M.complexitasObiecti.simpliciter M.deusVeritasPrima ∧
+   ¬ M.complexitasObiecti.secundumQuid .exParteReiCreditae M.deusVeritasPrima ∧
+   M.complexitasObiecti.secundumQuid .exParteIntellectusCognoscentis M.deusVeritasPrima ∧
+   M.complexitasObiecti.secundumQuid .exParteIntellectusCognoscentis M.enuntiabileArticuli ∧
+   M.terminaturAssensusAd M.enuntiabileArticuli M.deusVeritasPrima ∧
+   ¬ M.terminaturAssensusAd M.enuntiabileArticuli M.enuntiabileArticuli) ∧
+  -- q1.a3: Modal exclusion of falsity per se under First Truth + per accidens erroneous opinion
+  ((∀ p : U, M.subestFideiModo p .perSe → ¬ M.estEnuntiabileFalsum p) ∧
+   ¬ M.ordoModalis.possibile (∃ p : U, M.subestFideiModo p .perSe ∧ M.estEnuntiabileFalsum p) ∧
+   M.subestFideiModo M.enuntiabileArticuli .perSe ∧
+   M.estEnuntiabileFalsum M.enuntiabileFalsumErroneum ∧
+   M.subestFideiModo M.enuntiabileFalsumErroneum .perAccidens ∧
+   M.estOpinioErroneaExtraFidem M.enuntiabileFalsumErroneum) ∧
+  -- q1.a4: Inevident object moved by will in via; beatific vision excludes faith
+  (M.statusViaeSubiecti M.viatorFidelis = .inVia ∧
+   M.statusViaeSubiecti M.viatorDemonstrans = .inVia ∧
+   M.statusViaeSubiecti M.comprehensorPatriae = .comprehensorBeatus ∧
+   M.creditumAb M.viatorFidelis M.mysteriumSupraRationem ∧
+   M.visumAb M.comprehensorPatriae M.mysteriumSupraRationem ∧
+   (∀ s x : U, ¬ (M.visumAb s x ∧ M.creditumAb s x)) ∧
+   (∀ s x : U, ¬ M.ordoModalis.possibile (M.visumAb s x ∧ M.creditumAb s x)) ∧
+   (∀ s x : U, M.statusViaeSubiecti s = .comprehensorBeatus → ¬ M.creditumAb s x)) ∧
+  -- q1.a5: Wave-2 repair — per se nota quoad nos are NOT demonstrable; universal cross-subject distinctness + modal exclusion
+  ((M.perSeNotumStatus M.principiumPerSeNotum).quoadSe ∧
+   (M.perSeNotumStatus M.principiumPerSeNotum).quoadNos ∧
+   (∀ p : U, (M.perSeNotumStatus p).quoadNos → ¬ M.estDemonstrabileRatione p) ∧
+   M.estDemonstrabileRatione M.praeambulumDeumEsse ∧
+   ¬ (M.perSeNotumStatus M.praeambulumDeumEsse).quoadNos ∧
+   (∀ s₁ s₂ x : U, M.scitumAb s₁ x → M.creditumAb s₂ x → s₁ ≠ s₂) ∧
+   (∀ s x : U, ¬ M.ordoModalis.possibile (M.scitumAb s x ∧ M.creditumAb s x)) ∧
+   (∀ s₁ s₂ x : U, M.scibileEtCredibileDiversis s₁ s₂ x ↔
+      (s₁ ≠ s₂ ∧ M.scitumAb s₁ x ∧ M.creditumAb s₂ x)) ∧
+   ¬ M.compatibilitasScientiaeQual.simpliciter M.praeambulumDeumEsse ∧
+   ¬ M.compatibilitasScientiaeQual.secundumQuid .idemSubiectumEodemTempore M.praeambulumDeumEsse ∧
+   M.compatibilitasScientiaeQual.secundumQuid .diversaSubiecta M.praeambulumDeumEsse) ∧
+  -- q1.a6 & q1.a7: Articulation quoad nos (not quoad se) & invariant substance vs. monotonic epoch explication
+  ((M.perSeNotumStatus M.deusVeritasPrima).quoadSe ∧
+   ¬ (M.perSeNotumStatus M.deusVeritasPrima).quoadNos ∧
+   M.ordoModalis.conveniens (M.divisibilisInArticulos M.enuntiabileArticuli) ∧
+   ¬ M.distinctioArticulorum.simpliciter M.deusVeritasPrima ∧
+   ¬ M.distinctioArticulorum.secundumQuid .secundumSe M.deusVeritasPrima ∧
+   M.distinctioArticulorum.secundumQuid .quoadNosSpecialisDifficultas M.deusVeritasPrima ∧
+   M.contineturInSubstantiaPrimorum M.enuntiabileArticuli ∧
+   ¬ M.incrementumArticulorum.simpliciter M.symbolumFidei ∧
+   ¬ M.incrementumArticulorum.secundumQuid .quantumAdSubstantiam M.symbolumFidei ∧
+   M.incrementumArticulorum.secundumQuid .quantumAdExplicationem M.symbolumFidei ∧
+   M.explicatioArticulorum .antePeccatum ≤ M.explicatioArticulorum .postPeccatumAnteChristum ∧
+   M.explicatioArticulorum .postPeccatumAnteChristum ≤ M.explicatioArticulorum .postGratiamRevelatam ∧
+   M.explicatioArticulorum .antePeccatum < M.explicatioArticulorum .postGratiamRevelatam) ∧
+  -- q1.a8, q1.a9, q1.a10: 7+7=14 Creed articles, Trinity persons, Symbol compendium, & Sovereign Pontiff authority
+  (M.ordinaturAdBeatitudinem M.symbolumFidei ∧
+   M.numArticuliPartis .maiestasDivinitatis = 7 ∧
+   M.numArticuliPartis .mysteriumHumanitatisChristi = 7 ∧
+   M.numArticuliTotales M.symbolumFidei =
+     M.numArticuliPartis .maiestasDivinitatis + M.numArticuliPartis .mysteriumHumanitatisChristi ∧
+   M.ordoModalis.conveniens
+     (M.numArticuliPartis .maiestasDivinitatis = 7 ∧
+      M.numArticuliPartis .mysteriumHumanitatisChristi = 7 ∧
+      M.numArticuliTotales M.symbolumFidei = 14) ∧
+   (∀ p : PersonaDivina, M.articulusImplicatPersonam M.symbolumFidei p) ∧
+   M.ordoModalis.conveniens (M.estCompendiumRegulaeFidei M.symbolumFidei) ∧
+   M.servatSubstantiamFidei M.symbolumFidei ∧
+   M.habetAuctoritatemUniversalem M.summusPontifex ∧
+   (∀ x : U, M.habetPotestatemEdendiSymbolum x ↔ M.habetAuctoritatemUniversalem x))
 
-private theorem resp_ip_0012 {M : II_II_Q01_Q03_DeFideState} (hB : RespondeoBody M) :
-    M.ip.ip_0012_habitusPerRationemFormalem := hB.2.1
+/-- First-order doctrinal specification for `ST II-II, q. 2` (`aa. 1–10`: *De Actu Interiore Fidei*). -/
+def Q2Doctrina {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  -- q2.a1: Cum assensione cogitare across all 7 cognitive modes
+  (M.habetCogitationemInquisitivam .dubitatio ∧ ¬ M.habetAssensumFirmum .dubitatio ∧ ¬ M.moveturAbObiectoViso .dubitatio ∧
+   M.habetCogitationemInquisitivam .suspicio ∧ ¬ M.habetAssensumFirmum .suspicio ∧ ¬ M.moveturAbObiectoViso .suspicio ∧
+   M.habetCogitationemInquisitivam .opinio ∧ ¬ M.habetAssensumFirmum .opinio ∧ ¬ M.moveturAbObiectoViso .opinio ∧
+   ¬ M.habetCogitationemInquisitivam .intellectusPrincipiorum ∧ M.habetAssensumFirmum .intellectusPrincipiorum ∧ M.moveturAbObiectoViso .intellectusPrincipiorum ∧
+   ¬ M.habetCogitationemInquisitivam .scientiaDemonstrativa ∧ M.habetAssensumFirmum .scientiaDemonstrativa ∧ M.moveturAbObiectoViso .scientiaDemonstrativa ∧
+   ¬ M.habetCogitationemInquisitivam .visioBeata ∧ M.habetAssensumFirmum .visioBeata ∧ M.moveturAbObiectoViso .visioBeata ∧
+   M.habetCogitationemInquisitivam .fides ∧ M.habetAssensumFirmum .fides ∧ ¬ M.moveturAbObiectoViso .fides ∧
+   M.moveturAbImperioVoluntatis M.actusCredendiFormatus) ∧
+  -- q2.a2: Triplex relatio (idem re, differens ratione) + per-act biconditionals
+  (M.unusActusEtHabitusFidei M.actusCredendiFormatus ∧
+   (∀ r₁ r₂ : RelatioActusFidei, M.distinctioTriplexActus.idemRe r₁ r₂) ∧
+   (∀ r₁ r₂ : RelatioActusFidei, r₁ ≠ r₂ → M.distinctioTriplexActus.differensRatione r₁ r₂) ∧
+   (∀ a : U, M.unusActusEtHabitusFidei a →
+      (M.aspectusActusFidei a .credereDeo ↔ M.respicitRationemFormalem a) ∧
+      (M.aspectusActusFidei a .credereDeum ↔ M.respicitObiectumMateriale a) ∧
+      (M.aspectusActusFidei a .credereInDeum ↔ M.ordinaturAdFinemVoluntatis a)) ∧
+   M.respicitRationemFormalem M.actusCredendiFormatus ∧
+   M.respicitObiectumMateriale M.actusCredendiFormatus ∧
+   M.ordinaturAdFinemVoluntatis M.actusCredendiFormatus) ∧
+  -- q2.a3 & q2.a4: Subordination to supernatural beatitude & praeambula counterfactual inconveniences + RatioPraeambuli
+  (M.subordinaturBeatitudiniSupernaturali M.viatorFidelis ∧
+   (M.ip.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori → M.participatScientiamDivinam M.viatorFidelis) ∧
+   M.ordoModalis.necessariumExSuppositione (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) ∧
+   ¬ M.ordoModalis.necessariumAbsolute (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) ∧
+   M.ordoModalis.necessariumExSuppositione (M.necessariumCredereAdSalutem M.praeambulumDeumEsse) ∧
+   (∀ r : RatioPraeambuli, M.confertRationePraeambuli M.praeambulumDeumEsse r) ∧
+   M.relictumSoliRationi M.praeambulumDeumEsse ∧
+   (∀ x : U, M.estDemonstrabileRatione x → M.relictumSoliRationi x →
+      M.cognosciturAPaucis x ∧ M.cognosciturPostLongumTempus x ∧ M.cognosciturCumAdmixtioneErroris x)) ∧
+  -- q2.a5 & q2.a6: Explicit primary vs. implicit secondary credibilia; unequal measure of maiores vs. minores
+  (estLexVera M.lexDivina ∧
+   M.teneturCredereQual.simpliciter M.mysteriumSupraRationem ∧
+   M.teneturCredereQual.secundumQuid .primaCredibiliaExplicite M.mysteriumSupraRationem ∧
+   ¬ M.teneturCredereQual.simpliciter M.articulusSecundarius ∧
+   M.teneturCredereQual.secundumQuid .secundariaCredibiliaInPraeparationeAnimi M.articulusSecundarius ∧
+   M.contineturInSubstantiaPrimorum M.articulusSecundarius ∧
+   M.habetOfficiumDocendi .maiorPraelatus ∧
+   ¬ M.habetOfficiumDocendi .minorSimplex ∧
+   M.subordinaturInFideMaiorum .minorSimplex ∧
+   M.mensuraExplicationis .minorSimplex < M.mensuraExplicationis .maiorPraelatus) ∧
+  -- q2.a7 & q2.a8: Explicit faith in Christ and Trinity across salvation history
+  (M.ordoModalis.necessariumExSuppositione
+     (∀ g : GradusFidelis, M.teneturExpliciteChristum .postGratiamRevelatam g) ∧
+   M.teneturExpliciteChristum .postPeccatumAnteChristum .maiorPraelatus ∧
+   ¬ M.teneturExpliciteChristum .postPeccatumAnteChristum .minorSimplex ∧
+   (∀ p : PersonaDivina, M.articulusImplicatPersonam M.mysteriumSupraRationem p) ∧
+   (∀ x : U, ¬ M.ordoModalis.possibile (M.explicitaChristiSineTrinitate x)) ∧
+   M.ordoModalis.necessariumExSuppositione
+     (∀ g : GradusFidelis, M.teneturExpliciteTrinitatem .postGratiamRevelatam g) ∧
+   M.teneturExpliciteTrinitatem .postPeccatumAnteChristum .maiorPraelatus ∧
+   ¬ M.teneturExpliciteTrinitatem .postPeccatumAnteChristum .minorSimplex) ∧
+  -- q2.a9 & q2.a10: Merit of formed faith + free will; volitional conditions refutatCredereSineRatione & inquirereExAmoreVeritatis
+  (M.habetLiberumArbitrium M.actusCredendiFormatus ∧
+   M.habetLiberumArbitrium M.actusCredendiInformis ∧
+   ¬ M.habetLiberumArbitrium M.actusSineLiberoArbitrio ∧
+   (M.actusCorridor M.actusSineLiberoArbitrio).genus = .actusHominis ∧
+   M.estActusMeritorius M.actusCredendiFormatus ∧
+   ¬ M.estActusMeritorius M.actusCredendiInformis ∧
+   ¬ M.estActusMeritorius M.actusSineLiberoArbitrio ∧
+   M.ordoRationisHumanae M.ratioHumanaPraecedensRefutans = .praecedensAssensum ∧
+   M.refutatCredereSineRatione M.ratioHumanaPraecedensRefutans ∧
+   M.ordoRationisHumanae M.ratioHumanaConsequensAmans = .consequensAssensum ∧
+   M.inquirereExAmoreVeritatis M.ratioHumanaConsequensAmans ∧
+   (∀ r : U, M.ordoRationisHumanae r = .praecedensAssensum →
+      (M.diminuitMeritumFidei r ↔ M.refutatCredereSineRatione r)) ∧
+   (∀ r : U, M.ordoRationisHumanae r = .consequensAssensum →
+      (¬ M.diminuitMeritumFidei r ∧ (M.augetMeritumFidei r ↔ M.inquirereExAmoreVeritatis r))))
 
-private theorem resp_ip_0013 {M : II_II_Q01_Q03_DeFideState} (hB : RespondeoBody M) :
-    M.ip.ip_0013_evidensNecessitatAssensum := hB.2.2.1
+/-- First-order doctrinal specification for `ST II-II, q. 3` (`aa. 1–2`: *De Actu Exteriore Confessionis Fidei*). -/
+def Q3Doctrina {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  -- q3.a1: Exterior confession ordered to end of faith manifesting divine truth
+  ((M.cognitioFidei M.actusConfessionis).quodIntelligitur = M.actusConfessionis ∧
+   ¬ M.confessioQual.simpliciter M.actusConfessionis ∧
+   ¬ M.confessioQual.secundumQuid .actusInteriorCredere M.actusConfessionis ∧
+   M.confessioQual.secundumQuid .actusExteriorConfessio M.actusConfessionis ∧
+   M.manifestatVeritatemDivinam M.actusConfessionis) ∧
+  -- q3.a2: Precepts semper vs. ad semper; circumstance l where omission harms God's honor or neighbor's utility; impossibility of denial with salvation
+  ((∀ g : GenusPraecepti, M.praeceptumObligatSemper g) ∧
+   M.praeceptumObligatAdSemper .negativum ∧
+   ¬ M.praeceptumObligatAdSemper .affirmativum ∧
+   M.lexDivina.praecipit .negativum ∧
+   M.lexDivina.praecipit .affirmativum ∧
+   M.estTempusEtLocus M.locusPersecutionisPublicae ∧
+   M.omissioDetrahitHonoriVelUtilitati M.locusPersecutionisPublicae ∧
+   M.estTempusEtLocus M.locusTranquillusPrivatus ∧
+   ¬ M.omissioDetrahitHonoriVelUtilitati M.locusTranquillusPrivatus ∧
+   ¬ M.obligatConfessioProLocoEtTempore M.locusTranquillusPrivatus ∧
+   (∀ l : U, M.estTempusEtLocus l ∧ M.omissioDetrahitHonoriVelUtilitati l →
+      M.ordoModalis.necessariumExSuppositione (M.obligatConfessioProLocoEtTempore l)) ∧
+   ¬ M.compatibilisCumSalute M.actusNegationisFidei ∧
+   ¬ M.ordoModalis.possibile (M.compatibilisCumSalute M.actusNegationisFidei))
 
-private theorem resp_ip_0014 {M : II_II_Q01_Q03_DeFideState} (hB : RespondeoBody M) :
-    M.ip.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori := hB.2.2.2.1
+/--
+Restrictive first-order `RespondeoBody` across all 22 articles of `ST II-II, qq. 1–3` (*De Fide*),
+conjoining the total negatively-guarded 22-article `Option ModusResponsionisFidei` *Disputatio* table,
+`ImplicitPremises` (`IP-0011`..`IP-0015`), cross-treatise `ActionCorridor` coupling, and `Q1Doctrina`..`Q3Doctrina`.
+-/
+def RespondeoBody {U : Type} (M : II_II_Q01_Q03_DeFideState U) : Prop :=
+  DisputatioClusterSound M ∧
+  ImplicitPremisesSound M ∧
+  CorridorFideiSound M ∧
+  Q1Doctrina M ∧
+  Q2Doctrina M ∧
+  Q3Doctrina M
 
-private theorem resp_ip_0015 {M : II_II_Q01_Q03_DeFideState} (hB : RespondeoBody M) :
-    M.ip.ip_0015_actusExteriorEtPraeceptumAffirmativum := hB.2.2.2.2.1
+/-! ### Private Projection Helpers -/
+
+private theorem rb_disp {U : Type} {M : II_II_Q01_Q03_DeFideState U} (hB : RespondeoBody M) :
+    DisputatioClusterSound M := hB.1
+
+private theorem rb_ip {U : Type} {M : II_II_Q01_Q03_DeFideState U} (hB : RespondeoBody M) :
+    ImplicitPremisesSound M := hB.2.1
+
+private theorem rb_corr {U : Type} {M : II_II_Q01_Q03_DeFideState U} (hB : RespondeoBody M) :
+    CorridorFideiSound M := hB.2.2.1
+
+private theorem rb_q1 {U : Type} {M : II_II_Q01_Q03_DeFideState U} (hB : RespondeoBody M) :
+    Q1Doctrina M := hB.2.2.2.1
+
+private theorem rb_q2 {U : Type} {M : II_II_Q01_Q03_DeFideState U} (hB : RespondeoBody M) :
+    Q2Doctrina M := hB.2.2.2.2.1
+
+private theorem rb_q3 {U : Type} {M : II_II_Q01_Q03_DeFideState U} (hB : RespondeoBody M) :
+    Q3Doctrina M := hB.2.2.2.2.2
 
 /-! ### Per-Article Adjudicated Theorems (`II-II.q1.a1` through `II-II.q3.a2`) -/
 
 /--
 @provenance st_id="II-II.q1.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ObiectumFidei", "VeritasPrima", "RatioFormalis", "ObiectumMateriale", "RevelatioDivina", "InOrdineAdDeum", "Ratio", "Habitus"]
-@english_summary "The formal aspect of the object of faith is the First Truth revealed by God (via IP-0012), and its material object falls under faith only as ordered to God. Certifies the non-bijective Disputatio topology (3 OBJ, 1 SC, 2 RES; RES_1->OBJ_1, RES_2->OBJ_3, DirectResp:OBJ_2)."
+@english_summary "The formal aspect of the object of faith is the First Truth revealed by God (deduced with bridge_ip_0012), while material objects fall under faith via CognitioMedium iff ordered to God. Certifies non-bijective Disputatio topology (3 OBJ, 1 SC, 2 RES; RES_1->OBJ_1, DirectResp:OBJ_2, RES_2->OBJ_3) with explicit = none negative guards."
 -/
-theorem thm_II_II_q1_a1 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.obiectumFormaleEstVeritasPrimaRevelata ∧
-    M.obiectumMaterialeInOrdineAdDeum ∧
-    M.nihilSubFideNisiPerVeritatemPrimam ∧
-    M.disputatio_q1_a1.numObj = 3 ∧
-    M.disputatio_q1_a1.numSc = 1 ∧
-    M.disputatio_q1_a1.numRes = 2 ∧
-    2 ∈ M.disputatio_q1_a1.directRespObj ∧
-    M.disputatio_q1_a1.isNonBijective ∧
-    nonBijectivaQ1A1 ∧
-    M.cognitioFidei.quoIntelligitur = M.ratioFidei ∧
-    M.cognitioFidei.quodIntelligitur = .obiectumMateriale := by
-  have h12 := resp_ip_0012 hB
-  rcases hB with ⟨_, _, _, _, _, hD1, _, ⟨hQuo, hQuod, hFormImp⟩, hMat, hSub, _⟩
-  refine ⟨hFormImp h12, hMat, hSub, ?_, ?_, ?_, ?_, ?_, nonBijectivaQ1A1_holds, hQuo, hQuod⟩
-  · rw [hD1]; rfl
-  · rw [hD1]; rfl
-  · rw [hD1]; rfl
-  · rw [hD1]; simp [disputatio_II_II_q1_a1]
-  · rw [hD1]; exact Or.inl (by decide)
+theorem thm_II_II_q1_a1 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.ontologia.gradus M.deusVeritasPrima = .actusPurusDeus ∧
+    (∀ r : Ratio, M.estRatioFormalisFidei r ↔ (M.estVeritasPrimaRatio r ∧ M.estRevelataADeoRatio r)) ∧
+    M.subestFideiMaterialiter M.deusVeritasPrima ∧
+    M.subestFideiMaterialiter M.effectusOrdinatusAdDeum ∧
+    ¬ M.subestFideiMaterialiter M.resSaecularisExtraDeum ∧
+    M.estRatioFormalisFidei (M.cognitioFidei M.effectusOrdinatusAdDeum).quoIntelligitur ∧
+    (CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
+     (M.actusCorridor M.actusCredendiFormatus).genus ≠ .actusHominis) ∧
+    M.numObjections .q1_a1 = 3 ∧
+    M.numSedContra .q1_a1 = 1 ∧
+    M.numResponsiones .q1_a1 = 2 ∧
+    M.disputatioEdge .q1_a1 1 1 = some .refutedPremise ∧
+    M.disputatioEdge .q1_a1 2 3 = some .refutedPremise ∧
+    M.directRespondeo .q1_a1 2 = some .directInRespondeo ∧
+    M.disputatioEdge .q1_a1 1 2 = none ∧
+    M.disputatioEdge .q1_a1 2 2 = none ∧
+    M.disputatioEdge .q1_a1 3 1 = none ∧
+    (M.q1a1Ledger .obj2).1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq1 := (rb_q1 hB).1
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hQuoEff : M.estRatioFormalisFidei (M.cognitioFidei M.effectusOrdinatusAdDeum).quoIntelligitur :=
+    ((hq1.2.2.2.1 M.effectusOrdinatusAdDeum).mp hq1.2.2.2.2.2.1).2.1
+  have hNotSaec : ¬ M.subestFideiMaterialiter M.resSaecularisExtraDeum := by
+    intro hSub
+    rcases ((hq1.2.2.2.1 M.resSaecularisExtraDeum).mp hSub).2.2 with hEq | hOrd
+    · exact hq1.2.2.2.2.2.2.2 hEq
+    · exact hq1.2.2.2.2.2.2.1 hOrd
+  refine ⟨hq1.1, hq1.2.1, hq1.2.2.2.2.1, hq1.2.2.2.2.2.1, hNotSaec, hQuoEff, hBr12,
+    hd.1 .q1_a1, hd.2.1 .q1_a1, hd.2.2.1 .q1_a1,
+    hd.2.2.2.1 .q1_a1 1 1, hd.2.2.2.1 .q1_a1 2 3, hd.2.2.2.2.1 .q1_a1 2,
+    hd.2.2.2.1 .q1_a1 1 2, hd.2.2.2.1 .q1_a1 2 2, hd.2.2.2.1 .q1_a1 3 1, ?_⟩
+  rw [hd.2.2.2.2.2.1 .obj2]
+  exact disputatioMapQ1A1_non_bijective.1
 
 /--
 @provenance st_id="II-II.q1.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ObiectumFidei", "Res", "Enuntiabile", "Incomplexum", "Complexum", "ActusHumanus", "SecundumQuid"]
-@english_summary "On the part of the reality believed, the object of faith is simple (res incomplexa), while via IP-0011 on the part of the human knower it is received as a complex proposition (enuntiabile); yet the act of believing terminates at the reality signified rather than at the proposition."
+@english_summary "Via bridge_ip_0011 (cognitum est in cognoscente per modum cognoscentis), the divine object is simple on the part of the reality believed yet received as a complex proposition on the part of the human intellect, while assent terminates at the reality signified."
 -/
-theorem thm_II_II_q1_a2 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.ip.ip_0011_cognitumPerModumCognoscentis ∧
-    ¬ M.obiectumComplexumExParteRei ∧
-    M.resCreditaEstIncomplexa ∧
-    M.enuntiabileComplexumExParteCredentis ∧
-    M.actusCredendiTerminaturAdRemNonEnuntiabile := by
-  have h11 := resp_ip_0011 hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, hNotCpx, hIncx, hImp, _⟩
-  obtain ⟨hEnunt, hTerm⟩ := hImp h11
-  exact ⟨h11, hNotCpx, hIncx, hEnunt, hTerm⟩
+theorem thm_II_II_q1_a2 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    (¬ M.complexitasObiecti.simpliciter M.deusVeritasPrima ∧
+     M.complexitasObiecti.secundumQuid .exParteIntellectusCognoscentis M.deusVeritasPrima) ∧
+    ¬ M.complexitasObiecti.secundumQuid .exParteReiCreditae M.deusVeritasPrima ∧
+    M.terminaturAssensusAd M.enuntiabileArticuli M.deusVeritasPrima ∧
+    ¬ M.terminaturAssensusAd M.enuntiabileArticuli M.enuntiabileArticuli ∧
+    M.disputatioEdge .q1_a2 1 1 = some .refutedPremise ∧
+    M.disputatioEdge .q1_a2 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq := (rb_q1 hB).2.1
+  have hBr11 := bridge_ip_0011_enuntiabile_et_res_distinguo
+    M.ip (M.cognitioFidei M.deusVeritasPrima) M.complexitasObiecti
+    .exParteIntellectusCognoscentis hip.1
+    (fun _ => by rw [hq.1]; exact ⟨hq.2.1, hq.2.2.2.1⟩)
+  rw [hq.1] at hBr11
+  exact ⟨hBr11, hq.2.2.1, hq.2.2.2.2.2.1, hq.2.2.2.2.2.2,
+    hd.2.2.2.1 .q1_a2 1 1, hd.2.2.2.1 .q1_a2 4 1⟩
 
 /--
 @provenance st_id="II-II.q1.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["VeritasPrima", "Falsum", "RatioFormalis", "PerSe", "PerAccidens", "Possibile", "Habitus"]
-@english_summary "Nothing false can fall per se or possibly under genuine faith, since faith assents under the formal aspect of infallible First Truth; falsehood arises only per accidens in erroneous opinion outside genuine revelation."
+@english_summary "Via bridge_ip_0012, nothing false can fall per se or possibly under genuine faith specified by First Truth, while accidental falsehood occurs only per accidens in erroneous opinion outside genuine revelation."
 -/
-theorem thm_II_II_q1_a3 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    ¬ M.falsumSubestFideiPerSe ∧
-    ¬ M.ordoModalis.possibile M.falsumSubestFideiPerSe ∧
-    M.veritasPrimaExcluditFalsum ∧
-    M.falsumTantumPerAccidens ∧
-    M.opinioErroneaExtraFidem ∧
-    CausalitasModus.perSe ≠ CausalitasModus.perAccidens := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hNF, hNPos, hVEx, hPA, hOp, _⟩
-  exact ⟨hNF, hNPos, hVEx, hPA, hOp, by decide⟩
+theorem thm_II_II_q1_a3 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    (∀ p : U, M.subestFideiModo p .perSe → ¬ M.estEnuntiabileFalsum p) ∧
+    ¬ M.ordoModalis.possibile (∃ p : U, M.subestFideiModo p .perSe ∧ M.estEnuntiabileFalsum p) ∧
+    ¬ M.subestFideiModo M.enuntiabileFalsumErroneum .perSe ∧
+    M.subestFideiModo M.enuntiabileFalsumErroneum .perAccidens ∧
+    M.estOpinioErroneaExtraFidem M.enuntiabileFalsumErroneum ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
+    M.numObjections .q1_a3 = 4 ∧
+    M.disputatioEdge .q1_a3 4 4 = some .refutedPremise ∧
+    M.disputatioEdge .q1_a3 5 5 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq := (rb_q1 hB).2.2.1
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hNotPerSe : ¬ M.subestFideiModo M.enuntiabileFalsumErroneum .perSe :=
+    fun hPS => hq.1 M.enuntiabileFalsumErroneum hPS hq.2.2.2.1
+  exact ⟨hq.1, hq.2.1, hNotPerSe, hq.2.2.2.2.1, hq.2.2.2.2.2, hBr12.1,
+    hd.1 .q1_a3, hd.2.2.2.1 .q1_a3 4 4, hd.2.2.2.1 .q1_a3 5 5⟩
 
 /--
 @provenance st_id="II-II.q1.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ObiectumFidei", "Visum", "Assensus", "Voluntas", "StatusViae", "Beatitudo", "Possibile"]
-@english_summary "Faith gives assent through command of the will rather than sight (IP-0013); hence the same object cannot simultaneously be seen and believed by the same subject, and beatific vision in patria excludes faith."
+@english_summary "Faith is a deliberate actusHumanus moved by the will in via (deduced via bridge_ip_0012 & bridge_ip_0014); the same object cannot simultaneously or possibly be seen and believed by the same subject, and beatific vision in patria excludes faith."
 -/
-theorem thm_II_II_q1_a4 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
+theorem thm_II_II_q1_a4 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
     M.ip.ip_0013_evidensNecessitatAssensum ∧
-    M.assensusFideiPerVoluntatemInVia ∧
-    ¬ M.visumEtCreditumSimulEodemSubiecto ∧
-    ¬ M.ordoModalis.possibile M.visumEtCreditumSimulEodemSubiecto ∧
-    M.visioBeataExcluditFidem ∧
-    StatusViae.inVia ≠ StatusViae.comprehensorBeatus := by
-  have h13 := resp_ip_0013 hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hAss, hNVS, hNPV, hVB, _⟩
-  exact ⟨h13, hAss, hNVS, hNPV, hVB, by decide⟩
+    M.statusViaeSubiecti M.viatorFidelis ≠ .comprehensorBeatus ∧
+    (∀ s x : U, ¬ (M.visumAb s x ∧ M.creditumAb s x)) ∧
+    (∀ s x : U, ¬ M.ordoModalis.possibile (M.visumAb s x ∧ M.creditumAb s x)) ∧
+    ¬ M.creditumAb M.comprehensorPatriae M.mysteriumSupraRationem ∧
+    M.disputatioEdge .q1_a4 2 2 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q1_a4 1 2 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq4 := (rb_q1 hB).2.2.2.1
+  have hq2_3 := (rb_q2 hB).2.2.1
+  have hBr14 := bridge_ip_0014_fides_necessitas_suppositionis
+    M.ip M.ordoModalis (M.statusViaeSubiecti M.viatorFidelis)
+    (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) hip.2.2.2.1
+    (fun _ => ⟨hq4.1, hq2_3.2.2.1⟩)
+  exact ⟨hip.2.2.1, hBr14.1, hq4.2.2.2.2.2.1, hq4.2.2.2.2.2.2.1,
+    hq4.2.2.2.2.2.2.2 M.comprehensorPatriae M.mysteriumSupraRationem hq4.2.2.1,
+    hd.2.2.2.1 .q1_a4 2 2, hd.2.2.2.1 .q1_a4 1 2⟩
 
 /--
 @provenance st_id="II-II.q1.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Scientia", "Fides", "PerSe", "QuoadNos", "Simpliciter", "SecundumQuid", "Possibile"]
-@english_summary "Because demonstrative science proceeds from undemonstrated self-evident principles (per se nota quoad nos), the same person cannot simultaneously know by science and believe by faith the same object, though across distinct subjects one may demonstrate what another believes."
+@english_summary "Principles per se nota quoad nos are undemonstrated premises (not demonstrable conclusions), and it is modally impossible for one subject simultaneously to hold demonstrative science and faith of the same truth, whereas distinct subjects (s₁ ≠ s₂) may respectively know and believe the same praeambulum."
 -/
-theorem thm_II_II_q1_a5 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.scientiaExPrincipiisVisis ∧
-    ¬ M.perSeNotumDemonstrabileQuoadNos ∧
-    ¬ M.ordoModalis.possibile M.scitumEtCreditumSimulEodemSubiecto ∧
-    (let P : QualifiedPred Unit RespectusScientiae :=
-      { simpliciter := fun _ => M.scitumEtCreditumSimulEodemSubiecto
-        secundumQuid := fun r _ =>
-          match r with
-          | .idemSubiectumEodemTempore => M.scitumEtCreditumSimulEodemSubiecto
-          | .diversaSubiecta => M.scitumEtCreditumInDiversisSubiectis }
-     ¬ P.simpliciter () ∧ P.secundumQuid .diversaSubiecta ()) := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSci, hNPSN, hNSC, hNPSC, hDiv, _⟩
-  refine ⟨hSci, hNPSN, hNPSC, ?_⟩
-  exact distinguo_simpliciter_secundumQuid
-    { simpliciter := fun _ => M.scitumEtCreditumSimulEodemSubiecto
-      secundumQuid := fun r _ =>
-        match r with
-        | RespectusScientiae.idemSubiectumEodemTempore => M.scitumEtCreditumSimulEodemSubiecto
-        | RespectusScientiae.diversaSubiecta => M.scitumEtCreditumInDiversisSubiectis }
-    () RespectusScientiae.diversaSubiecta hNSC hDiv
+theorem thm_II_II_q1_a5 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    (M.perSeNotumStatus M.principiumPerSeNotum).quoadNos ∧
+    ¬ M.estDemonstrabileRatione M.principiumPerSeNotum ∧
+    (∀ p : U, (M.perSeNotumStatus p).quoadNos → ¬ M.estDemonstrabileRatione p) ∧
+    (∀ s₁ s₂ x : U, M.scitumAb s₁ x → M.creditumAb s₂ x → s₁ ≠ s₂) ∧
+    (∀ s x : U, ¬ M.ordoModalis.possibile (M.scitumAb s x ∧ M.creditumAb s x)) ∧
+    (∀ s₁ s₂ x : U, M.scibileEtCredibileDiversis s₁ s₂ x ↔
+      (s₁ ≠ s₂ ∧ M.scitumAb s₁ x ∧ M.creditumAb s₂ x)) ∧
+    (¬ M.compatibilitasScientiaeQual.simpliciter M.praeambulumDeumEsse ∧
+     M.compatibilitasScientiaeQual.secundumQuid .diversaSubiecta M.praeambulumDeumEsse) ∧
+    (M.actusCorridor M.actusCredendiFormatus).genus ≠ .actusHominis ∧
+    M.disputatioEdge .q1_a5 3 3 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q1_a5 4 4 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q1_a5 5 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq5 := (rb_q1 hB).2.2.2.2.1
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hDist := distinguo_simpliciter_secundumQuid
+    M.compatibilitasScientiaeQual M.praeambulumDeumEsse .diversaSubiecta
+    hq5.2.2.2.2.2.2.2.2.1 hq5.2.2.2.2.2.2.2.2.2.2
+  exact ⟨hq5.2.1, hq5.2.2.1 M.principiumPerSeNotum hq5.2.1, hq5.2.2.1,
+    hq5.2.2.2.2.2.1, hq5.2.2.2.2.2.2.1, hq5.2.2.2.2.2.2.2.1, hDist, hBr12.2,
+    hd.2.2.2.1 .q1_a5 3 3, hd.2.2.2.1 .q1_a5 4 4, hd.2.2.2.1 .q1_a5 5 1⟩
 
 /--
 @provenance st_id="II-II.q1.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ArticulusFidei", "VeritasPrima", "SecundumSe", "QuoadNos", "Simpliciter", "SecundumQuid", "Conveniens", "Possibile"]
-@english_summary "Although divine truth is unified in itself (secundum se), relative to human intellect (quoad nos) credible truths are fittingly and possibly divided into distinct articles wherever a special difficulty demands explicit formulation."
+@english_summary "Although First Truth is unified in itself (quoadSe, not quoadNos), via bridge_ip_0011 credible truths are fittingly and possibly articulated quoad nos wherever a special difficulty arises for human cognition."
 -/
-theorem thm_II_II_q1_a6 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.ordoModalis.conveniens M.divisioInArticulos ∧
-    M.ordoModalis.possibile M.divisioInArticulos ∧
-    M.statusArticulationis.quoadSe ∧
-    ¬ M.statusArticulationis.quoadNos ∧
-    (let P : QualifiedPred Unit RespectusArticulationis :=
-      { simpliciter := fun _ => M.distinctioArticulorumSecundumSe
-        secundumQuid := fun r _ =>
-          match r with
-          | .secundumSe => M.distinctioArticulorumSecundumSe
-          | .quoadNos => M.distinctioArticulorumQuoadNosSpecialisDifficultas }
-     ¬ P.simpliciter () ∧ P.secundumQuid .quoadNos ()) := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hConv, hNSec, hQN, hSQS, hNQN, _⟩
-  refine ⟨hConv, M.ordoModalis.conv_impl_poss _ hConv, hSQS, hNQN, ?_⟩
-  exact distinguo_simpliciter_secundumQuid
-    { simpliciter := fun _ => M.distinctioArticulorumSecundumSe
-      secundumQuid := fun r _ =>
-        match r with
-        | RespectusArticulationis.secundumSe => M.distinctioArticulorumSecundumSe
-        | RespectusArticulationis.quoadNos => M.distinctioArticulorumQuoadNosSpecialisDifficultas }
-    () RespectusArticulationis.quoadNos hNSec hQN
+theorem thm_II_II_q1_a6 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.ordoModalis.conveniens (M.divisibilisInArticulos M.enuntiabileArticuli) ∧
+    M.ordoModalis.possibile (M.divisibilisInArticulos M.enuntiabileArticuli) ∧
+    (M.perSeNotumStatus M.deusVeritasPrima).quoadSe ∧
+    ¬ (M.perSeNotumStatus M.deusVeritasPrima).quoadNos ∧
+    (¬ M.distinctioArticulorum.simpliciter M.deusVeritasPrima ∧
+     M.distinctioArticulorum.secundumQuid .quoadNosSpecialisDifficultas M.deusVeritasPrima) ∧
+    M.disputatioEdge .q1_a6 1 1 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q1_a6 2 2 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q1_a6 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq2 := (rb_q1 hB).2.1
+  have hq6 := (rb_q1 hB).2.2.2.2.2.1
+  have hBr11 := bridge_ip_0011_enuntiabile_et_res_distinguo
+    M.ip (M.cognitioFidei M.deusVeritasPrima) M.distinctioArticulorum
+    .quoadNosSpecialisDifficultas hip.1
+    (fun _ => by rw [hq2.1]; exact ⟨hq6.2.2.2.1, hq6.2.2.2.2.2.1⟩)
+  rw [hq2.1] at hBr11
+  exact ⟨hq6.2.2.1, M.ordoModalis.conv_impl_poss _ hq6.2.2.1, hq6.1, hq6.2.1, hBr11,
+    hd.2.2.2.1 .q1_a6 1 1, hd.2.2.2.1 .q1_a6 2 2, hd.2.2.2.1 .q1_a6 4 1⟩
 
 /--
 @provenance st_id="II-II.q1.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ArticulusFidei", "Substantia", "Explicatio", "SecundumQuid", "Simpliciter", "Ratio"]
-@english_summary "In substance all articles of faith remain invariant and implicitly contained in the primary principles of faith across all epochs; in explicit unfolding, the number of articles increases monotonically and strictly from before the Fall to the time of revealed grace."
+@english_summary "In substance all articles remain invariant and implicitly contained in the primary truths of faith; in explicit unfolding (secundumQuid .quantumAdExplicationem), the articles grow monotonically and strictly across epochs."
 -/
-theorem thm_II_II_q1_a7 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.substantiaArticulorumInvarians ∧
-    M.contineturInPrimisPrincipiis ∧
+theorem thm_II_II_q1_a7 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.contineturInSubstantiaPrimorum M.enuntiabileArticuli ∧
     M.explicatioArticulorum .antePeccatum ≤ M.explicatioArticulorum .postGratiamRevelatam ∧
     M.explicatioArticulorum .antePeccatum < M.explicatioArticulorum .postGratiamRevelatam ∧
-    (let P : QualifiedPred Unit RespectusTemporisFidei :=
-      { simpliciter := fun _ => M.creveruntArticuliQuantumAdSubstantiam
-        secundumQuid := fun r _ =>
-          match r with
-          | .quantumAdSubstantiam => M.creveruntArticuliQuantumAdSubstantiam
-          | .quantumAdExplicationem => M.creveruntArticuliQuantumAdExplicationem }
-     ¬ P.simpliciter () ∧ P.secundumQuid .quantumAdExplicationem ()) := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hInv, hNCSub, hCExp, hCont, hLe1, hLe2, hLt, _⟩
-  refine ⟨hInv, hCont, Nat.le_trans hLe1 hLe2, hLt, ?_⟩
-  exact distinguo_simpliciter_secundumQuid
-    { simpliciter := fun _ => M.creveruntArticuliQuantumAdSubstantiam
-      secundumQuid := fun r _ =>
-        match r with
-        | RespectusTemporisFidei.quantumAdSubstantiam => M.creveruntArticuliQuantumAdSubstantiam
-        | RespectusTemporisFidei.quantumAdExplicationem => M.creveruntArticuliQuantumAdExplicationem }
-    () RespectusTemporisFidei.quantumAdExplicationem hNCSub hCExp
+    (¬ M.incrementumArticulorum.simpliciter M.symbolumFidei ∧
+     M.incrementumArticulorum.secundumQuid .quantumAdExplicationem M.symbolumFidei) ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
+    M.disputatioEdge .q1_a7 2 2 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q1_a7 5 2 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq6 := (rb_q1 hB).2.2.2.2.2.1
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hLe := Nat.le_trans hq6.2.2.2.2.2.2.2.2.2.2.1 hq6.2.2.2.2.2.2.2.2.2.2.2.1
+  have hDist := distinguo_simpliciter_secundumQuid
+    M.incrementumArticulorum M.symbolumFidei .quantumAdExplicationem
+    hq6.2.2.2.2.2.2.2.1 hq6.2.2.2.2.2.2.2.2.2.1
+  exact ⟨hq6.2.2.2.2.2.2.1, hLe, hq6.2.2.2.2.2.2.2.2.2.2.2.2, hDist, hBr12.1,
+    hd.2.2.2.1 .q1_a7 2 2, hd.2.2.2.1 .q1_a7 5 2⟩
 
 /--
 @provenance st_id="II-II.q1.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ArticulusFidei", "Divinitas", "HumanitasChristi", "Beatitudo", "PersonaDivina", "Conveniens", "Possibile"]
-@english_summary "The articles of faith are fittingly enumerated around eternal beatitude as fourteen: seven pertaining to the majesty of the Godhead (explicitly involving Father, Son, and Holy Spirit) and seven pertaining to the mystery of Christ's humanity."
+@english_summary "Ordered to eternal beatitude, the articles of the Creed are fittingly and possibly enumerated as fourteen (seven on the majesty of the Godhead involving Father, Son, and Holy Spirit, and seven on Christ's humanity)."
 -/
-theorem thm_II_II_q1_a8 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.articuliOrdinanturAdBeatitudinem ∧
-    M.partitioDivinitasVelHumanitasChristi ∧
-    M.numArticuliDivinitatis + M.numArticuliHumanitatis = 14 ∧
-    M.numArticuliTotales = 14 ∧
-    M.ordoModalis.possibile (M.numArticuliDivinitatis = 7 ∧ M.numArticuliHumanitatis = 7 ∧ M.numArticuliTotales = 14) ∧
-    (M.trinitasArticulusPersonam .pater ∧
-     M.trinitasArticulusPersonam .filius ∧
-     M.trinitasArticulusPersonam .spiritusSanctus) := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hBeat, hPart, hD7, hH7, hTotEq, hConv, hTrin, _⟩
-  refine ⟨hBeat, hPart, ?_, ?_, M.ordoModalis.conv_impl_poss _ hConv, ⟨hTrin .pater, hTrin .filius, hTrin .spiritusSanctus⟩⟩
-  · omega
-  · omega
+theorem thm_II_II_q1_a8 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.ordinaturAdBeatitudinem M.symbolumFidei ∧
+    M.numArticuliPartis .maiestasDivinitatis + M.numArticuliPartis .mysteriumHumanitatisChristi = 14 ∧
+    M.numArticuliTotales M.symbolumFidei = 14 ∧
+    M.ordoModalis.possibile
+      (M.numArticuliPartis .maiestasDivinitatis = 7 ∧
+       M.numArticuliPartis .mysteriumHumanitatisChristi = 7 ∧
+       M.numArticuliTotales M.symbolumFidei = 14) ∧
+    (M.articulusImplicatPersonam M.symbolumFidei .pater ∧
+     M.articulusImplicatPersonam M.symbolumFidei .filius ∧
+     M.articulusImplicatPersonam M.symbolumFidei .spiritusSanctus) ∧
+    M.statusViaeSubiecti M.viatorFidelis ≠ .comprehensorBeatus ∧
+    M.numObjections .q1_a8 = 6 ∧
+    M.disputatioEdge .q1_a8 6 6 = some .refutedPremise ∧
+    M.disputatioEdge .q1_a8 7 7 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq4 := (rb_q1 hB).2.2.2.1
+  have hq8 := (rb_q1 hB).2.2.2.2.2.2
+  have hq2_3 := (rb_q2 hB).2.2.1
+  have hBr14 := bridge_ip_0014_fides_necessitas_suppositionis
+    M.ip M.ordoModalis (M.statusViaeSubiecti M.viatorFidelis)
+    (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) hip.2.2.2.1
+    (fun _ => ⟨hq4.1, hq2_3.2.2.1⟩)
+  have h7d := hq8.2.1
+  have h7h := hq8.2.2.1
+  have hTot := hq8.2.2.2.1
+  have hTrin := hq8.2.2.2.2.2.1
+  refine ⟨hq8.1, by omega, by omega,
+    M.ordoModalis.conv_impl_poss _ hq8.2.2.2.2.1,
+    ⟨hTrin .pater, hTrin .filius, hTrin .spiritusSanctus⟩, hBr14.1,
+    hd.1 .q1_a8, hd.2.2.2.1 .q1_a8 6 6, hd.2.2.2.1 .q1_a8 7 7⟩
 
 /--
 @provenance st_id="II-II.q1.a9" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Symbolum", "ArticulusFidei", "Conveniens", "Possibile", "BonumCommune", "Substantia"]
-@english_summary "It is fitting (and therefore possible, distinct from absolute necessity) to gather the articles of faith into a symbol offering a clear compendium for all faithful and a rule of unity against rising errors while preserving the substance of faith."
+@english_summary "Gathering the articles of faith into a public Symbol is fitting and possible as a compendium of unity against errors while preserving the invariant substance of faith."
 -/
-theorem thm_II_II_q1_a9 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.ordoModalis.conveniens M.collectioInSymbolo ∧
-    M.ordoModalis.possibile M.collectioInSymbolo ∧
-    M.breveEtClarumCompendium ∧
-    M.regulaUnitatisContraErrores ∧
-    M.servatSubstantiamFidei := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hConv, hBreve, hReg, hServ, _⟩
-  exact ⟨hConv, M.ordoModalis.conv_impl_poss _ hConv, hBreve, hReg, hServ⟩
+theorem thm_II_II_q1_a9 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.ordoModalis.conveniens (M.estCompendiumRegulaeFidei M.symbolumFidei) ∧
+    M.ordoModalis.possibile (M.estCompendiumRegulaeFidei M.symbolumFidei) ∧
+    M.servatSubstantiamFidei M.symbolumFidei ∧
+    (¬ M.complexitasObiecti.simpliciter M.deusVeritasPrima ∧
+     M.complexitasObiecti.secundumQuid .exParteIntellectusCognoscentis M.deusVeritasPrima) ∧
+    M.numObjections .q1_a9 = 6 ∧
+    M.disputatioEdge .q1_a9 5 5 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q1_a9 7 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq2 := (rb_q1 hB).2.1
+  have hq8 := (rb_q1 hB).2.2.2.2.2.2
+  have hBr11 := bridge_ip_0011_enuntiabile_et_res_distinguo
+    M.ip (M.cognitioFidei M.deusVeritasPrima) M.complexitasObiecti
+    .exParteIntellectusCognoscentis hip.1
+    (fun _ => by rw [hq2.1]; exact ⟨hq2.2.1, hq2.2.2.2.1⟩)
+  rw [hq2.1] at hBr11
+  have hConv := hq8.2.2.2.2.2.2.1
+  exact ⟨hConv, M.ordoModalis.conv_impl_poss _ hConv, hq8.2.2.2.2.2.2.2.1, hBr11,
+    hd.1 .q1_a9, hd.2.2.2.1 .q1_a9 5 5, hd.2.2.2.1 .q1_a9 7 1⟩
 
 /--
 @provenance st_id="II-II.q1.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Symbolum", "SummusPontifex", "Determinatio", "BonumCommune", "Substantia", "Ratio"]
-@english_summary "Issuing an authoritative edition of a symbol of faith to safeguard unity against emerging errors belongs properly to the Sovereign Pontiff, holding universal authority over the Church, while preserving the substance of faith unchanged."
+@english_summary "Publishing an authoritative edition of the Symbol against rising errors belongs iff universal ecclesial authority is held (specifically by the Sovereign Pontiff), preserving the substance of faith unchanged."
 -/
-theorem thm_II_II_q1_a10 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    (M.potestasOrdinandiSymbolumSummiPontificis ↔ M.summusPontifexHabetAuctoritatemUniversalem) ∧
-    M.potestasOrdinandiSymbolumSummiPontificis ∧
-    M.novaEditioContraErroresServatSubstantiam := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSP, hFwd, hBwd, hNova, _⟩
-  exact ⟨⟨hBwd, hFwd⟩, hFwd hSP, hNova⟩
+theorem thm_II_II_q1_a10 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    (∀ x : U, M.habetPotestatemEdendiSymbolum x ↔ M.habetAuctoritatemUniversalem x) ∧
+    M.habetPotestatemEdendiSymbolum M.summusPontifex ∧
+    M.servatSubstantiamFidei M.symbolumFidei ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
+    M.disputatioEdge .q1_a10 3 3 = some .refutedPremise ∧
+    M.disputatioEdge .q1_a10 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq8 := (rb_q1 hB).2.2.2.2.2.2
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hIff := hq8.2.2.2.2.2.2.2.2.2
+  have hSP := hq8.2.2.2.2.2.2.2.2.1
+  exact ⟨hIff, (hIff M.summusPontifex).mpr hSP, hq8.2.2.2.2.2.2.2.1, hBr12.1,
+    hd.2.2.2.1 .q1_a10 3 3, hd.2.2.2.1 .q1_a10 4 1⟩
 
 /--
 @provenance st_id="II-II.q2.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Credere", "Cogitatio", "Assensus", "Dubitatio", "Opinio", "Scientia", "Ratio"]
-@english_summary "To believe is to think with assent: among all seven cognitive modes, faith alone combines inquisitive cogitation with firm assent without evident vision, being moved by the command of the will (IP-0013)."
+@english_summary "To believe is cum assensione cogitare: among all seven intellectual modes, faith alone combines inquisitive cogitation with firm assent without evident sight, moved by command of the will as a deliberate actusHumanus (via bridge_ip_0012)."
 -/
-theorem thm_II_II_q2_a1 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
+theorem thm_II_II_q2_a1 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
     M.ip.ip_0013_evidensNecessitatAssensum ∧
-    M.credereMotusAbImperioVoluntatis ∧
-    ¬ M.motusAbObiectoViso .fides ∧
+    M.moveturAbImperioVoluntatis M.actusCredendiFormatus ∧
+    ¬ M.moveturAbObiectoViso .fides ∧
+    (M.actusCorridor M.actusCredendiFormatus).genus ≠ .actusHominis ∧
     (∀ m : ModusActusIntellectus,
-      (M.cogitatioActus m ∧ M.assensusFirmusActus m) ↔ m = .fides) := by
-  have h13 := resp_ip_0013 hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, hDubA, _, _, hSusA, _, _, hOpiA, _, hIntC, _, _, hSciC, _, _, hVisC, _, _, hFidC, hFidA, hFidNV, hWill, _⟩
-  refine ⟨h13, hWill, hFidNV, ?_⟩
+      (M.habetCogitationemInquisitivam m ∧ M.habetAssensumFirmum m) ↔ m = .fides) ∧
+    M.disputatioEdge .q2_a1 2 2 = some .refutedPremise ∧
+    M.disputatioEdge .q2_a1 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  rcases (rb_q2 hB).1 with
+    ⟨_, hDubA, _, _, hSusA, _, _, hOpiA, _, hIntC, _, _, hSciC, _, _, hVisC, _, _, hFidC, hFidA, hFidNV, hWill⟩
+  refine ⟨hip.2.2.1, hWill, hFidNV, hBr12.2, ?_,
+    hd.2.2.2.1 .q2_a1 2 2, hd.2.2.2.1 .q2_a1 4 1⟩
   intro m
   cases m
   · exact ⟨fun ⟨hc, _⟩ => False.elim (hIntC hc), fun h => by cases h⟩
@@ -806,245 +1070,361 @@ theorem thm_II_II_q2_a1 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
 /--
 @provenance st_id="II-II.q2.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["CredereDeo", "CredereDeum", "CredereInDeum", "IdemRe", "DifferensRatione", "Habitus", "RatioFormalis"]
-@english_summary "Believing God (formal motive), believing in a God (material object), and believing in God (end moving the will) are really identical yet conceptually distinct relations of one act and habit of faith (IP-0012). Certifies the non-bijective Disputatio topology (4 OBJ, 1 SC, 3 RES; RES_1->OBJ_1, RES_2->OBJ_3, RES_3->OBJ_4, DirectResp:OBJ_2)."
+@english_summary "Credere Deo (formal motive), credere Deum (material object), and credere in Deum (end moving the will) are really identical yet conceptually distinct aspects of one act and habit of faith (deduced with bridge_ip_0012). Certifies non-bijective Disputatio topology (4 OBJ, 1 SC, 3 RES; DirectResp:OBJ_2) with explicit = none negative guards."
 -/
-theorem thm_II_II_q2_a2 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.ip.ip_0012_habitusPerRationemFormalem ∧
-    M.unusActusUnusHabitusFidei ∧
+theorem thm_II_II_q2_a2 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.unusActusEtHabitusFidei M.actusCredendiFormatus ∧
     (∀ r₁ r₂ : RelatioActusFidei,
       M.distinctioTriplexActus.idemRe r₁ r₂ ∧
       (r₁ ≠ r₂ → M.distinctioTriplexActus.differensRatione r₁ r₂)) ∧
-    M.credereDeoEstRatioFormalis ∧
-    M.credereDeumEstObiectumMateriale ∧
-    M.credereInDeumEstFinisVoluntatis ∧
-    M.disputatio_q2_a2.numObj = 4 ∧
-    M.disputatio_q2_a2.numSc = 1 ∧
-    M.disputatio_q2_a2.numRes = 3 ∧
-    2 ∈ M.disputatio_q2_a2.directRespObj ∧
-    M.disputatio_q2_a2.isNonBijective ∧
-    nonBijectivaQ2A2 := by
-  have h12 := resp_ip_0012 hB
-  rcases hB with ⟨_, _, _, _, _, _, hD2, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hUnus, hIdem, hDiff, hDeo, hDeum, hInDeum, _⟩
-  refine ⟨h12, hUnus, fun r₁ r₂ => ⟨hIdem r₁ r₂, hDiff r₁ r₂⟩, hDeo, hDeum, hInDeum, ?_, ?_, ?_, ?_, ?_, nonBijectivaQ2A2_holds⟩
-  · rw [hD2]; rfl
-  · rw [hD2]; rfl
-  · rw [hD2]; rfl
-  · rw [hD2]; simp [disputatio_II_II_q2_a2]
-  · rw [hD2]; exact Or.inl (by decide)
+    M.aspectusActusFidei M.actusCredendiFormatus .credereDeo ∧
+    M.aspectusActusFidei M.actusCredendiFormatus .credereDeum ∧
+    M.aspectusActusFidei M.actusCredendiFormatus .credereInDeum ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
+    M.numObjections .q2_a2 = 4 ∧
+    M.numResponsiones .q2_a2 = 3 ∧
+    M.disputatioEdge .q2_a2 1 1 = some .refutedPremise ∧
+    M.disputatioEdge .q2_a2 2 3 = some .refutedPremise ∧
+    M.disputatioEdge .q2_a2 3 4 = some .refutedPremise ∧
+    M.directRespondeo .q2_a2 2 = some .directInRespondeo ∧
+    M.disputatioEdge .q2_a2 2 2 = none ∧
+    M.disputatioEdge .q2_a2 4 4 = none ∧
+    (M.q2a2Ledger .obj2).1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq := (rb_q2 hB).2.1
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hAsp := hq.2.2.2.1 M.actusCredendiFormatus hq.1
+  refine ⟨hq.1, fun r₁ r₂ => ⟨hq.2.1 r₁ r₂, hq.2.2.1 r₁ r₂⟩,
+    hAsp.1.mpr hq.2.2.2.2.1, hAsp.2.1.mpr hq.2.2.2.2.2.1, hAsp.2.2.mpr hq.2.2.2.2.2.2,
+    hBr12.1, hd.1 .q2_a2, hd.2.2.1 .q2_a2,
+    hd.2.2.2.1 .q2_a2 1 1, hd.2.2.2.1 .q2_a2 2 3, hd.2.2.2.1 .q2_a2 3 4,
+    hd.2.2.2.2.1 .q2_a2 2, hd.2.2.2.1 .q2_a2 2 2, hd.2.2.2.1 .q2_a2 4 4, ?_⟩
+  rw [hd.2.2.2.2.2.2 .obj2]
+  exact disputatioMapQ2A2_non_bijective.1
 
 /--
 @provenance st_id="II-II.q2.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Natura", "Beatitudo", "Ratio", "NecessariumExSuppositione", "NecessariumAbsolute", "Possibile"]
-@english_summary "Because human rational nature is subordinated to supernatural beatitude exceeding natural power (IP-0014), receiving a higher participation of divine knowledge by believing truths above reason is suppositionally necessary—not absolutely necessary—for salvation."
+@english_summary "Because human rational nature is subordinated to supernatural beatitude exceeding natural power (bridge_ip_0014), believing mysteries above natural reason is suppositionally (and possibly, not absolutely) necessary for salvation in via."
 -/
-theorem thm_II_II_q2_a3 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.ip.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori ∧
-    M.naturaHumanaSubordinataAdBeatitudinemSupernaturalem ∧
-    M.participatioScientiaeDivinae ∧
-    M.ordoModalis.necessariumExSuppositione M.credereSupraRationemNecessariumAdSalutem ∧
-    ¬ M.ordoModalis.necessariumAbsolute M.credereSupraRationemNecessariumAdSalutem ∧
-    M.ordoModalis.possibile M.credereSupraRationemNecessariumAdSalutem := by
-  have h14 := resp_ip_0014 hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSub, hPartImp, hSupp, hNAbs, _⟩
-  exact ⟨h14, hSub, hPartImp h14, hSupp, hNAbs, M.ordoModalis.supp_impl_poss _ hSupp⟩
+theorem thm_II_II_q2_a3 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.subordinaturBeatitudiniSupernaturali M.viatorFidelis ∧
+    M.participatScientiamDivinam M.viatorFidelis ∧
+    M.statusViaeSubiecti M.viatorFidelis ≠ .comprehensorBeatus ∧
+    M.ordoModalis.necessariumExSuppositione (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) ∧
+    ¬ M.ordoModalis.necessariumAbsolute (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) ∧
+    M.ordoModalis.possibile (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) ∧
+    M.disputatioEdge .q2_a3 3 3 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q2_a3 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq4 := (rb_q1 hB).2.2.2.1
+  have hq := (rb_q2 hB).2.2.1
+  have hBr14 := bridge_ip_0014_fides_necessitas_suppositionis
+    M.ip M.ordoModalis (M.statusViaeSubiecti M.viatorFidelis)
+    (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) hip.2.2.2.1
+    (fun _ => ⟨hq4.1, hq.2.2.1⟩)
+  exact ⟨hq.1, hq.2.1 hip.2.2.2.1, hBr14.1, hq.2.2.1, hq.2.2.2.1, hBr14.2,
+    hd.2.2.2.1 .q2_a3 3 3, hd.2.2.2.1 .q2_a3 4 1⟩
 
 /--
 @provenance st_id="II-II.q2.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Ratio", "NecessariumExSuppositione", "Possibile", "BonumCommune", "Simpliciter"]
-@english_summary "Accepting by faith even truths about God reachable by natural reason is suppositionally necessary for salvation, so that knowledge of God may be attained more quickly (citius), more universally (communius), and more certainly (certius), avoiding scarcity, delay, and error."
+@english_summary "Via bridge_ip_0014, believing even rationally demonstrable praeambula fidei is suppositionally necessary for salvation: left to unaided reason, knowledge of God would reach only a few, after a long time, and mixed with error, whereas faith confers it citius, communius, and certius."
 -/
-theorem thm_II_II_q2_a4 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.ip.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori ∧
-    M.ordoModalis.necessariumExSuppositione M.crederePraeambulaNecessariumAdSalutem ∧
-    M.ordoModalis.possibile M.crederePraeambulaNecessariumAdSalutem ∧
-    (M.confertRationePraeambuli .citius ∧
-     M.confertRationePraeambuli .communius ∧
-     M.confertRationePraeambuli .certius) ∧
-    M.relictumSoliRationiTriplexInconveniens := by
-  have h14 := resp_ip_0014 hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSupp, hConf, hInconv, _⟩
-  exact ⟨h14, hSupp, M.ordoModalis.supp_impl_poss _ hSupp, ⟨hConf .citius, hConf .communius, hConf .certius⟩, hInconv⟩
+theorem thm_II_II_q2_a4 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.ordoModalis.necessariumExSuppositione (M.necessariumCredereAdSalutem M.praeambulumDeumEsse) ∧
+    M.ordoModalis.possibile (M.necessariumCredereAdSalutem M.praeambulumDeumEsse) ∧
+    (M.confertRationePraeambuli M.praeambulumDeumEsse .citius ∧
+     M.confertRationePraeambuli M.praeambulumDeumEsse .communius ∧
+     M.confertRationePraeambuli M.praeambulumDeumEsse .certius) ∧
+    (M.cognosciturAPaucis M.praeambulumDeumEsse ∧
+     M.cognosciturPostLongumTempus M.praeambulumDeumEsse ∧
+     M.cognosciturCumAdmixtioneErroris M.praeambulumDeumEsse) ∧
+    M.disputatioEdge .q2_a4 1 1 = some .refutedPremise ∧
+    M.disputatioEdge .q2_a4 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq4 := (rb_q1 hB).2.2.2.1
+  have hq5 := (rb_q1 hB).2.2.2.2.1
+  have hq := (rb_q2 hB).2.2.1
+  have hBr14 := bridge_ip_0014_fides_necessitas_suppositionis
+    M.ip M.ordoModalis (M.statusViaeSubiecti M.viatorFidelis)
+    (M.necessariumCredereAdSalutem M.praeambulumDeumEsse) hip.2.2.2.1
+    (fun _ => ⟨hq4.1, hq.2.2.2.2.1⟩)
+  have hConf := hq.2.2.2.2.2.1
+  have hInc := hq.2.2.2.2.2.2.2 M.praeambulumDeumEsse hq5.2.2.2.1 hq.2.2.2.2.2.2.1
+  exact ⟨hq.2.2.2.2.1, hBr14.2, ⟨hConf .citius, hConf .communius, hConf .certius⟩, hInc,
+    hd.2.2.2.1 .q2_a4 1 1, hd.2.2.2.1 .q2_a4 4 1⟩
 
 /--
 @provenance st_id="II-II.q2.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["LexDivina", "Fides", "Simpliciter", "SecundumQuid", "Ratio"]
-@english_summary "Under genuine divine law (estLexVera), man is bound to believe the primary credible truths explicitly by necessity of means, while secondary truths virtually contained in them need not be held explicitly simpliciter, sufficing implicitly in readiness of mind."
+@english_summary "Under genuine divine law (estLexVera), primary credible truths bind explicitly by necessity of means, whereas secondary truths contained in primary principles need not be held explicitly simpliciter, sufficing implicitly in readiness of mind."
 -/
-theorem thm_II_II_q2_a5 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
+theorem thm_II_II_q2_a5 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
     estLexVera M.lexDivina ∧
-    M.primaCredibiliaExpliciteNecessitateMedii ∧
-    M.secundariaVirtuteInPrimisPrincipiis ∧
-    (let P : QualifiedPred Unit RespectusExpliciti :=
-      { simpliciter := fun _ => M.secundariaCredibiliaExpliciteSimpliciter
-        secundumQuid := fun r _ =>
-          match r with
-          | .primaCredibilia => M.primaCredibiliaExpliciteNecessitateMedii
-          | .secundariaCredibilia => M.secundariaCredibiliaImpliciteInPraeparationeAnimi }
-     ¬ P.simpliciter () ∧ P.secundumQuid .secundariaCredibilia ()) := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hLex, hPrim, hNSec, hImp, hVirt, _⟩
-  refine ⟨hLex, hPrim, hVirt, ?_⟩
-  exact distinguo_simpliciter_secundumQuid
-    { simpliciter := fun _ => M.secundariaCredibiliaExpliciteSimpliciter
-      secundumQuid := fun r _ =>
-        match r with
-        | RespectusExpliciti.primaCredibilia => M.primaCredibiliaExpliciteNecessitateMedii
-        | RespectusExpliciti.secundariaCredibilia => M.secundariaCredibiliaImpliciteInPraeparationeAnimi }
-    () RespectusExpliciti.secundariaCredibilia hNSec hImp
+    M.teneturCredereQual.simpliciter M.mysteriumSupraRationem ∧
+    M.contineturInSubstantiaPrimorum M.articulusSecundarius ∧
+    (¬ M.teneturCredereQual.simpliciter M.articulusSecundarius ∧
+     M.teneturCredereQual.secundumQuid .secundariaCredibiliaInPraeparationeAnimi M.articulusSecundarius) ∧
+    (M.actusCorridor M.actusCredendiFormatus).genus ≠ .actusHominis ∧
+    M.disputatioEdge .q2_a5 2 2 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q2_a5 3 3 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q2_a5 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq := (rb_q2 hB).2.2.2.1
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hDist := distinguo_simpliciter_secundumQuid
+    M.teneturCredereQual M.articulusSecundarius .secundariaCredibiliaInPraeparationeAnimi
+    hq.2.2.2.1 hq.2.2.2.2.1
+  exact ⟨hq.1, hq.2.1, hq.2.2.2.2.2.1, hDist, hBr12.2,
+    hd.2.2.2.1 .q2_a5 2 2, hd.2.2.2.1 .q2_a5 3 3, hd.2.2.2.1 .q2_a5 4 1⟩
 
 /--
 @provenance st_id="II-II.q2.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Habitus", "Ratio", "BonumCommune", "SecundumQuid"]
-@english_summary "Believers are not equally bound to explicit faith: superiors and teachers (maiores) bear the office of instruction and require a strictly greater measure of explicit knowledge, whereas the simple (minores) rely implicitly on the faith of their superiors (IP-0014)."
+@english_summary "Via bridge_ip_0014, hierarchical subordination requires that teachers (maiores) hold the office of instruction and a strictly greater measure of explicit faith than the simple faithful (minores)."
 -/
-theorem thm_II_II_q2_a6 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.ip.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori ∧
-    ¬ M.omnesAequaliterTenenturExplicite ∧
-    M.maioresHabentOfficiumDocendi ∧
-    ¬ M.minoresHabentOfficiumDocendi ∧
-    M.minoresSubordinanturInFideMaiorum ∧
-    M.mensuraExplicationis .minorSimplex < M.mensuraExplicationis .maiorPraelatus := by
-  have h14 := resp_ip_0014 hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNAeq, hMai, hNMin, hSub, hLt, _⟩
-  exact ⟨h14, hNAeq, hMai, hNMin, hSub, hLt⟩
+theorem thm_II_II_q2_a6 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.habetOfficiumDocendi .maiorPraelatus ∧
+    ¬ M.habetOfficiumDocendi .minorSimplex ∧
+    M.subordinaturInFideMaiorum .minorSimplex ∧
+    M.mensuraExplicationis .minorSimplex < M.mensuraExplicationis .maiorPraelatus ∧
+    M.mensuraExplicationis .minorSimplex ≠ M.mensuraExplicationis .maiorPraelatus ∧
+    M.statusViaeSubiecti M.viatorFidelis ≠ .comprehensorBeatus ∧
+    M.disputatioEdge .q2_a6 3 3 = some .refutedPremise ∧
+    M.disputatioEdge .q2_a6 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq4 := (rb_q1 hB).2.2.2.1
+  have hq2_3 := (rb_q2 hB).2.2.1
+  have hq := (rb_q2 hB).2.2.2.1
+  have hBr14 := bridge_ip_0014_fides_necessitas_suppositionis
+    M.ip M.ordoModalis (M.statusViaeSubiecti M.viatorFidelis)
+    (M.necessariumCredereAdSalutem M.mysteriumSupraRationem) hip.2.2.2.1
+    (fun _ => ⟨hq4.1, hq2_3.2.2.1⟩)
+  have hLt := hq.2.2.2.2.2.2.2.2.2
+  exact ⟨hq.2.2.2.2.2.2.1, hq.2.2.2.2.2.2.2.1, hq.2.2.2.2.2.2.2.2.1, hLt, Nat.ne_of_lt hLt,
+    hBr14.1, hd.2.2.2.1 .q2_a6 3 3, hd.2.2.2.1 .q2_a6 4 1⟩
 
 /--
 @provenance st_id="II-II.q2.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Fides", "NecessariumExSuppositione", "Possibile", "SecundumQuid"]
-@english_summary "Faith in the mystery of Christ is necessary for salvation at all times: after revealed grace explicit faith is suppositionally necessary for all, whereas before Christ explicit obligation belonged to the maiores while implicit faith sufficed for the minores."
+@english_summary "Via bridge_ip_0014, after revealed grace explicit faith in the mystery of Christ is suppositionally (and possibly) necessary for all degrees of believers, whereas before Christ explicit obligation bound the maiores while implicit faith sufficed for the minores."
 -/
-theorem thm_II_II_q2_a7 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.fidesChristiNecessitateMediiSemper ∧
-    M.ordoModalis.necessariumExSuppositione M.explicitaChristiPostGratiamProOmnibus ∧
-    M.ordoModalis.possibile M.explicitaChristiPostGratiamProOmnibus ∧
-    (∀ g : GradusFidelis, M.explicitaChristiAnteChristum g ↔ g = .maiorPraelatus) ∧
-    M.implicitaChristiAnteChristumMinores := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSemper, hPost, hAntMai, hNAntMin, hImpMin, _⟩
-  refine ⟨hSemper, hPost, M.ordoModalis.supp_impl_poss _ hPost, ?_, hImpMin⟩
+theorem thm_II_II_q2_a7 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    M.ordoModalis.necessariumExSuppositione
+      (∀ g : GradusFidelis, M.teneturExpliciteChristum .postGratiamRevelatam g) ∧
+    M.ordoModalis.possibile
+      (∀ g : GradusFidelis, M.teneturExpliciteChristum .postGratiamRevelatam g) ∧
+    (∀ g : GradusFidelis,
+      M.teneturExpliciteChristum .postPeccatumAnteChristum g ↔ g = .maiorPraelatus) ∧
+    M.disputatioEdge .q2_a7 2 2 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q2_a7 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq4 := (rb_q1 hB).2.2.2.1
+  have hq := (rb_q2 hB).2.2.2.2.1
+  have hBr14 := bridge_ip_0014_fides_necessitas_suppositionis
+    M.ip M.ordoModalis (M.statusViaeSubiecti M.viatorFidelis)
+    (∀ g : GradusFidelis, M.teneturExpliciteChristum .postGratiamRevelatam g) hip.2.2.2.1
+    (fun _ => ⟨hq4.1, hq.1⟩)
+  refine ⟨hq.1, hBr14.2, ?_, hd.2.2.2.1 .q2_a7 2 2, hd.2.2.2.1 .q2_a7 4 1⟩
   intro g
   cases g
-  · exact ⟨fun _ => rfl, fun _ => hAntMai⟩
-  · exact ⟨fun h => False.elim (hNAntMin h), fun h => by cases h⟩
+  · exact ⟨fun _ => rfl, fun _ => hq.2.1⟩
+  · exact ⟨fun h => False.elim (hq.2.2.1 h), fun h => by cases h⟩
 
 /--
 @provenance st_id="II-II.q2.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["PersonaDivina", "Fides", "NecessariumExSuppositione", "Possibile", "SecundumQuid"]
-@english_summary "Because explicit belief in Christ is impossible without explicit faith in the Trinity (Father, Son, Holy Spirit), explicit Trinitarian faith is suppositionally necessary for all after revealed grace, and bound the maiores explicitly (and minores implicitly) before Christ."
+@english_summary "Explicit belief in Christ without the Trinity is modally impossible; hence via bridge_ip_0014 explicit Trinitarian faith (Father, Son, Holy Spirit) is suppositionally necessary for all after revealed grace and bound the maiores explicitly before Christ."
 -/
-theorem thm_II_II_q2_a8 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    (M.trinitasImplicatPersonam .pater ∧
-     M.trinitasImplicatPersonam .filius ∧
-     M.trinitasImplicatPersonam .spiritusSanctus) ∧
-    M.explicitaChristiImplicatTrinitatem ∧
-    ¬ M.ordoModalis.possibile M.explicitaChristiSineTrinitate ∧
-    M.ordoModalis.necessariumExSuppositione M.explicitaTrinitatisPostGratiamProOmnibus ∧
-    M.ordoModalis.possibile M.explicitaTrinitatisPostGratiamProOmnibus ∧
-    (∀ g : GradusFidelis, M.explicitaTrinitatisAnteChristum g ↔ g = .maiorPraelatus) ∧
-    M.implicitaTrinitatisAnteChristumMinores := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    hTrinP, hCImpT, _, hNPosCST, hPost, hAntMai, hNAntMin, hImpMin, _⟩
-  refine ⟨⟨hTrinP .pater, hTrinP .filius, hTrinP .spiritusSanctus⟩,
-    hCImpT, hNPosCST, hPost, M.ordoModalis.supp_impl_poss _ hPost, ?_, hImpMin⟩
+theorem thm_II_II_q2_a8 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    (M.articulusImplicatPersonam M.mysteriumSupraRationem .pater ∧
+     M.articulusImplicatPersonam M.mysteriumSupraRationem .filius ∧
+     M.articulusImplicatPersonam M.mysteriumSupraRationem .spiritusSanctus) ∧
+    (∀ x : U, ¬ M.ordoModalis.possibile (M.explicitaChristiSineTrinitate x)) ∧
+    M.ordoModalis.necessariumExSuppositione
+      (∀ g : GradusFidelis, M.teneturExpliciteTrinitatem .postGratiamRevelatam g) ∧
+    M.ordoModalis.possibile
+      (∀ g : GradusFidelis, M.teneturExpliciteTrinitatem .postGratiamRevelatam g) ∧
+    (∀ g : GradusFidelis,
+      M.teneturExpliciteTrinitatem .postPeccatumAnteChristum g ↔ g = .maiorPraelatus) ∧
+    M.disputatioEdge .q2_a8 1 1 = some .refutedPremise ∧
+    M.disputatioEdge .q2_a8 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hq4 := (rb_q1 hB).2.2.2.1
+  have hq := (rb_q2 hB).2.2.2.2.1
+  have hBr14 := bridge_ip_0014_fides_necessitas_suppositionis
+    M.ip M.ordoModalis (M.statusViaeSubiecti M.viatorFidelis)
+    (∀ g : GradusFidelis, M.teneturExpliciteTrinitatem .postGratiamRevelatam g) hip.2.2.2.1
+    (fun _ => ⟨hq4.1, hq.2.2.2.2.2.1⟩)
+  have hTrin := hq.2.2.2.1
+  refine ⟨⟨hTrin .pater, hTrin .filius, hTrin .spiritusSanctus⟩, hq.2.2.2.2.1,
+    hq.2.2.2.2.2.1, hBr14.2, ?_, hd.2.2.2.1 .q2_a8 1 1, hd.2.2.2.1 .q2_a8 4 1⟩
   intro g
   cases g
-  · exact ⟨fun _ => rfl, fun _ => hAntMai⟩
-  · exact ⟨fun h => False.elim (hNAntMin h), fun h => by cases h⟩
+  · exact ⟨fun _ => rfl, fun _ => hq.2.2.2.2.2.2.1⟩
+  · exact ⟨fun h => False.elim (hq.2.2.2.2.2.2.2 h), fun h => by cases h⟩
 
 /--
 @provenance st_id="II-II.q2.a9" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["ActusHumanus", "ActusHominis", "Habitus", "Fides", "Beatitudo"]
-@english_summary "Believing is a deliberate human act (actusHumanus, not actusHominis) of the intellect commanded by the will; moved by grace and formed by charity it is meritorious, whereas unformed faith or an act lacking free will is not meritorious."
+@latin_terms ["ActusHumanus", "ActusHominis", "Habitus", "Fides", "FidesInformis", "Caritas", "Virtus", "Beatitudo"]
+@english_summary "Believing is a deliberate actusHumanus (deduced ≠ actusHominis via bridge_ip_0012); in HabitusCorridorSpec, charity-informed faith satisfies estVirtusPerfectaSimpliciter and elicits an estActusBonusSimpliciter meritorious act, whereas infused unformed faith (fidesInformis) lacks charity (¬ estVirtusPerfectaSimpliciter, non-meritorious) while also being non-acquired (¬ estVirtusImperfectaSecundumQuid)."
 -/
-theorem thm_II_II_q2_a9 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    M.genusActusCredendi = GenusActus.actusHumanus ∧
-    M.genusActusCredendi ≠ GenusActus.actusHominis ∧
-    M.actusCredendiEstIntellectusImperatusAVoluntate ∧
-    M.fidesFormataCumGratiaEtLiberoMeritoria ∧
-    ¬ M.fidesInformisMeritoria ∧
-    ¬ M.actusSineLiberoArbitrioMeritorius := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, hGen, hImp, hForm, hNInf, hNLib, _⟩
-  refine ⟨hGen, ?_, hImp, hForm, hNInf, hNLib⟩
-  rw [hGen]; decide
+theorem thm_II_II_q2_a9 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    (M.actusCorridor M.actusCredendiFormatus).genus = .actusHumanus ∧
+    (M.actusCorridor M.actusCredendiFormatus).genus ≠ .actusHominis ∧
+    estVirtusPerfectaSimpliciter (M.habitusCorridor M.habitusFideiFormatae) ∧
+    ¬ estVirtusPerfectaSimpliciter (M.habitusCorridor M.habitusFideiInformis) ∧
+    ¬ estVirtusImperfectaSecundumQuid (M.habitusCorridor M.habitusFideiInformis) ∧
+    estActusBonusSimpliciter (M.actusCorridor M.actusCredendiFormatus) ∧
+    M.estActusMeritorius M.actusCredendiFormatus ∧
+    ¬ M.estActusMeritorius M.actusCredendiInformis ∧
+    ¬ M.estActusMeritorius M.actusSineLiberoArbitrio ∧
+    M.disputatioEdge .q2_a9 3 3 = some .refutedPremise ∧
+    M.disputatioEdge .q2_a9 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq := (rb_q2 hB).2.2.2.2.2
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hPerf : estVirtusPerfectaSimpliciter (M.habitusCorridor M.habitusFideiFormatae) :=
+    ⟨hcorr.1.2.2.2.1, hcorr.1.2.2.2.2.1⟩
+  have hNotPerfInf : ¬ estVirtusPerfectaSimpliciter (M.habitusCorridor M.habitusFideiInformis) := by
+    intro hP
+    have hC := hP.1
+    rw [hcorr.1.2.2.2.2.2.2.2.2] at hC
+    cases hC
+  have hNotAcqImp : ¬ estVirtusImperfectaSecundumQuid (M.habitusCorridor M.habitusFideiInformis) := by
+    intro hI
+    have hO := hI.1
+    rw [hcorr.1.2.2.2.2.2.2.2.1] at hO
+    cases hO
+  have hBon : estActusBonusSimpliciter (M.actusCorridor M.actusCredendiFormatus) := by
+    rcases hcorr.2 with ⟨hCG, _, _, hCO, hCC, hCF, hCCon, hCSeq, _⟩
+    refine ⟨hCG, ?_, ?_, hCF, hCSeq, Or.inl hCCon⟩
+    · rw [hCO]; decide
+    · rw [hCC]; decide
+  exact ⟨hcorr.2.1, hBr12.2, hPerf, hNotPerfInf, hNotAcqImp, hBon,
+    hq.2.2.2.2.1, hq.2.2.2.2.2.1, hq.2.2.2.2.2.2.1,
+    hd.2.2.2.1 .q2_a9 3 3, hd.2.2.2.1 .q2_a9 4 1⟩
 
 /--
 @provenance st_id="II-II.q2.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Ratio", "Fides", "Voluntas", "SecundumQuid"]
-@english_summary "Human reasons preceding and compelling assent diminish the merit of faith, whereas reasons sought consequently out of love for the truth believed do not diminish merit and instead increase it."
+@english_summary "Human reason preceding assent diminishes merit iff accompanied by volitional refusal to believe without human proof (refutatCredereSineRatione), whereas consequent reason never diminishes merit and increases merit iff sought out of love for the believed truth (inquirereExAmoreVeritatis)."
 -/
-theorem thm_II_II_q2_a10 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
-    (∀ o : OrdoRationisHumanae, M.ratioDiminuitMeritum o ↔ o = .praecedensAssensum) ∧
-    M.ratioPraecedensCompellensDiminuit ∧
-    M.refutatCredereSineRatione ∧
-    M.ratioConsequensAugetMeritum ∧
-    M.ratioConsequensExAmoreVeritatis := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, hDimP, hNDimC, hComp, hAug, ⟨hRef, _, hAmor, _⟩, _⟩
-  refine ⟨?_, hComp, hRef, hAug, hAmor⟩
-  intro o
-  cases o
-  · exact ⟨fun _ => rfl, fun _ => hDimP⟩
-  · exact ⟨fun h => False.elim (hNDimC h), fun h => by cases h⟩
+theorem thm_II_II_q2_a10 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
+    (∀ r : U, M.ordoRationisHumanae r = .praecedensAssensum →
+      (M.diminuitMeritumFidei r ↔ M.refutatCredereSineRatione r)) ∧
+    (∀ r : U, M.ordoRationisHumanae r = .consequensAssensum →
+      (¬ M.diminuitMeritumFidei r ∧ (M.augetMeritumFidei r ↔ M.inquirereExAmoreVeritatis r))) ∧
+    M.diminuitMeritumFidei M.ratioHumanaPraecedensRefutans ∧
+    ¬ M.diminuitMeritumFidei M.ratioHumanaConsequensAmans ∧
+    M.augetMeritumFidei M.ratioHumanaConsequensAmans ∧
+    (M.actusCorridor M.actusCredendiFormatus).genus ≠ .actusHominis ∧
+    M.disputatioEdge .q2_a10 2 2 = some .refutedPremise ∧
+    M.disputatioEdge .q2_a10 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq := (rb_q2 hB).2.2.2.2.2
+  have hBr12 := bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    M.ip .perSe (M.actusCorridor M.actusCredendiFormatus).genus hip.2.1
+    (fun _ => ⟨rfl, hcorr.2.1⟩)
+  have hPraecLaw := hq.2.2.2.2.2.2.2.2.2.2.2.1
+  have hConsLaw := hq.2.2.2.2.2.2.2.2.2.2.2.2
+  have hDimP := (hPraecLaw M.ratioHumanaPraecedensRefutans hq.2.2.2.2.2.2.2.1).mpr hq.2.2.2.2.2.2.2.2.1
+  have hConsInst := hConsLaw M.ratioHumanaConsequensAmans hq.2.2.2.2.2.2.2.2.2.1
+  exact ⟨hPraecLaw, hConsLaw, hDimP, hConsInst.1, hConsInst.2.mpr hq.2.2.2.2.2.2.2.2.2.2.1,
+    hBr12.2, hd.2.2.2.1 .q2_a10 2 2, hd.2.2.2.1 .q2_a10 4 1⟩
 
 /--
 @provenance st_id="II-II.q3.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ConfessioFidei", "ActusHumanus", "Fides", "Simpliciter", "SecundumQuid", "VeritasPrima"]
-@english_summary "Because outward actions belong to the virtue to whose end they are ordered (IP-0015), confession of faith is properly an act of faith manifesting divine truth, distinct from the interior act of believing as an exterior elicited or commanded act."
+@english_summary "Because outward actions belong to the virtue to whose end they are ordered (IP-0015), exterior confession of faith manifesting divine truth is an upright actusHumanus (estActusBonusSimpliciter in ActusCorridorSpec), distinguished via bridge_ip_0011 from interior credere."
 -/
-theorem thm_II_II_q3_a1 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
+theorem thm_II_II_q3_a1 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
     M.ip.ip_0015_actusExteriorEtPraeceptumAffirmativum ∧
-    M.confessioEstActusFidei ∧
-    M.confessioOrdinaturAdFinemFidei ∧
-    M.confessioManifestatioVeritatisDivinae ∧
-    M.confessioElicitusVelImperatus ∧
-    (let P : QualifiedPred Unit RespectusConfessionis :=
-      { simpliciter := fun _ => M.confessioEstActusInteriorCredere
-        secundumQuid := fun r _ =>
-          match r with
-          | .actusInteriorCredere => M.confessioEstActusInteriorCredere
-          | .actusExteriorConfessio => M.confessioEstActusExterior }
-     ¬ P.simpliciter () ∧ P.secundumQuid .actusExteriorConfessio ()) := by
-  have h15 := resp_ip_0015 hB
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hExt, hNInt, hOrd, hActImp, hMan, hEli, _⟩
-  refine ⟨h15, hActImp ⟨h15, hOrd⟩, hOrd, hMan, hEli, ?_⟩
-  exact distinguo_simpliciter_secundumQuid
-    { simpliciter := fun _ => M.confessioEstActusInteriorCredere
-      secundumQuid := fun r _ =>
-        match r with
-        | RespectusConfessionis.actusInteriorCredere => M.confessioEstActusInteriorCredere
-        | RespectusConfessionis.actusExteriorConfessio => M.confessioEstActusExterior }
-    () RespectusConfessionis.actusExteriorConfessio hNInt hExt
+    estActusBonusSimpliciter (M.actusCorridor M.actusConfessionis) ∧
+    M.manifestatVeritatemDivinam M.actusConfessionis ∧
+    (¬ M.confessioQual.simpliciter M.actusConfessionis ∧
+     M.confessioQual.secundumQuid .actusExteriorConfessio M.actusConfessionis) ∧
+    M.disputatioEdge .q3_a1 2 2 = some .distinguishedSecundumQuid ∧
+    M.disputatioEdge .q3_a1 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq3_1 := (rb_q3 hB).1
+  have hBr11 := bridge_ip_0011_enuntiabile_et_res_distinguo
+    M.ip (M.cognitioFidei M.actusConfessionis) M.confessioQual
+    .actusExteriorConfessio hip.1
+    (fun _ => by rw [hq3_1.1]; exact ⟨hq3_1.2.1, hq3_1.2.2.2.1⟩)
+  rw [hq3_1.1] at hBr11
+  have hBonConf : estActusBonusSimpliciter (M.actusCorridor M.actusConfessionis) := by
+    rcases hcorr.2 with ⟨_, _, _, _, _, _, _, _, _, hConfG, _, _, hConfO, hConfC, hConfF, hConfCon, hConfSeq, _⟩
+    refine ⟨hConfG, ?_, ?_, hConfF, hConfSeq, Or.inl hConfCon⟩
+    · rw [hConfO]; decide
+    · rw [hConfC]; decide
+  exact ⟨hip.2.2.2.2, hBonConf, hq3_1.2.2.2.2, hBr11,
+    hd.2.2.2.1 .q3_a1 2 2, hd.2.2.2.1 .q3_a1 4 1⟩
 
 /--
 @provenance st_id="II-II.q3.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ConfessioFidei", "LexDivina", "BonumCommune", "NecessariumExSuppositione", "Possibile", "SecundumQuid"]
-@english_summary "Under genuine divine law (estLexVera), both negative and affirmative precepts bind semper, yet only the negative prohibition of denying faith binds ad semper; affirmative confession is suppositionally necessary pro loco et tempore when silence would harm God's honor or a neighbor's good."
+@english_summary "Under genuine divine law (estLexVera), negative and affirmative precepts bind semper, yet only the negative precept forbidding denial binds ad semper: ActionCorridor.malum_ex_obiecto_non_excusatur_fine proves exterior denial of faith is estActusMalusSimpliciter even for a good end (escaping temporal peril), while affirmative confession binds pro loco et tempore when omission harms God's honor or neighbor's utility (bridge_ip_0014)."
 -/
-theorem thm_II_II_q3_a2 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
+theorem thm_II_II_q3_a2 {U : Type} (M : II_II_Q01_Q03_DeFideState U) (hB : RespondeoBody M) :
     estLexVera M.lexDivina ∧
     (∀ g : GenusPraecepti, M.praeceptumObligatSemper g) ∧
     (∀ g : GenusPraecepti, M.praeceptumObligatAdSemper g ↔ g = .negativum) ∧
-    ¬ M.ordoModalis.possibile M.negatioFideiCompatibilisCumSalute ∧
-    M.ordoModalis.necessariumExSuppositione M.confessioProLocoEtTemporeHonorisVelUtilitatis ∧
-    M.ordoModalis.possibile M.confessioProLocoEtTemporeHonorisVelUtilitatis ∧
-    (M.lexDivina.praecipit .negativum ∧ M.lexDivina.praecipit .affirmativum) := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hLex, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSemper, hAdNeg, hNAdAff, _, hNPosSal, hSuppConf, hPrNeg, hPrAff⟩
-  refine ⟨hLex, hSemper, ?_, hNPosSal, hSuppConf, M.ordoModalis.supp_impl_poss _ hSuppConf, ⟨hPrNeg, hPrAff⟩⟩
+    (estActusMalusSimpliciter (M.actusCorridor M.actusNegationisFidei) ∧
+     ¬ estActusBonusSimpliciter (M.actusCorridor M.actusNegationisFidei)) ∧
+    ¬ M.ordoModalis.possibile (M.compatibilisCumSalute M.actusNegationisFidei) ∧
+    M.ordoModalis.necessariumExSuppositione
+      (M.obligatConfessioProLocoEtTempore M.locusPersecutionisPublicae) ∧
+    M.ordoModalis.possibile
+      (M.obligatConfessioProLocoEtTempore M.locusPersecutionisPublicae) ∧
+    ¬ M.obligatConfessioProLocoEtTempore M.locusTranquillusPrivatus ∧
+    (M.lexDivina.praecipit .negativum ∧ M.lexDivina.praecipit .affirmativum) ∧
+    M.disputatioEdge .q3_a2 3 3 = some .refutedPremise ∧
+    M.disputatioEdge .q3_a2 4 1 = none := by
+  have hd := rb_disp hB
+  have hip := rb_ip hB
+  have hcorr := rb_corr hB
+  have hq4 := (rb_q1 hB).2.2.2.1
+  have hq2_5 := (rb_q2 hB).2.2.2.1
+  have hq3_2 := (rb_q3 hB).2
+  rcases hcorr.2 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNegG, _, _, hNegO, _⟩
+  have hMalNeg := malum_ex_obiecto_non_excusatur_fine
+    (M.actusCorridor M.actusNegationisFidei) hNegG hNegO
+  have hSuppConf := hq3_2.2.2.2.2.2.2.2.2.2.2.1 M.locusPersecutionisPublicae
+    ⟨hq3_2.2.2.2.2.2.1, hq3_2.2.2.2.2.2.2.1⟩
+  have hBr14 := bridge_ip_0014_fides_necessitas_suppositionis
+    M.ip M.ordoModalis (M.statusViaeSubiecti M.viatorFidelis)
+    (M.obligatConfessioProLocoEtTempore M.locusPersecutionisPublicae) hip.2.2.2.1
+    (fun _ => ⟨hq4.1, hSuppConf⟩)
+  refine ⟨hq2_5.1, hq3_2.1, ?_, hMalNeg, hq3_2.2.2.2.2.2.2.2.2.2.2.2.2,
+    hSuppConf, hBr14.2, hq3_2.2.2.2.2.2.2.2.2.2.1,
+    ⟨hq3_2.2.2.2.1, hq3_2.2.2.2.2.1⟩,
+    hd.2.2.2.1 .q3_a2 3 3, hd.2.2.2.1 .q3_a2 4 1⟩
   intro g
   cases g
-  · exact ⟨fun _ => rfl, fun _ => hAdNeg⟩
-  · exact ⟨fun h => False.elim (hNAdAff h), fun h => by cases h⟩
+  · exact ⟨fun _ => rfl, fun _ => hq3_2.2.1⟩
+  · exact ⟨fun h => False.elim (hq3_2.2.2.1 h), fun h => by cases h⟩
 
 end FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide
