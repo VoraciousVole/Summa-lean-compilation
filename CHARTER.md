@@ -10,9 +10,9 @@ It is a standalone public sibling repository to [`VoraciousVole/CCC-lean-compila
 
 ## 2. Corpus Scope, Public-Domain Provenance & Authorship Separation
 
-1. **Full Ingestion Upfront (`3,125` Articles / `611` Questions):**
+1. **Full Ingestion Upfront (`3,125` Articles / `614` Question Units [`611` Numbered Questions + `3` *Supplementum* Appendix Units]):**
    - **Authentic *Summa* (`AUTHENTIC_ST`):** `I` (*Prima Pars*), `I-II` (*Prima Secundae*), `II-II` (*Secunda Secundae*), and `III qq. 1–90` (*Tertia Pars*) — **512 Questions / 2,669 Articles** (1265–1273).
-   - **Posthumous *Supplementum* (`SUPPLEMENTUM_SENT_IV`):** `Suppl. qq. 1–99` — **99 Questions / 456 Articles**, compiled by Reginald of Piperno from Aquinas's earlier *Scriptum super Sententiis* Book IV (1252–1256).
+   - **Posthumous *Supplementum* (`SUPPLEMENTUM_SENT_IV`):** `Suppl. qq. 1–99` plus Appendices I & II (`qq. 100–102`) — **102 Question Units (`99` numbered + `3` Appendix units) / 456 Articles**, compiled by Reginald of Piperno from Aquinas's earlier *Scriptum super Sententiis* Book IV (1252–1256).
    - Ingesting all `3,125` articles in deterministic Python during Phases 0–1 incurs negligible LLM token cost while preserving exact developmental separation via `AuthorshipLayer` so juvenile *Sentences* theses never silently overwrite mature `ST III` teaching (e.g., instrumental sacramental causality in `III q. 62`). Phase 3 formalization of `Supplementum` is explicitly deferred to the **Gate 2 Cost & Scope Review**.
 2. **Public-Domain Bilingual Sources (Row-Aligned Latin + English):**
    - **Primary Aligned Corpus:** `Geremia/AquinasOperaOmnia` (`summa/{FP,FS,SS,TP,XP}`), providing `<tr valign="top"><td>Latin</td><td>English</td></tr>` alignment across prologues, titles, objections, *sed contra*, *respondeo*, and replies, plus embedded `ST -> ST` and Scripture anchors.

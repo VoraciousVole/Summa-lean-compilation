@@ -186,10 +186,10 @@ def disputatioOf : ArticulusCluster → DisputatioSignature
       [(.res1, .obj .obj1, .refutedPremise),
        (.res2, .obj .obj2, .refutedPremise),
        (.res3, .obj .obj3, .distinguishedSecundumQuid)]⟩
-  | .I_q13_a10 => ⟨.I_q13_a10, 3, 2, 3, false, [.obj2],
+  | .I_q13_a10 => ⟨.I_q13_a10, 3, 2, 3, false, [.obj2, .obj3],
       [(.res1, .obj .obj1, .distinguishedSecundumQuid),
        (.res2, .sc .sc1, .qualifiedSedContra),
-       (.res3, .obj .obj3, .refutedPremise)]⟩
+       (.res3, .sc .sc2, .qualifiedSedContra)]⟩
   | .I_q13_a11 => ⟨.I_q13_a11, 3, 1, 3, true, [],
       [(.res1, .obj .obj1, .refutedPremise),
        (.res2, .obj .obj2, .distinguishedSecundumQuid),
@@ -471,7 +471,7 @@ def Disp_I_q13_a9 (M : I_Q13_Q14_DeDeoUnoState) : Prop :=
   M.replyResolvesTarget .I_q13_a9 .res2 (.obj .obj2) .refutedPremise ∧
   M.replyResolvesTarget .I_q13_a9 .res3 (.obj .obj3) .distinguishedSecundumQuid
 
-/-- Non-bijective *Disputatio* for `I.q13.a10`: `RES_1 -> OBJ_1`, `RES_2 -> SC_1`, `RES_3 -> OBJ_3`, and `OBJ_2` answered directly in *Respondeo*. -/
+/-- Non-bijective *Disputatio* for `I.q13.a10`: `RES_1 -> OBJ_1`, `RES_2 -> SC_1`, `RES_3 -> SC_2`, and `OBJ_2, OBJ_3` answered directly in *Respondeo*. -/
 def Disp_I_q13_a10 (M : I_Q13_Q14_DeDeoUnoState) : Prop :=
   (disputatioOf .I_q13_a10).bijective = false ∧
   M.hasObjection .I_q13_a10 .obj1 ∧
@@ -481,8 +481,8 @@ def Disp_I_q13_a10 (M : I_Q13_Q14_DeDeoUnoState) : Prop :=
   M.hasSedContra .I_q13_a10 .sc2 ∧
   M.replyResolvesTarget .I_q13_a10 .res1 (.obj .obj1) .distinguishedSecundumQuid ∧
   M.replyResolvesTarget .I_q13_a10 .res2 (.sc .sc1) .qualifiedSedContra ∧
-  M.replyResolvesTarget .I_q13_a10 .res3 (.obj .obj3) .refutedPremise ∧
-  M.directRespondeoResolves .I_q13_a10 .obj2 ∧
+  M.replyResolvesTarget .I_q13_a10 .res3 (.sc .sc2) .qualifiedSedContra ∧
+  (M.directRespondeoResolves .I_q13_a10 .obj2 ∧ M.directRespondeoResolves .I_q13_a10 .obj3) ∧
   (∀ r m, ¬ M.replyResolvesTarget .I_q13_a10 r (.obj .obj2) m)
 
 def Disp_I_q13_a11 (M : I_Q13_Q14_DeDeoUnoState) : Prop :=
@@ -1005,7 +1005,7 @@ theorem thm_I_q13_a9 (M : I_Q13_Q14_DeDeoUnoState) (hB : RespondeoBody M) :
 /--
 @provenance st_id="I.q13.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["AnalogiaEntis", "Natura", "Ratio", "SecundumQuid"]
-@english_summary "Applied by nature, by participation, and according to opinion, 'Deus' is predicated analogically (neither univocally nor purely equivocally via IP-0132). Non-bijective Disputatio: RES_1 distinguishes OBJ_1, RES_2 qualifies SC_1, RES_3 refutes OBJ_3, and OBJ_2 is answered directly in respondeo."
+@english_summary "Applied by nature, by participation, and according to opinion, 'Deus' is predicated analogically (neither univocally nor purely equivocally via IP-0132). Non-bijective Disputatio: RES_1 distinguishes OBJ_1, RES_2 qualifies SC_1, RES_3 qualifies SC_2, and OBJ_2, OBJ_3 are answered directly in respondeo."
 -/
 theorem thm_I_q13_a10 (M : I_Q13_Q14_DeDeoUnoState) (hB : RespondeoBody M) :
     (∀ a : AcceptioNominisDeus,

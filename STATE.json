@@ -87,11 +87,14 @@
       "status": "verified",
       "gate_command": "python3 scripts/verify_gate.py --phase 4",
       "verified_at": "2026-12-30T23:12:00Z",
-      "git_commit": "chore(gate): verify phase 4"
+      "git_commit": "e800195"
     }
   },
   "metrics": {
     "target_total_questions": 611,
+    "target_distinct_question_units": 614,
+    "target_authentic_questions": 512,
+    "target_supplementum_question_units": 102,
     "target_total_articles": 3125,
     "target_authentic_articles": 2669,
     "target_supplementum_articles": 456,
@@ -102,6 +105,7 @@
     "adjudicated_clusters": 132,
     "implicit_premises_cataloged": 421,
     "physical_cosmology_premises": 82,
+    "mutants_dual_proven_pairs": 742,
     "mutants_refuted": 750
   }
 }

@@ -11,7 +11,7 @@ flowchart TD
     P2["Prima Secundae (I-II, qq. 1–114 | 619 arts)"]
     P3["Secunda Secundae (II-II, qq. 1–189 | 917 arts)"]
     P4["Tertia Pars (III, qq. 1–90 | 549 arts)"]
-    P5["Supplementum (Suppl., qq. 1–99 | 456 arts, SUPPLEMENTUM_SENT_IV)"]
+    P5["Supplementum (Suppl., qq. 1–99 + App. qq. 100–102 | 456 arts, SUPPLEMENTUM_SENT_IV)"]
 
     G --> P1 & P2 & P3 & P4
     G -. "Optional Phase 3E / Developmental Diff" .-> P5

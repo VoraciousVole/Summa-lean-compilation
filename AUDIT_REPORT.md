@@ -8,16 +8,16 @@
 
 | Metric | Value | Source Artifact |
 | :--- | ---: | :--- |
-| **Total Corpus Ingested & Indexed (`la`/`en`)** | **3,125 articles / 611 questions** | `data/provenance.lock.json`, `FormalSumma/Structure/CorpusIndex.lean` |
+| **Total Corpus Ingested & Indexed (`la`/`en`)** | **3,125 articles / 614 question units (`611` numbered + `3` Appendix units)** | `data/provenance.lock.json`, `FormalSumma/Structure/CorpusIndex.lean` |
 | **Authentic *Summa Theologiae* Formalized (`AUTHENTIC_ST`)** | **2,669 articles / 512 questions / 132 `QuestionBlock`s** | `STATE.json`, `FormalSumma/GlobalCoherence.lean` |
-| **Posthumous *Supplementum* Indexed (`SUPPLEMENTUM_SENT_IV`)** | **456 articles / 99 questions / 23 `QuestionBlock`s** | `FormalSumma/Structure/Supplementum.lean` |
+| **Posthumous *Supplementum* Indexed (`SUPPLEMENTUM_SENT_IV`)** | **456 articles / 102 question units (`99` numbered + `3` Appendix units) / 23 `QuestionBlock`s** | `FormalSumma/Structure/Supplementum.lean` |
 | **Phase-3 Scope Decision (Gate 2 User Approval)** | `AUTHENTIC_ST_ONLY_2669_ARTICLES` | `STATE.json` (`M3.5` *Supplementum* excluded from formalization) |
 | **Non-Bijective *Disputatio* Articles Indexed** | **438 / 3,125** | `data/graph/dag_summary.json` |
 | **Bijective Latin→Lean Lexicon Entries** | **168 entries** | `data/lexicon/thomistic_lexicon.json` |
 | **Dual-Blind Specification Pairs (Tier-1 Hubs)** | **27 hubs (`54` isolated `BlindA`/`BlindB` modules)** | `FormalSumma/BlindA/`, `FormalSumma/BlindB/` |
 | **Logged Dual-Blind Divergence Records** | **216 records** | `data/graph/divergences.jsonl` |
 | **Isolated Implicit Premises (`IP-*` / `IP-PHYS-*`)** | **421 `IP-*` / 82 `IP-PHYS-*`** | `FormalSumma/ImplicitPremises/`, `data/graph/physics_invariance_audit.json` |
-| **Adversarial Mutants (Dual-Proven / Total `_refuted`)** | **742 dual-proven / 750 `_refuted`** | `FormalSumma/Mutants/` |
+| **Adversarial Mutants (Dual-Proven Pairs / Total `_refuted`)** | **742 dual-proven pairs (`+8` `all_mutants_refuted` rollups = `750` `_refuted`)** | `FormalSumma/Mutants/` |
 | **Live `Lean.collectAxioms` Verified Declarations** | **93,119 declarations** | `FormalSumma/AxiomAudit.lean` (`1,174` Lake jobs) |
 | **Sibling Repo Citation Bridge (`CCC@b373d6c`)** | **46 resolved edges** | `data/graph/ccc_to_summa_citations.json` |
 
@@ -191,4 +191,4 @@ bash scripts/bootstrap_wsl_homelab.sh
 .venv/bin/python3 scripts/token_tracker.py --report
 ```
 
-**Final Gate Commitments:** `4c4de69` (Gate 0) → `61ad133` (Gate 1) → `d7765f2` (Gate 2) → `4eb6053` (`M3.1`) → `02f9c07` (`M3.2`) → `a81869e` (`M3.3a`) → `7124a30` (`M3.3b`) → `7882b1e` (`M3.3c`) → `a5b20ad` (Gate 3) → `chore(gate): verify phase 4` (Gate 4).
+**Final Gate Commitments:** `4c4de69` (Gate 0) → `61ad133` (Gate 1) → `d7765f2` (Gate 2) → `4eb6053` (`M3.1`) → `02f9c07` (`M3.2`) → `a81869e` (`M3.3a`) → `7124a30` (`M3.3b`) → `7882b1e` (`M3.3c`) → `a5b20ad` (Gate 3) → `e800195` (Gate 4).

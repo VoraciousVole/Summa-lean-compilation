@@ -31,8 +31,9 @@ pip install -r requirements.txt
 # 2. Fetch public-domain bilingual Summa corpus & verify SHA-256 lockfile
 python3 scripts/acquire_and_align_summa.py
 
-# 3. Rebuild full citation DAG, QuestionBlocks & CCC@b373d6c citation bridge
+# 3. Rebuild full citation DAG, QuestionBlocks, CCC@b373d6c citation bridge & physics-invariance audit JSON
 python3 scripts/build_summa_graph.py
+python3 scripts/run_physics_invariance_audit.py
 
 # 4. Compile Lean 4 formalization & run automated phase gatekeeper
 lake build

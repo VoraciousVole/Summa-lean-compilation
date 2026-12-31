@@ -132,12 +132,12 @@ theorem witness_satisfies_body :
     · intro _
       simp [witnessState, witnessUniverse, Ω₀, petrusViator, paulusViator, omega0Ontologia,
             ratio_SecundumQuidSapientiaMundi]
-    · simp [disputatio_q46_a1, witnessState, id_II_II_q46_a1, id_II_II_q46_a2, id_II_II_q46_a3]
+    · simp [disputatio_q46_a1, witnessState, id_II_II_q46_a1, id_II_II_q46_a2]
   · refine ⟨?_, ?_⟩
     · intro _ _
       simp [witnessState, witnessUniverse, Ω₀, petrusViator, paulusViator, omega0Ontologia,
             estLexVera, ratio_QuoadHebetationemSensus]
-    · simp [disputatio_q46_a2, witnessState, id_II_II_q46_a1, id_II_II_q46_a2, id_II_II_q46_a3]
+    · simp [disputatio_q46_a2, witnessState, id_II_II_q46_a1, id_II_II_q46_a2]
   · refine ⟨?_, ?_⟩
     · intro _ _
       simp [witnessState, witnessUniverse, Ω₀, petrusViator, paulusViator, omega0Ontologia]

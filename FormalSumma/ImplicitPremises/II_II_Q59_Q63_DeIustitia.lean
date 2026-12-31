@@ -68,18 +68,18 @@ structure PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia [C : PhysicalCosmolo
 
 /-- Constructive witness that `PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia` holds
     under any `PhysicalCosmology` instance without relying on medieval physics. -/
-def invarians_cosmologia_de_iustitia [C : PhysicalCosmology] :
+theorem invarians_cosmologia_de_iustitia [C : PhysicalCosmology] :
     @PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia C where
   ip_phys_0591_invarians_cosmologia := fun _ h =>
     ⟨fun _ => h, fun _ => h, fun _ => h, fun _ => h, fun _ => h, fun _ => h⟩
 
 /-- Instantiation check under the historical 13th-century cosmology baseline (`IP-PHYS-0591`). -/
-def witness_aristotelica :
+theorem witness_aristotelica :
     @PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia AristotelianPtolemaicCosmology :=
   @invarians_cosmologia_de_iustitia AristotelianPtolemaicCosmology
 
 /-- Instantiation check under the detached modern cosmology baseline (`IP-PHYS-0591`). -/
-def witness_moderna :
+theorem witness_moderna :
     @PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia ModernDetachedCosmology :=
   @invarians_cosmologia_de_iustitia ModernDetachedCosmology
 

@@ -71,7 +71,7 @@ inductive WitnessEdge : String → LocusDisputationis → LocusDisputationis →
   | q69_a3_r3 : WitnessEdge "I-II.q69.a3" .res3 .obj3 .distinguishedSecundumQuid
   | q69_a3_r4 : WitnessEdge "I-II.q69.a3" .res4 .obj4 .refutedPremise
   | q69_a3_r5 : WitnessEdge "I-II.q69.a3" .res5 .sc1 .qualifiedSedContra
-  | q69_a3_r6 : WitnessEdge "I-II.q69.a3" .res6 .sc1 .qualifiedSedContra
+  | q69_a3_r6 : WitnessEdge "I-II.q69.a3" .res6 .sc2 .qualifiedSedContra
   | q69_a4_r1 : WitnessEdge "I-II.q69.a4" .res1 .obj1 .refutedPremise
   | q69_a4_r2 : WitnessEdge "I-II.q69.a4" .res2 .obj2 .refutedPremise
   | q69_a4_r3 : WitnessEdge "I-II.q69.a4" .res3 .obj3 .distinguishedSecundumQuid

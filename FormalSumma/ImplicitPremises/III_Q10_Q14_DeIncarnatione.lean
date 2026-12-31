@@ -141,11 +141,11 @@ def defaultIP : ImplicitPremisesIII_Q10_Q14_DeIncarnatione where
   bridge_IP_0101_limites_visionis := fun _ _ _ _ C anima r hGrad hNonSimp hSec =>
     let hDist := distinguo_simpliciter_secundumQuid C anima r hNonSimp hSec
     ⟨fun hEq => GradusEntis.noConfusion (hGrad.symm.trans hEq), hDist.1, hDist.2⟩
-  bridge_IP_0102_habitus_et_status := fun _ _ _ s _ hs =>
+  bridge_IP_0102_habitus_et_status := fun _ _ _ _s _ hs =>
     ⟨fun hEq => StatusViae.noConfusion (hs.symm.trans hEq), rfl⟩
   bridge_IP_0103_profectus_scientiae := fun _ _ _ _ _ hNonIdem hDiff =>
     ⟨hNonIdem, hDiff⟩
-  bridge_IP_0104_potentia_instrumentalis := fun _ _ _ P anima inst m hNonSimp hSec hm =>
+  bridge_IP_0104_potentia_instrumentalis := fun _ _ _ P anima inst _m hNonSimp hSec hm =>
     let hDist := distinguo_simpliciter_secundumQuid P anima inst hNonSimp hSec
     ⟨hDist.1, hDist.2, fun hEq => CausalitasModus.noConfusion (hm.symm.trans hEq)⟩
   bridge_IP_0105_assumptio_defectuum := fun _ M p hConv _ hNonAbs =>

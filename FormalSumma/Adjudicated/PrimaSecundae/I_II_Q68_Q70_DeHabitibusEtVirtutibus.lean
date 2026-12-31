@@ -123,9 +123,9 @@ def disputatioTarget_q68_a8 : Res3 → Target_q68_a8
   | .res2 => .obj2
   | .res3 => .obj3
 
-/-- Target loci (`OBJ_1`..`OBJ_4`, `SC_1`) for `I-II.q69.a3` (`4 OBJ, 2 SC, 6 RES`). -/
+/-- Target loci (`OBJ_1`..`OBJ_4`, `SC_1`, `SC_2`) for `I-II.q69.a3` (`4 OBJ, 2 SC, 6 RES`). -/
 inductive Target_q69_a3 where
-  | obj1 | obj2 | obj3 | obj4 | sc1
+  | obj1 | obj2 | obj3 | obj4 | sc1 | sc2
   deriving DecidableEq, Repr
 
 /-- Reply indices (`RES_1`..`RES_6`) for `I-II.q69.a3`. -/
@@ -133,14 +133,14 @@ inductive Res6 where
   | res1 | res2 | res3 | res4 | res5 | res6
   deriving DecidableEq, Repr
 
-/-- Canonical non-bijective reply map for `I-II.q69.a3`: `RES_5` and `RES_6` both qualify `SC_1`. -/
+/-- Canonical non-bijective reply map for `I-II.q69.a3`: `RES_5` qualifies `SC_1` and `RES_6` qualifies `SC_2`. -/
 def disputatioTarget_q69_a3 : Res6 → Target_q69_a3
   | .res1 => .obj1
   | .res2 => .obj2
   | .res3 => .obj3
   | .res4 => .obj4
   | .res5 => .sc1
-  | .res6 => .sc1
+  | .res6 => .sc2
 
 /-- Target loci (`OBJ_1`..`OBJ_3`, `SC_1`) for `I-II.q70.a3` (`3 OBJ, 1 SC, 4 RES`). -/
 inductive Target_q70_a3 where
@@ -333,7 +333,7 @@ def clause_q69_a2 (M : I_II_Q68_Q70_DeHabitibusEtVirtutibusState) : Prop :=
     M.praemiaConsummataInPatria) ∧
   disputatio_3obj_refuted M "I-II.q69.a2"
 
-/-- `I-II.q69.a3` [NON-BIJ]: `4 OBJ, 2 SC, 6 RES` with `RES_5, RES_6 -> SC_1 : QUALIFIED_SED_CONTRA` (`IP-0684`). -/
+/-- `I-II.q69.a3` [NON-BIJ]: `4 OBJ, 2 SC, 6 RES` with `RES_5 -> SC_1` and `RES_6 -> SC_2 : QUALIFIED_SED_CONTRA` (`IP-0684`). -/
 def clause_q69_a3 (M : I_II_Q68_Q70_DeHabitibusEtVirtutibusState) : Prop :=
   (M.ip.ip_0684_triplex_vita_et_convenientia_praemiorum →
     M.enumeratioBeatitudinumConveniens ∧
@@ -346,7 +346,7 @@ def clause_q69_a3 (M : I_II_Q68_Q70_DeHabitibusEtVirtutibusState) : Prop :=
   M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res3 .obj3 .distinguishedSecundumQuid ∧
   M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res4 .obj4 .refutedPremise ∧
   M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res5 .sc1 .qualifiedSedContra ∧
-  M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res6 .sc1 .qualifiedSedContra
+  M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res6 .sc2 .qualifiedSedContra
 
 /-- `I-II.q69.a4` core doctrinal clause: rewards are fittingly (`conveniens`) proportionate to beatitudes (`IP-0684`). -/
 def clause_q69_a4 (M : I_II_Q68_Q70_DeHabitibusEtVirtutibusState) : Prop :=
@@ -595,7 +595,7 @@ theorem thm_I_II_q69_a2 (M : I_II_Q68_Q70_DeHabitibusEtVirtutibusState) (hB : Re
 /--
 @provenance st_id="I-II.q69.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Beatitudo", "Iustitia", "Conveniens"]
-@english_summary "The beatitudes are suitably enumerated by the threefold taxonomy of life: removing false sensual happiness (poor in spirit, meek, mourning), ordering the active life (hungering for justice, merciful), and perfecting the contemplative life (clean of heart, peacemakers), confirmed by the eighth (IP-0684). Non-bijective Disputatio: 4 OBJ, 2 SC, 6 RES with RES_5 and RES_6 both qualifying SC_1. [RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_2:REFUTED_PREMISE; RES_3->OBJ_3:DISTINGUISHED_SECUNDUM_QUID; RES_4->OBJ_4:REFUTED_PREMISE; RES_5->SC_1:QUALIFIED_SED_CONTRA; RES_6->SC_1:QUALIFIED_SED_CONTRA]"
+@english_summary "The beatitudes are suitably enumerated by the threefold taxonomy of life: removing false sensual happiness (poor in spirit, meek, mourning), ordering the active life (hungering for justice, merciful), and perfecting the contemplative life (clean of heart, peacemakers), confirmed by the eighth (IP-0684). Non-bijective Disputatio: 4 OBJ, 2 SC, 6 RES with RES_5 qualifying SC_1 and RES_6 qualifying SC_2. [RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_2:REFUTED_PREMISE; RES_3->OBJ_3:DISTINGUISHED_SECUNDUM_QUID; RES_4->OBJ_4:REFUTED_PREMISE; RES_5->SC_1:QUALIFIED_SED_CONTRA; RES_6->SC_2:QUALIFIED_SED_CONTRA]"
 -/
 theorem thm_I_II_q69_a3 (M : I_II_Q68_Q70_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
     M.enumeratioBeatitudinumConveniens ∧
@@ -608,7 +608,7 @@ theorem thm_I_II_q69_a3 (M : I_II_Q68_Q70_DeHabitibusEtVirtutibusState) (hB : Re
     M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res3 .obj3 .distinguishedSecundumQuid ∧
     M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res4 .obj4 .refutedPremise ∧
     M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res5 .sc1 .qualifiedSedContra ∧
-    M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res6 .sc1 .qualifiedSedContra := by
+    M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res6 .sc2 .qualifiedSedContra := by
   have hIP := hB.1.2.2.2.1
   have ⟨hCore, hR1, hR2, hR3, hR4, hR5, hR6⟩ := hB.2.2.1.2.2.1
   have ⟨hEnum, hVol, hAct, hCon, hOct⟩ := hCore hIP
@@ -711,7 +711,7 @@ theorem thm_non_bijective_disputatio_soundness (M : I_II_Q68_Q70_DeHabitibusEtVi
      M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res3 .obj3 .distinguishedSecundumQuid ∧
      M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res4 .obj4 .refutedPremise ∧
      M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res5 .sc1 .qualifiedSedContra ∧
-     M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res6 .sc1 .qualifiedSedContra) ∧
+     M.disputatioEdge ⟨"I-II.q69.a3"⟩ .res6 .sc2 .qualifiedSedContra) ∧
     (M.disputatioEdge ⟨"I-II.q70.a3"⟩ .res1 .obj1 .refutedPremise ∧
      M.disputatioEdge ⟨"I-II.q70.a3"⟩ .res2 .obj2 .distinguishedSecundumQuid ∧
      M.disputatioEdge ⟨"I-II.q70.a3"⟩ .res3 .obj3 .refutedPremise ∧

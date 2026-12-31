@@ -2,7 +2,7 @@
 
 Machine-verified **Lean 4 (`v4.36.0`) + Z3 (`5.5.0`) bilingual (Latin/English) formal self-coherence audit** of St. Thomas Aquinas's ***Summa Theologiae*** — designed as a standalone sibling repository to [`VoraciousVole/CCC-lean-compilation`](https://github.com/VoraciousVole/CCC-lean-compilation).
 
-> **Current Status:** `PRE_PHASE_0` — Governance, architecture, bilingual protocol, many-to-many *Disputatio* schema, token telemetry placeholder, and WSL2 Homelab bootstrap script are scaffolded and ready for **Phase 0 execution on Homelab WSL2 Ubuntu 24.04**.
+> **Current Status:** `PHASE_4_VERIFIED` — All `2,669 / 2,669` Authentic *Summa* articles across `132 / 132` `QuestionBlock`s (`586` standalone Lean 4 `v4.36.0` modules, `93,119+` declarations, `0` custom axioms/`sorry`) are compiled, audited via live `Lean.collectAxioms`, unified over `Ω₀` (`FormalSumma/GlobalCoherence.lean`), and certified for Swappable `PhysicalCosmology` Invariance (`FormalSumma/PhysicsInvariance.lean`, [`AUDIT_REPORT.md`](AUDIT_REPORT.md)).
 
 ---
 
@@ -12,8 +12,8 @@ Machine-verified **Lean 4 (`v4.36.0`) + Z3 (`5.5.0`) bilingual (Latin/English) f
    - Pure Thomistic Latin identifiers in `FormalSumma/Kernel/` (`Esse`, `Essentia`, `Quidditas`, `Ratio`, `Suppositum`, `ActusPurus`, `Simpliciter`, `SecundumQuid`, `QuoadSe`, `QuoadNos`, `Ius`, `LexNaturalis`, `ResEtSacramentum`), bijectively locked to `data/lexicon/thomistic_lexicon.json`.
    - Mandatory `@english_summary` docstrings and `@latin_terms` provenance tags on every formal declaration.
 2. **All `3,125` Articles Ingested Upfront (`AuthorshipLayer` Separated):**
-   - `2,669` **Authentic *Summa*** articles (`I`, `I-II`, `II-II`, `III qq. 1–90`, tagged `AUTHENTIC_ST`).
-   - `456` posthumous ***Supplementum*** articles (`Suppl. qq. 1–99`, compiled by Reginald of Piperno from Aquinas's earlier *Scriptum super Sententiis* IV, tagged `SUPPLEMENTUM_SENT_IV`). Phase 3 inclusion of the *Supplementum* is decided at the **Gate 2 Cost-Review Hard Stop**.
+   - `2,669` **Authentic *Summa*** articles (`512` questions across `I`, `I-II`, `II-II`, `III qq. 1–90`, tagged `AUTHENTIC_ST`) — **100% compiled & verified across Phases 0–4**.
+   - `456` posthumous ***Supplementum*** articles (`Suppl. qq. 1–99` plus `3` Appendix question units `qq. 100–102` = `102` distinct `(part, question)` units; `614` total corpus question units, compiled by Reginald of Piperno from Aquinas's earlier *Scriptum super Sententiis* IV, tagged `SUPPLEMENTUM_SENT_IV`) — structurally indexed in `data/graph/structural_index.json` and `FormalSumma/Structure/Supplementum.lean`.
 3. **Many-to-Many *Disputatio* Oracle:**
    - Models Aquinas's actual Scholastic argumentation without assuming a 1-to-1 bijection between `Objections` and `Replies`—supporting merged replies (`II-II q. 58 a. 6`), sweeping `Respondeo` resolutions with zero separate `Ad N` blocks (`I q. 1 a. 4`), conceded objections (`I-II q. 94 a. 1`), and formal qualifications of the `Sed contra` (`I-II q. 94 a. 1`).
 4. **Upfront Orthogonal Product-State `Ω₀` + Modular Physics Isolation:**
@@ -28,6 +28,10 @@ Machine-verified **Lean 4 (`v4.36.0`) + Z3 (`5.5.0`) bilingual (Latin/English) f
 
 | Path | Purpose |
 | :--- | :--- |
+| [`AUDIT_REPORT.md`](AUDIT_REPORT.md) | Complete Phase 0–4 bilingual formalization, axiom-purity, `Ω₀` coherence, mutant (`742` dual-proven pairs), and physics-invariance audit report |
+| [`FormalSumma.lean`](FormalSumma.lean) | Root Lean 4 library importing Kernel, `Ω₀`, `GlobalCoherence.lean`, `PhysicsInvariance.lean`, and live `AxiomAudit.lean` |
+| [`FormalSumma/GlobalCoherence.lean`](FormalSumma/GlobalCoherence.lean) | Cross-Part *Exitus–Reditus* integration unifying all 4 `PartCoherence` hubs (`132` blocks, `2,669` articles) over `Ω₀` |
+| [`FormalSumma/PhysicsInvariance.lean`](FormalSumma/PhysicsInvariance.lean) | Parametric `PhysicalCosmology` invariance certification (`AristotelianPtolemaicCosmology` vs. `ModernDetachedCosmology`) |
 | [`AGENTS.md`](AGENTS.md) | Automated workspace laws & epistemic siloing rules |
 | [`CHARTER.md`](CHARTER.md) | Mission, bilingual corpus discipline, *Disputatio* oracle, and physics isolation charter |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | 4-level fractal decomposition, 5 registers, orthogonal `Ω₀`, `schemas/`, and CCC link |

@@ -323,8 +323,8 @@ def tax_I_q66_a1 : HexaemeronTaxonomia :=
           [ { targets := [.obj 1], disposition := .REFUTED_PREMISE }
           , { targets := [.obj 2], disposition := .DISTINGUISHED_SECUNDUM_QUID }
           , { targets := [.obj 3], disposition := .DISTINGUISHED_SECUNDUM_QUID }
-          , { targets := [.obj 1], disposition := .REFUTED_PREMISE }
-          , { targets := [.obj 2], disposition := .DISTINGUISHED_SECUNDUM_QUID } ]
+          , { targets := [.sc 1], disposition := .QUALIFIED_SED_CONTRA }
+          , { targets := [.sc 2], disposition := .QUALIFIED_SED_CONTRA } ]
       , directRespondeoTargets := []
       , isNonBijective := true, requiresPhysCosmology := false }
   , opus := .opusCreationis
@@ -347,8 +347,10 @@ theorem thm_I_q66_a1 :
     tax_I_q66_a1.record.isNonBijective = true ∧
     tax_I_q66_a1.record.numSedContra = 2 ∧
     tax_I_q66_a1.record.resolutions.length = 5 ∧
+    tax_I_q66_a1.record.resolutions.filter (fun r => r.disposition == .QUALIFIED_SED_CONTRA) =
+      [⟨[.sc 1], .QUALIFIED_SED_CONTRA⟩, ⟨[.sc 2], .QUALIFIED_SED_CONTRA⟩] ∧
     tax_I_q66_a1.admittitConcordiam = true :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Structural and taxonomic record for `I.q66.a2`. -/
 def tax_I_q66_a2 : HexaemeronTaxonomia :=

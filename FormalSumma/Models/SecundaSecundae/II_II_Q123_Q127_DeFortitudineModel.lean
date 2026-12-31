@@ -61,7 +61,7 @@ private def witnessDisp_q123_a9 : SchemaDisputatio 3 1 0 where
   responsio   := fun i => Fin.elim0 i
   directeResp := fun _ => petrusViator.personId < paulusViator.personId
 
-/-- Non-bijective `Disputatio` witness for `II-II.q123.a12` (`RES_3` concedes `OBJ_3` *secundum quid*; `RES_4` qualifies `SC_1`). -/
+/-- Non-bijective `Disputatio` witness for `II-II.q123.a12` (`RES_3` concedes `OBJ_3` *secundum quid*; `RES_4` qualifies `SC_2`). -/
 private def witnessDisp_q123_a12 : SchemaDisputatio 3 2 4 where
   obiectum
     | ⟨0, _⟩ => CardinalVirtue.fortitudo = CardinalVirtue.prudentia

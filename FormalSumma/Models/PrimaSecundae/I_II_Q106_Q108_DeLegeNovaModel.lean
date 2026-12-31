@@ -230,7 +230,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
     · refine ⟨fun _ => ?_, ⟨⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩⟩⟩
       exact ⟨rfl, rfl, fun h => Bool.noConfusion h, rfl⟩
     · refine ⟨fun _ => ?_, ⟨⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩⟩⟩
-      exact ⟨fun h => Bool.noConfusion h, rfl, ⟨rfl, by simp [witnessState, Ω₀]⟩, rfl, rfl⟩
+      exact ⟨fun h => Bool.noConfusion h, rfl, ⟨rfl, by simp [Ω₀]⟩, rfl, rfl⟩
     · refine ⟨fun _ => ?_, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩⟩
       exact ⟨rfl, rfl, omega0_non_trivial_agents, fun h => Bool.noConfusion h⟩
   · -- Q107
@@ -252,7 +252,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
     · refine ⟨fun _ => ?_, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩⟩
       exact ⟨fun _ => rfl, rfl⟩
     · refine ⟨fun _ => ?_, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩, ⟨rfl, omega0_non_trivial_agents⟩⟩
-      exact ⟨rfl, ⟨rfl, rfl⟩, fun _ => rfl, fun _ => ⟨rfl, by simp [witnessState, Ω₀]⟩⟩
+      exact ⟨rfl, ⟨rfl, rfl⟩, fun _ => rfl, fun _ => ⟨rfl, by simp [Ω₀]⟩⟩
 
 /-- Aggregate certificate exported for the `Ω₀`-grounded model: all 12 articles hold on `witnessState`. -/
 theorem witness_satisfies_all_12 :

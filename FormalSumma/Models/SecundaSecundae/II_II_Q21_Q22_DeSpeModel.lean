@@ -157,7 +157,7 @@ theorem witness_satisfies_body :
       · left; exact ⟨rfl, rfl⟩
     · simp [disputatio_q21_a1, witnessState, id_II_II_q21_a1, id_II_II_q21_a4]
   · refine ⟨fun _ => ?_, ?_⟩
-    · exact ⟨rfl, ⟨by simp [witnessState, witnessUniverse, Ω₀], rfl⟩, rfl, rfl, rfl, rfl, rfl⟩
+    · exact ⟨rfl, ⟨by simp [witnessUniverse, Ω₀], rfl⟩, rfl, rfl, rfl, rfl, rfl⟩
     · simp [disputatio_q21_a2, witnessState, id_II_II_q21_a2, id_II_II_q21_a4]
   · refine ⟨fun _ => ?_, ?_⟩
     · refine ⟨rfl, rfl, rfl, by simp [witnessState, witnessUniverse, Ω₀], rfl, rfl, ?_, ?_⟩

@@ -129,7 +129,7 @@ def recordOf : ArticulusHexaemeron → ArticleRecord
           [ ⟨[.obj 1], .REFUTED_PREMISE⟩, ⟨[.obj 2], .REFUTED_PREMISE⟩
           , ⟨[.obj 3], .REFUTED_PREMISE⟩
           , ⟨[.sc 1], .QUALIFIED_SED_CONTRA⟩
-          , ⟨[.sc 1], .QUALIFIED_SED_CONTRA⟩ ]
+          , ⟨[.sc 2], .QUALIFIED_SED_CONTRA⟩ ]
       , directRespondeoTargets := []
       , isNonBijective := true, requiresPhysCosmology := false }
   | .I_q74_a2 =>
@@ -590,23 +590,33 @@ theorem q73_a3_benedictio_et_sanctificatio :
 structure SufficientiaDierumSpec where
   aliquotParts      : List Nat
   threePairs        : List (DiesHexaemeron × DiesHexaemeron)
+  scQualifications  : Nat
   sc1Qualifications : Nat
+  sc2Qualifications : Nat
 
 def q74_a1_spec : SufficientiaDierumSpec where
   aliquotParts      := canonicalHexaemeronTaxonomy.aliquotPartsOfSix
   threePairs        := [(.dies1, .dies4), (.dies2, .dies5), (.dies3, .dies6)]
-  sc1Qualifications :=
+  scQualifications  :=
     ((recordOf .I_q74_a1).resolutions.filter
       (fun r => r.disposition == .QUALIFIED_SED_CONTRA)).length
+  sc1Qualifications :=
+    ((recordOf .I_q74_a1).resolutions.filter
+      (fun r => r.disposition == .QUALIFIED_SED_CONTRA && r.targets.contains (.sc 1))).length
+  sc2Qualifications :=
+    ((recordOf .I_q74_a1).resolutions.filter
+      (fun r => r.disposition == .QUALIFIED_SED_CONTRA && r.targets.contains (.sc 2))).length
 
 theorem q74_a1_senarius_et_symmetria :
     q74_a1_spec.aliquotParts.foldl (· + ·) 0 = 6 ∧
     q74_a1_spec.threePairs.length = 3 ∧
-    q74_a1_spec.sc1Qualifications = 2 ∧
+    q74_a1_spec.scQualifications = 2 ∧
+    q74_a1_spec.sc1Qualifications = 1 ∧
+    q74_a1_spec.sc2Qualifications = 1 ∧
     (recordOf .I_q74_a1).isNonBijective = true ∧
     (recordOf .I_q74_a1).numSedContra = 2 ∧
     allObjectionsCovered (recordOf .I_q74_a1) = true :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /--
 @provenance st_id="I.q74.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL

@@ -64,11 +64,12 @@ def disputatioEdgeOmega0 (art : ArticulusId) (src tgt : LocusDisputationis)
   | "I-II.q19.a9", .respondeo, .obj2, .directRespondeo      => True
   | "I-II.q19.a9", .respondeo, .obj3, .directRespondeo      => True
   -- I-II.q19.a10 (non-bijective Disputatio)
-  | "I-II.q19.a10", .res1, .obj1, .refutedPremise           => True
-  | "I-II.q19.a10", .res2, .obj2, .refutedPremise           => True
-  | "I-II.q19.a10", .res3, .sc1,  .qualifiedSedContra       => True
-  | "I-II.q19.a10", .res4, .obj2, .refutedPremise           => True
-  | "I-II.q19.a10", .res5, .obj3, .refutedPremise           => True
+  | "I-II.q19.a10", .res1,      .obj1, .refutedPremise     => True
+  | "I-II.q19.a10", .res2,      .obj2, .refutedPremise     => True
+  | "I-II.q19.a10", .respondeo, .obj3, .directRespondeo    => True
+  | "I-II.q19.a10", .res3,      .sc1,  .qualifiedSedContra => True
+  | "I-II.q19.a10", .res4,      .sc2,  .qualifiedSedContra => True
+  | "I-II.q19.a10", .res5,      .sc3,  .qualifiedSedContra => True
   -- I-II.q20.a1..a3
   | "I-II.q20.a1", .res1, .obj1, .refutedPremise            => True
   | "I-II.q20.a1", .res2, .obj2, .refutedPremise            => True
@@ -321,7 +322,7 @@ theorem witness_satisfies_body :
   · exact ⟨fun _ => rfl, trivial, trivial, trivial⟩
   -- clause_q19_a10
   · exact ⟨fun _ => ⟨rfl, (fun h => by cases h)⟩,
-      trivial, trivial, trivial, trivial, trivial⟩
+      trivial, trivial, trivial, trivial, trivial, trivial⟩
   -- clause_q20_a1
   · exact ⟨fun _ => ⟨omega0_all_rational_gradus, omega0_all_rational_gradus, rfl⟩,
       ⟨trivial, trivial, trivial⟩⟩

@@ -163,24 +163,44 @@ def extract_td_text_and_links(td) -> Tuple[str, List[str], List[str]]:
     return text, st_refs, scripture_refs
 
 
-def parse_target_ordinals(en_text: str, la_text: str, num_objs: int, num_scs: int) -> Tuple[List[str], bool]:
-    """Extract target node_ids (OBJ_i or SC_j) and whether the reply qualifies the Sed contra."""
+def parse_target_ordinals(
+    en_text: str,
+    la_text: str,
+    num_objs: int,
+    num_scs: int,
+    in_sc_block: bool = False,
+) -> Tuple[List[str], bool, bool]:
+    """Extract target node_ids (OBJ_i or SC_j), whether the reply qualifies Sed contra, and next in_sc_block state."""
     en_head = en_text[:140]
     la_head = la_text[:160]
     low_en = en_head.lower()
     low_la = la_head.lower()
 
-    # Check if reply targets Sed contra
-    if (
-        re.search(r"in\s+contrarium\s+ob[ij]ic", low_la)
-        or re.search(r"ad\s+(?:id|illud)\s+(?:vero\s+)?quod\s+in\s+contrarium", low_la)
+    # Check if reply explicitly opens or continues an 'in contrarium' (Sed contra) reply sequence
+    explicit_sc_hdr = bool(
+        re.search(r"in\s+(?:contrarium|oppositum)\s+ob[ij]ic", low_la)
+        or re.search(r"ob[ij]ic\w*\s+in\s+(?:contrarium|oppositum)", low_la)
+        or re.search(r"ad\s+(?:id|illud|primum|secundum|tertium)\s+(?:vero\s+)?quod\s+(?:ob[ij]ic\w*\s+)?in\s+(?:contrarium|oppositum)", low_la)
         or re.search(r"reply\s+to\s+(?:the\s+)?on\s+the\s+contrary", low_en)
-    ):
-        return (["SC_1"] if num_scs >= 1 else ["OBJ_1"]), True
+        or re.search(r"(?:argument\w*\s+(?:advanced\s+)?in\s+(?:the|a)\s+contrary\s+sense|objected\s+on\s+the\s+contrary|urged\s+on\s+the\s+contrary)", low_en)
+    )
+    continues_sc_hdr = in_sc_block and not bool(re.match(r"^\s*reply\s+to\s+(?:the\s+)?objections?\b", low_en))
+    if explicit_sc_hdr or continues_sc_hdr:
+        sc_ord = 1
+        m_sc_la = re.match(r"^\s*ad\s+(primum|secundum|tertium|quartum|quintum|sextum)\b", low_la)
+        m_sc_en = re.search(r"\b(?:to\s+the|reply\s+to\s+the)\s+(first|second|third|fourth|fifth|sixth|\d+)\b", low_en)
+        if m_sc_la and ORDINAL_MAP.get(m_sc_la.group(1)):
+            sc_ord = ORDINAL_MAP[m_sc_la.group(1)]
+        elif m_sc_en and ORDINAL_MAP.get(m_sc_en.group(1)):
+            sc_ord = ORDINAL_MAP[m_sc_en.group(1)]
+        if num_scs >= 1:
+            sc_idx = min(max(1, sc_ord), num_scs)
+            return [f"SC_{sc_idx}"], True, True
+        return ["OBJ_1"], True, False
 
     # Check "all" / "reliqua" / "alia" / "remaining"
     if re.search(r"\b(?:ad\s+omnia|to\s+all)\b", low_la + " " + low_en):
-        return [f"OBJ_{i}" for i in range(1, num_objs + 1)], False
+        return [f"OBJ_{i}" for i in range(1, num_objs + 1)], False, False
 
     targets: List[int] = []
     # Check English header first: "Reply to Objection 1 and 2:", "Reply to Objections 2, 3"
@@ -215,12 +235,26 @@ def parse_target_ordinals(en_text: str, la_text: str, num_objs: int, num_scs: in
                 targets = la_targets
 
     if not targets:
-        # Check if reply is "Reply to Objection K" with K == num_objs + 1 (sometimes Sed contra)
-        m_over = re.match(r"^\s*reply\s+to\s+(?:the\s+)?objection\s+(\d+)", low_en)
-        if m_over and int(m_over.group(1)) == num_objs + 1 and num_scs >= 1:
-            return ["SC_1"], True
+        # Check if reply is "Reply to Objection K" / "Ad <K>" with K > num_objs (addressing Sed contra SC_{K - num_objs})
+        k_over = None
+        m_over = re.match(
+            r"^\s*reply\s+to\s+(?:the\s+)?objection\s+(\d+|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\b",
+            low_en,
+        )
+        if m_over:
+            k_over = ORDINAL_MAP.get(m_over.group(1))
+        if k_over is None:
+            m_over_la = re.match(
+                r"^\s*ad\s+(primum|secundum|tertium|quartum|quintum|sextum|septimum|octavum|nonum|decimum|undecimum|duodecimum|\d+)\b",
+                low_la,
+            )
+            if m_over_la:
+                k_over = ORDINAL_MAP.get(m_over_la.group(1))
+        if k_over is not None and k_over > num_objs and num_scs >= 1:
+            sc_idx = min(k_over - num_objs, num_scs)
+            return [f"SC_{sc_idx}"], True, False
 
-    return [f"OBJ_{i}" for i in targets], False
+    return [f"OBJ_{i}" for i in targets], False, False
 
 
 def classify_disposition(en_text: str, la_text: str, is_sc_reply: bool) -> str:
@@ -370,14 +404,16 @@ def parse_paragraph_article(
     resp_en = norm_ws(" ".join(resp_en_parts)) or (scs[0]["en"] if scs else "[See source]")
     resolutions: List[dict] = []
     covered_objs = set()
+    in_sc_block = False
     for r_idx, rr in enumerate(res_raw, start=1):
         r_en = norm_ws(rr["en"]) or "[empty]"
-        targets, is_sc = parse_target_ordinals(r_en, r_en, len(objs), len(scs))
+        targets, is_sc, in_sc_block = parse_target_ordinals(r_en, r_en, len(objs), len(scs), in_sc_block)
         if not targets:
             if r_idx <= len(objs):
                 targets = [f"OBJ_{r_idx}"]
             elif scs:
-                targets = ["SC_1"]
+                sc_idx = min(max(1, r_idx - len(objs)), len(scs))
+                targets = [f"SC_{sc_idx}"]
                 is_sc = True
             elif objs:
                 targets = [f"OBJ_{len(objs)}"]
@@ -623,15 +659,17 @@ def parse_bilingual_table(
 
     resolutions: List[dict] = []
     covered_objs = set()
+    in_sc_block = False
     for r_idx, rr in enumerate(res_raw, start=1):
         r_la = norm_ws(rr["la"]) or rr["en"] or "[empty]"
         r_en = norm_ws(rr["en"]) or rr["la"] or "[empty]"
-        targets, is_sc = parse_target_ordinals(r_en, r_la, len(objs), len(scs))
+        targets, is_sc, in_sc_block = parse_target_ordinals(r_en, r_la, len(objs), len(scs), in_sc_block)
         if not targets:
             if r_idx <= len(objs):
                 targets = [f"OBJ_{r_idx}"]
             elif scs:
-                targets = ["SC_1"]
+                sc_idx = min(max(1, r_idx - len(objs)), len(scs))
+                targets = [f"SC_{sc_idx}"]
                 is_sc = True
             elif objs:
                 targets = [f"OBJ_{len(objs)}"]
@@ -760,6 +798,13 @@ def parse_question_html(
                     if t_en and a_num not in outline_en_titles:
                         outline_en_titles[a_num] = t_en
 
+    # Leonine body alignment for ST III, q. 54, aa. 2-3 (where prooemium Secundo/Tertio order is transposed vs. Leonine article bodies)
+    aligned_prooemium_swap = False
+    if part == "III" and q_num == 54 and 2 in outline_la_titles and 3 in outline_la_titles:
+        if "integritate" in outline_la_titles[2].lower() and "gloriosum" in outline_la_titles[3].lower():
+            outline_la_titles[2], outline_la_titles[3] = outline_la_titles[3], outline_la_titles[2]
+            aligned_prooemium_swap = True
+
     all_tables = body.xpath(".//table")
 
     # Mode A: Bilingual <table>-based questions (iterate tables directly to defeat upstream anchor typos!)
@@ -795,6 +840,8 @@ def parse_question_html(
                 title_en or outline_en_titles.get(a_num, ""),
                 lexicon_lemmas,
             )
+            if aligned_prooemium_swap and a_num in (2, 3):
+                art["edition_note"] = ("Aligned prooemium Latin title with Leonine article body order. " + art["edition_note"]).strip()
             if extra_edition_note:
                 art["edition_note"] = (extra_edition_note + " " + art["edition_note"]).strip()
             articles.append(art)

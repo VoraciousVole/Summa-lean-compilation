@@ -243,7 +243,7 @@ def DisputatioSound (M : III_Q64_Q65_DeSacramentisInGenereState) : Prop :=
   (∀ a i, M.nexusResolvit ⟨a, .obj i, none, ModusResolutionis.absorbedInRespondeo⟩ →
     M.respondeoHold a ∧ ¬ M.obiectioHold a i) ∧
   (∀ a k j, M.nexusResolvit ⟨a, .sc k, some j, ModusResolutionis.qualifiedSedContra⟩ →
-    M.responsioHold a j ∧ ¬ M.sedContraHold a k)
+    M.responsioHold a j ∧ M.sedContraHold a k)
 
 /-- Explicit conjunction of the five Scholastic, Aristotelian, and Patristic implicit premises
 `IP-0641..IP-0645`. -/
@@ -414,7 +414,7 @@ def Body_III_q64_a10 (M : III_Q64_Q65_DeSacramentisInGenereState) : Prop :=
 
 /-- `III.q65.a1` [NON-BIJ]: Fittingly there are seven sacraments (3 individual *per se*, 2
 individual *per accidens*, 2 communal). 5 OBJ, 3 SC, 8 RES (`RES_1..5 -> OBJ_1..5`;
-`RES_6..8 -> SC_1 : QUALIFIED_SED_CONTRA`). -/
+`RES_6 -> SC_1`, `RES_7 -> SC_2`, `RES_8 -> SC_3 : QUALIFIED_SED_CONTRA`). -/
 def Body_III_q65_a1 (M : III_Q64_Q65_DeSacramentisInGenereState) : Prop :=
   M.septemSacramentaConvenienterPonuntur ∧
   M.ordoModalis.conveniens M.septemSacramentaConvenienterPonuntur ∧
@@ -430,14 +430,17 @@ def Body_III_q65_a1 (M : III_Q64_Q65_DeSacramentisInGenereState) : Prop :=
   M.sacramentumOrdinaturAdCommunitatem SacramentumSeptenarium.matrimonium ∧
   ¬ M.sacramentaliaConferuntGratiam ∧
   M.respondeoHold id_III_q65_a1 ∧
+  M.sedContraHold id_III_q65_a1 1 ∧
+  M.sedContraHold id_III_q65_a1 2 ∧
+  M.sedContraHold id_III_q65_a1 3 ∧
   M.nexusResolvit ⟨id_III_q65_a1, .obj 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
   M.nexusResolvit ⟨id_III_q65_a1, .obj 2, some 2, ModusResolutionis.refutedPremise⟩ ∧
   M.nexusResolvit ⟨id_III_q65_a1, .obj 3, some 3, ModusResolutionis.refutedPremise⟩ ∧
   M.nexusResolvit ⟨id_III_q65_a1, .obj 4, some 4, ModusResolutionis.refutedPremise⟩ ∧
   M.nexusResolvit ⟨id_III_q65_a1, .obj 5, some 5, ModusResolutionis.refutedPremise⟩ ∧
   M.nexusResolvit ⟨id_III_q65_a1, .sc 1, some 6, ModusResolutionis.qualifiedSedContra⟩ ∧
-  M.nexusResolvit ⟨id_III_q65_a1, .sc 1, some 7, ModusResolutionis.qualifiedSedContra⟩ ∧
-  M.nexusResolvit ⟨id_III_q65_a1, .sc 1, some 8, ModusResolutionis.qualifiedSedContra⟩
+  M.nexusResolvit ⟨id_III_q65_a1, .sc 2, some 7, ModusResolutionis.qualifiedSedContra⟩ ∧
+  M.nexusResolvit ⟨id_III_q65_a1, .sc 3, some 8, ModusResolutionis.qualifiedSedContra⟩
 
 /-- `III.q65.a2`: The septenary order is fitting (individual before communal; *per se* before
 *per accidens*; Penance as accidental preparation for the Eucharist). -/
@@ -805,7 +808,7 @@ theorem thm_III_q64_a10 (M : III_Q64_Q65_DeSacramentisInGenereState) (hB : Respo
 /--
 @provenance st_id="III.q65.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S4_SACRAMENTAL
 @latin_terms ["Sacramentum", "Conveniens", "PerSe", "PerAccidens", "Gratia"]
-@english_summary "Whether there should be seven sacraments. Proves the fittingness and possibility of exactly seven sacraments mirroring individual per se, individual per accidens, and communal life (IP-0644), explicitly representing the non-bijective Disputatio (5 OBJ, 3 SC, 8 RES with RES_1..5->OBJ_1..5 and RES_6..8->SC_1 qualifiedSedContra)."
+@english_summary "Whether there should be seven sacraments. Proves the fittingness and possibility of exactly seven sacraments mirroring individual per se, individual per accidens, and communal life (IP-0644), explicitly representing the non-bijective Disputatio (5 OBJ, 3 SC, 8 RES with RES_1..5->OBJ_1..5, RES_6->SC_1, RES_7->SC_2, RES_8->SC_3 qualifiedSedContra)."
 -/
 theorem thm_III_q65_a1 (M : III_Q64_Q65_DeSacramentisInGenereState) (hB : RespondeoBody M) :
     M.ip.ip_0644_septenary_vital_conformity_and_order ∧
@@ -830,11 +833,13 @@ theorem thm_III_q65_a1 (M : III_Q64_Q65_DeSacramentisInGenereState) (hB : Respon
     M.responsioHold id_III_q65_a1 6 ∧
     M.responsioHold id_III_q65_a1 7 ∧
     M.responsioHold id_III_q65_a1 8 ∧
-    ¬ M.sedContraHold id_III_q65_a1 1 := by
+    M.sedContraHold id_III_q65_a1 1 ∧
+    M.sedContraHold id_III_q65_a1 2 ∧
+    M.sedContraHold id_III_q65_a1 3 := by
   rcases hB with ⟨hIP, hDisp, _, _, _, _, _, _, _, _, _, _, h65_1, _⟩
   rcases hIP with ⟨_, _, _, hIP4, _⟩
   rcases hDisp with ⟨hRef, _, _, hQSC⟩
-  rcases h65_1 with ⟨hSept, hConv, hNotPauc, hNotPlur, hConf, hBap, hConfm, hEuch, hPoen, hExt, hOrd, hMat, hNotSacr, _, hE1, hE2, hE3, hE4, hE5, hS6, hS7, hS8⟩
+  rcases h65_1 with ⟨hSept, hConv, hNotPauc, hNotPlur, hConf, hBap, hConfm, hEuch, hPoen, hExt, hOrd, hMat, hNotSacr, _, _, _, _, hE1, hE2, hE3, hE4, hE5, hS6, hS7, hS8⟩
   exact ⟨hIP4, hSept, M.ordoModalis.conv_impl_poss _ hConv, hNotPauc, hNotPlur, hConf,
          hBap, hConfm, hEuch, hPoen, hExt, hOrd, hMat, hNotSacr,
          (hRef id_III_q65_a1 1 1 hE1).2,
@@ -843,9 +848,11 @@ theorem thm_III_q65_a1 (M : III_Q64_Q65_DeSacramentisInGenereState) (hB : Respon
          (hRef id_III_q65_a1 4 4 hE4).2,
          (hRef id_III_q65_a1 5 5 hE5).2,
          (hQSC id_III_q65_a1 1 6 hS6).1,
-         (hQSC id_III_q65_a1 1 7 hS7).1,
-         (hQSC id_III_q65_a1 1 8 hS8).1,
-         (hQSC id_III_q65_a1 1 6 hS6).2⟩
+         (hQSC id_III_q65_a1 2 7 hS7).1,
+         (hQSC id_III_q65_a1 3 8 hS8).1,
+         (hQSC id_III_q65_a1 1 6 hS6).2,
+         (hQSC id_III_q65_a1 2 7 hS7).2,
+         (hQSC id_III_q65_a1 3 8 hS8).2⟩
 
 /--
 @provenance st_id="III.q65.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S4_SACRAMENTAL
@@ -984,20 +991,22 @@ theorem doctrina_III_Q64_Q65_completa (M : III_Q64_Q65_DeSacramentisInGenereStat
 
 /-- Explicit landmark witness verifying both non-bijective *Disputatio* articles in the cluster
 (`III.q64.a3` with 0 explicit replies and `DirectResp: OBJ_1..5`, and `III.q65.a1` with 8 replies
-including `RES_6..8 -> SC_1 : QUALIFIED_SED_CONTRA`). -/
+including `RES_6 -> SC_1`, `RES_7 -> SC_2`, `RES_8 -> SC_3 : QUALIFIED_SED_CONTRA`). -/
 theorem disputatio_non_biectiva_III_Q64_Q65
     (M : III_Q64_Q65_DeSacramentisInGenereState) (hB : RespondeoBody M) :
     ((∀ i j m, ¬ M.nexusResolvit ⟨id_III_q64_a3, .obj i, some j, m⟩) ∧
      (∀ j, ¬ M.responsioHold id_III_q64_a3 j) ∧
      M.respondeoHold id_III_q64_a3) ∧
     (M.nexusResolvit ⟨id_III_q65_a1, .sc 1, some 6, ModusResolutionis.qualifiedSedContra⟩ ∧
-     M.nexusResolvit ⟨id_III_q65_a1, .sc 1, some 7, ModusResolutionis.qualifiedSedContra⟩ ∧
-     M.nexusResolvit ⟨id_III_q65_a1, .sc 1, some 8, ModusResolutionis.qualifiedSedContra⟩ ∧
-     ¬ M.sedContraHold id_III_q65_a1 1) := by
+     M.nexusResolvit ⟨id_III_q65_a1, .sc 2, some 7, ModusResolutionis.qualifiedSedContra⟩ ∧
+     M.nexusResolvit ⟨id_III_q65_a1, .sc 3, some 8, ModusResolutionis.qualifiedSedContra⟩ ∧
+     M.sedContraHold id_III_q65_a1 1 ∧
+     M.sedContraHold id_III_q65_a1 2 ∧
+     M.sedContraHold id_III_q65_a1 3) := by
   have h64_3 := thm_III_q64_a3 M hB
   have h65_1 := thm_III_q65_a1 M hB
   rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hBody65_1, _⟩
-  rcases hBody65_1 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hS6, hS7, hS8⟩
+  rcases hBody65_1 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hS6, hS7, hS8⟩
   exact ⟨⟨h64_3.2.2.2.2.2.2.2.2.2.2.1,
           h64_3.2.2.2.2.2.2.2.2.2.2.2.1,
           h64_3.2.2.2.2.2.2.2.2.1⟩,

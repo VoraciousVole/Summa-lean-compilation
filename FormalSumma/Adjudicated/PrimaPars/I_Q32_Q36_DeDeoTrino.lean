@@ -162,7 +162,7 @@ def disputatioOf : ArticulusCluster → DisputatioSignature
        (.res2, .obj .obj2, .refutedPremise),
        (.res3, .obj .obj3, .refutedPremise),
        (.res4, .sc .sc1, .qualifiedSedContra),
-       (.res5, .sc .sc1, .qualifiedSedContra)]⟩
+       (.res5, .sc .sc2, .qualifiedSedContra)]⟩
   | .I_q32_a4 => ⟨.I_q32_a4, 2, 1, 0, false, [.obj1, .obj2], []⟩
   | .I_q33_a1 => ⟨.I_q33_a1, 3, 1, 3, true, [],
       [(.res1, .obj .obj1, .refutedPremise),
@@ -351,7 +351,7 @@ def ImplicitPremisesActive (M : I_Q32_Q36_DeDeoTrinoState) : Prop :=
 
 /-- Non-bijective *Disputatio* structure of `I.q32.a3`, `I.q32.a4`, and `I.q33.a3`. -/
 def DisputatioNonBijective (M : I_Q32_Q36_DeDeoTrinoState) : Prop :=
-  -- I.q32.a3 [NON-BIJ]: 3 OBJ, 2 SC, 5 RES (res4 & res5 qualify SC_1)
+  -- I.q32.a3 [NON-BIJ]: 3 OBJ, 2 SC, 5 RES (res4 qualifies SC_1, res5 qualifies SC_2)
   (M.hasObjection .I_q32_a3 .obj1 ∧
    M.hasObjection .I_q32_a3 .obj2 ∧
    M.hasObjection .I_q32_a3 .obj3 ∧
@@ -366,7 +366,7 @@ def DisputatioNonBijective (M : I_Q32_Q36_DeDeoTrinoState) : Prop :=
    M.replyResolvesTarget .I_q32_a3 .res2 (.obj .obj2) .refutedPremise ∧
    M.replyResolvesTarget .I_q32_a3 .res3 (.obj .obj3) .refutedPremise ∧
    M.replyResolvesTarget .I_q32_a3 .res4 (.sc .sc1) .qualifiedSedContra ∧
-   M.replyResolvesTarget .I_q32_a3 .res5 (.sc .sc1) .qualifiedSedContra ∧
+   M.replyResolvesTarget .I_q32_a3 .res5 (.sc .sc2) .qualifiedSedContra ∧
    (∀ o, ¬ M.directRespondeoResolves .I_q32_a3 o)) ∧
   -- I.q32.a4 [NON-BIJ]: 2 OBJ, 1 SC, 0 RES (direct Respondeo resolution of obj1 & obj2)
   (M.hasObjection .I_q32_a4 .obj1 ∧
@@ -670,7 +670,7 @@ theorem thm_I_q32_a2 (M : I_Q32_Q36_DeDeoTrinoState) (hB : RespondeoBody M) :
 /--
 @provenance st_id="I.q32.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S2_TRINITARIAN
 @latin_terms ["PersonaDivina", "Paternitas", "Filiatio", "Spiratio", "RelatioRealis"]
-@english_summary "There are exactly five notions in God (innascibility, paternity, filiation, common spiration, procession), of which four are relations, four are properties, and three are personal constitutive notions; non-bijective disputatio where RES_4 and RES_5 qualify SC_1."
+@english_summary "There are exactly five notions in God (innascibility, paternity, filiation, common spiration, procession), of which four are relations, four are properties, and three are personal constitutive notions; non-bijective disputatio where RES_4 qualifies SC_1 and RES_5 (Ad quintum) qualifies SC_2."
 -/
 theorem thm_I_q32_a3 (M : I_Q32_Q36_DeDeoTrinoState) (hB : RespondeoBody M) :
     M.numerusNotionumQuinque ∧
@@ -694,7 +694,7 @@ theorem thm_I_q32_a3 (M : I_Q32_Q36_DeDeoTrinoState) (hB : RespondeoBody M) :
     M.hasSedContra .I_q32_a3 .sc1 ∧
     M.hasSedContra .I_q32_a3 .sc2 ∧
     M.replyResolvesTarget .I_q32_a3 .res4 (.sc .sc1) .qualifiedSedContra ∧
-    M.replyResolvesTarget .I_q32_a3 .res5 (.sc .sc1) .qualifiedSedContra := by
+    M.replyResolvesTarget .I_q32_a3 .res5 (.sc .sc2) .qualifiedSedContra := by
   obtain ⟨_, hDisp, hQ32, _, _, _, _⟩ := hB
   rcases hQ32.2.2.1 with ⟨h5, h4r, h4p, h3p, hInnR, hSpNP, hIPat, hPPat, hFFil, hSPat, hSFil, hNSS, hProc⟩
   rcases hDisp.2.2.1.1 with ⟨_, _, _, hSC1, hSC2, _, _, _, _, _, _, _, _, hR4, hR5, _⟩

@@ -193,11 +193,11 @@ theorem witness_satisfies_body :
     · exact ⟨by simp [Ω₀], by simp [Ω₀]⟩
     · refine ⟨.deusActusPurus, rfl, ?_⟩
       intro g hg
-      cases g <;> simp [omega0Ontologia, gradusOf] at hg ⊢
+      cases g <;> simp at hg ⊢
     · intro h
       exact h rfl
     · rintro ⟨g₁, g₂, hne, h₁, h₂⟩
-      cases g₁ <;> cases g₂ <;> simp [omega0Ontologia, gradusOf] at h₁ h₂
+      cases g₁ <;> cases g₂ <;> simp at h₁ h₂
       exact hne rfl
     · intro a ha
       simp only [Ω₀, List.mem_cons, List.not_mem_nil, or_false] at ha

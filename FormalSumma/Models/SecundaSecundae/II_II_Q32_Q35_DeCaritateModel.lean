@@ -389,7 +389,7 @@ theorem witness_satisfies_body :
         witnessState, witnessUniverse, Ω₀,
         petrusViator, paulusViator, paulusInCaritate, petrusPostPeccatum,
         stepGratia, stepActus,
-        petrusEntity, paulusEntity, angelusEntity, panisEntity,
+        petrusEntity, paulusEntity, panisEntity,
         omega0Ontologia, gradusOf,
         disputatio_q32_a1, disputatio_q32_a2, disputatio_q32_a3,
         disputatio_q32_a4, disputatio_q32_a5, disputatio_q32_a6,

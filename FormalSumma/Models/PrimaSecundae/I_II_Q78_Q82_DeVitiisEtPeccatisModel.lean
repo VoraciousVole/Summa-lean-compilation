@@ -145,7 +145,7 @@ Proves that `witnessState` satisfies the full 21-article master body `RespondeoB
 theorem witness_satisfies_body : RespondeoBody witnessState := by
   refine ⟨defaultIP_all_hold, ?_, ?_, ?_, ?_, ?_⟩
   · -- Q78
-    refine ⟨⟨fun _ => ⟨⟨by simp [witnessState, witnessUniverse, Ω₀], rfl⟩, id, id, rfl, rfl⟩,
+    refine ⟨⟨fun _ => ⟨⟨by simp [witnessUniverse, Ω₀], rfl⟩, id, id, rfl, rfl⟩,
             trivial, trivial, trivial⟩,
            ⟨fun _ => ⟨rfl, id⟩, trivial, trivial, trivial⟩,
            ⟨fun _ => ⟨id, rfl⟩, trivial, trivial, trivial, trivial⟩,

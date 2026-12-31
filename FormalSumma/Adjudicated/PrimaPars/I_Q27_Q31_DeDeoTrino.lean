@@ -212,7 +212,7 @@ def disputatioOf : ArticulusCluster → DisputatioSignature
   | .I_q29_a2 => ⟨.I_q29_a2, 3, 2, 5, false,
       [⟨1, .obj 1, .refutedPremise⟩, ⟨2, .obj 2, .refutedPremise⟩,
        ⟨3, .obj 3, .refutedPremise⟩, ⟨4, .sc 1,  .qualifiedSedContra⟩,
-       ⟨5, .sc 1,  .qualifiedSedContra⟩], []⟩
+       ⟨5, .sc 2,  .qualifiedSedContra⟩], []⟩
   | .I_q29_a3 => ⟨.I_q29_a3, 4, 1, 4, true,
       [⟨1, .obj 1, .distinguishedSecundumQuid⟩, ⟨2, .obj 2, .refutedPremise⟩,
        ⟨3, .obj 3, .refutedPremise⟩, ⟨4, .obj 4, .distinguishedSecundumQuid⟩], []⟩
@@ -362,7 +362,7 @@ def DisputatioWellFormed (M : I_Q27_Q31_DeDeoTrinoState) : Prop :=
     M.hasDirectRespNode a n ↔ n ∈ (disputatioOf a).directResp) ∧
   -- Non-bijective article 1: `I.q28.a4` (4 OBJ, 1 SC, 5 RES; `RES_5 -> SC_1: QUALIFIED_SED_CONTRA`)
   M.graph_I_q28_a4 = disputatio_I_q28_a4 ∧
-  -- Non-bijective article 2: `I.q29.a2` (3 OBJ, 2 SC, 5 RES; `RES_4, RES_5 -> SC_1: QUALIFIED_SED_CONTRA`)
+  -- Non-bijective article 2: `I.q29.a2` (3 OBJ, 2 SC, 5 RES; `RES_4 -> SC_1, RES_5 -> SC_2: QUALIFIED_SED_CONTRA`)
   M.graph_I_q29_a2 = disputatio_I_q29_a2 ∧
   -- Non-bijective article 3: `I.q31.a4` (4 OBJ, 1 SC, 3 RES; `DirectResp: OBJ_2`)
   M.graph_I_q31_a4 = disputatio_I_q31_a4
@@ -727,7 +727,7 @@ theorem thm_I_q29_a1 (M : I_Q27_Q31_DeDeoTrinoState) (hB : RespondeoBody M) :
 /--
 @provenance st_id="I.q29.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S2_TRINITARIAN
 @latin_terms ["Persona", "Hypostasis", "Essentia", "Substantia", "Suppositum", "Quidditas", "Ratio"]
-@english_summary "Persona, hypostasis, subsistentia, and essentia are really identical in God while differing conceptually (persona signifying as suppositum and essentia as form), and are distinguished in creatures. Non-bijective Disputatio: 3 OBJ, 2 SC, 5 RES with both RES_4 and RES_5 qualifying SC_1 and no response targeting SC_2."
+@english_summary "Persona, hypostasis, subsistentia, and essentia are really identical in God while differing conceptually (persona signifying as suppositum and essentia as form), and are distinguished in creatures. Non-bijective Disputatio: 3 OBJ, 2 SC, 5 RES with RES_4 qualifying SC_1 and RES_5 (Ad quintum) qualifying SC_2."
 -/
 theorem thm_I_q29_a2 (M : I_Q27_Q31_DeDeoTrinoState) (hB : RespondeoBody M) :
     (∀ t1 t2 : TerminusPersonalisMeta,
@@ -743,12 +743,11 @@ theorem thm_I_q29_a2 (M : I_Q27_Q31_DeDeoTrinoState) (hB : RespondeoBody M) :
     M.graph_I_q29_a2.bijective = false ∧
     M.graph_I_q29_a2.numRes ≠ M.graph_I_q29_a2.numObj ∧
     M.hasDisputatioEdge .I_q29_a2 ⟨4, .sc 1, .qualifiedSedContra⟩ ∧
-    M.hasDisputatioEdge .I_q29_a2 ⟨5, .sc 1, .qualifiedSedContra⟩ ∧
-    (∀ e : ArcusResponsionis, M.hasDisputatioEdge .I_q29_a2 e → e.target ≠ .sc 2) := by
+    M.hasDisputatioEdge .I_q29_a2 ⟨5, .sc 2, .qualifiedSedContra⟩ := by
   rcases hB with ⟨_, hDisp, _, _, hQ29, _, _⟩
   have hG : M.graph_I_q29_a2 = disputatio_I_q29_a2 := hDisp.2.2.2.2.1
   refine ⟨hQ29.2.1, hQ29.2.2.1, hQ29.2.2.2.1, hQ29.2.2.2.2.1, hQ29.2.2.2.2.2.1,
-          ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+          ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hG]; rfl
   · rw [hG]; rfl
   · rw [hG]; rfl
@@ -756,10 +755,6 @@ theorem thm_I_q29_a2 (M : I_Q27_Q31_DeDeoTrinoState) (hB : RespondeoBody M) :
   · rw [hG]; decide
   · exact (hDisp.2.1 .I_q29_a2 _).mpr (by decide)
   · exact (hDisp.2.1 .I_q29_a2 _).mpr (by decide)
-  · intro e he
-    have hMem : e ∈ (disputatioOf .I_q29_a2).edges := (hDisp.2.1 .I_q29_a2 e).mp he
-    simp [disputatioOf] at hMem
-    rcases hMem with rfl | rfl | rfl | rfl | rfl <;> decide
 
 /--
 @provenance st_id="I.q29.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S2_TRINITARIAN

@@ -2,11 +2,11 @@
 
 ## 1. Current Checkpoint Status
 
-- **Current Phase:** `PHASE_4_VERIFIED` (**COMPLETE** — All `132/132` Authentic ST `QuestionBlock`s / `2,669/2,669` articles unified in `FormalSumma/GlobalCoherence.lean` over `Ω₀`, `FormalSumma/PhysicsInvariance.lean` certified across `AristotelianPtolemaicCosmology` and `ModernDetachedCosmology`, `data/graph/physics_invariance_audit.json` generated, `AUDIT_REPORT.md` published, `93,119` declarations passing live `Lean.collectAxioms`, `742` dual-proven adversarial mutants [`750` `_refuted`], `421` `IP-*` + `82` `IP-PHYS-*` cataloged, `216` dual-blind divergence records)
+- **Current Phase:** `PHASE_4_VERIFIED` (**COMPLETE** — All `132/132` Authentic ST `QuestionBlock`s / `2,669/2,669` articles unified in `FormalSumma/GlobalCoherence.lean` over `Ω₀`, `FormalSumma/PhysicsInvariance.lean` certified across `AristotelianPtolemaicCosmology` and `ModernDetachedCosmology`, `data/graph/physics_invariance_audit.json` generated, `AUDIT_REPORT.md` published, `93,119+` declarations passing live `Lean.collectAxioms`, `742` dual-proven adversarial mutant pairs [`+8` `all_mutants_refuted` rollups = `750` `_refuted` theorems], `421` `IP-*` + `82` `IP-PHYS-*` cataloged, `216` dual-blind divergence records)
 - **Active Wave:** `null`
-- **Target Corpus:** All **`3,125` articles / `611` questions** ingested deterministically in Phases 0–1:
+- **Target Corpus:** All **`3,125` articles / `614` question units** (`611` numbered questions + `3` *Supplementum* Appendix units) ingested deterministically in Phases 0–1:
   - **Authentic *Summa* (`AUTHENTIC_ST`):** `2,669` articles / `512` questions (`I`, `I-II`, `II-II`, `III qq. 1–90`) — **APPROVED & VERIFIED (`AUTHENTIC_ST_ONLY_2669_ARTICLES`)**
-  - **Posthumous *Supplementum* (`SUPPLEMENTUM_SENT_IV`):** `456` articles / `99` questions (`Suppl. qq. 1–99` + Appendices `qq. 100–102`) — **structurally indexed only; excluded from Phase 3 formalization by Gate-2 decision**
+  - **Posthumous *Supplementum* (`SUPPLEMENTUM_SENT_IV`):** `456` articles / `102` question units (`Suppl. qq. 1–99` + Appendices `qq. 100–102`) — **structurally indexed only; excluded from Phase 3 formalization by Gate-2 decision**
 - **Mandatory Gate 2 Cost-Review Hard Stop:** `false` (resolved: Option A — Authentic ST only, `2,669` articles)
 
 ---

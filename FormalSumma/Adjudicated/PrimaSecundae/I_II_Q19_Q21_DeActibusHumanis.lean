@@ -61,6 +61,8 @@ inductive LocusDisputationis where
   | obj3
   | obj4
   | sc1
+  | sc2
+  | sc3
   | respondeo
   | res1
   | res2
@@ -224,9 +226,10 @@ def clause_q19_a10 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
     ¬ M.conformitasVoluntatiDivinae .materialiterInOmniVolito) ∧
   M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res1 .obj1 .refutedPremise ∧
   M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res2 .obj2 .refutedPremise ∧
+  M.disputatioEdge ⟨"I-II.q19.a10"⟩ .respondeo .obj3 .directRespondeo ∧
   M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res3 .sc1 .qualifiedSedContra ∧
-  M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res4 .obj2 .refutedPremise ∧
-  M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .obj3 .refutedPremise
+  M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res4 .sc2 .qualifiedSedContra ∧
+  M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .sc3 .qualifiedSedContra
 
 /-- `I-II.q20.a1` core doctrinal clause: priority of interior will vs. matter/circumstances in external act (`IP-0194`). -/
 def clause_q20_a1 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
@@ -487,20 +490,21 @@ theorem thm_I_II_q19_a9 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : Respondeo
 /--
 @provenance st_id="I-II.q19.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Ratio", "BonumCommune", "Intentio"]
-@english_summary "Good human willing requires conformity to the Divine will formally in the universal ratio of the common good, not materially in every particular volitum (IP-0193). Non-bijective Disputatio: 5 RES resolve 3 OBJ and qualify SC_1. [RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_2:REFUTED_PREMISE; RES_3->SC_1:QUALIFIED_SED_CONTRA; RES_4->OBJ_2:REFUTED_PREMISE; RES_5->OBJ_3:REFUTED_PREMISE]"
+@english_summary "Good human willing requires conformity to the Divine will formally in the universal ratio of the common good, not materially in every particular volitum (IP-0193). Non-bijective Disputatio: 3 OBJ, 3 SC, 5 RES where RES_1 and RES_2 refute OBJ_1 and OBJ_2, OBJ_3 is answered directly in the Respondeo, and RES_3, RES_4, RES_5 qualify SC_1, SC_2, SC_3. [RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_2:REFUTED_PREMISE; DirectResp:OBJ_3; RES_3->SC_1:QUALIFIED_SED_CONTRA; RES_4->SC_2:QUALIFIED_SED_CONTRA; RES_5->SC_3:QUALIFIED_SED_CONTRA]"
 -/
 theorem thm_I_II_q19_a10 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : RespondeoBody M) :
     M.conformitasVoluntatiDivinae .formaliterInRationeVolendi ∧
     ¬ M.conformitasVoluntatiDivinae .materialiterInOmniVolito ∧
     M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res1 .obj1 .refutedPremise ∧
     M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res2 .obj2 .refutedPremise ∧
+    M.disputatioEdge ⟨"I-II.q19.a10"⟩ .respondeo .obj3 .directRespondeo ∧
     M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res3 .sc1 .qualifiedSedContra ∧
-    M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res4 .obj2 .refutedPremise ∧
-    M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .obj3 .refutedPremise := by
+    M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res4 .sc2 .qualifiedSedContra ∧
+    M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .sc3 .qualifiedSedContra := by
   have hIP := hB.1.2.2.1
-  have ⟨hCore, hR1, hR2, hR3, hR4, hR5⟩ := hB.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨hCore, hR1, hR2, hD3, hR3, hR4, hR5⟩ := hB.2.2.2.2.2.2.2.2.2.2.1
   have ⟨hForm, hNMat⟩ := hCore hIP
-  exact ⟨hForm, hNMat, hR1, hR2, hR3, hR4, hR5⟩
+  exact ⟨hForm, hNMat, hR1, hR2, hD3, hR3, hR4, hR5⟩
 
 /-! ## Question 20: De bonitate et malitia exteriorum actuum humanorum (`I-II.q20.a1` – `I-II.q20.a6`) -/
 
@@ -666,15 +670,16 @@ theorem thm_I_II_q21_a4 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : Respondeo
 /--
 Landmark certificate bundling all four non-bijective *Disputatio* resolutions in
 `I_II_Q19_Q21_DeActibusHumanis`: `I-II.q19.a9` (`DirectResp:OBJ_2,OBJ_3`),
-`I-II.q19.a10` (5 RES including `RES_3->SC_1:QUALIFIED_SED_CONTRA`),
+`I-II.q19.a10` (`DirectResp:OBJ_3`, `RES_3..5->SC_1..3:QUALIFIED_SED_CONTRA`),
 `I-II.q20.a4` (`DirectResp:OBJ_3`), and `I-II.q21.a4` (`RES_3->OBJ_1,OBJ_2,OBJ_3`).
 -/
 theorem disputatio_non_bijective_all_4 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : RespondeoBody M) :
     (M.disputatioEdge ⟨"I-II.q19.a9"⟩ .respondeo .obj2 .directRespondeo ∧
       M.disputatioEdge ⟨"I-II.q19.a9"⟩ .respondeo .obj3 .directRespondeo) ∧
-    (M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res3 .sc1 .qualifiedSedContra ∧
-      M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res4 .obj2 .refutedPremise ∧
-      M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .obj3 .refutedPremise) ∧
+    (M.disputatioEdge ⟨"I-II.q19.a10"⟩ .respondeo .obj3 .directRespondeo ∧
+      M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res3 .sc1 .qualifiedSedContra ∧
+      M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res4 .sc2 .qualifiedSedContra ∧
+      M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .sc3 .qualifiedSedContra) ∧
     M.disputatioEdge ⟨"I-II.q20.a4"⟩ .respondeo .obj3 .directRespondeo ∧
     (M.disputatioEdge ⟨"I-II.q21.a4"⟩ .res3 .obj1 .refutedPremise ∧
       M.disputatioEdge ⟨"I-II.q21.a4"⟩ .res3 .obj2 .refutedPremise ∧
@@ -684,7 +689,7 @@ theorem disputatio_non_bijective_all_4 (M : I_II_Q19_Q21_DeActibusHumanisState) 
   have h20_4 := thm_I_II_q20_a4 M hB
   have h21_4 := thm_I_II_q21_a4 M hB
   exact ⟨⟨h19_9.2.2.1, h19_9.2.2.2⟩,
-         ⟨h19_10.2.2.2.2.1, h19_10.2.2.2.2.2.1, h19_10.2.2.2.2.2.2⟩,
+         ⟨h19_10.2.2.2.2.1, h19_10.2.2.2.2.2.1, h19_10.2.2.2.2.2.2.1, h19_10.2.2.2.2.2.2.2⟩,
          h20_4.2.2.2.2,
          ⟨h21_4.2.2.2.1, h21_4.2.2.2.2.1, h21_4.2.2.2.2.2⟩⟩
 

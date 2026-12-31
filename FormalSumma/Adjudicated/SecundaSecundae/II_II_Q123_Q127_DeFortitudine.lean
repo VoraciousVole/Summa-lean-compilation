@@ -80,12 +80,12 @@ def disputatio_II_II_q123_a9 : List VinculumDisputationis :=
   , ⟨none, .obj 2, .directRespondeo⟩
   , ⟨none, .obj 3, .directRespondeo⟩ ]
 
-/-- Canonical link map for `II-II.q123.a12`: 3 `OBJ`, 2 `SC`, 4 `RES` (`RES_3` concedes `OBJ_3` secundum quid; `RES_4` qualifies `SC_1`). -/
+/-- Canonical link map for `II-II.q123.a12`: 3 `OBJ`, 2 `SC`, 4 `RES` (`RES_3` concedes `OBJ_3` secundum quid; `RES_4` qualifies `SC_2`). -/
 def disputatio_II_II_q123_a12 : List VinculumDisputationis :=
   [ ⟨some 1, .obj 1, .refutedPremise⟩
   , ⟨some 2, .obj 2, .refutedPremise⟩
   , ⟨some 3, .obj 3, .concededSecundumQuid⟩
-  , ⟨some 4, .sedContra 1, .qualifiedSedContra⟩ ]
+  , ⟨some 4, .sedContra 2, .qualifiedSedContra⟩ ]
 
 /-- Canonical link map for `II-II.q125.a4`: `RES_1->OBJ_1`; `RES_2` refutes `OBJ_1, OBJ_2, OBJ_3`; `RES_3->OBJ_3`. -/
 def disputatio_II_II_q125_a4 : List VinculumDisputationis :=
@@ -234,13 +234,13 @@ def disputatioSound_q123_a9 (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
   M.disp_q123_a9.directeResp ⟨1, by decide⟩ ∧
   M.disp_q123_a9.directeResp ⟨2, by decide⟩
 
-/-- Soundness of the non-bijective `Disputatio` for `II-II.q123.a12`: 3 `OBJ`, 2 `SC`, 4 `RES` (`RES_3` concedes `OBJ_3` *secundum quid*; `RES_4` qualifies `SC_1`). -/
+/-- Soundness of the non-bijective `Disputatio` for `II-II.q123.a12`: 3 `OBJ`, 2 `SC`, 4 `RES` (`RES_3` concedes `OBJ_3` *secundum quid*; `RES_4` qualifies `SC_2`). -/
 def disputatioSound_q123_a12 (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
   M.vincula_q123_a12 = disputatio_II_II_q123_a12 ∧
   (M.disp_q123_a12.responsio ⟨0, by decide⟩ → ¬ M.disp_q123_a12.obiectum ⟨0, by decide⟩) ∧
   (M.disp_q123_a12.responsio ⟨1, by decide⟩ → ¬ M.disp_q123_a12.obiectum ⟨1, by decide⟩) ∧
   (M.disp_q123_a12.responsio ⟨2, by decide⟩ → M.disp_q123_a12.obiectum ⟨2, by decide⟩) ∧
-  (M.disp_q123_a12.responsio ⟨3, by decide⟩ → M.disp_q123_a12.sedContra ⟨0, by decide⟩)
+  (M.disp_q123_a12.responsio ⟨3, by decide⟩ → M.disp_q123_a12.sedContra ⟨1, by decide⟩)
 
 /-- Soundness of the non-bijective `Disputatio` for `II-II.q125.a4`: `RES_1->OBJ_1`; `RES_2` jointly refutes `OBJ_1..3`; `RES_3->OBJ_3`. -/
 def disputatioSound_q125_a4 (M : II_II_Q123_Q127_DeFortitudineState) : Prop :=
@@ -515,7 +515,7 @@ theorem thm_II_II_q123_a11 (M : II_II_Q123_Q127_DeFortitudineState) (hB : Respon
 /--
 @provenance st_id="II-II.q123.a12" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Fortitudo", "VirtusCardinalis", "Iustitia", "Simpliciter", "SecundumSe"]
-@english_summary "Among cardinal virtues simpliciter, prudence precedes justice, justice precedes fortitude, and fortitude precedes temperance; fortitude excels secundum quid in firmness against death. Non-bijective Disputatio: 3 OBJ, 2 SC, 4 RES (RES_3 concedes OBJ_3 secundum quid; RES_4 qualifies SC_1)."
+@english_summary "Among cardinal virtues simpliciter, prudence precedes justice, justice precedes fortitude, and fortitude precedes temperance; fortitude excels secundum quid in firmness against death. Non-bijective Disputatio: 3 OBJ, 2 SC, 4 RES (RES_3 concedes OBJ_3 secundum quid; RES_4 qualifies SC_2)."
 -/
 theorem thm_II_II_q123_a12 (M : II_II_Q123_Q127_DeFortitudineState) (hB : RespondeoBody M) :
     M.fortitudoExcellitSecundumQuidNonSimpliciter ∧
@@ -529,7 +529,7 @@ theorem thm_II_II_q123_a12 (M : II_II_Q123_Q127_DeFortitudineState) (hB : Respon
     (M.disp_q123_a12.responsio ⟨0, by decide⟩ → ¬ M.disp_q123_a12.obiectum ⟨0, by decide⟩) ∧
     (M.disp_q123_a12.responsio ⟨1, by decide⟩ → ¬ M.disp_q123_a12.obiectum ⟨1, by decide⟩) ∧
     (M.disp_q123_a12.responsio ⟨2, by decide⟩ → M.disp_q123_a12.obiectum ⟨2, by decide⟩) ∧
-    (M.disp_q123_a12.responsio ⟨3, by decide⟩ → M.disp_q123_a12.sedContra ⟨0, by decide⟩) := by
+    (M.disp_q123_a12.responsio ⟨3, by decide⟩ → M.disp_q123_a12.sedContra ⟨1, by decide⟩) := by
   have h1231 := M.ip.bridge_ip_1231_fortitudo_et_cardinales (rb_ip hB).1
   have hm := rb_meta hB
   have hd := (rb_disp hB).2.2.2.1

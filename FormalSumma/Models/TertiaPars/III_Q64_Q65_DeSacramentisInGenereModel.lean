@@ -49,7 +49,9 @@ def isValidEdge (n : NexusDisputationis) : Bool :=
   (n.articulus == id_III_q65_a1 &&
     match n.target, n.resIndex, n.modus with
     | .obj i, some j, .refutedPremise => i == j && 1 ≤ i && i ≤ 5
-    | .sc 1, some j, .qualifiedSedContra => 6 ≤ j && j ≤ 8
+    | .sc 1, some j, .qualifiedSedContra => j == 6
+    | .sc 2, some j, .qualifiedSedContra => j == 7
+    | .sc 3, some j, .qualifiedSedContra => j == 8
     | _, _, _ => false) ||
   (n.articulus != id_III_q64_a3 && n.articulus != id_III_q65_a1 &&
     n.articulus ∈ clusterArticleIds &&
@@ -231,7 +233,8 @@ def witnessState : III_Q64_Q65_DeSacramentisInGenereState where
 
   -- Many-to-many *Disputatio* predicates
   obiectioHold  := fun _ _ => petrusViator = paulusViator
-  sedContraHold := fun a k => a ∈ clusterArticleIds ∧ a ≠ id_III_q65_a1 ∧ k = 1
+  sedContraHold := fun a k =>
+    a ∈ clusterArticleIds ∧ ((a = id_III_q65_a1 ∧ 1 ≤ k ∧ k ≤ 3) ∨ (a ≠ id_III_q65_a1 ∧ k = 1))
   respondeoHold := fun a => a ∈ clusterArticleIds
   responsioHold := fun a j => a ∈ clusterArticleIds ∧ a ≠ id_III_q64_a3 ∧ 1 ≤ j ∧ j ≤ 8
   nexusResolvit := fun n => isValidEdge n = true
@@ -243,7 +246,7 @@ private theorem witness_disputatio_sound : DisputatioSound witnessState := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro a i j h
     simp only [witnessState, isValidEdge, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
-      bne_iff_ne, decide_eq_true_eq, Bool.false_eq_true, and_false, or_false, false_or] at h
+      bne_iff_ne, decide_eq_true_eq, Bool.false_eq_true, and_false, false_or] at h
     rcases h with ⟨hEq, ⟨_, hLo⟩, hHi⟩ | ⟨⟨⟨hNe643, _⟩, hMem⟩, ⟨_, hLo⟩, hHi⟩
     · subst hEq
       exact ⟨⟨by decide, by decide, by omega, by omega⟩, omega0_non_trivial_agents⟩
@@ -260,22 +263,30 @@ private theorem witness_disputatio_sound : DisputatioSound witnessState := by
     subst hEq
     exact ⟨(by decide : id_III_q64_a3 ∈ clusterArticleIds), omega0_non_trivial_agents⟩
   · intro a k j h
-    rcases k with _ | _ | n
+    rcases k with _ | _ | _ | _ | n
     · simp [witnessState, isValidEdge] at h
     · simp only [witnessState, isValidEdge, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
-        bne_iff_ne, decide_eq_true_eq, Bool.false_eq_true, and_false, or_false, false_or] at h
-      rcases h with ⟨hEq, hLo, hHi⟩
-      subst hEq
-      refine ⟨⟨by decide, by decide, by omega, by omega⟩, ?_⟩
-      intro hSC
-      exact hSC.2.1 rfl
+        Bool.false_eq_true, and_false, or_false, false_or] at h
+      rcases h with ⟨rfl, rfl⟩
+      exact ⟨⟨by decide, by decide, by omega, by omega⟩,
+             ⟨by decide, Or.inl ⟨rfl, by omega, by omega⟩⟩⟩
+    · simp only [witnessState, isValidEdge, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
+        Bool.false_eq_true, and_false, or_false, false_or] at h
+      rcases h with ⟨rfl, rfl⟩
+      exact ⟨⟨by decide, by decide, by omega, by omega⟩,
+             ⟨by decide, Or.inl ⟨rfl, by omega, by omega⟩⟩⟩
+    · simp only [witnessState, isValidEdge, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
+        Bool.false_eq_true, and_false, or_false, false_or] at h
+      rcases h with ⟨rfl, rfl⟩
+      exact ⟨⟨by decide, by decide, by omega, by omega⟩,
+             ⟨by decide, Or.inl ⟨rfl, by omega, by omega⟩⟩⟩
     · simp [witnessState, isValidEdge] at h
 
 private theorem w_resp (a : ArticulusId) (h : a ∈ clusterArticleIds) :
     witnessState.respondeoHold a := h
 
 private theorem w_sed (a : ArticulusId) (hMem : a ∈ clusterArticleIds) (hNe : a ≠ id_III_q65_a1) :
-    witnessState.sedContraHold a 1 := ⟨hMem, hNe, rfl⟩
+    witnessState.sedContraHold a 1 := ⟨hMem, Or.inr ⟨hNe, rfl⟩⟩
 
 /-- Main soundness theorem: `witnessState` (grounded in `Ω₀`) satisfies the restrictive
 cluster-wide `RespondeoBody` across all 14 articles of `ST III, qq. 64-65`. -/
@@ -352,6 +363,9 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
       Or.inl rfl, Or.inr rfl,
       (by intro h; cases h),
       w_resp _ (by decide),
+      ⟨by decide, Or.inl ⟨rfl, by omega, by omega⟩⟩,
+      ⟨by decide, Or.inl ⟨rfl, by omega, by omega⟩⟩,
+      ⟨by decide, Or.inl ⟨rfl, by omega, by omega⟩⟩,
       rfl, rfl, rfl, rfl, rfl,
       rfl, rfl, rfl⟩
   -- III.q65.a2

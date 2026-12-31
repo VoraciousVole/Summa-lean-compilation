@@ -156,7 +156,7 @@ def disputatioOf : ArticulusCluster → DisputatioSignature
        (.res3, .obj .obj3, .refutedPremise)]⟩
   | .I_q89_a3 => ⟨.I_q89_a3, 2, 2, 4, false, [],
       [(.res1, .obj .obj1, .refutedPremise), (.res2, .obj .obj2, .refutedPremise),
-       (.res3, .sc .sc1, .qualifiedSedContra), (.res4, .sc .sc1, .qualifiedSedContra)]⟩
+       (.res3, .sc .sc1, .qualifiedSedContra), (.res4, .sc .sc2, .qualifiedSedContra)]⟩
   | .I_q89_a4 => ⟨.I_q89_a4, 3, 1, 3, false, [],
       [(.res1, .obj .obj1, .refutedPremise), (.res2, .obj .obj2, .refutedPremise),
        (.res3, .obj .obj1, .refutedPremise), (.res3, .obj .obj2, .refutedPremise),
@@ -359,7 +359,7 @@ def ImplicitPremisesActive (M : I_Q89_Q92_DeHomineState) : Prop :=
 Many-to-many *Disputatio* well-formedness matching the packet across all 20 articles,
 explicitly capturing all six non-bijective *Disputatio* articles:
 - `I.q89.a1` (3 OBJ, 1 SC, 2 RES, `DirectResp:OBJ_2`)
-- `I.q89.a3` (2 OBJ, 2 SC, 4 RES with `RES_3->SC_1` and `RES_4->SC_1`)
+- `I.q89.a3` (2 OBJ, 2 SC, 4 RES with `RES_3->SC_1` and `RES_4->SC_2`)
 - `I.q89.a4` (3 OBJ, 1 SC, 3 RES with one-to-many `RES_3->OBJ_1,OBJ_2,OBJ_3`)
 - `I.q90.a3` (3 OBJ, 1 SC, 0 RES, `DirectResp:OBJ_1,OBJ_2,OBJ_3`)
 - `I.q91.a4` (5 OBJ, 1 SC, 4 RES `RES_1..4->OBJ_2..5`, `DirectResp:OBJ_1`)
@@ -399,7 +399,7 @@ def DisputatioWellFormed (M : I_Q89_Q92_DeHomineState) : Prop :=
    M.replyResolves .I_q89_a3 .res1 (.obj .obj1) .refutedPremise ∧
    M.replyResolves .I_q89_a3 .res2 (.obj .obj2) .refutedPremise ∧
    M.replyResolves .I_q89_a3 .res3 (.sc .sc1) .qualifiedSedContra ∧
-   M.replyResolves .I_q89_a3 .res4 (.sc .sc1) .qualifiedSedContra) ∧
+   M.replyResolves .I_q89_a3 .res4 (.sc .sc2) .qualifiedSedContra) ∧
   -- 3. Non-bijective Disputatio structure for I.q89.a4
   (M.hasObjection .I_q89_a4 .obj1 ∧
    M.hasObjection .I_q89_a4 .obj2 ∧
@@ -748,7 +748,7 @@ theorem thm_I_q89_a2 (M : I_Q89_Q92_DeHomineState) (hB : RespondeoBody M) :
 /--
 @provenance st_id="I.q89.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["AnimaSeparata", "Natura", "Simpliciter", "SecundumQuid"]
-@english_summary "Because human souls are inferior in intellectual efficacy to angels, separated souls know all natural things through infused species not properly and determinately (simpliciter), but in a general and confused way (non-bijective Disputatio: 2 OBJ, 2 SC, 4 RES with RES_3,RES_4->SC_1)."
+@english_summary "Because human souls are inferior in intellectual efficacy to angels, separated souls know all natural things through infused species not properly and determinately (simpliciter), but in a general and confused way (non-bijective Disputatio: 2 OBJ, 2 SC, 4 RES with RES_3->SC_1, RES_4->SC_2)."
 -/
 theorem thm_I_q89_a3 (M : I_Q89_Q92_DeHomineState) (hB : RespondeoBody M) :
     M.animaSeparataCognoscitOmniaNaturaliaInCommuni ∧
@@ -762,7 +762,7 @@ theorem thm_I_q89_a3 (M : I_Q89_Q92_DeHomineState) (hB : RespondeoBody M) :
     M.replyResolves .I_q89_a3 .res1 (.obj .obj1) .refutedPremise ∧
     M.replyResolves .I_q89_a3 .res2 (.obj .obj2) .refutedPremise ∧
     M.replyResolves .I_q89_a3 .res3 (.sc .sc1) .qualifiedSedContra ∧
-    M.replyResolves .I_q89_a3 .res4 (.sc .sc1) .qualifiedSedContra := by
+    M.replyResolves .I_q89_a3 .res4 (.sc .sc2) .qualifiedSedContra := by
   obtain ⟨_, hDisp, hQ89, _, _, _⟩ := hB
   rcases hQ89.2.2.1 with ⟨hComm, hNoProp, hAng, hNoFrust, hNotSimp, hSec⟩
   rcases hDisp.2.2.2.2.2.2.2.1 with ⟨_, _, _, _, hSC2, _, _, _, _, hR1, hR2, hR3, hR4⟩
@@ -1212,7 +1212,7 @@ theorem landmark_disputatio_I_q89_a1_non_bijective
 /--
 @provenance st_id="I.q89.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["AnimaSeparata", "Natura"]
-@english_summary "Landmark non-bijective Disputatio theorem for I.q89.a3: 2 objections, 2 sed contra witnesses, and 4 replies where both RES_3 and RES_4 qualify SC_1."
+@english_summary "Landmark non-bijective Disputatio theorem for I.q89.a3: 2 objections, 2 sed contra witnesses, and 4 replies where RES_3 qualifies SC_1 and RES_4 (Ad quartum) qualifies SC_2."
 -/
 theorem landmark_disputatio_I_q89_a3_non_bijective
     (M : I_Q89_Q92_DeHomineState) (hB : RespondeoBody M) :
@@ -1223,7 +1223,7 @@ theorem landmark_disputatio_I_q89_a3_non_bijective
     M.hasSedContra .I_q89_a3 .sc1 ∧
     M.hasSedContra .I_q89_a3 .sc2 ∧
     M.replyResolves .I_q89_a3 .res3 (.sc .sc1) .qualifiedSedContra ∧
-    M.replyResolves .I_q89_a3 .res4 (.sc .sc1) .qualifiedSedContra := by
+    M.replyResolves .I_q89_a3 .res4 (.sc .sc2) .qualifiedSedContra := by
   obtain ⟨_, hDisp, _, _, _, _⟩ := hB
   rcases hDisp.2.2.2.2.2.2.2.1 with ⟨_, _, _, hSC1, hSC2, _, _, _, _, _, _, hR3, hR4⟩
   exact ⟨rfl, rfl, rfl, rfl, hSC1, hSC2, hR3, hR4⟩
