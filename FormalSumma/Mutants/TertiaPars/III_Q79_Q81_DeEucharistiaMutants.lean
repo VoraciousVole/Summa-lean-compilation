@@ -16,14 +16,7 @@ open FormalSumma.Models
 
 /-! ### Self-Contained Base Witness Over `Ω₀` (For Minimal Single-Field Mutations) -/
 
-private def baseOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
-  conv_impl_poss            := fun _ h => h
+private def baseOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 private def baseStatus : StatusConsecrationis EntitasUniversi where
   substantiaPanisAnte      := True
@@ -127,17 +120,12 @@ private def baseState : III_Q79_Q81_DeEucharistiaState where
   statusVini  := baseStatus
   eucharistia        := .speciesEucharisticaSineSubiecto
   corpusChristiVerum := .deusActusPurus
-  sanguisChristi     := .deusActusPurus
   speciesPanis       := .speciesEucharisticaSineSubiecto
-  speciesVini        := .speciesEucharisticaSineSubiecto
   homoViator         := .homo petrusViator
   angelus            := .angelusMichael
   animalIrrationale  := .panisSubstantia
   peccator           := .homo paulusViator
   iustus             := .homo petrusViator
-  esseGratiae     := ⟨.speciesEucharisticaSineSubiecto⟩
-  naturaHumana    := ⟨.homo petrusViator⟩
-  ratioSacramenti := ⟨"SacramentumEucharistiae"⟩
   predCollatioGratiae :=
     { simpliciter  := fun _ => False
       secundumQuid := fun r x =>

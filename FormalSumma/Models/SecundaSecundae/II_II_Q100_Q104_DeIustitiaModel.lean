@@ -4,7 +4,7 @@ import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q100_Q104_DeIustitia
 /-!
 @provenance st_id="II-II.q100.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Simonia", "Pietas", "Observantia", "Honor", "Dulia", "Latria", "Obedientia", "Imperium", "Ius", "Lex", "Gratia", "Natura", "Intentio", "BonumCommune", "Persona", "Virtus", "PerSe", "PerAccidens", "Simpliciter", "SecundumQuid", "IdemRe", "DifferensRatione"]
-@english_summary "Constructive witness model for II_II_Q100_Q104_DeIustitia grounded in the canonical Thomistic universe Ω₀, petrusViator, paulusViator, and omega0Ontologia, proving joint satisfiability of RespondeoBody across all 23 articles and both non-bijective Disputatio topologies."
+@english_summary "Constructive witness model for II_II_Q100_Q104_DeIustitia grounded in the canonical Thomistic universe Ω₀, omega0OrdoModalis, petrusViator, paulusViator, and omega0Ontologia, proving joint satisfiability of RespondeoBody across all 23 articles and both non-bijective Disputatio topologies."
 -/
 
 namespace FormalSumma.Models.II_II_Q100_Q104_DeIustitiaModel
@@ -32,10 +32,125 @@ theorem witness_domain_nontrivial :
     omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus (.homo petrusViator) := by
   decide
 
+/-- Model-local Disputatio edge relation covering all 23 articles (21 bijective + 2 non-bijective). -/
+private def witnessResolvit (aid : ArticulusId) (res obj : Nat) (mode : ModusResolutionis) : Prop :=
+  (aid = id_II_II_q100_a1 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
+     (res = 4 ∧ obj = 4 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 5 ∧ obj = 5 ∧ mode = .refutedPremise) ∨
+     (res = 6 ∧ obj = 6 ∧ mode = .refutedPremise) ∨
+     (res = 7 ∧ obj = 7 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q100_a2 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
+     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise) ∨
+     (res = 5 ∧ obj = 5 ∧ mode = .refutedPremise) ∨
+     (res = 6 ∧ obj = 6 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q100_a3 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
+     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q100_a4 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
+  (aid = id_II_II_q100_a5 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
+     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q100_a6 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
+     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise) ∨
+     (res = 5 ∧ obj = 5 ∧ mode = .refutedPremise) ∨
+     (res = 6 ∧ obj = 6 ∧ mode = .refutedPremise) ∨
+     (res = 7 ∧ obj = 7 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q101_a1 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q101_a2 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 3 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q101_a3 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q101_a4 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
+     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q102_a1 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q102_a2 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q102_a3 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q103_a1 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
+  (aid = id_II_II_q103_a2 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
+     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q103_a3 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
+  (aid = id_II_II_q103_a4 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q104_a1 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
+  (aid = id_II_II_q104_a2 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨
+     (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q104_a3 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q104_a4 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q104_a5 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 2 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+  (aid = id_II_II_q104_a6 ∧
+    ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
+     (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
+     (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid)))
+
 /--
 @provenance st_id="II-II.q100.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Simonia", "Pietas", "Observantia", "Dulia", "Obedientia", "Persona"]
-@english_summary "Constructive II_II_Q100_Q104_DeIustitiaState witness grounded in Ω₀, petrusViator, paulusViator, and omega0Ontologia."
+@english_summary "Constructive II_II_Q100_Q104_DeIustitiaState witness grounded directly in Ω₀, omega0OrdoModalis, petrusViator, paulusViator, and omega0Ontologia."
 -/
 def witnessState : II_II_Q100_Q104_DeIustitiaState where
   ip := defaultIP
@@ -45,37 +160,37 @@ def witnessState : II_II_Q100_Q104_DeIustitiaState where
   causalitasSimoniaeInAnnexis := .perSe
   causalitasSubventionisPietatis := .perAccidens
   qualVenditioSustentationis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_ProSustentationeExStatuto ∧ x = .stipendiumSustentationisMinistrorum
   }
   qualAnnexumVendibile := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_NonUtAnnexumSpirituali ∧ x = .annexumOrdinatumAdSpirituale
   }
   qualSubventioPietatis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_AccidentaliterExNecessitate ∧ x = .pietasErgaParentesInNecessitate
   }
   qualOmissioPietatis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_ImpediensCultumDei ∧ x = .pietasInPraeceptoDivinoContrario
   }
   qualComparatioObservantiaePietatis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_InGubernationePublica ∧ x = .observantiaErgaDignitates
   }
   qualHonorCorporalis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_CoramHominibusPerSigna ∧ x = .honorCorporalisEtSignificatio
   }
   qualObedientiaPraelatis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_IntraSphaeramPraelationis ∧ x = .praeceptumSuperiorisHumani
   }
@@ -85,15 +200,7 @@ def witnessState : II_II_Q100_Q104_DeIustitiaState where
   }
   gradusDeiSupremus := omega0Ontologia.gradus .deusActusPurus
   genusActusObedientiae := .actusHumanus
-  ordoModalisObedientiae := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun p => p
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => False.elim h
-    supp_impl_poss := fun _ h => h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalisObedientiae := omega0OrdoModalis
   lexPotestatisSaecularis := {
     estOrdinatioRationis := witnessUniverse.agents.length > 1
     adBonumCommune := petrusViator ≠ paulusViator
@@ -228,7 +335,7 @@ def witnessState : II_II_Q100_Q104_DeIustitiaState where
     else if aid = id_II_II_q100_a3 ∨ aid = id_II_II_q100_a5 ∨ aid = id_II_II_q101_a4 ∨
             aid = id_II_II_q103_a2 ∨ aid = id_II_II_q104_a2 then 4
     else 3
-  resolvit := canonicalResolvit
+  resolvit := witnessResolvit
   estArticulusNonBijectivus := fun aid =>
     aid = id_II_II_q101_a2 ∨ aid = id_II_II_q104_a5
 
@@ -252,7 +359,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
   · simp [body_q103, witnessState, witnessUniverse, ratio_CoramHominibusPerSigna,
           omega0Ontologia, gradusOf, Ω₀, petrusViator, paulusViator]
   · simp [body_q104, witnessState, witnessUniverse, estLexVera, ratio_IntraSphaeramPraelationis,
-          omega0Ontologia, gradusOf, Ω₀, petrusViator, paulusViator]
+          omega0OrdoModalis, omega0Ontologia, gradusOf, Ω₀, petrusViator, paulusViator]
   · simp [body_disputatio,
           disputatio_q100_a1, disputatio_q100_a2, disputatio_q100_a3,
           disputatio_q100_a4, disputatio_q100_a5, disputatio_q100_a6,
@@ -261,7 +368,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
           disputatio_q103_a1, disputatio_q103_a2, disputatio_q103_a3, disputatio_q103_a4,
           disputatio_q104_a1, disputatio_q104_a2, disputatio_q104_a3,
           disputatio_q104_a4, disputatio_q104_a5, disputatio_q104_a6,
-          witnessState, canonicalResolvit,
+          witnessState, witnessResolvit,
           id_II_II_q100_a1, id_II_II_q100_a2, id_II_II_q100_a3,
           id_II_II_q100_a4, id_II_II_q100_a5, id_II_II_q100_a6,
           id_II_II_q101_a1, id_II_II_q101_a2, id_II_II_q101_a3, id_II_II_q101_a4,

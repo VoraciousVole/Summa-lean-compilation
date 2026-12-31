@@ -14,24 +14,17 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.III_Q88_Q90_DePaenitentia
 open FormalSumma.Adjudicated.III_Q88_Q90_DePaenitentia
 
-private def baseOrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun _ => False
-  necessariumExSuppositione := fun p => p
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => False.elim h
-  supp_impl_poss := fun _ h => h
-  conv_impl_poss := fun _ h => h
+private def baseOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 private def baseCounterfeitState : III_Q88_Q90_DePaenitentiaState where
   ip := defaultIP
   ordoModalis := baseOrdoModalis
   qualReditusPeccatorum :=
-    ⟨fun _ => False, fun m r => m = CausalitasModus.perAccidens ∧ r = ratio_ReditusPeccatorum⟩
+    ⟨fun _ => petrusViator = paulusViator, fun m r => m = CausalitasModus.perAccidens ∧ r = ratio_ReditusPeccatorum⟩
   qualIngratitudo :=
-    ⟨fun _ => False, fun _ r => r = ratio_IngratitudoPeccatoris⟩
+    ⟨fun _ => petrusViator = paulusViator, fun _ r => r = ratio_IngratitudoPeccatoris⟩
   qualRestitutioDignitatis :=
-    ⟨fun _ => False, fun d r => d = SpeciesDignitatis.dignitasGratiaeCoramDeo ∧ r = ratio_RestitutioDignitatis⟩
+    ⟨fun _ => petrusViator = paulusViator, fun d r => d = SpeciesDignitatis.dignitasGratiaeCoramDeo ∧ r = ratio_RestitutioDignitatis⟩
   distOperaMeritoria :=
     ⟨fun a b => a = b, fun a b => a ≠ b⟩
   triplexPaenitentia :=
@@ -40,76 +33,76 @@ private def baseCounterfeitState : III_Q88_Q90_DePaenitentiaState where
   genusActusPaenitentiae := GenusActus.actusHumanus
   modusCausaeAbsolutionis := ModusCausalitatisSacramentalis.causaInstrumentalis
 
-  q88_a1_peccataDimissaNonRedeuntSimpliciter := True
-  q88_a1_actusPraeteritusNonFitIterumInEsse := True
-  q88_a1_remissioExParteDeiIrrevocabilis := True
-  q88_a1_redeuntSecundumQuidPerNovumReatum := True
-  q88_a1_peccataDimissaRedeuntSimpliciter := False
+  q88_a1_peccataDimissaNonRedeuntSimpliciter := petrusViator ≠ paulusViator
+  q88_a1_actusPraeteritusNonFitIterumInEsse := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  q88_a1_remissioExParteDeiIrrevocabilis := christusComprehensorHumanitas.graceAndHabits.sanctifyingGrace = true
+  q88_a1_redeuntSecundumQuidPerNovumReatum := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  q88_a1_peccataDimissaRedeuntSimpliciter := petrusViator = paulusViator
 
-  q88_a2_redeuntPerIngratitudinemSecundumQuid := True
-  q88_a2_specialiusInQuattuorGeneribusPeccati := fun _ => True
-  q88_a2_contemptusBeneficiiJustificationis := True
-  q88_a2_nullaIngratitudoInSequentiPeccato := False
+  q88_a2_redeuntPerIngratitudinemSecundumQuid := Ω₀.eucharistia = true
+  q88_a2_specialiusInQuattuorGeneribusPeccati := fun _ => Ω₀.dimensioSust = true
+  q88_a2_contemptusBeneficiiJustificationis := petrusViator.graceAndHabits.charity = true
+  q88_a2_nullaIngratitudoInSequentiPeccato := paulusViator.graceAndHabits.charity = true
 
-  q88_a3_reatusProportionalisGravitatiSequentis := True
-  q88_a3_poenaAeternaSecundumDurationem := True
-  q88_a3_distinctioIntensivaSecundumSpecies := True
-  q88_a3_reatusSemperMechaniceAequalisPrioribus := False
+  q88_a3_reatusProportionalisGravitatiSequentis := petrusViator.graceAndHabits.acquiredJustice = true
+  q88_a3_poenaAeternaSecundumDurationem := (stepMors paulusViator .damnatus).statusViae = .damnatus
+  q88_a3_distinctioIntensivaSecundumSpecies := omega0Ontologia.habetPotentiamPass .corpusNaturaleLapideum
+  q88_a3_reatusSemperMechaniceAequalisPrioribus := omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
 
-  q88_a4_ingratitudoQuandoqueSpecialePeccatum := True
-  q88_a4_ingratitudoQuandoqueCircumstantia := True
-  q88_a4_specialisExContemptuDirectoBeneficii := True
-  q88_a4_ingratitudoSemperEtSolumSpeciale := False
+  q88_a4_ingratitudoQuandoqueSpecialePeccatum := petrusViator.graceAndHabits.synderesis = true
+  q88_a4_ingratitudoQuandoqueCircumstantia := paulusViator.graceAndHabits.synderesis = true
+  q88_a4_specialisExContemptuDirectoBeneficii := christusComprehensorHumanitas.graceAndHabits.charity = true
+  q88_a4_ingratitudoSemperEtSolumSpeciale := paulusViator.graceAndHabits.sanctifyingGrace = true
 
-  q89_a1_virtutesInfusaeRestituuntur := True
-  q89_a1_gratiaEtCaritasConnectuntVirtutes := True
-  q89_a1_sanguisChristiMeritoriusGratiae := True
-  q89_a1_gratiaRestituiturSineVirtutibus := False
+  q89_a1_virtutesInfusaeRestituuntur := (stepGratia paulusViator).graceAndHabits.infusedVirtues = true
+  q89_a1_gratiaEtCaritasConnectuntVirtutes := (stepGratia paulusViator).graceAndHabits.charity = true
+  q89_a1_sanguisChristiMeritoriusGratiae := christusComprehensorHumanitas.statusViae = .comprehensorBeatus
+  q89_a1_gratiaRestituiturSineVirtutibus := paulusViator.graceAndHabits.infusedVirtues = true
 
-  q89_a2_restitutioNonSemperInAequaliQuantitate := True
-  q89_a2_mensuraSecundumMotumLiberiArbitrii := fun _ => True
-  q89_a2_cooperatioGratiaeEtFervorisCaritatis := True
-  q89_a2_virtutesSemperAequaliterRestituuntur := False
+  q89_a2_restitutioNonSemperInAequaliQuantitate := petrusViator ≠ paulusViator
+  q89_a2_mensuraSecundumMotumLiberiArbitrii := fun _ => Ω₀.eucharistia = true
+  q89_a2_cooperatioGratiaeEtFervorisCaritatis := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  q89_a2_virtutesSemperAequaliterRestituuntur := christusComprehensorHumanitas.statusViae = .inVia
 
-  q89_a3_duplexDignitasAmissaPerPeccatum := True
-  q89_a3_dignitasGratiaeCoramDeoRestituibilis := True
-  q89_a3_dignitasInnocentiaeNonRestituiturSimp := True
-  q89_a3_totaDignitasInnocentiaeSemperRedit := False
+  q89_a3_duplexDignitasAmissaPerPeccatum := (stepActus petrusViator false true).graceAndHabits.charity = false
+  q89_a3_dignitasGratiaeCoramDeoRestituibilis := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  q89_a3_dignitasInnocentiaeNonRestituiturSimp := omega0Ontologia.inhaerentiaActualis .habitusQualitasInhaerens
+  q89_a3_totaDignitasInnocentiaeSemperRedit := omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens
 
-  q89_a4_operaVirtutumPerPeccatumMortificantur := True
-  q89_a4_amissioCaritatisImpeditFructumVitae := True
-  q89_a4_operaManentInAcceptanceDivinaRadiciter := True
-  q89_a4_operaInCaritateImpossibiliterMortif := False
+  q89_a4_operaVirtutumPerPeccatumMortificantur := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  q89_a4_amissioCaritatisImpeditFructumVitae := (stepActus petrusViator false true).graceAndHabits.charity = false
+  q89_a4_operaManentInAcceptanceDivinaRadiciter := (stepActus petrusViator true true).graceAndHabits.acquiredJustice = true
+  q89_a4_operaInCaritateImpossibiliterMortif := omega0Ontologia.inhaerentiaActualis .deusActusPurus
 
-  q89_a5_operaMortificataReviviscunt := True
-  q89_a5_restitutaCaritasTollitImpedimentum := True
-  q89_a5_praemiumSecundumMensuramCaritatis := True
-  q89_a5_operaMortificataNunquamReviviscunt := False
+  q89_a5_operaMortificataReviviscunt := (stepGratia paulusViator).graceAndHabits.charity = true
+  q89_a5_restitutaCaritasTollitImpedimentum := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  q89_a5_praemiumSecundumMensuramCaritatis := christusComprehensorHumanitas.graceAndHabits.infusedVirtues = true
+  q89_a5_operaMortificataNunquamReviviscunt := paulusViator.ecclesialBonds.vows = true
 
-  q89_a6_operaMortuaNonVivificantur := True
-  q89_a6_operaMortuaSineCaritateAbInitio := True
-  q89_a6_duplexSensumOperisMortui := True
-  q89_a6_operaMortuaPerPaenitentiamVivificantur := False
+  q89_a6_operaMortuaNonVivificantur := paulusViator.graceAndHabits.sanctifyingGrace = false
+  q89_a6_operaMortuaSineCaritateAbInitio := paulusViator.graceAndHabits.charity = false
+  q89_a6_duplexSensumOperisMortui := petrusViator ∈ Ω₀.agents
+  q89_a6_operaMortuaPerPaenitentiamVivificantur := paulusViator.ecclesialBonds.jurisdiction = true
 
-  q90_a1_sacramentumPaenitentiaeHabetPartes := True
-  q90_a1_actusPaenitentisUtQuasiMateria := True
-  q90_a1_virtusHabitusSimplexSinePartibusQuant := True
-  q90_a1_paenitentiaNullasPartesHabet := False
+  q90_a1_sacramentumPaenitentiaeHabetPartes := Ω₀.eucharistia = true
+  q90_a1_actusPaenitentisUtQuasiMateria := omega0Ontologia.materiaPrima .corpusNaturaleLapideum
+  q90_a1_virtusHabitusSimplexSinePartibusQuant := omega0Ontologia.inhaerentiaActualis .habitusQualitasInhaerens
+  q90_a1_paenitentiaNullasPartesHabet := petrusViator = paulusViator
 
-  q90_a2_tresPartesConvenienterAssignantur := fun _ => True
-  q90_a2_satisfactioOffensaeCordisOrisEtOperis := True
-  q90_a2_recompensatioIustitiaeSecundumTriplex := True
-  q90_a2_partesAssignataeSuntInconvenientes := False
+  q90_a2_tresPartesConvenienterAssignantur := fun _ => Ω₀.dimensioSust = true
+  q90_a2_satisfactioOffensaeCordisOrisEtOperis := petrusViator.characters.baptism = true
+  q90_a2_recompensatioIustitiaeSecundumTriplex := petrusViator.graceAndHabits.acquiredJustice = true
+  q90_a2_partesAssignataeSuntInconvenientes := christusComprehensorHumanitas.statusViae = .inVia
 
-  q90_a3_triaSuntPartesIntegrales := fun _ => True
-  q90_a3_parsIntegralisRequiriturAdPerfectionem := True
+  q90_a3_triaSuntPartesIntegrales := fun _ => Ω₀.eucharistia = true
+  q90_a3_parsIntegralisRequiriturAdPerfectionem := petrusViator.characters.confirmation = true
   q90_a3_genusPartisIntegralis := GenusPartis.parsIntegralis
-  q90_a3_triaSuntPartesSubiectivaeNonIntegrales := False
+  q90_a3_triaSuntPartesSubiectivaeNonIntegrales := omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
 
-  q90_a4_divisioVirtutisInPartesSubiectivas := fun _ => True
-  q90_a4_distinctioSecundumObiectaPeccatorum := True
+  q90_a4_divisioVirtutisInPartesSubiectivas := fun _ => Ω₀.dimensioSust = true
+  q90_a4_distinctioSecundumObiectaPeccatorum := petrusViator.ecclesialBonds.vows = true
   q90_a4_genusPartisSubiectivae := GenusPartis.parsSubiectiva
-  q90_a4_divisioInTresSpeciesInconveniens := False
+  q90_a4_divisioInTresSpeciesInconveniens := omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens
 
   numObiectiones := fun a =>
     if a = id_III_q88_a1 ∨ a = id_III_q90_a2 then 4 else 3
@@ -119,10 +112,10 @@ private def baseCounterfeitState : III_Q88_Q90_DePaenitentiaState where
     if a = id_III_q88_a1 ∨ a = id_III_q89_a2 ∨ a = id_III_q90_a2 then 4
     else if a = id_III_q88_a4 then 0
     else 3
-  obiectioHold := fun _ _ => False
+  obiectioHold := fun _ _ => petrusViator = paulusViator
   sedContraHold := fun a n =>
     if a = id_III_q88_a1 then (n = 1 ∨ n = 2) else n = 1
-  respondeoHold := fun _ => True
+  respondeoHold := fun _ => Ω₀.eucharistia = true
   responsioHold := fun a _ => a ≠ id_III_q88_a4
   resolvit := fun a j i m =>
     a ≠ id_III_q88_a4 ∧ j = i ∧
@@ -151,11 +144,11 @@ theorem OBJ_III_q88_a1_peccata_redeunt_simpliciter_counterfeit_sat :
       OBJ_III_q88_a1_peccata_redeunt_simpliciter M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : III_Q88_Q90_DePaenitentiaState :=
     { baseCounterfeitState with
-      q88_a1_peccataDimissaRedeuntSimpliciter := True
-      qualReditusPeccatorum := ⟨fun _ => True, fun _ _ => True⟩ }
-  refine ⟨M_counter, ⟨trivial, trivial⟩, ?_⟩
+      q88_a1_peccataDimissaRedeuntSimpliciter := Ω₀.eucharistia = true
+      qualReditusPeccatorum := ⟨fun _ => Ω₀.dimensioSust = true, fun _ _ => Ω₀.eucharistia = true⟩ }
+  refine ⟨M_counter, ⟨rfl, rfl⟩, ?_⟩
   intro hB
-  exact (thm_III_q88_a1 M_counter hB).2.2.2.2.1 trivial
+  exact (thm_III_q88_a1 M_counter hB).2.2.2.2.1 rfl
 
 /-! ### Mutant 2 (`III.q88.a3`): Mechanical Equality of Reatus (`MUT_III_q88_a3_reatus_mechanice_aequalis`) -/
 
@@ -172,10 +165,10 @@ theorem MUT_III_q88_a3_reatus_mechanice_aequalis_counterfeit_sat :
     ∃ M_counter,
       MUT_III_q88_a3_reatus_mechanice_aequalis M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : III_Q88_Q90_DePaenitentiaState :=
-    { baseCounterfeitState with q88_a3_reatusSemperMechaniceAequalisPrioribus := True }
-  refine ⟨M_counter, trivial, ?_⟩
+    { baseCounterfeitState with q88_a3_reatusSemperMechaniceAequalisPrioribus := Ω₀.eucharistia = true }
+  refine ⟨M_counter, rfl, ?_⟩
   intro hB
-  exact (thm_III_q88_a3 M_counter hB).2.2.2.1 trivial
+  exact (thm_III_q88_a3 M_counter hB).2.2.2.1 rfl
 
 /-! ### Mutant 3 (`III.q89.a1`): Grace Restored Without Infused Virtues (`OBJ_III_q89_a1_gratia_sine_virtutibus`) -/
 
@@ -194,11 +187,11 @@ theorem OBJ_III_q89_a1_gratia_sine_virtutibus_counterfeit_sat :
       OBJ_III_q89_a1_gratia_sine_virtutibus M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : III_Q88_Q90_DePaenitentiaState :=
     { baseCounterfeitState with
-      q89_a1_gratiaRestituiturSineVirtutibus := True
-      q89_a1_virtutesInfusaeRestituuntur := False }
-  refine ⟨M_counter, ⟨trivial, id⟩, ?_⟩
+      q89_a1_gratiaRestituiturSineVirtutibus := Ω₀.eucharistia = true
+      q89_a1_virtutesInfusaeRestituuntur := petrusViator = paulusViator }
+  refine ⟨M_counter, ⟨rfl, omega0_non_trivial_agents⟩, ?_⟩
   intro hB
-  exact (thm_III_q89_a1 M_counter hB).2.2.2.1 trivial
+  exact (thm_III_q89_a1 M_counter hB).2.2.2.1 rfl
 
 /-! ### Mutant 4 (`III.q89.a5`): Non-Revival of Deadened Works (`MUT_III_q89_a5_opera_mortificata_nunquam_reviviscunt`) -/
 
@@ -217,11 +210,11 @@ theorem MUT_III_q89_a5_opera_mortificata_nunquam_reviviscunt_counterfeit_sat :
       MUT_III_q89_a5_opera_mortificata_nunquam_reviviscunt M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : III_Q88_Q90_DePaenitentiaState :=
     { baseCounterfeitState with
-      q89_a5_operaMortificataNunquamReviviscunt := True
-      q89_a5_operaMortificataReviviscunt := False }
-  refine ⟨M_counter, ⟨trivial, id⟩, ?_⟩
+      q89_a5_operaMortificataNunquamReviviscunt := Ω₀.dimensioSust = true
+      q89_a5_operaMortificataReviviscunt := christusComprehensorHumanitas.statusViae = .inVia }
+  refine ⟨M_counter, ⟨rfl, by decide⟩, ?_⟩
   intro hB
-  exact (thm_III_q89_a5 M_counter hB).2.2.2.1 trivial
+  exact (thm_III_q89_a5 M_counter hB).2.2.2.1 rfl
 
 /-! ### Mutant 5 (`III.q90.a3`): Subjective vs. Integral Parts (`OBJ_III_q90_a3_partes_subiectivae_non_integrales`) -/
 
@@ -240,10 +233,10 @@ theorem OBJ_III_q90_a3_partes_subiectivae_non_integrales_counterfeit_sat :
       OBJ_III_q90_a3_partes_subiectivae_non_integrales M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : III_Q88_Q90_DePaenitentiaState :=
     { baseCounterfeitState with
-      q90_a3_triaSuntPartesSubiectivaeNonIntegrales := True
+      q90_a3_triaSuntPartesSubiectivaeNonIntegrales := Ω₀.eucharistia = true
       q90_a3_genusPartisIntegralis := GenusPartis.parsSubiectiva }
-  refine ⟨M_counter, ⟨trivial, rfl⟩, ?_⟩
+  refine ⟨M_counter, ⟨rfl, rfl⟩, ?_⟩
   intro hB
-  exact (thm_III_q90_a3 M_counter hB).2.2.2.2.2.2.1 trivial
+  exact (thm_III_q90_a3 M_counter hB).2.2.2.2.2.2.1 rfl
 
 end FormalSumma.Mutants.III_Q88_Q90_DePaenitentiaMutants

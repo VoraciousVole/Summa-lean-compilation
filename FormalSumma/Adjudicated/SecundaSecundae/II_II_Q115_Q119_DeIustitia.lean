@@ -2,7 +2,6 @@ import FormalSumma.Kernel.Lexicon
 import FormalSumma.Kernel.Distinctions
 import FormalSumma.Kernel.Metaphysics
 import FormalSumma.Kernel.ActionLaw
-import FormalSumma.Kernel.Modality
 import FormalSumma.ImplicitPremises.II_II_Q115_Q119_DeIustitia
 
 /-!
@@ -107,7 +106,6 @@ structure II_II_Q115_Q119_DeIustitiaState where
   ip : ImplicitPremisesII_II_Q115_Q119_DeIustitia
 
   -- Kernel structural interfaces
-  ordoModalis               : OrdoModalis
   qualAdulatioMortale       : QualifiedPred Ratio CausalitasModus
   qualAdulatioVsLitigium    : QualifiedPred Ratio CausalitasModus
   qualLiberalitasMaxima     : QualifiedPred Ratio CausalitasModus
@@ -967,17 +965,8 @@ theorem thm_II_II_q119_a3 (M : II_II_Q115_Q119_DeIustitiaState) (hB : RespondeoB
 /-! ### Constructive Consistency & Mutant-Refutation Witnesses -/
 
 /-- Canonical Kernel-grounded state satisfying `RespondeoBody` (zero axioms, zero `PhysicalCosmology`). -/
-def canonicalWitness : II_II_Q115_Q119_DeIustitiaState where
+private def canonicalWitness : II_II_Q115_Q119_DeIustitiaState where
   ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
   qualAdulatioMortale := {
     simpliciter := fun r => r = ratio_AdulatioContraCaritatem
     secundumQuid := fun m r => m = .perAccidens ∧ r = ratio_AdulatioExSoloPlacendiStudio

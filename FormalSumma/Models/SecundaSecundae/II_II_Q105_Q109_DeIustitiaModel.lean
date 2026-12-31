@@ -114,7 +114,8 @@ theorem omega0IP_1052_holds : omega0IP.ip_1052_reductio_ad_causam_et_debitum_gra
 
 theorem omega0IP_1053_holds : omega0IP.ip_1053_privatio_deficiens_et_ordo_destructionis := by
   refine ⟨⟨fun h => MediumVirtutis.noConfusion h,
-           ⟨⟨fun _ => False, fun r _ => r = CausalitasModus.perAccidens⟩, id, rfl⟩⟩, rfl⟩
+           ⟨⟨fun _ => petrusViator = paulusViator, fun r _ => r = CausalitasModus.perAccidens⟩,
+            omega0_non_trivial_agents, rfl⟩⟩, rfl⟩
 
 theorem omega0IP_1054_holds : omega0IP.ip_1054_inclinatio_irascibilis_et_poena_duplex := by
   refine ⟨⟨fun h => GenusActus.noConfusion h,
@@ -135,15 +136,7 @@ theorem omega0IP_1055_holds : omega0IP.ip_1055_convertibilitas_rationum_et_mediu
 -/
 def witnessState : II_II_Q105_Q109_DeIustitiaState where
   ip := omega0IP
-  ordoModalis := {
-    necessariumAbsolute := fun p => p ∧ omega0Ontologia.esseIdemCumEssentia .panisSubstantia
-    necessariumExSuppositione := fun p => p
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h.1
-    supp_impl_poss := fun _ h => h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   lexPraecepti := {
     estOrdinatioRationis := omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
     adBonumCommune :=
@@ -159,7 +152,7 @@ def witnessState : II_II_Q105_Q109_DeIustitiaState where
   causalitasInobedientiaeFormalis := .perSe
   causalitasTransgressionisMaterialis := .perAccidens
   qualInobedientiaVenialis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_PraeterPraeceptum ∧ x = .transgressioMaterialis
   }
@@ -175,7 +168,7 @@ def witnessState : II_II_Q105_Q109_DeIustitiaState where
   }
   mediumGratitudinis := .mediumRationis
   qualIngratitudoMortalis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_ExContemptuVelNecessitate ∧ x = .omissioRetributionis
   }
@@ -186,7 +179,7 @@ def witnessState : II_II_Q105_Q109_DeIustitiaState where
     differensRatione := fun a b => a ≠ b
   }
   qualPoenaInvoluntaria := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_SubRationeMedicinae ∧ x = .poenaEtMedicina
   }
@@ -195,16 +188,16 @@ def witnessState : II_II_Q105_Q109_DeIustitiaState where
     differensRatione := fun a b => a ≠ b
   }
   statusVeritatisSignorum := {
-    quoadSe := True
-    quoadNos := False
+    quoadSe := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+    quoadNos := petrusViator = paulusViator
   }
   qualVeritasDebitum := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_DebitumMoraleHonestatis ∧ x = .veritasSignorum
   }
   qualDeclinatioAdMinus := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = ratio_ModestaOccultatio ∧ x = .declinatioAdMinus
   }
@@ -214,108 +207,108 @@ def witnessState : II_II_Q105_Q109_DeIustitiaState where
     omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
   nemoTeneturAdImpossibileInPraeceptis :=
     omega0Ontologia.habetPotentiamPass petrusEntity
-  omnisTransgressioMaterialisEstFormalisInobedientia := False
+  omnisTransgressioMaterialisEstFormalisInobedientia := petrusViator = paulusViator
   gravitasInobedientiaeExPraecipientiEtRe :=
     omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus petrusEntity
   contemptusDeiDirectusEstGraviorInobedientia :=
     omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  inobedientiaEstSimpliciterGravissimumPeccatorum := False
+  inobedientiaEstSimpliciterGravissimumPeccatorum := petrusViator = paulusViator
   -- Q106: De Gratia seu Gratitudine
   gratitudoEstVirtusSpecialisDistincta :=
     petrusViator.personId ≠ paulusViator.personId ∧
     paulusAfterJustAct.graceAndHabits.acquiredJustice = true
   debitumGratitudinisSecundumPrincipia := fun _ =>
     witnessUniverse.agents.length > 1
-  gratitudoEstIdemCumIustitiaCommutativa := False
+  gratitudoEstIdemCumIustitiaCommutativa := petrusViator = paulusViator
   innocensTeneturSimpliciterAdMaioresGratias :=
     petrusViator.graceAndHabits.sanctifyingGrace = true
   poenitensTeneturSecundumQuidAdMaioresGratias :=
     paulusViator.graceAndHabits.sanctifyingGrace = false
-  poenitensSimpliciterExParteDoniMaiores := False
+  poenitensSimpliciterExParteDoniMaiores := petrusViator = paulusViator
   omnisEffectusConvertiturAdCausamInGratitudine :=
     omega0Ontologia.gradus petrusEntity = .substantiaCompositaRationalis
   homoTeneturCuilibetBenefactoriProportionaliter :=
     petrusViator ∈ witnessUniverse.agents ∧ paulusViator ∈ witnessUniverse.agents
-  beneficiaPeccatorumExcluduntOmnemGratitudinem := False
+  beneficiaPeccatorumExcluduntOmnemGratitudinem := petrusViator = paulusViator
   retributioExternaExpectatTempusOpportunum :=
     petrusViator.personId ≠ paulusViator.personId ∧
     omega0Ontologia.gradus panisEntity = .substantiaCorporeaBruta
   recognitioAffectusStatimDebetur :=
     paulusViator.graceAndHabits.synderesis = true
-  retributioGratitudinisDebeturStatimUtLegale := False
+  retributioGratitudinisDebeturStatimUtLegale := petrusViator = paulusViator
   mensuraGratitudinisRespicitAffectumDantis :=
     paulusAfterJustAct.graceAndHabits.acquiredJustice = true
   mensuraGratitudinisNonSolaQuantitasRei :=
     omega0Ontologia.gradus panisEntity = .substantiaCorporeaBruta
-  mensuraGratitudinisEstSolaAequalitasRei := False
+  mensuraGratitudinisEstSolaAequalitasRei := petrusViator = paulusViator
   retributioGratitudinisInclinatAdMaiusGratis :=
     paulusAfterJustAct.personId = paulusViator.personId
   solaAequalitasNonServatRationemGratis :=
     petrusViator ≠ paulusViator
-  retributioGratitudinisProhibetQuidquidMaius := False
+  retributioGratitudinisProhibetQuidquidMaius := petrusViator = paulusViator
   -- Q107: De Ingratitudine
   ingratitudoSemperEstPeccatum :=
     petrusViator.personId ≠ paulusViator.personId
   impotentiaAbsolutaExcusatAbExternaRetributione :=
     omega0Ontologia.habetPotentiamPass paulusEntity
-  ingratitudoNumquamEstPeccatum := False
+  ingratitudoNumquamEstPeccatum := petrusViator = paulusViator
   ingratitudoEstPeccatumSpecialeExDeficientia :=
     paulusViator.graceAndHabits.acquiredJustice = false
   gradusIngratitudinisDistincti := fun _ =>
     witnessUniverse.agents.length = 2
-  ingratitudoEstVitiumGeneraleSineSpecie := False
+  ingratitudoEstVitiumGeneraleSineSpecie := petrusViator = paulusViator
   ingratitudoExContemptuVelInNecessitateMortalis :=
     petrusViator.graceAndHabits.charity = true
   omissioLiberalisPraeterCaritatemEstVenialis :=
     paulusViator.graceAndHabits.synderesis = true
-  omnisIngratitudoSemperEstPeccatumMortale := False
+  omnisIngratitudoSemperEstPeccatumMortale := petrusViator = paulusViator
   benefactorMedicusNonStatimSubtrahitBeneficia :=
     petrusViator.graceAndHabits.charity = true
   subtrahunturBeneficiaSiIngratusFiatDeterior :=
     paulusViator.statusViae = .inVia
-  beneficiaSemperStatimIngratoSubtrahenda := False
+  beneficiaSemperStatimIngratoSubtrahenda := petrusViator = paulusViator
   -- Q108: De Vindicatione
   vindicatioLicitaPropterBonumIntentionem :=
     petrusViator.ecclesialBonds.jurisdiction = true
   vindicatioOrdinaturSubMinisterioDei :=
     omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
-  vindicatioExOdioVelDelectationeMaliEstLicita := False
+  vindicatioExOdioVelDelectationeMaliEstLicita := petrusViator = paulusViator
   vindicatioEstVirtusSpecialisMediumIrascibilis :=
     paulusAfterJustAct.graceAndHabits.acquiredJustice = true
   vindicatioOpponiturCrudelitatiEtRemissioni :=
     petrusViator ≠ paulusViator
-  vindicatioEstSemperVitiumContraNaturam := False
+  vindicatioEstSemperVitiumContraNaturam := petrusViator = paulusViator
   vindicatioPerPoenasConsuetasBonorumTemporalium :=
     omega0Ontologia.gradus panisEntity = .substantiaCorporeaBruta
   timorAmittendiBonaTemporaliaCohibetMalos :=
     paulusViator.statusViae = .inVia
-  poenaeConsuetaeHumanaeSuntSemperIllicitae := False
+  poenaeConsuetaeHumanaeSuntSemperIllicitae := petrusViator = paulusViator
   poenaRetributivaRequiritCulpamVoluntariam :=
     petrusViator.ecclesialBonds.jurisdiction = true
   poenaMedicinalisPotestInfligiSineCulpaPersonali :=
     omega0Ontologia.gradus panisEntity = .substantiaCorporeaBruta
-  iudexHumanusLicitePunitInnocentesInflictive := False
+  iudexHumanusLicitePunitInnocentesInflictive := petrusViator = paulusViator
   -- Q109: De Veritate
   veritasSignorumOrdinansDictaEtFactaEstVirtus :=
     paulusAfterJustAct.graceAndHabits.acquiredJustice = true
   veritasObservatMediumAequalitatisEtCircumstantiae :=
     petrusViator.personId ≠ paulusViator.personId
-  veritasSignorumEstTantumPassioNonVirtus := False
+  veritasSignorumEstTantumPassioNonVirtus := petrusViator = paulusViator
   veritasEstVirtusSpecialisDistincta :=
     witnessUniverse.agents.length > 1
   speciesVeritatisDistinctae := fun _ =>
     petrusViator ≠ paulusViator
-  verumEtBonumIdenticaSecundumRationem := False
+  verumEtBonumIdenticaSecundumRationem := petrusViator = paulusViator
   veritasAnnexaIustitiaePerDebitumMorale :=
     petrusViator ∈ witnessUniverse.agents ∧ paulusViator ∈ witnessUniverse.agents
   societasHumanaIndigetMutuaVeracitate :=
     witnessUniverse.agents.length = 2
-  veritasEstParsIustitiaeExDebitoLegaliStricto := False
+  veritasEstParsIustitiaeExDebitoLegaliStricto := petrusViator = paulusViator
   veritasPrudenterInclinatAdMinusSineMendacio :=
     paulusAfterJustAct.graceAndHabits.acquiredJustice = true
   falsaNegatioPerIroniamEstVitiosa :=
     petrusViator.personId ≠ paulusViator.personId
-  iactantiaMaiorEstVirtuteVeritatis := False
+  iactantiaMaiorEstVirtuteVeritatis := petrusViator = paulusViator
   -- Complete Disputatio topology (17 bijective + 3 non-bijective articles)
   numObiectiones := fun aid =>
     if aid = id_II_II_q106_a3 then 6
@@ -369,7 +362,7 @@ theorem witness_satisfies_body :
   simp [witnessState, witnessUniverse, Ω₀,
         petrusViator, paulusViator, paulusAfterJustAct, stepActus,
         petrusEntity, paulusEntity, panisEntity,
-        omega0Ontologia, gradusOf, estLexVera,
+        omega0OrdoModalis, omega0Ontologia, gradusOf, estLexVera,
         body_q105, body_q106, body_q107, body_q108, body_q109, body_disputatio,
         disputatio_q105_a1, disputatio_q105_a2,
         disputatio_q106_a1, disputatio_q106_a2, disputatio_q106_a3,

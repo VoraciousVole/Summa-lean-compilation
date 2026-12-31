@@ -19,39 +19,9 @@ open FormalSumma.Models
 /-- Direct link to the shared canonical Thomistic universe `Ω₀`. -/
 def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 
-/-- Non-collapsing Thomistic modality separating `conveniens` from `necessariumAbsolute`
-(`ST III, q. 1, a. 2`), preventing trivial modal collapse in the model witness. -/
-def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
-  conv_impl_poss            := fun _ h => h
-
-/-- Canonical `SystemaTrinitarium` grounded in `EntitasUniversi.deusActusPurus` with
-pairwise distinct constitutive relations of origin. -/
-def witnessTrinitas : SystemaTrinitarium EntitasUniversi where
-  essentiaUnica    := .deusActusPurus
-  essentiaPersonae := fun _ => .deusActusPurus
-  idemReCumEssentia := fun _ => rfl
-  relatioConstitutiva := fun
-    | .pater          => .paternitas
-    | .filius         => .filiatio
-    | .spiritusSanctus => .spiratioPassiva
-  distinctioOppositione := by
-    intro p q hpq
-    cases p <;> cases q
-    · exact absurd rfl hpq
-    · decide
-    · decide
-    · decide
-    · exact absurd rfl hpq
-    · decide
-    · decide
-    · decide
-    · exact absurd rfl hpq
+/-- Non-collapsing Thomistic modality separating `conveniens` and `necessariumExSuppositione`
+from `necessariumAbsolute` (`ST III, q. 1, a. 2`), preventing modal collapse in the model witness. -/
+def witnessOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 /-! ### Exact 49-Edge *Disputatio* Graph (`III.q4.a1`..`III.q6.a6`) -/
 
@@ -137,22 +107,14 @@ grade of habitual grace). -/
 def witnessState : III_Q04_Q06_DeIncarnationeState where
   ip              := defaultIP
   U               := EntitasUniversi
-  EssentiaDivina  := EntitasUniversi
   onto            := omega0Ontologia
   modalis         := witnessOrdoModalis
-  trinitas        := witnessTrinitas
   personaAssumens := .filius
   -- Designated Christological / anthropological witnesses in `Ω₀`
   verbumDei           := .deusActusPurus
   naturaHumanaChristi := .homo petrusViator
-  suppositumChristi   := ⟨.deusActusPurus⟩
-  naturaNomen         := ⟨.homo petrusViator⟩
-  essentiaNomen       := ⟨.homo petrusViator⟩
-  essePersonaliter    := ⟨.deusActusPurus⟩
-  ratioAssumptionis   := ⟨"UnioHypostatica"⟩
   caroChristi         := .homo petrusViator
   animaChristi        := .homo petrusViator
-  mensChristi         := .homo petrusViator
   gratiaHabitualis    := .albedoInhaerens
   -- Qualified predicates for Scholastic `distinguo` resolutions
   predAssumptioAbstracta :=

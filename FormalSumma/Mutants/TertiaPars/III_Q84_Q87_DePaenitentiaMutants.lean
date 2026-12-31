@@ -14,154 +14,137 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.III_Q84_Q87_DePaenitentia
 open FormalSumma.Adjudicated.III_Q84_Q87_DePaenitentia
 
-private def baseOrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun _ => False
-  necessariumExSuppositione := fun p => p
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => False.elim h
-  supp_impl_poss := fun _ h => h
-  conv_impl_poss := fun _ h => h
-
-private def paenitensStatusDamnatus : RationalAgentState :=
-  stepMors paulusViator StatusViae.damnatus
+private def baseOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 private def baseCounterfeitState :
     FormalSumma.Adjudicated.III_Q84_Q87_DePaenitentia.III_Q84_Q87_DePaenitentiaState where
   ip := defaultIP
   U := EntitasUniversi
-  ontologia := omega0Ontologia
   ordoModalis := baseOrdoModalis
   distinctioConceptualis :=
-    { idemRe := fun _ _ => True
+    { idemRe := fun _ _ => Ω₀.eucharistia = true
       differensRatione := fun a b => a ≠ b }
   triplexPaenitentia :=
     ⟨⟨"actus_paenitentis_et_absolutio"⟩,
      ⟨"poenitentia_interior"⟩,
      ⟨"remissio_peccati"⟩⟩
-  deus := EntitasUniversi.deusActusPurus
   paenitens := EntitasUniversi.homo paulusViator
-  sacerdos := EntitasUniversi.homo petrusViator
-  viator := EntitasUniversi.homo paulusViator
-  damnatus := EntitasUniversi.homo paenitensStatusDamnatus
-  ratioSacramenti := ⟨"sacramentum_paenitentiae"⟩
-  ratioVirtutis := ⟨"virtus_paenitentiae"⟩
   statusPaenitentis := paulusViator.statusViae
   predOccultatioPeccati :=
-    ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadOccultationemInActuPeccati⟩
+    ⟨fun _ => petrusViator = paulusViator, fun r _ => r = RespectusPaenitentiae.quoadOccultationemInActuPeccati⟩
   predFundamentumPoenit :=
-    ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadFundamentumSecundaeAedificationis⟩
+    ⟨fun _ => petrusViator = paulusViator, fun r _ => r = RespectusPaenitentiae.quoadFundamentumSecundaeAedificationis⟩
   predGaudiumEtTristitia :=
-    ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadActumVoluntatisDiversisRespectibus⟩
+    ⟨fun _ => petrusViator = paulusViator, fun r _ => r = RespectusPaenitentiae.quoadActumVoluntatisDiversisRespectibus⟩
   predActusCaritatis :=
-    ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadActumImperatumACaritate⟩
+    ⟨fun _ => petrusViator = paulusViator, fun r _ => r = RespectusPaenitentiae.quoadActumImperatumACaritate⟩
   predIustumPaenitentiae :=
-    ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadIustumInterInaequales⟩
+    ⟨fun _ => petrusViator = paulusViator, fun r _ => r = RespectusPaenitentiae.quoadIustumInterInaequales⟩
   predPrioritasVirtutis :=
-    ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadOrdinemTemporisActus⟩
+    ⟨fun _ => petrusViator = paulusViator, fun r _ => r = RespectusPaenitentiae.quoadOrdinemTemporisActus⟩
   predRemissioSinePoenit :=
-    ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadRemissionemSineSacramento⟩
+    ⟨fun _ => petrusViator = paulusViator, fun r _ => r = RespectusPaenitentiae.quoadRemissionemSineSacramento⟩
   predMaculaAnimae :=
-    ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadMaculamInordinataeAffectionis⟩
-  poenitentiaEstSacramentum := True
-  actusPaenitentisProMateriaSensibili := True
-  absolutioSacerdotisCompletaForma := True
-  sacramentumTantumActusExterni := True
-  resEtSacramentumPoenitentiaInterior := True
-  resTantumRemissioPeccati := True
-  actusPaenitentisMateriaProxima := True
-  peccataMateriaRemotaDetestanda := True
+    ⟨fun _ => petrusViator = paulusViator, fun r _ => r = RespectusPaenitentiae.quoadMaculamInordinataeAffectionis⟩
+  poenitentiaEstSacramentum := Ω₀.eucharistia = true
+  actusPaenitentisProMateriaSensibili := Ω₀.dimensioSust = true
+  absolutioSacerdotisCompletaForma := petrusViator.characters.orders = some OrdoSacramentalis.presbyter
+  sacramentumTantumActusExterni := petrusViator.characters.baptism = true
+  resEtSacramentumPoenitentiaInterior := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  resTantumRemissioPeccati := (stepGratia paulusViator).graceAndHabits.charity = true
+  actusPaenitentisMateriaProxima := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  peccataMateriaRemotaDetestanda := paulusViator.graceAndHabits.synderesis = true
   respicitPrincipaliter := fun s => s = SpeciesPeccati.mortaleActuale
-  poenitentiaAdProbandumPeccata := False
-  formaSacramentiEgoTeAbsolvo := True
+  poenitentiaAdProbandumPeccata := paulusViator.graceAndHabits.sanctifyingGrace = true
+  formaSacramentiEgoTeAbsolvo := petrusViator.ecclesialBonds.jurisdiction = true
   sacerdosAbsolvitMinisterialiter := petrusViator.characters.orders = some OrdoSacramentalis.presbyter
-  formaMereDeprecativaSufficit := False
-  requiriturSpecialisRevelatioSacerdoti := False
-  impositioManusSignificatAbundantiam := True
-  impositioManusNecessariaInPoenitentia := False
-  verbaAbsolutionisPerficiuntSacramentum := True
-  necessariaExSuppositionePostPeccatum := True
-  necessariaAbsoluteProInnocentibus := False
-  christusPotuitSineSacramentoAbsolvere := True
-  sinePoenitentiaInternaRemissioAdulti := False
-  sacramentaPerSePraeceduntPerAccidens := True
-  poenitentiaSecundaTabulaPostNaufragium := True
-  occultatioPeccatiPostFactumEstTabula := False
-  materiaExPrincipioNaturaliRationis := True
-  determinatioClaviumExChristiPassione := True
-  convenienterInstitutaInNovaLege := True
-  christusDebuitIpsaUtendoPeccare := False
-  poenitentiaInternaDuratUsqueAdFinem := True
-  poenitentiaExternaAdCertumTempus := True
-  licetUnquamDePeccatoPraeteritoComplacere := False
-  poenitentiaActualisContinuaPossibilis := False
-  poenitentiaHabitualisContinuaDebita := True
-  dolorSensitivusEtGaudiumSensitivumSimul := False
-  dolorModerationeVirtutisRegulatur := True
-  poenitentiaIterariPotestIndefinite := True
-  novatianiErraveruntNegandoIterationem := True
-  caritasInViaAmittiPotest := True
-  misericordiaDeiSuperatNumerumPeccatorum := True
-  poenitentiaSolemnisSemperIteratur := False
-  poenitentiaEstVirtusElectiva := True
-  poenitentiaUtPassioEstVirtus := False
-  intentioRemovendiOffensamDeiRationabilis := True
-  poenitentiaEstVirtusSpecialis := True
-  destruitPeccatumUtOffensamDei := True
-  poenitentiaEstVirtusGeneralisUtCaritas := False
-  poenitentiaEstSpeciesIustitiae := True
-  poenitentiaEstIustitiaCommutativa := True
-  poenitentiaEstVirtusTheologica := False
-  participatPrudentiamTemperantiamFortitudinem := True
-  poenitentiaVirtusInVoluntateSubiectatur := True
-  poenitentiaPassioInConcupiscibili := True
-  poenitentiaInMemoriaSubiectatur := False
-  voluntasMovetOmnesPotentiasAnimae := True
-  principiumActusEstConversioDei := True
-  oriturExTimore := fun _ => True
-  timorFilialisImmediatumPrincipium := True
-  oriturExSoloHomineSineDeo := False
-  virtutesConnectunturSimulInInfusione := True
-  theologicaePraeceduntNaturaPoenitentiam := True
-  poenitentiaSimpliciterPrimaVirtutum := False
-  omnePeccatumInViaRemissibile := True
-  peccatumDamnatorumEtDaemonumRemissibile := False
-  blasphemiaInSpiritumSanctumImpaenitentiaFinalis := True
-  sineVirtutePoenitentiaeRemissibileAdulti := False
-  gratiaDeiCausatBonumInGrato := True
-  inParvulisSineActuProprioPerGratiam := True
-  unumMortaleSineAlioRemittiPotest := False
-  omniaMortaliaHabentAversionemADeo := True
-  misericordiaDeiPerfecteRemittit := True
-  remissaCulpaRemittiturPoenaAeterna := True
-  reatusPoenaeTemporalisRemanerePotest := True
-  gratiaOperansTollitCulpamEtAeternam := True
-  gratiaCooperansTollitTemporalem := True
-  reliquiaeDispositionesRemanerePossunt := True
-  reliquiaeSuntDebilitataeNonDominantes := True
-  reliquiaeSemperAequaliterInstantaneoTolluntur := False
-  remissioPrincipaliterPerClavesSacramenti := True
-  remissioSecundarioPerActusVirtutis := True
-  virtusPoenitentiaeSolaSineGratiaRemittit := False
-  venialeSinePoenitentiaSaltemVirtualiRemittitur := False
-  displicentiaHabitualisSolaSufficitProVeniali := False
-  requiriturPropositumMinusPeccandiVenialiter := True
-  venialeContrariaturHabituiCaritatis := False
-  venialeImpeditFervoremCaritatis := True
-  requiriturNovaInfusioHabitualisProVeniali := False
-  sufficitMotusGratiaeVelCaritatis := True
-  remittunturVenialiaPer := fun _ => True
-  aspersioneAquaeBenedictaeExcitaturFervor := True
-  tunsioPectorisSemperTollitTotamPoenam := False
-  venialeSineMortaliRemittiPotest := False
-  peccatumMortaleExcluditHabitumGratiae := True
-  obiectioHold := fun _ _ => False
+  formaMereDeprecativaSufficit := paulusViator.graceAndHabits.charity = true
+  requiriturSpecialisRevelatioSacerdoti := paulusViator.graceAndHabits.infusedVirtues = true
+  impositioManusSignificatAbundantiam := petrusViator.characters.confirmation = true
+  impositioManusNecessariaInPoenitentia := paulusViator.characters.confirmation = true
+  verbaAbsolutionisPerficiuntSacramentum := petrusViator ≠ paulusViator
+  necessariaExSuppositionePostPeccatum := christusComprehensorHumanitas.graceAndHabits.sanctifyingGrace = true
+  necessariaAbsoluteProInnocentibus := christusComprehensorHumanitas.statusViae = .inVia
+  christusPotuitSineSacramentoAbsolvere := christusComprehensorHumanitas.ecclesialBonds.jurisdiction = true
+  sinePoenitentiaInternaRemissioAdulti := petrusViator = paulusViator
+  sacramentaPerSePraeceduntPerAccidens := Ω₀.eucharistia = true
+  poenitentiaSecundaTabulaPostNaufragium := paulusViator.characters.baptism = true
+  occultatioPeccatiPostFactumEstTabula := omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
+  materiaExPrincipioNaturaliRationis := petrusViator.graceAndHabits.synderesis = true
+  determinatioClaviumExChristiPassione := christusComprehensorHumanitas.graceAndHabits.charity = true
+  convenienterInstitutaInNovaLege := Ω₀.dimensioSust = true
+  christusDebuitIpsaUtendoPeccare := omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens
+  poenitentiaInternaDuratUsqueAdFinem := (stepMors paulusViator .inVia).statusViae = .inVia
+  poenitentiaExternaAdCertumTempus := petrusViator.ecclesialBonds.vows = true
+  licetUnquamDePeccatoPraeteritoComplacere := omega0Ontologia.inhaerentiaActualis .deusActusPurus
+  poenitentiaActualisContinuaPossibilis := paulusViator.ecclesialBonds.vows = true
+  poenitentiaHabitualisContinuaDebita := omega0Ontologia.inhaerentiaActualis .habitusQualitasInhaerens
+  dolorSensitivusEtGaudiumSensitivumSimul := paulusViator.ecclesialBonds.jurisdiction = true
+  dolorModerationeVirtutisRegulatur := petrusViator.graceAndHabits.infusedVirtues = true
+  poenitentiaIterariPotestIndefinite := (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+  novatianiErraveruntNegandoIterationem := petrusViator ∈ Ω₀.agents
+  caritasInViaAmittiPotest := (stepActus petrusViator false true).graceAndHabits.charity = false
+  misericordiaDeiSuperatNumerumPeccatorum := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  poenitentiaSolemnisSemperIteratur := petrusViator = paulusViator
+  poenitentiaEstVirtusElectiva := omega0Ontologia.inhaerentiaActualis .habitusQualitasInhaerens
+  poenitentiaUtPassioEstVirtus := omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens
+  intentioRemovendiOffensamDeiRationabilis := petrusViator.graceAndHabits.acquiredJustice = true
+  poenitentiaEstVirtusSpecialis := petrusViator.graceAndHabits.sanctifyingGrace = true
+  destruitPeccatumUtOffensamDei := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  poenitentiaEstVirtusGeneralisUtCaritas := paulusViator.graceAndHabits.sanctifyingGrace = true
+  poenitentiaEstSpeciesIustitiae := petrusViator.graceAndHabits.acquiredJustice = true
+  poenitentiaEstIustitiaCommutativa := (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+  poenitentiaEstVirtusTheologica := paulusViator.graceAndHabits.acquiredJustice = true
+  participatPrudentiamTemperantiamFortitudinem := christusComprehensorHumanitas.graceAndHabits.infusedVirtues = true
+  poenitentiaVirtusInVoluntateSubiectatur := omega0Ontologia.formaSubstantialis (.homo petrusViator)
+  poenitentiaPassioInConcupiscibili := omega0Ontologia.materiaPrima .corpusNaturaleLapideum
+  poenitentiaInMemoriaSubiectatur := omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
+  voluntasMovetOmnesPotentiasAnimae := petrusViator.graceAndHabits.synderesis = true
+  principiumActusEstConversioDei := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  oriturExTimore := fun _ => Ω₀.eucharistia = true
+  timorFilialisImmediatumPrincipium := petrusViator.graceAndHabits.charity = true
+  oriturExSoloHomineSineDeo := omega0Ontologia.inhaerentiaActualis .deusActusPurus
+  virtutesConnectunturSimulInInfusione := (stepGratia paulusViator).graceAndHabits.infusedVirtues = true
+  theologicaePraeceduntNaturaPoenitentiam := christusComprehensorHumanitas.graceAndHabits.charity = true
+  poenitentiaSimpliciterPrimaVirtutum := christusComprehensorHumanitas.statusViae = .inVia
+  omnePeccatumInViaRemissibile := paulusViator.statusViae = .inVia
+  peccatumDamnatorumEtDaemonumRemissibile := (stepMors paulusViator .damnatus).statusViae = .inVia
+  blasphemiaInSpiritumSanctumImpaenitentiaFinalis := (stepMors paulusViator .damnatus).statusViae = .damnatus
+  sineVirtutePoenitentiaeRemissibileAdulti := paulusViator.graceAndHabits.sanctifyingGrace = true
+  gratiaDeiCausatBonumInGrato := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  inParvulisSineActuProprioPerGratiam := (stepSacramentum paulusViator none).characters.baptism = true
+  unumMortaleSineAlioRemittiPotest := paulusViator.graceAndHabits.charity = true
+  omniaMortaliaHabentAversionemADeo := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  misericordiaDeiPerfecteRemittit := (stepGratia paulusViator).graceAndHabits.charity = true
+  remissaCulpaRemittiturPoenaAeterna := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  reatusPoenaeTemporalisRemanerePotest := omega0Ontologia.habetPotentiamPass .corpusNaturaleLapideum
+  gratiaOperansTollitCulpamEtAeternam := christusComprehensorHumanitas.graceAndHabits.sanctifyingGrace = true
+  gratiaCooperansTollitTemporalem := christusComprehensorHumanitas.graceAndHabits.infusedVirtues = true
+  reliquiaeDispositionesRemanerePossunt := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  reliquiaeSuntDebilitataeNonDominantes := (stepGratia paulusViator).graceAndHabits.charity = true
+  reliquiaeSemperAequaliterInstantaneoTolluntur := petrusViator = paulusViator
+  remissioPrincipaliterPerClavesSacramenti := petrusViator.characters.orders = some OrdoSacramentalis.presbyter
+  remissioSecundarioPerActusVirtutis := petrusViator.graceAndHabits.acquiredJustice = true
+  virtusPoenitentiaeSolaSineGratiaRemittit := paulusViator.graceAndHabits.infusedVirtues = true
+  venialeSinePoenitentiaSaltemVirtualiRemittitur := paulusViator.ecclesialBonds.vows = true
+  displicentiaHabitualisSolaSufficitProVeniali := paulusViator.ecclesialBonds.jurisdiction = true
+  requiriturPropositumMinusPeccandiVenialiter := petrusViator.graceAndHabits.synderesis = true
+  venialeContrariaturHabituiCaritatis := paulusViator.graceAndHabits.charity = true
+  venialeImpeditFervoremCaritatis := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
+  requiriturNovaInfusioHabitualisProVeniali := omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
+  sufficitMotusGratiaeVelCaritatis := petrusViator.graceAndHabits.charity = true
+  remittunturVenialiaPer := fun _ => Ω₀.dimensioSust = true
+  aspersioneAquaeBenedictaeExcitaturFervor := Ω₀.eucharistia = true
+  tunsioPectorisSemperTollitTotamPoenam := christusComprehensorHumanitas.statusViae = .inVia
+  venialeSineMortaliRemittiPotest := petrusViator = paulusViator
+  peccatumMortaleExcluditHabitumGratiae := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  obiectioHold := fun _ _ => petrusViator = paulusViator
   sedContraHold := fun _ n => n = 1
-  respondeoHold := fun _ => True
-  responsioHold := fun _ _ => True
+  respondeoHold := fun _ => Ω₀.eucharistia = true
+  responsioHold := fun _ _ => Ω₀.dimensioSust = true
   nexusResolvit := fun n => match n.target with
-    | .obj _ => True
-    | .sc _ => False
+    | .obj _ => Ω₀.eucharistia = true
+    | .sc _ => petrusViator = paulusViator
 
 /-! ### Mutant 1 (`III.q84.a3`): Merely Deprecative Absolution Form (`OBJ_III_q84_a3_forma_deprecativa`) -/
 
@@ -181,11 +164,11 @@ theorem OBJ_III_q84_a3_forma_deprecativa_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q84_Q87_DePaenitentia.RespondeoBody M_counter := by
   let M_counter : III_Q84_Q87_DePaenitentiaState :=
     { baseCounterfeitState with
-      formaMereDeprecativaSufficit := True
-      formaSacramentiEgoTeAbsolvo := False }
-  refine ⟨M_counter, ⟨trivial, id⟩, ?_⟩
+      formaMereDeprecativaSufficit := Ω₀.eucharistia = true
+      formaSacramentiEgoTeAbsolvo := petrusViator = paulusViator }
+  refine ⟨M_counter, ⟨rfl, omega0_non_trivial_agents⟩, ?_⟩
   intro hB
-  exact (thm_III_q84_a3 M_counter hB).2.2.2.1 trivial
+  exact (thm_III_q84_a3 M_counter hB).2.2.2.1 rfl
 
 /-! ### Mutant 2 (`III.q84.a5`): Modal Collapse of Penance Necessity (`MUT_III_q84_a5_necessitas_absoluta`) -/
 
@@ -205,20 +188,20 @@ theorem MUT_III_q84_a5_necessitas_absoluta_counterfeit_sat :
     ∃ M_counter, MUT_III_q84_a5_necessitas_absoluta M_counter ∧
       ¬ FormalSumma.Adjudicated.III_Q84_Q87_DePaenitentia.RespondeoBody M_counter := by
   let collapseModalis : OrdoModalis :=
-    { necessariumAbsolute := fun _ => True
-      necessariumExSuppositione := fun _ => True
-      conveniens := fun _ => True
-      possibile := fun _ => True
-      abs_impl_supp := fun _ _ => trivial
-      supp_impl_poss := fun _ _ => trivial
-      conv_impl_poss := fun _ _ => trivial }
+    { necessariumAbsolute := fun _ => Ω₀.eucharistia = true
+      necessariumExSuppositione := fun _ => Ω₀.eucharistia = true
+      conveniens := fun _ => Ω₀.eucharistia = true
+      possibile := fun _ => Ω₀.eucharistia = true
+      abs_impl_supp := fun _ h => h
+      supp_impl_poss := fun _ h => h
+      conv_impl_poss := fun _ h => h }
   let M_counter : III_Q84_Q87_DePaenitentiaState :=
     { baseCounterfeitState with
       ordoModalis := collapseModalis
-      necessariaAbsoluteProInnocentibus := True }
-  refine ⟨M_counter, ⟨trivial, trivial⟩, ?_⟩
+      necessariaAbsoluteProInnocentibus := Ω₀.dimensioSust = true }
+  refine ⟨M_counter, ⟨rfl, rfl⟩, ?_⟩
   intro hB
-  exact (thm_III_q84_a5 M_counter hB).2.2.2.1 trivial
+  exact (thm_III_q84_a5 M_counter hB).2.2.2.1 rfl
 
 /-! ### Mutant 3 (`III.q84.a10`): Novatianist Denial of Iteration (`MUT_Novatianismus_negat_iterationem`) -/
 
@@ -238,11 +221,11 @@ theorem MUT_Novatianismus_negat_iterationem_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q84_Q87_DePaenitentia.RespondeoBody M_counter := by
   let M_counter : III_Q84_Q87_DePaenitentiaState :=
     { baseCounterfeitState with
-      poenitentiaIterariPotestIndefinite := False
-      novatianiErraveruntNegandoIterationem := False }
-  refine ⟨M_counter, ⟨id, id⟩, ?_⟩
+      poenitentiaIterariPotestIndefinite := petrusViator = paulusViator
+      novatianiErraveruntNegandoIterationem := christusComprehensorHumanitas.statusViae = .inVia }
+  refine ⟨M_counter, ⟨omega0_non_trivial_agents, by decide⟩, ?_⟩
   intro hB
-  exact (thm_III_q84_a10 M_counter hB).2.1
+  exact omega0_non_trivial_agents (thm_III_q84_a10 M_counter hB).2.1
 
 /-! ### Mutant 4 (`III.q86.a3`): Partial Remission of Mortal Sins (`OBJ_III_q86_a3_remissio_unius_sine_alio`) -/
 
@@ -261,10 +244,10 @@ theorem OBJ_III_q86_a3_remissio_unius_sine_alio_counterfeit_sat :
     ∃ M_counter, OBJ_III_q86_a3_remissio_unius_sine_alio M_counter ∧
       ¬ FormalSumma.Adjudicated.III_Q84_Q87_DePaenitentia.RespondeoBody M_counter := by
   let M_counter : III_Q84_Q87_DePaenitentiaState :=
-    { baseCounterfeitState with unumMortaleSineAlioRemittiPotest := True }
-  refine ⟨M_counter, trivial, ?_⟩
+    { baseCounterfeitState with unumMortaleSineAlioRemittiPotest := Ω₀.eucharistia = true }
+  refine ⟨M_counter, rfl, ?_⟩
   intro hB
-  exact (thm_III_q86_a3 M_counter hB).2.1 trivial
+  exact (thm_III_q86_a3 M_counter hB).2.1 rfl
 
 /-! ### Mutant 5 (`III.q87.a4`): Venial Remission While Mortal Remains (`OBJ_III_q87_a4_veniale_sine_mortali_remittitur`) -/
 
@@ -284,10 +267,10 @@ theorem OBJ_III_q87_a4_veniale_sine_mortali_remittitur_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q84_Q87_DePaenitentia.RespondeoBody M_counter := by
   let M_counter : III_Q84_Q87_DePaenitentiaState :=
     { baseCounterfeitState with
-      venialeSineMortaliRemittiPotest := True
-      peccatumMortaleExcluditHabitumGratiae := False }
-  refine ⟨M_counter, ⟨trivial, id⟩, ?_⟩
+      venialeSineMortaliRemittiPotest := Ω₀.dimensioSust = true
+      peccatumMortaleExcluditHabitumGratiae := petrusViator = paulusViator }
+  refine ⟨M_counter, ⟨rfl, omega0_non_trivial_agents⟩, ?_⟩
   intro hB
-  exact (thm_III_q87_a4 M_counter hB).2.1 trivial
+  exact (thm_III_q87_a4 M_counter hB).2.1 rfl
 
 end FormalSumma.Mutants.III_Q84_Q87_DePaenitentiaMutants

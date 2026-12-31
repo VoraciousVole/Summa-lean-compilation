@@ -38,8 +38,8 @@ private def baseState : II_II_Q78_Q82_DeIustitiaState where
     secundumQuid := fun m r => m = .perAccidens ∧ r = ratio_MutuumSubUsura
   }
   qualGraviorTransgressio := {
-    simpliciter := fun r => r = ratio_TransgressioVsOmissio
-    secundumQuid := fun c r => c = ratio_CasusGraviorParticularis ∧ r = ratio_OmissioParticularis
+    simpliciter := fun s => s = .transgressioVsOmissio
+    secundumQuid := fun c s => c = ratio_CasusGraviorParticularis ∧ s = .omissioParticularis
   }
   distReligioEtSanctitas := {
     idemRe := fun a b => (a = ratio_Religio ∧ b = ratio_Sanctitas) ∨ a = b

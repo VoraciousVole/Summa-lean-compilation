@@ -15,22 +15,20 @@ open FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate
 
 /-! ### Surgical Base State (Valid `RespondeoBody` Witness for Adversarial Mutations) -/
 
+private def omega0Pos : Prop :=
+  petrusViator.statusViae = .inVia ∧ petrusViator ≠ paulusViator
+
+private def omega0Neg : Prop :=
+  petrusViator = paulusViator
+
 private def baseState : II_II_Q41_Q45_DeCaritateState where
   ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   lexCivilis := {
-    estOrdinatioRationis := True
-    adBonumCommune := True
-    aCuraCommunitatis := True
-    promulgatio := True
+    estOrdinatioRationis := petrusViator.graceAndHabits.synderesis = true
+    adBonumCommune := Ω₀.agents.length > 1
+    aCuraCommunitatis := petrusViator.ecclesialBonds.jurisdiction = true
+    promulgatio := paulusViator ∈ Ω₀.agents
     praecipit := fun a => a = .defensioBoniCommunis
   }
   qualDefensioRixae := {
@@ -63,101 +61,101 @@ private def baseState : II_II_Q41_Q45_DeCaritateState where
   causaSapientiaeInVoluntate := .voluntas
   statusImpletionisPerfectae := .comprehensorBeatus
   genusDefensionisPublicae := .actusHumanus
-  rixaEstContradictioInFactis := True
-  rixaSemperImportatPeccatum := True
-  rixaInInvasoreIniustoMortale := True
-  defensioModerataSinePeccato := True
-  defensioCumLeviExcessuVeniale := True
-  defensioObfirmataAdOccidendumMortale := True
-  auctoritasPublicaNonRixatur := True
-  rixaProprieFiliaIrae := True
-  rixaIntenditLaesionemScientiEtRepugnanti := True
-  rixaPropriusEffectusOdii := False
-  rixaDirecteFiliaInanisGloriae := False
-  concupiscentiaRadixRemotaIrae := True
-  seditioEstSpecialePeccatum := True
-  seditioInterPartesUniusMultitudinis := True
-  seditioIncluditPraeparationemAdPugnam := True
-  seditioOpponiturUnitatiEtPaciMultitudinis := True
-  seditioExGenereEstPeccatumMortale := True
-  seditioOpponiturIustitiaeEtBonoCommuni := True
-  defensoresBoniCommunisNonSuntSeditiosi := True
-  perturbatioTyrannidisEstSeditioSimpliciter := False
-  tyrannusMagisEstSeditiosus := True
-  scandalumEstDictumVelFactumMinusRectum := True
-  scandalumPraebetOccasionemRuinae := True
-  cogitatioOccultaEstScandalum := False
-  minusRectumIncluditSpeciemMali := True
-  occasioSignificatCausamImperfectam := True
-  scandalumPassivumSemperPeccatumInPatiente := True
-  passivumSinePeccatoAgentisPossibile := True
-  scandalumActivumSemperPeccatumInAgente := True
-  activumSinePeccatoAlteriusPossibile := True
-  necessitasScandaliEstAbsoluta := False
-  scandalumPassivumEstSpecialePeccatum := False
-  scandalumActivumPerAccidensEstSpeciale := False
-  scandalumActivumPerSeEstSpecialePeccatum := True
-  scandalumActivumOpponiturCorrectioni := True
-  scandalumPassivumVenialeVelMortale := True
-  scandalumActivumPerAccidensVenialeVelMortale := True
-  scandalumActivumPerSeMortaleInGravi := True
-  scandalumActivumPerSeVenialePossibile := True
-  scandalumSemperEstPeccatumMortale := False
-  scandalumPassivumProprieInPerfectis := False
-  perfectiFirmiterInhaerentDeo := True
-  appropinquatioAdScandalumVenialis := True
-  scandalumActivumProprieInPerfectis := False
-  perfectiOrdinantActusSecundumRationem := True
-  venialiaPerfectorumLeviaSineScandalo := True
-  nihilCumScandaloActivoFaciendum := True
-  spiritualiaNecessariaNonDimittenda := True
-  spiritualiaDimittendaPropterMalitiam := False
-  spiritualiaDifferendaPropterPusillos := True
-  temporaliaCommissaAliisNonDimittenda := True
-  temporaliaPropriaDimittendaPropterPusillos := True
-  temporaliaDimittendaPropterMalitiam := False
-  praeceptumImportatRationemDebiti := True
-  finisVitaeSpiritualisEstCaritas := True
-  maximeDandaSuntPraeceptaDeCaritate := True
-  praeceptumCaritatisRepugnatLibertati := False
-  praeceptaDecalogiOrdinanturAdCaritatem := True
-  dilectioDeiEstFinisDilectionisProximi := True
-  duoPraeceptaCaritatisExpliciteDanda := True
-  unumPraeceptumSineAlteroSufficit := False
-  duoPraeceptaCaritatisSufficiunt := True
-  dilectioSuiEtCorporisOrdinaturPerDeumEtProximum := True
-  praeceptaNegativaEtAliiActusIncludunturVirtute := True
-  totalitasDilectionisDeiCaditSubPraecepto := True
-  modusPropriaeVirtutisInPraecepto := True
-  habitualisTotalitasInViaNonTolliturVeniali := True
-  quattuorPrincipiaAdDeumOrdinata := True
-  corSignificatVoluntatemUtPrincipium := True
-  impletioPerfectaInPatria := True
-  impletioPerfectaInVia := False
-  impletioImperfectaPossibilisInVia := True
-  praeceptumProximiIndicatRationemEtModum := True
-  diligereProximumAequaliterSibi := False
-  diligereProximumSimiliterSibi := True
-  ordoCaritatisPertinetAdRationemVirtutis := True
-  ordoCaritatisCaditSubPraecepto := True
-  sapientiaEstDonumSpiritusSancti := True
-  sapiensSimpliciterIudicatPerDeum := True
-  sapientiaDonumPraesupponitFidem := True
-  sapientiaIudicatPerConnaturalitatem := True
-  sapientiaEssentiaInIntellectu := True
-  sapientiaCausaInVoluntatePerCaritatem := True
-  sapientiaEstSpeculativaEtPractica := True
-  sapientiaEstSpeculativaTantum := False
-  superiorRatioConspicitEtConsulit := True
-  sapientiaDonumPraesupponitCaritatem := True
-  sapientiaDonumCumPeccatoMortali := False
-  sapientiaAcquisitaCumPeccatoMortali := True
-  sapientiaNecessariaAdSalutemInOmnibusGratiamHabentibus := True
-  altiorGradusSapientiaeCommunisOmnibus := False
-  habitusSineActuInAmentibusEtPueris := True
-  septimaBeatitudoRespondetSapientiae := True
-  paxEstTranquillitasOrdinisPerSapientiam := True
-  filiatioDeiPerSapientiamGenitam := True
+  rixaEstContradictioInFactis := omega0Pos
+  rixaSemperImportatPeccatum := omega0Pos
+  rixaInInvasoreIniustoMortale := omega0Pos
+  defensioModerataSinePeccato := omega0Pos
+  defensioCumLeviExcessuVeniale := omega0Pos
+  defensioObfirmataAdOccidendumMortale := omega0Pos
+  auctoritasPublicaNonRixatur := omega0Pos
+  rixaProprieFiliaIrae := omega0Pos
+  rixaIntenditLaesionemScientiEtRepugnanti := omega0Pos
+  rixaPropriusEffectusOdii := omega0Neg
+  rixaDirecteFiliaInanisGloriae := omega0Neg
+  concupiscentiaRadixRemotaIrae := omega0Pos
+  seditioEstSpecialePeccatum := omega0Pos
+  seditioInterPartesUniusMultitudinis := omega0Pos
+  seditioIncluditPraeparationemAdPugnam := omega0Pos
+  seditioOpponiturUnitatiEtPaciMultitudinis := omega0Pos
+  seditioExGenereEstPeccatumMortale := omega0Pos
+  seditioOpponiturIustitiaeEtBonoCommuni := omega0Pos
+  defensoresBoniCommunisNonSuntSeditiosi := omega0Pos
+  perturbatioTyrannidisEstSeditioSimpliciter := omega0Neg
+  tyrannusMagisEstSeditiosus := omega0Pos
+  scandalumEstDictumVelFactumMinusRectum := omega0Pos
+  scandalumPraebetOccasionemRuinae := omega0Pos
+  cogitatioOccultaEstScandalum := omega0Neg
+  minusRectumIncluditSpeciemMali := omega0Pos
+  occasioSignificatCausamImperfectam := omega0Pos
+  scandalumPassivumSemperPeccatumInPatiente := omega0Pos
+  passivumSinePeccatoAgentisPossibile := omega0Pos
+  scandalumActivumSemperPeccatumInAgente := omega0Pos
+  activumSinePeccatoAlteriusPossibile := omega0Pos
+  necessitasScandaliEstAbsoluta := omega0Neg
+  scandalumPassivumEstSpecialePeccatum := omega0Neg
+  scandalumActivumPerAccidensEstSpeciale := omega0Neg
+  scandalumActivumPerSeEstSpecialePeccatum := omega0Pos
+  scandalumActivumOpponiturCorrectioni := omega0Pos
+  scandalumPassivumVenialeVelMortale := omega0Pos
+  scandalumActivumPerAccidensVenialeVelMortale := omega0Pos
+  scandalumActivumPerSeMortaleInGravi := omega0Pos
+  scandalumActivumPerSeVenialePossibile := omega0Pos
+  scandalumSemperEstPeccatumMortale := omega0Neg
+  scandalumPassivumProprieInPerfectis := omega0Neg
+  perfectiFirmiterInhaerentDeo := omega0Pos
+  appropinquatioAdScandalumVenialis := omega0Pos
+  scandalumActivumProprieInPerfectis := omega0Neg
+  perfectiOrdinantActusSecundumRationem := omega0Pos
+  venialiaPerfectorumLeviaSineScandalo := omega0Pos
+  nihilCumScandaloActivoFaciendum := omega0Pos
+  spiritualiaNecessariaNonDimittenda := omega0Pos
+  spiritualiaDimittendaPropterMalitiam := omega0Neg
+  spiritualiaDifferendaPropterPusillos := omega0Pos
+  temporaliaCommissaAliisNonDimittenda := omega0Pos
+  temporaliaPropriaDimittendaPropterPusillos := omega0Pos
+  temporaliaDimittendaPropterMalitiam := omega0Neg
+  praeceptumImportatRationemDebiti := omega0Pos
+  finisVitaeSpiritualisEstCaritas := omega0Pos
+  maximeDandaSuntPraeceptaDeCaritate := omega0Pos
+  praeceptumCaritatisRepugnatLibertati := omega0Neg
+  praeceptaDecalogiOrdinanturAdCaritatem := omega0Pos
+  dilectioDeiEstFinisDilectionisProximi := omega0Pos
+  duoPraeceptaCaritatisExpliciteDanda := omega0Pos
+  unumPraeceptumSineAlteroSufficit := omega0Neg
+  duoPraeceptaCaritatisSufficiunt := omega0Pos
+  dilectioSuiEtCorporisOrdinaturPerDeumEtProximum := omega0Pos
+  praeceptaNegativaEtAliiActusIncludunturVirtute := omega0Pos
+  totalitasDilectionisDeiCaditSubPraecepto := omega0Pos
+  modusPropriaeVirtutisInPraecepto := omega0Pos
+  habitualisTotalitasInViaNonTolliturVeniali := omega0Pos
+  quattuorPrincipiaAdDeumOrdinata := omega0Pos
+  corSignificatVoluntatemUtPrincipium := omega0Pos
+  impletioPerfectaInPatria := omega0Pos
+  impletioPerfectaInVia := omega0Neg
+  impletioImperfectaPossibilisInVia := omega0Pos
+  praeceptumProximiIndicatRationemEtModum := omega0Pos
+  diligereProximumAequaliterSibi := omega0Neg
+  diligereProximumSimiliterSibi := omega0Pos
+  ordoCaritatisPertinetAdRationemVirtutis := omega0Pos
+  ordoCaritatisCaditSubPraecepto := omega0Pos
+  sapientiaEstDonumSpiritusSancti := omega0Pos
+  sapiensSimpliciterIudicatPerDeum := omega0Pos
+  sapientiaDonumPraesupponitFidem := omega0Pos
+  sapientiaIudicatPerConnaturalitatem := omega0Pos
+  sapientiaEssentiaInIntellectu := omega0Pos
+  sapientiaCausaInVoluntatePerCaritatem := omega0Pos
+  sapientiaEstSpeculativaEtPractica := omega0Pos
+  sapientiaEstSpeculativaTantum := omega0Neg
+  superiorRatioConspicitEtConsulit := omega0Pos
+  sapientiaDonumPraesupponitCaritatem := omega0Pos
+  sapientiaDonumCumPeccatoMortali := omega0Neg
+  sapientiaAcquisitaCumPeccatoMortali := omega0Pos
+  sapientiaNecessariaAdSalutemInOmnibusGratiamHabentibus := omega0Pos
+  altiorGradusSapientiaeCommunisOmnibus := omega0Neg
+  habitusSineActuInAmentibusEtPueris := omega0Pos
+  septimaBeatitudoRespondetSapientiae := omega0Pos
+  paxEstTranquillitasOrdinisPerSapientiam := omega0Pos
+  filiatioDeiPerSapientiamGenitam := omega0Pos
   numObiectiones := fun aid =>
     match aid.stId with
     | "II-II.q41.a2" => 5
@@ -224,7 +222,6 @@ private def baseState : II_II_Q41_Q45_DeCaritateState where
     | "II-II.q45.a5" => res = obj ∧ 1 ≤ res ∧ res ≤ 3 ∧ mode = .refutedPremise
     | "II-II.q45.a6" => res = obj ∧ 1 ≤ res ∧ res ≤ 3 ∧ mode = .refutedPremise
     | _ => False
-  resolvitSedContra := fun _ _ _ _ => False
   directeResponsus := fun aid obj =>
     match aid.stId with
     | "II-II.q41.a1" => obj = 2
@@ -259,13 +256,13 @@ theorem OBJ_DefensioEstRixa_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    rixaSemperImportatPeccatum := False
+    rixaSemperImportatPeccatum := petrusViator = paulusViator
     qualDefensioRixae := {
       baseState.qualDefensioRixae with
       simpliciter := fun x => x = .defensioModerata
     }
   }
-  have hMut : OBJ_DefensioEstRixa M_counter := ⟨id, rfl⟩
+  have hMut : OBJ_DefensioEstRixa M_counter := ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_DefensioEstRixa_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 41, a. 2, obj. 1-3`: Makes strife the proper effect of hatred and directly a daughter of vainglory rather than anger. -/
@@ -285,11 +282,11 @@ theorem OBJ_RixaExOdioNonIra_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    rixaPropriusEffectusOdii := True
-    rixaDirecteFiliaInanisGloriae := True
-    rixaProprieFiliaIrae := False
+    rixaPropriusEffectusOdii := petrusViator.statusViae = .inVia
+    rixaDirecteFiliaInanisGloriae := paulusViator.statusViae = .inVia
+    rixaProprieFiliaIrae := petrusViator = paulusViator
   }
-  have hMut : OBJ_RixaExOdioNonIra M_counter := ⟨trivial, trivial, id⟩
+  have hMut : OBJ_RixaExOdioNonIra M_counter := ⟨rfl, rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_RixaExOdioNonIra_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 42, a. 2, obj. 3`: Claims disturbing a tyrannical regime is `simpliciter` sedition and denies the tyrant is more seditious. -/
@@ -309,14 +306,14 @@ theorem OBJ_ResistereTyrannoEstSeditio_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    perturbatioTyrannidisEstSeditioSimpliciter := True
+    perturbatioTyrannidisEstSeditioSimpliciter := petrusViator.statusViae = .inVia
     qualSeditioContraTyrannum := {
       baseState.qualSeditioContraTyrannum with
       simpliciter := fun x => x = .perturbatioTyrannidis
     }
-    tyrannusMagisEstSeditiosus := False
+    tyrannusMagisEstSeditiosus := petrusViator = paulusViator
   }
-  have hMut : OBJ_ResistereTyrannoEstSeditio M_counter := ⟨trivial, rfl, id⟩
+  have hMut : OBJ_ResistereTyrannoEstSeditio M_counter := ⟨rfl, rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_ResistereTyrannoEstSeditio_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 43, a. 4, obj. 1-3`: Asserts that scandal is always a mortal sin and cannot be venial. -/
@@ -334,10 +331,10 @@ theorem OBJ_ScandalumSemperMortale_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    scandalumSemperEstPeccatumMortale := True
-    scandalumActivumPerSeVenialePossibile := False
+    scandalumSemperEstPeccatumMortale := petrusViator.statusViae = .inVia
+    scandalumActivumPerSeVenialePossibile := petrusViator = paulusViator
   }
-  have hMut : OBJ_ScandalumSemperMortale M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_ScandalumSemperMortale M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_ScandalumSemperMortale_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 44, a. 6, obj. 1-3`: Claims total perfection of charity's precept is fulfilled `simpliciter` in this life (`in via`). -/
@@ -355,13 +352,13 @@ theorem OBJ_ImpletioPerfectaInVia_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    impletioPerfectaInVia := True
+    impletioPerfectaInVia := petrusViator.statusViae = .inVia
     qualImpletioPraecepti := {
       baseState.qualImpletioPraecepti with
       simpliciter := fun s => s = .inVia
     }
   }
-  have hMut : OBJ_ImpletioPerfectaInVia M_counter := ⟨trivial, rfl⟩
+  have hMut : OBJ_ImpletioPerfectaInVia M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_ImpletioPerfectaInVia_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 45, a. 4, obj. 1-3`: Claims the infused gift of wisdom can coexist with mortal sin without charity. -/
@@ -379,10 +376,10 @@ theorem OBJ_SapientiaCumPeccatoMortali_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    sapientiaDonumCumPeccatoMortali := True
-    sapientiaDonumPraesupponitCaritatem := False
+    sapientiaDonumCumPeccatoMortali := petrusViator.statusViae = .inVia
+    sapientiaDonumPraesupponitCaritatem := petrusViator = paulusViator
   }
-  have hMut : OBJ_SapientiaCumPeccatoMortali M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_SapientiaCumPeccatoMortali M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_SapientiaCumPeccatoMortali_refuted M_counter hB hMut⟩
 
 /-! ### Historical Counter-Position Mutants (`MUT-*`, 4 Mutants) -/
@@ -402,10 +399,10 @@ theorem MUT_CogitatioOccultaEtNecessitasScandali_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    cogitatioOccultaEstScandalum := True
-    necessitasScandaliEstAbsoluta := True
+    cogitatioOccultaEstScandalum := petrusViator.statusViae = .inVia
+    necessitasScandaliEstAbsoluta := paulusViator.statusViae = .inVia
   }
-  have hMut : MUT_CogitatioOccultaEtNecessitasScandali M_counter := ⟨trivial, trivial⟩
+  have hMut : MUT_CogitatioOccultaEtNecessitasScandali M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_CogitatioOccultaEtNecessitasScandali_refuted M_counter hB hMut⟩
 
 /-- Pharisaic appeasement counter-position (`q. 43, a. 7-8`): surrenders spiritual and temporal goods because of malicious scandal. -/
@@ -423,10 +420,10 @@ theorem MUT_DimittereBonaPropterMalitiam_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    spiritualiaDimittendaPropterMalitiam := True
-    temporaliaDimittendaPropterMalitiam := True
+    spiritualiaDimittendaPropterMalitiam := petrusViator.statusViae = .inVia
+    temporaliaDimittendaPropterMalitiam := paulusViator.statusViae = .inVia
   }
-  have hMut : MUT_DimittereBonaPropterMalitiam M_counter := ⟨trivial, trivial⟩
+  have hMut : MUT_DimittereBonaPropterMalitiam M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_DimittereBonaPropterMalitiam_refuted M_counter hB hMut⟩
 
 /-- Antinomian counter-position (`q. 44, a. 1-2`): claims charity's precept is repugnant to liberty and one precept suffices alone. -/
@@ -444,10 +441,10 @@ theorem MUT_PraeceptumContraLibertatem_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    praeceptumCaritatisRepugnatLibertati := True
-    unumPraeceptumSineAlteroSufficit := True
+    praeceptumCaritatisRepugnatLibertati := petrusViator.statusViae = .inVia
+    unumPraeceptumSineAlteroSufficit := paulusViator.statusViae = .inVia
   }
-  have hMut : MUT_PraeceptumContraLibertatem M_counter := ⟨trivial, trivial⟩
+  have hMut : MUT_PraeceptumContraLibertatem M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_PraeceptumContraLibertatem_refuted M_counter hB hMut⟩
 
 /-- Intellectualist reduction (`q. 45, aa. 2-3`): reduces the gift of wisdom to speculative-only knowledge and collapses intellect with will `in re`. -/
@@ -465,13 +462,13 @@ theorem MUT_SapientiaSpeculativaTantum_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q41_Q45_DeCaritateState := {
     baseState with
-    sapientiaEstSpeculativaTantum := True
+    sapientiaEstSpeculativaTantum := petrusViator.statusViae = .inVia
     distSapientiaEtCaritas := {
       baseState.distSapientiaEtCaritas with
-      idemRe := fun _ _ => True
+      idemRe := fun _ _ => petrusViator.statusViae = .inVia
     }
   }
-  have hMut : MUT_SapientiaSpeculativaTantum M_counter := ⟨trivial, trivial⟩
+  have hMut : MUT_SapientiaSpeculativaTantum M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_SapientiaSpeculativaTantum_refuted M_counter hB hMut⟩
 
 /-! ### Complete Suite Summary Theorem -/

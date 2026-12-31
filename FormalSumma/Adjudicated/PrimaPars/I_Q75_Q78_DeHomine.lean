@@ -396,16 +396,10 @@ structure I_Q75_Q78_DeHomineState where
   animaBruta                              : U
   corpusHumanum                           : U
   corpusHumanumAlterum                    : U
-  parsCorporis                            : U
-  formaAliena                             : U
   accidensAliquod                         : U
   potentiaIntellectiva                    : U
   potentiaSensitiva                       : U
   potentiaVegetativa                      : U
-  actusIntellectus                        : U
-  actusSensus                             : U
-  obiectumIntellectus                     : U
-  obiectumSensus                          : U
   ratioIntellectus                        : Ratio
   ratioSensus                             : Ratio
   -- *Disputatio* interface (supporting both bijective and non-bijective articles)
@@ -579,7 +573,8 @@ def CoreQ75 (M : I_Q75_Q78_DeHomineState) : Prop :=
    M.qualificatioAnimae.secundumQuid .quoadSubsistentiam M.animaHumana ∧
    ¬ M.qualificatioAnimae.secundumQuid .quoadSpeciemCompletam M.animaHumana) ∧
   -- I.q75.a3
-  (M.q75a3_animaBrutaIndigetOrganoCorporeo ∧ ¬ M.q75a3_animaBrutaOperaturPerSe ∧
+  (M.onto.gradus M.animaBruta = GradusEntis.substantiaCorporeaBruta ∧
+   M.q75a3_animaBrutaIndigetOrganoCorporeo ∧ ¬ M.q75a3_animaBrutaOperaturPerSe ∧
    ¬ M.q75a3_animaBrutaSubsistens ∧ ¬ M.q75a3_animaBrutaHabetEssePerSe) ∧
   -- I.q75.a4
   (¬ M.q75a4_animaEstHomo ∧ M.q75a4_homoCompositumExAnimaEtCorpore ∧ M.q75a4_suppositumSentit) ∧
@@ -773,6 +768,7 @@ theorem thm_I_q75_a2 (M : I_Q75_Q78_DeHomineState) (hB : RespondeoBody M) :
 @english_summary "The souls of brute animals are not subsistent per se, because every sensitive operation depends on a bodily organ and thus lacks independent operation and esse per se (IP-0751)."
 -/
 theorem thm_I_q75_a3 (M : I_Q75_Q78_DeHomineState) (hB : RespondeoBody M) :
+    M.onto.gradus M.animaBruta = GradusEntis.substantiaCorporeaBruta ∧
     M.q75a3_animaBrutaIndigetOrganoCorporeo ∧
     ¬ M.q75a3_animaBrutaOperaturPerSe ∧
     ¬ M.q75a3_animaBrutaSubsistens ∧
@@ -781,10 +777,10 @@ theorem thm_I_q75_a3 (M : I_Q75_Q78_DeHomineState) (hB : RespondeoBody M) :
     M.ip.ip_0751_actus_primus_operatio_sequitur_esse_et_subsistentia ∧
     M.replyResolves .I_q75_a3 .res2 (.obj .obj2) .distinguishedSecundumQuid := by
   obtain ⟨hIP, hDisp, _, hQ75, _, _, _⟩ := hB
-  obtain ⟨hOrg, hNoOp, hNoSub, hNoEsse⟩ := hQ75.2.2.1
+  obtain ⟨hGrad, hOrg, hNoOp, hNoSub, hNoEsse⟩ := hQ75.2.2.1
   have hRes2 := (hDisp.2.1 .I_q75_a3 .res2 (.obj .obj2) .distinguishedSecundumQuid).mpr
     (by simp [disputatioOf])
-  exact ⟨hOrg, hNoOp, hNoSub, hNoEsse, hQ75.2.1.2.2.1, hIP.1, hRes2⟩
+  exact ⟨hGrad, hOrg, hNoOp, hNoSub, hNoEsse, hQ75.2.1.2.2.1, hIP.1, hRes2⟩
 
 /--
 @provenance st_id="I.q75.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS

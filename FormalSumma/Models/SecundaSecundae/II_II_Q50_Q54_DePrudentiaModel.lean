@@ -37,15 +37,7 @@ theorem witness_domain_nontrivial :
 `paulusViator`, and `omega0Ontologia`. -/
 def witnessState : II_II_Q50_Q54_DePrudentiaState where
   ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   lexCommunis := {
     estOrdinatioRationis := petrusViator.graceAndHabits.synderesis = true
     adBonumCommune := witnessUniverse.agents.length > 1
@@ -62,8 +54,8 @@ def witnessState : II_II_Q50_Q54_DePrudentiaState where
     secundumQuid := fun r s => r = ratio_SecundumEssentiam ∧ s = .comprehensorBeatus
   }
   qualImprudentiaGenerale := {
-    simpliciter := fun _ => False
-    secundumQuid := fun r x => r = ratio_GeneralisQuoadErrorem ∧ x = ratio_Prudentia
+    simpliciter := fun _ => petrusViator = paulusViator
+    secundumQuid := fun r x => r = ratio_GeneralisQuoadErrorem ∧ x = .vitiumImprudentiae
   }
   qualNegligentiaMortale := {
     simpliciter := fun _ => False
@@ -202,7 +194,7 @@ theorem witness_satisfies_body :
         disputatio_3obj_refuted, disputatio_3obj_r1_dist, disputatio_3obj_r2_dist,
         disputatio_4obj_refuted, disputatio_q53_a5_non_bij,
         witnessState, witnessUniverse, Ω₀, petrusViator, paulusViator, omega0Ontologia, gradusOf,
-        estLexVera,
+        omega0OrdoModalis, estLexVera,
         ratio_Prudentia, ratio_Regnativa, ratio_Politica,
         ratio_SecundumEssentiam, ratio_SecundumInquisitionem,
         ratio_GeneralisQuoadErrorem, ratio_NegligentiaLevis,

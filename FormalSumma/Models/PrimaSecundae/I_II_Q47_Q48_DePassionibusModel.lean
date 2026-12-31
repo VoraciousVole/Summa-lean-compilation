@@ -32,15 +32,8 @@ theorem witness_non_trivial_agents : petrusViator ≠ paulusViator :=
 theorem witness_domain_cardinality_gt_one : witnessUniverse.agents.length > 1 := by
   decide
 
-/-- Grounded three-tier Thomistic modality witness for `witnessState`. -/
-def witnessModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
-  conv_impl_poss            := fun _ h => h
+/-- Grounded three-tier Thomistic modality witness for `witnessState` (identical to `omega0OrdoModalis`). -/
+def witnessModalis : OrdoModalis := omega0OrdoModalis
 
 /-- Conceptual distinction between the intellect's inorganic act and its organic sensitive execution. -/
 def witnessDistinctioActusRationis : DistinctioReEtRatione Ratio where

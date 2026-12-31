@@ -19,16 +19,9 @@ open FormalSumma.Models
 /-- Direct link to the shared canonical Thomistic universe `Ω₀`. -/
 def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 
-/-- Non-collapsing Thomistic modality separating `conveniens` from `necessariumAbsolute`
-(`ST III, q. 1, a. 2`), preventing trivial modal collapse in the model witness. -/
-def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
-  conv_impl_poss            := fun _ h => h
+/-- Non-collapsing Thomistic modality separating `conveniens` and `necessariumExSuppositione`
+from `necessariumAbsolute` (`ST III, q. 1, a. 2`), preventing modal collapse in the model witness. -/
+def witnessOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 /-- Concrete Trinitarian system over `EntitasUniversi` with numerical unity of divine essence
 at `.deusActusPurus` and opposition of constitutive relations across the three Persons. -/

@@ -142,7 +142,6 @@ private def baselineCounterState :
     (res = 3 ∧ obj = 3 ∧
       if aid = id_II_II_q68_a3 then mode = .distinguishedSecundumQuid
       else mode = .refutedPremise)
-  directeResponsus          := fun _ _ => petrusViator = paulusViator
   estArticulusNonBijectivus := fun _ => petrusViator = paulusViator
 
 /-! ### Mutant 1: `OBJ_q68_a4_DeficiensBonaFidePuniturTalione` (`ST II-II, q. 68, a. 4`) -/

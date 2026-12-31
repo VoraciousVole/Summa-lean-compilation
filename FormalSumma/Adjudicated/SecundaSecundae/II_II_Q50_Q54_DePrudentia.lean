@@ -58,6 +58,12 @@ inductive GravitasNegligentiae where
   | peccatumVeniale
   deriving DecidableEq, Repr
 
+/-- Distinct subject carrier for the generality vs. particularity of imprudence (`II-II.q53.a2`). -/
+inductive SubiectumImprudentiae where
+  | vitiumImprudentiae
+  | actusPeccatiParticulares
+  deriving DecidableEq, Repr
+
 /-! ### Canonical Article Identifiers and `Ratio` Tokens -/
 
 def id_II_II_q50_a1 : ArticulusId := ⟨"II-II.q50.a1"⟩
@@ -122,7 +128,7 @@ structure II_II_Q50_Q54_DePrudentiaState where
   lexCommunis                                 : Lex ActusRationisPracticae
   distRegnativaPolitica                       : DistinctioReEtRatione Ratio
   qualConsiliumInPatria                       : QualifiedPred StatusViae Ratio
-  qualImprudentiaGenerale                     : QualifiedPred Ratio Ratio
+  qualImprudentiaGenerale                     : QualifiedPred SubiectumImprudentiae Ratio
   qualNegligentiaMortale                      : QualifiedPred Ratio CausalitasModus
 
   -- Quaestio 50: De partibus subiectivis prudentiae (`a1`..`a4`)
@@ -351,8 +357,8 @@ def clause_q53_a1 (M : II_II_Q50_Q54_DePrudentiaState) : Prop :=
 def clause_q53_a2 (M : II_II_Q50_Q54_DePrudentiaState) : Prop :=
   M.imprudentiaEstSpecialePeccatum ∧
   ¬ M.imprudentiaGeneraleSimpliciter ∧
-  ¬ M.qualImprudentiaGenerale.simpliciter ratio_Prudentia ∧
-  M.qualImprudentiaGenerale.secundumQuid ratio_GeneralisQuoadErrorem ratio_Prudentia ∧
+  ¬ M.qualImprudentiaGenerale.simpliciter .vitiumImprudentiae ∧
+  M.qualImprudentiaGenerale.secundumQuid ratio_GeneralisQuoadErrorem .vitiumImprudentiae ∧
   disputatio_3obj_refuted M id_II_II_q53_a2
 
 def clause_q53_a3 (M : II_II_Q50_Q54_DePrudentiaState) : Prop :=
@@ -654,13 +660,13 @@ theorem thm_II_II_q53_a1 (M : II_II_Q50_Q54_DePrudentiaState) (hB : RespondeoBod
 theorem thm_II_II_q53_a2 (M : II_II_Q50_Q54_DePrudentiaState) (hB : RespondeoBody M) :
     M.imprudentiaEstSpecialePeccatum ∧
     ¬ M.imprudentiaGeneraleSimpliciter ∧
-    ¬ M.qualImprudentiaGenerale.simpliciter ratio_Prudentia ∧
-    M.qualImprudentiaGenerale.secundumQuid ratio_GeneralisQuoadErrorem ratio_Prudentia ∧
+    ¬ M.qualImprudentiaGenerale.simpliciter .vitiumImprudentiae ∧
+    M.qualImprudentiaGenerale.secundumQuid ratio_GeneralisQuoadErrorem .vitiumImprudentiae ∧
     disputatio_3obj_refuted M id_II_II_q53_a2 := by
   have hIP := hB.1.2.2.2.1
   rcases hB.2.2.2.2.1.2.1 with ⟨hSpec, hNGen, hNSimp, hSec, hDisp⟩
   have hD := (M.ip.bridge_ip_0504_actus_et_privatio hIP).2
-    M.qualImprudentiaGenerale ratio_Prudentia ratio_GeneralisQuoadErrorem hNSimp hSec
+    M.qualImprudentiaGenerale .vitiumImprudentiae ratio_GeneralisQuoadErrorem hNSimp hSec
   exact ⟨hSpec, hNGen, hD.1, hD.2, hDisp⟩
 
 /--
@@ -817,7 +823,7 @@ private def canonicalWitness : II_II_Q50_Q54_DePrudentiaState where
   }
   qualImprudentiaGenerale := {
     simpliciter := fun _ => False
-    secundumQuid := fun r x => r = ratio_GeneralisQuoadErrorem ∧ x = ratio_Prudentia
+    secundumQuid := fun r x => r = ratio_GeneralisQuoadErrorem ∧ x = .vitiumImprudentiae
   }
   qualNegligentiaMortale := {
     simpliciter := fun _ => False

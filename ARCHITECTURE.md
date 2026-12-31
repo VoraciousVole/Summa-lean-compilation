@@ -91,6 +91,13 @@ structure RationalAgentState where
 
 Identity-preserving transition operators (`stepActus`, `stepGratia`, `stepSacramentum`, `stepMors`) update only the relevant record fields, proving `(step* s x).personId = s.personId` by `rfl`.
 
+### 3.3 Architectural Note: Closed `EntitasUniversi` vs. Open Sigma-Fibered Sub-Universes & Kripke Modality
+
+In v1, `EntitasUniversi` in `FormalSumma/Models/CanonicalUniverse.lean` is a closed finite inductive spanning all six `GradusEntis` grades (including non-sacramental natural/moral constructors `corpusNaturaleLapideum`, `animalIrrationaleBrutum`, and `habitusQualitasInhaerens` alongside `homo` states and Eucharistic `panisSubstantia` / `speciesEucharisticaSineSubiecto`). Two clean v2 extensions are documented for future cross-corpus integration:
+
+1. **Sigma-Fibered / Open Typeclass Universe (`Σ g : GradusEntis, FibraEntis g` or `[UniversusThomisticus U]`):** Replacing the closed `EntitasUniversi` sum with a grade-indexed fiber family or open projection typeclass allows individual treatises (e.g., *De Homine*, *De Iustitia*, *De Incarnatione*) to introduce local natural kinds, artifacts, or Christological states without adding global match arms or reusing sibling constructors across treatises.
+2. **Intensional Kripke World-Indexed Modality (`(W → Prop) → (W → Prop)`):** Because Lean's `propext` collapses extensional propositions to two truth values (`True`/`False`), monotone `Prop → Prop` operators in `OrdoModalis` admit at most three distinct extensional tiers (`False < id < True`). Indexing modal propositions over possible creation/salvation-history worlds `W` (`statusInnocens`, `statusLapsus`, `ordoNaturaePurae`) separates `necessariumAbsolute`, `necessariumExSuppositione`, `conveniens`, and unrealized counterfactual `possibile` intensionally across all four tiers simultaneously.
+
 ---
 
 ## 4. Many-to-Many *Disputatio* Schema (`schemas/summa_corpus.schema.json`)

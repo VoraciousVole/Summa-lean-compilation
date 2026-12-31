@@ -231,6 +231,18 @@ def objTagIndex : ObjectionTag → Nat
 def replyTagIndex : ReplyTag → Nat
   | .res1 => 1 | .res2 => 2 | .res3 => 3 | .res4 => 4 | .res5 => 5 | .res6 => 6
 
+/-- Typed subject propositions for divine loving predication (`ST I, q. 37, a. 2`). -/
+inductive SubiectumDilectionisDivinae where
+  | paterEtFiliusDiliguntSeSpirituSancto
+  | dilectioEssentialisCommunis
+  deriving DecidableEq, Repr
+
+/-- Typed qualification respects for divine loving predication (`ST I, q. 37, a. 2`). -/
+inductive RespectusDilectionisDivinae where
+  | notionaliterUtEffectuFormaliVelArbore
+  | essentialiterSecundumVoluntatem
+  deriving DecidableEq, Repr
+
 /-! ## Canonical Carrier State (`I_Q37_Q41_DeDeoTrinoState`) -/
 
 /--
@@ -249,7 +261,7 @@ structure I_Q37_Q41_DeDeoTrinoState where
   ontologia                                                : OntologiaPrima Entitas
   deusEntitas                                              : Entitas
   distinctioRatio                                          : DistinctioReEtRatione Ratio
-  praedicatioDiligere                                      : QualifiedPred String String
+  praedicatioDiligere                                      : QualifiedPred SubiectumDilectionisDivinae RespectusDilectionisDivinae
   -- Many-to-many Disputatio interface
   hasObjection                                             : ArticulusCluster → ObjectionTag → Prop
   hasSedContra                                             : ArticulusCluster → SedContraTag → Prop
@@ -518,8 +530,9 @@ def CoreQ37_Amor (M : I_Q37_Q41_DeDeoTrinoState) : Prop :=
    M.paterEtFiliusDiliguntSeNotionaliterSpirituSancto ∧
    M.paterNonEstSapiensFilio ∧
    M.paterNonSpiratSpirituSanctoNecGeneratFilio ∧
-   ¬ M.praedicatioDiligere.simpliciter "PaterEtFiliusDiliguntSeSpirituSancto" ∧
-   M.praedicatioDiligere.secundumQuid "NotionaliterUtEffectuFormali" "PaterEtFiliusDiliguntSeSpirituSancto")
+   ¬ M.praedicatioDiligere.simpliciter .paterEtFiliusDiliguntSeSpirituSancto ∧
+   M.praedicatioDiligere.secundumQuid .notionaliterUtEffectuFormaliVelArbore
+     .paterEtFiliusDiliguntSeSpirituSancto)
 
 /-- Core Thomistic doctrine for Question 38: *De nomine Spiritus Sancti quod est Donum* (`I.q38.a1`–`I.q38.a2`). -/
 def CoreQ38_Donum (M : I_Q37_Q41_DeDeoTrinoState) : Prop :=
@@ -693,8 +706,9 @@ theorem thm_I_q37_a2 (M : I_Q37_Q41_DeDeoTrinoState) (hB : RespondeoBody M) :
     M.paterEtFiliusDiliguntSeNotionaliterSpirituSancto ∧
     M.paterNonEstSapiensFilio ∧
     M.paterNonSpiratSpirituSanctoNecGeneratFilio ∧
-    ¬ M.praedicatioDiligere.simpliciter "PaterEtFiliusDiliguntSeSpirituSancto" ∧
-    M.praedicatioDiligere.secundumQuid "NotionaliterUtEffectuFormali" "PaterEtFiliusDiliguntSeSpirituSancto" ∧
+    ¬ M.praedicatioDiligere.simpliciter .paterEtFiliusDiliguntSeSpirituSancto ∧
+    M.praedicatioDiligere.secundumQuid .notionaliterUtEffectuFormaliVelArbore
+      .paterEtFiliusDiliguntSeSpirituSancto ∧
     M.ip.ip_0371_notional_love_and_ablative_disambiguation ∧
     M.replyResolvesTarget .I_q37_a2 .res1 (.obj .obj1) .refutedPremise ∧
     M.replyResolvesTarget .I_q37_a2 .res2 (.obj .obj2) .refutedPremise ∧
@@ -703,7 +717,7 @@ theorem thm_I_q37_a2 (M : I_Q37_Q41_DeDeoTrinoState) (hB : RespondeoBody M) :
   rcases hQ37.2 with ⟨hAbl, hNotEss, hNotio, hSap, hSpir, hNonSimp, hSec⟩
   rcases hDisp.2.2.2.1.2 with ⟨hR1, hR2, hR3⟩
   have hDist := distinguo_simpliciter_secundumQuid M.praedicatioDiligere
-    "PaterEtFiliusDiliguntSeSpirituSancto" "NotionaliterUtEffectuFormali" hNonSimp hSec
+    .paterEtFiliusDiliguntSeSpirituSancto .notionaliterUtEffectuFormaliVelArbore hNonSimp hSec
   exact ⟨hAbl, hNotEss, hNotio, hSap, hSpir, hDist.1, hDist.2, hIP.1, hR1, hR2, hR3⟩
 
 /--
@@ -1193,7 +1207,7 @@ theorem respondeoBody_consistent : ∃ M : I_Q37_Q41_DeDeoTrinoState, RespondeoB
     distinctioRatio := ⟨fun _ _ => True, fun a b => a ≠ b⟩
     praedicatioDiligere := {
       simpliciter := fun _ => False
-      secundumQuid := fun r _ => r = "NotionaliterUtEffectuFormali"
+      secundumQuid := fun r _ => r = .notionaliterUtEffectuFormaliVelArbore
     }
     hasObjection := fun a o => objTagIndex o ≤ (disputatioOf a).objectionCount
     hasSedContra := fun a _ => 0 < (disputatioOf a).sedContraCount

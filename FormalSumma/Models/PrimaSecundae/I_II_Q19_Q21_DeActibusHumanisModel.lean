@@ -324,10 +324,13 @@ theorem witness_satisfies_body :
   · exact ⟨fun _ => ⟨rfl, rfl⟩,
       ⟨trivial, trivial, trivial⟩⟩
   -- clause_q19_a9
-  · exact ⟨fun _ => rfl, trivial, trivial, trivial⟩
+  · exact ⟨fun _ => rfl, trivial, trivial, trivial,
+      (fun r _ h => by cases r <;> cases h),
+      (fun r _ h => by cases r <;> cases h)⟩
   -- clause_q19_a10
   · exact ⟨fun _ => ⟨rfl, (fun h => by cases h)⟩,
-      trivial, trivial, trivial, trivial, trivial, trivial⟩
+      trivial, trivial, trivial, trivial, trivial, trivial,
+      (fun r _ h => by cases r <;> cases h)⟩
   -- clause_q20_a1
   · exact ⟨fun _ => ⟨omega0_all_rational_gradus, omega0_all_rational_gradus, rfl⟩,
       ⟨trivial, trivial, trivial⟩⟩
@@ -340,7 +343,8 @@ theorem witness_satisfies_body :
       ⟨trivial, trivial, trivial⟩⟩
   -- clause_q20_a4
   · exact ⟨fun _ => ⟨omega0_non_trivial_agents, trivial⟩,
-      trivial, trivial, trivial⟩
+      trivial, trivial, trivial,
+      (fun r _ h => by cases r <;> cases h)⟩
   -- clause_q20_a5
   · exact ⟨fun _ => ⟨rfl, (fun h => by cases h)⟩,
       trivial, trivial, trivial, trivial⟩

@@ -972,7 +972,7 @@ theorem disputatio_all_non_bijective_landmarks
 /-! ### Constructive Consistency, Non-Vacuity, and Physics-Invariance Checks -/
 
 /-- Canonical Ω₀ witness satisfying `RespondeoBody` for Verifier instantiation and mutant flipping. -/
-def canonicalWitness : II_II_Q105_Q109_DeIustitiaState where
+private def canonicalWitness : II_II_Q105_Q109_DeIustitiaState where
   ip := defaultIP
   ordoModalis := {
     necessariumAbsolute := fun _ => False

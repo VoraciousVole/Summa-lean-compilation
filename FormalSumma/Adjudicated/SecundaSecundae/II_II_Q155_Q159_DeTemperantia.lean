@@ -297,7 +297,6 @@ structure II_II_Q155_Q159_DeTemperantiaState where
   numSedContra              : ArticulusId → Nat
   numResponsiones           : ArticulusId → Nat
   resolvit                  : ArticulusId → Nat → Nat → ModusResolutionis → Prop
-  directeResponsus          : ArticulusId → Nat → Prop
   estArticulusNonBijectivus : ArticulusId → Prop
 
 /-! ### Per-Article Disputatio Soundness Predicates (All 22 Bijective) -/

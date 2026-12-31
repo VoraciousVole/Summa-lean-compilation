@@ -91,7 +91,10 @@ def witnessStatusTemporalis : EntitasUniversi → StatusTemporalis
       else if s.personId = 2 then .futurum
       else .merePossibile
   | .panisSubstantia                 => .praeteritum
+  | .corpusNaturaleLapideum          => .praeteritum
+  | .animalIrrationaleBrutum         => .praesens
   | .albedoInhaerens                 => .praesens
+  | .habitusQualitasInhaerens        => .praesens
   | .speciesEucharisticaSineSubiecto => .praesens
 
 /-- Non-being privation marker (`personId = 99`) witnessing `Core_I_q14_a10` without tagging `petrusViator` or `paulusViator`. -/

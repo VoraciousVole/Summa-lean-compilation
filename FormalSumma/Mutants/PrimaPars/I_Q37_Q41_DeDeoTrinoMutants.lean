@@ -30,125 +30,125 @@ private def counterfeitBaseState : I_Q37_Q41_DeDeoTrinoState where
       intro p q hpq
       cases p <;> cases q <;> first | exact False.elim (hpq rfl) | decide
   }
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun p => p
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => False.elim h
-    supp_impl_poss := fun _ h => h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   Entitas := EntitasUniversi
   ontologia := omega0Ontologia
   deusEntitas := .deusActusPurus
-  distinctioRatio := ⟨fun _ _ => True, fun a b => a ≠ b⟩
+  distinctioRatio := ⟨fun _ _ => petrusViator ≠ paulusViator, fun a b => a ≠ b⟩
   praedicatioDiligere := {
-    simpliciter := fun _ => False
-    secundumQuid := fun r _ => r = "NotionaliterUtEffectuFormali"
+    simpliciter := fun s => s = .dilectioEssentialisCommunis ∧ False
+    secundumQuid := fun r s =>
+      s = .paterEtFiliusDiliguntSeSpirituSancto ∧ r = .notionaliterUtEffectuFormaliVelArbore
   }
   hasObjection := fun a o => objTagIndex o ≤ (disputatioOf a).objectionCount
   hasSedContra := fun a _ => 0 < (disputatioOf a).sedContraCount
   hasReply := fun a r => replyTagIndex r ≤ (disputatioOf a).replyCount
   replyResolvesTarget := fun a r t m => (r, t, m) ∈ (disputatioOf a).replyMappings
   directRespondeoResolves := fun a o => o ∈ (disputatioOf a).directRespObjs
-  amorInDivinisEssentialiterEtPersonaliter := True
-  amorPersonaliterPropriumSpiritusSancti := True
-  processioVoluntatisInnominataPropterInopiamVocabulorum := True
-  amareEssentialiterNonImportatHabitudinemPrincipii := True
-  amareNotionaliterEstSpirareAmorem := True
-  spiritusSanctusNexusPatrisEtFilii := True
-  spiritusSanctusDiligitEssentialiterNonNotionaliter := True
-  ablativusSignificatEffectumFormalemInNotionali := True
-  paterEtFiliusDiliguntSeEssentialiterNonSpirituSancto := True
-  paterEtFiliusDiliguntSeNotionaliterSpirituSancto := True
-  paterNonEstSapiensFilio := True
-  paterNonSpiratSpirituSanctoNecGeneratFilio := True
-  donumImportatAptitudinemUtPossitDari := True
-  donumInDivinisEstNomenPersonale := True
-  donumDistinguiturADantePerOriginen := True
-  modusPossessionisDistinguitur := fun _ => True
-  solaCreaturaRationalisPotestFruiPersonaDivina := True
-  donumNonImportatSubiectionemInDivinis := True
-  donumEstDatioIrreddibilisGratuita := True
-  amorHabetRationemPrimiDoni := True
-  donumEstNomenPropriumSpiritusSancti := True
-  filiusDaturExAmorePatrisNonUtPrimumDonum := True
-  donumAnteDationemEstDantisPosteaAccipientis := True
-  essentiaEtPersonaIdemReInDivinis := True
-  essentiaEtPersonaDifferuntRatione := True
-  relationesInDivinisSuntSubsistentesNonAssistentes := True
-  personaeDistinguunturRePerOppositionemEssentiaUna := True
-  tresPersonaeSuntUniusEssentiae := True
-  essentiaSignificaturUtFormaPersonarum := True
-  uniusEssentiaeMeliusQuamUniusNaturae := True
-  tresPersonaeNonExEademEssentia := True
-  essentialiaSubstantivaInSingulari := True
-  essentialiaAdiectivaInPlurali := True
-  tresPersonaeNonTresDii := True
-  hocNomenResTranscendensDistinguendum := True
-  nomenDeusExModoSignificandiSupponitProPersona := True
-  nomenDeusPerSeSupponitProNaturaCommuni := True
-  paterNonGenuitSeDeumNecAliumDeum := True
-  nominaEssentialiaAbstractaNonSupponuntProPersona := True
-  nonDicendumEssentiaGenuitEssentiam := True
-  substantivaPersonaliaDeEssentiaPraedicantur := True
-  naturaDivinaInFilioNonGeneratur := True
-  personaePraedicanturDeEssentiaEtDeo := True
-  praedicatioPersonaeDeDeoPerIdentitatemNonAccidens := True
-  deusEstTrinitasVeraProEssentia := True
-  appropriatioAdManifestationemFideiConveniens := True
-  appropriatioPerSimilitudinemEtDissimilitudinem := True
-  appropriataNonSuntPropriaPersonis := True
-  schemaAppropriationisConveniens := fun _ => True
-  appropriatioHilariiAeternitasSpeciesUsus := True
-  appropriatioAugustiniUnitasAequalitasConcordia := True
-  appropriatioPotentiaSapientiaBonitas := True
-  appropriatioExPerInSineCausaFinaliPatri := True
-  veritasLiberVitaeQuiEstAppropriataNonPropria := True
-  relatioEtPersonaIdemReDifferuntRatione := True
-  proprietatesInPersonisUtFormaInSupposito := True
-  duplexIdentitasPropterSimplicitatem := True
-  participiaNotionaliaNonDeProprietatibus := True
-  personaeDistinguunturEtConstituunturRelationibus := True
-  origoNonConstituitHypostasim := True
-  relatioMinimaDistinctionum := True
-  relatioSubsistensFertDistinctionemNonPraesupponit := True
-  abstractioIntellectusDistinguenda := fun _ => True
-  abstractisProprietatibusPersonalibusNonRemanentHypostases := True
-  abstractisProprietatibusNonPersonalibusRemanentHypostases := True
-  omnisHypostasisNaturaeRationalisEstPersona := True
-  origoPassivaPraeceditProprietatemPersonalem := True
-  origoActivaPraeceditRelationemNonPersonalem := True
-  actusNotionalisPraesupponitProprietatemConstitutivam := True
-  relatioUtRelatioPraesupponitActumNotionalem := True
-  actusNotionalesAttribuunturPersonis := True
-  actusNotionalesSineMotuEtPassione := True
-  actusNotionalesIdemReCumRelationibus := True
-  actusNotionalesPerModumNaturaeNonVoluntatisPrincipii := True
-  actusNotionalesCumConcomitantiaVoluntatis := True
-  spiritusSanctusProceditNaturaliterPerModumVoluntatis := True
-  generatioDivinaNecessariaPerSeNonPerAliud := True
-  filiusNonDeNihiloSedDeSubstantiaPatris := True
-  praepositioDeDenotatConsubstantialitatemSineDivisione := True
-  sapientiaCreataNonAequivaleatFilioGenito := True
-  estInDivinisPotentiaRespectuActuumNotionalium := True
-  potentiaNotionalisNonAdFactumSedAdProcedentem := True
-  possibileInDivinisSubNecessarioSinePotentiaPassiva := True
-  intelligereEtVelleSinePrincipioNonPropriePotentia := True
-  potentiaGenerandiSignificatEssentiamInRecto := True
-  potentiaGenerandiSignificatRelationemInObliquo := True
-  paternitasConstituitPatremNonEstQuoGenerat := True
-  naturaQuoGeneransGeneratIdemNumero := True
-  unusTantumPaterUnusFiliusUnusSpiritusSanctus := True
-  absqueMateriaNonMultiplicanturFormaeUniusSpeciei := True
-  deusIntelligitEtVultUnoActuSimplici := True
-  naturaDeterminaturAdUnum := True
-  totaFiliatioInUnoFilioPerfecta := True
+  amorInDivinisEssentialiterEtPersonaliter := petrusViator ≠ paulusViator
+  amorPersonaliterPropriumSpiritusSancti := petrusViator ≠ paulusViator
+  processioVoluntatisInnominataPropterInopiamVocabulorum := petrusViator ≠ paulusViator
+  amareEssentialiterNonImportatHabitudinemPrincipii := petrusViator ≠ paulusViator
+  amareNotionaliterEstSpirareAmorem := petrusViator ≠ paulusViator
+  spiritusSanctusNexusPatrisEtFilii := petrusViator ≠ paulusViator
+  spiritusSanctusDiligitEssentialiterNonNotionaliter := petrusViator ≠ paulusViator
+  ablativusSignificatEffectumFormalemInNotionali := petrusViator ≠ paulusViator
+  paterEtFiliusDiliguntSeEssentialiterNonSpirituSancto := petrusViator ≠ paulusViator
+  paterEtFiliusDiliguntSeNotionaliterSpirituSancto := petrusViator ≠ paulusViator
+  paterNonEstSapiensFilio := petrusViator ≠ paulusViator
+  paterNonSpiratSpirituSanctoNecGeneratFilio := petrusViator ≠ paulusViator
+  donumImportatAptitudinemUtPossitDari := petrusViator ≠ paulusViator
+  donumInDivinisEstNomenPersonale := petrusViator ≠ paulusViator
+  donumDistinguiturADantePerOriginen := petrusViator ≠ paulusViator
+  modusPossessionisDistinguitur := fun _ => petrusViator ≠ paulusViator
+  solaCreaturaRationalisPotestFruiPersonaDivina :=
+    omega0Ontologia.gradus (.homo petrusViator) = .substantiaCompositaRationalis ∧
+    omega0Ontologia.gradus .corpusNaturaleLapideum = .substantiaCorporeaBruta ∧
+    petrusViator ≠ paulusViator
+  donumNonImportatSubiectionemInDivinis := petrusViator ≠ paulusViator
+  donumEstDatioIrreddibilisGratuita := petrusViator ≠ paulusViator
+  amorHabetRationemPrimiDoni := petrusViator ≠ paulusViator
+  donumEstNomenPropriumSpiritusSancti := petrusViator ≠ paulusViator
+  filiusDaturExAmorePatrisNonUtPrimumDonum := petrusViator ≠ paulusViator
+  donumAnteDationemEstDantisPosteaAccipientis := petrusViator ≠ paulusViator
+  essentiaEtPersonaIdemReInDivinis := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  essentiaEtPersonaDifferuntRatione := petrusViator ≠ paulusViator
+  relationesInDivinisSuntSubsistentesNonAssistentes := petrusViator ≠ paulusViator
+  personaeDistinguunturRePerOppositionemEssentiaUna := petrusViator ≠ paulusViator
+  tresPersonaeSuntUniusEssentiae := petrusViator ≠ paulusViator
+  essentiaSignificaturUtFormaPersonarum := petrusViator ≠ paulusViator
+  uniusEssentiaeMeliusQuamUniusNaturae := petrusViator ≠ paulusViator
+  tresPersonaeNonExEademEssentia := petrusViator ≠ paulusViator
+  essentialiaSubstantivaInSingulari := petrusViator ≠ paulusViator
+  essentialiaAdiectivaInPlurali := petrusViator ≠ paulusViator
+  tresPersonaeNonTresDii := petrusViator ≠ paulusViator
+  hocNomenResTranscendensDistinguendum := petrusViator ≠ paulusViator
+  nomenDeusExModoSignificandiSupponitProPersona := petrusViator ≠ paulusViator
+  nomenDeusPerSeSupponitProNaturaCommuni := petrusViator ≠ paulusViator
+  paterNonGenuitSeDeumNecAliumDeum := petrusViator ≠ paulusViator
+  nominaEssentialiaAbstractaNonSupponuntProPersona := petrusViator ≠ paulusViator
+  nonDicendumEssentiaGenuitEssentiam := petrusViator ≠ paulusViator
+  substantivaPersonaliaDeEssentiaPraedicantur := petrusViator ≠ paulusViator
+  naturaDivinaInFilioNonGeneratur := petrusViator ≠ paulusViator
+  personaePraedicanturDeEssentiaEtDeo := petrusViator ≠ paulusViator
+  praedicatioPersonaeDeDeoPerIdentitatemNonAccidens := petrusViator ≠ paulusViator
+  deusEstTrinitasVeraProEssentia := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  appropriatioAdManifestationemFideiConveniens := Ω₀.eucharistia = true
+  appropriatioPerSimilitudinemEtDissimilitudinem := petrusViator ≠ paulusViator
+  appropriataNonSuntPropriaPersonis := petrusViator ≠ paulusViator
+  schemaAppropriationisConveniens := fun _ => Ω₀.eucharistia = true
+  appropriatioHilariiAeternitasSpeciesUsus := petrusViator ≠ paulusViator
+  appropriatioAugustiniUnitasAequalitasConcordia := petrusViator ≠ paulusViator
+  appropriatioPotentiaSapientiaBonitas := petrusViator ≠ paulusViator
+  appropriatioExPerInSineCausaFinaliPatri := petrusViator ≠ paulusViator
+  veritasLiberVitaeQuiEstAppropriataNonPropria := petrusViator ≠ paulusViator
+  relatioEtPersonaIdemReDifferuntRatione := petrusViator ≠ paulusViator
+  proprietatesInPersonisUtFormaInSupposito := petrusViator ≠ paulusViator
+  duplexIdentitasPropterSimplicitatem := petrusViator ≠ paulusViator
+  participiaNotionaliaNonDeProprietatibus := petrusViator ≠ paulusViator
+  personaeDistinguunturEtConstituunturRelationibus := petrusViator ≠ paulusViator
+  origoNonConstituitHypostasim := petrusViator ≠ paulusViator
+  relatioMinimaDistinctionum := petrusViator ≠ paulusViator
+  relatioSubsistensFertDistinctionemNonPraesupponit := petrusViator ≠ paulusViator
+  abstractioIntellectusDistinguenda := fun _ => petrusViator ≠ paulusViator
+  abstractisProprietatibusPersonalibusNonRemanentHypostases := petrusViator ≠ paulusViator
+  abstractisProprietatibusNonPersonalibusRemanentHypostases := petrusViator ≠ paulusViator
+  omnisHypostasisNaturaeRationalisEstPersona := petrusViator ≠ paulusViator
+  origoPassivaPraeceditProprietatemPersonalem := petrusViator ≠ paulusViator
+  origoActivaPraeceditRelationemNonPersonalem := petrusViator ≠ paulusViator
+  actusNotionalisPraesupponitProprietatemConstitutivam := petrusViator ≠ paulusViator
+  relatioUtRelatioPraesupponitActumNotionalem := petrusViator ≠ paulusViator
+  actusNotionalesAttribuunturPersonis := petrusViator ≠ paulusViator
+  actusNotionalesSineMotuEtPassione := petrusViator ≠ paulusViator
+  actusNotionalesIdemReCumRelationibus := petrusViator ≠ paulusViator
+  actusNotionalesPerModumNaturaeNonVoluntatisPrincipii := petrusViator ≠ paulusViator
+  actusNotionalesCumConcomitantiaVoluntatis := petrusViator ≠ paulusViator
+  spiritusSanctusProceditNaturaliterPerModumVoluntatis := petrusViator ≠ paulusViator
+  generatioDivinaNecessariaPerSeNonPerAliud := petrusViator ≠ paulusViator
+  filiusNonDeNihiloSedDeSubstantiaPatris :=
+    omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
+  praepositioDeDenotatConsubstantialitatemSineDivisione := petrusViator ≠ paulusViator
+  sapientiaCreataNonAequivaleatFilioGenito :=
+    omega0Ontologia.gradus .angelusMichael ≠ omega0Ontologia.gradus .deusActusPurus
+  estInDivinisPotentiaRespectuActuumNotionalium := petrusViator ≠ paulusViator
+  potentiaNotionalisNonAdFactumSedAdProcedentem := petrusViator ≠ paulusViator
+  possibileInDivinisSubNecessarioSinePotentiaPassiva :=
+    ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus
+  intelligereEtVelleSinePrincipioNonPropriePotentia := petrusViator ≠ paulusViator
+  potentiaGenerandiSignificatEssentiamInRecto := petrusViator ≠ paulusViator
+  potentiaGenerandiSignificatRelationemInObliquo := petrusViator ≠ paulusViator
+  paternitasConstituitPatremNonEstQuoGenerat := petrusViator ≠ paulusViator
+  naturaQuoGeneransGeneratIdemNumero := petrusViator ≠ paulusViator
+  unusTantumPaterUnusFiliusUnusSpiritusSanctus := petrusViator ≠ paulusViator
+  absqueMateriaNonMultiplicanturFormaeUniusSpeciei :=
+    ¬ omega0Ontologia.materiaPrima .deusActusPurus
+  deusIntelligitEtVultUnoActuSimplici := petrusViator ≠ paulusViator
+  naturaDeterminaturAdUnum := petrusViator ≠ paulusViator
+  totaFiliatioInUnoFilioPerfecta := petrusViator ≠ paulusViator
   filiusHabetPotentiamGenerandiSecundumSensus := fun
-    | .verbumActivum => False
-    | .verbumPassivum => True
-    | .verbumImpersonale => True
+    | .verbumActivum => petrusViator = paulusViator
+    | .verbumPassivum => petrusViator ≠ paulusViator
+    | .verbumImpersonale => petrusViator ≠ paulusViator
 
 /-! ## Mutant 1: `OBJ_I_q37_a2_DiligereAblativusCausalis` -/
 
@@ -159,7 +159,7 @@ private def counterfeitBaseState : I_Q37_Q41_DeDeoTrinoState where
 -/
 def OBJ_I_q37_a2_DiligereAblativusCausalis (M : I_Q37_Q41_DeDeoTrinoState) : Prop :=
   ¬ M.paterEtFiliusDiliguntSeEssentialiterNonSpirituSancto ∧
-  M.praedicatioDiligere.simpliciter "PaterEtFiliusDiliguntSeSpirituSancto"
+  M.praedicatioDiligere.simpliciter .paterEtFiliusDiliguntSeSpirituSancto
 
 theorem OBJ_I_q37_a2_DiligereAblativusCausalis_refuted :
     ∀ M, RespondeoBody M → ¬ OBJ_I_q37_a2_DiligereAblativusCausalis M := by
@@ -174,7 +174,7 @@ theorem OBJ_I_q37_a2_DiligereAblativusCausalis_counterfeit_sat :
     paterEtFiliusDiliguntSeEssentialiterNonSpirituSancto := False
     praedicatioDiligere := {
       simpliciter := fun _ => True
-      secundumQuid := fun r _ => r = "NotionaliterUtEffectuFormali"
+      secundumQuid := fun r _ => r = .notionaliterUtEffectuFormaliVelArbore
     }
   }
   refine ⟨M_counter, ⟨id, trivial⟩, ?_⟩

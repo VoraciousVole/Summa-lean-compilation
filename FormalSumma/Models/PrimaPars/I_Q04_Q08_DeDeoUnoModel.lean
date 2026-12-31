@@ -38,16 +38,6 @@ private def replyIndex : ReplyTag → Nat
   | .res5 => 4
   | .res6 => 5
 
-/-- Classical propositional modal frame preserving necessity, supposition, fittingness, and possibility. -/
-private def omega0OrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun p => p
-  necessariumExSuppositione := fun p => p
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => h
-  supp_impl_poss := fun _ h => h
-  conv_impl_poss := fun _ h => h
-
 /--
 @non_trivial_witness
 Canonical `I_Q04_Q08_DeDeoUnoState` grounded directly in `Ω₀` (`omega0Ontologia`, `EntitasUniversi`,
@@ -60,7 +50,7 @@ def witnessState : FormalSumma.Adjudicated.I_Q04_Q08_DeDeoUno.I_Q04_Q08_DeDeoUno
   ip := defaultIP
   U := EntitasUniversi
   ontologia := omega0Ontologia
-  ordoModalis := omega0OrdoModalis
+  ordoModalis := FormalSumma.Models.omega0OrdoModalis
   deus := .deusActusPurus
   Magnitudo := Nat
   Multitudo := Nat

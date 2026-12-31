@@ -245,24 +245,28 @@ structure II_II_Q95_Q99_DeIustitiaState where
 /-! ### Restrictive Disputatio Predicates (All 24 Articles) -/
 
 def disputatio_q95_a1 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q95_a1 ∧
   M.numObiectiones id_II_II_q95_a1 = 3 ∧ M.numSedContra id_II_II_q95_a1 = 1 ∧ M.numResponsiones id_II_II_q95_a1 = 3 ∧
   M.resolvit id_II_II_q95_a1 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q95_a1 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q95_a1 3 3 .refutedPremise
 
 def disputatio_q95_a2 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q95_a2 ∧
   M.numObiectiones id_II_II_q95_a2 = 3 ∧ M.numSedContra id_II_II_q95_a2 = 1 ∧ M.numResponsiones id_II_II_q95_a2 = 3 ∧
   M.resolvit id_II_II_q95_a2 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q95_a2 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q95_a2 3 3 .refutedPremise
 
 def disputatio_q95_a3 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q95_a3 ∧
   M.numObiectiones id_II_II_q95_a3 = 3 ∧ M.numSedContra id_II_II_q95_a3 = 1 ∧ M.numResponsiones id_II_II_q95_a3 = 3 ∧
   M.resolvit id_II_II_q95_a3 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q95_a3 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q95_a3 3 3 .refutedPremise
 
 def disputatio_q95_a4 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q95_a4 ∧
   M.numObiectiones id_II_II_q95_a4 = 3 ∧ M.numSedContra id_II_II_q95_a4 = 1 ∧ M.numResponsiones id_II_II_q95_a4 = 3 ∧
   M.resolvit id_II_II_q95_a4 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q95_a4 2 2 .refutedPremise ∧
@@ -285,6 +289,7 @@ def disputatio_q95_a6 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
   M.directeResponsus id_II_II_q95_a6 3
 
 def disputatio_q95_a7 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q95_a7 ∧
   M.numObiectiones id_II_II_q95_a7 = 3 ∧ M.numSedContra id_II_II_q95_a7 = 1 ∧ M.numResponsiones id_II_II_q95_a7 = 3 ∧
   M.resolvit id_II_II_q95_a7 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q95_a7 2 2 .refutedPremise ∧
@@ -299,18 +304,21 @@ def disputatio_q95_a8 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
   M.directeResponsus id_II_II_q95_a8 2
 
 def disputatio_q96_a1 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q96_a1 ∧
   M.numObiectiones id_II_II_q96_a1 = 3 ∧ M.numSedContra id_II_II_q96_a1 = 1 ∧ M.numResponsiones id_II_II_q96_a1 = 3 ∧
   M.resolvit id_II_II_q96_a1 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q96_a1 2 2 .distinguishedSecundumQuid ∧
   M.resolvit id_II_II_q96_a1 3 3 .refutedPremise
 
 def disputatio_q96_a2 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q96_a2 ∧
   M.numObiectiones id_II_II_q96_a2 = 3 ∧ M.numSedContra id_II_II_q96_a2 = 1 ∧ M.numResponsiones id_II_II_q96_a2 = 3 ∧
   M.resolvit id_II_II_q96_a2 1 1 .distinguishedSecundumQuid ∧
   M.resolvit id_II_II_q96_a2 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q96_a2 3 3 .refutedPremise
 
 def disputatio_q96_a3 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q96_a3 ∧
   M.numObiectiones id_II_II_q96_a3 = 3 ∧ M.numSedContra id_II_II_q96_a3 = 1 ∧ M.numResponsiones id_II_II_q96_a3 = 3 ∧
   M.resolvit id_II_II_q96_a3 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q96_a3 2 2 .refutedPremise ∧
@@ -326,36 +334,42 @@ def disputatio_q96_a4 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
   M.resolvitSedContra id_II_II_q96_a4 4 1 .qualifiedSedContra
 
 def disputatio_q97_a1 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q97_a1 ∧
   M.numObiectiones id_II_II_q97_a1 = 3 ∧ M.numSedContra id_II_II_q97_a1 = 1 ∧ M.numResponsiones id_II_II_q97_a1 = 3 ∧
   M.resolvit id_II_II_q97_a1 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q97_a1 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q97_a1 3 3 .refutedPremise
 
 def disputatio_q97_a2 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q97_a2 ∧
   M.numObiectiones id_II_II_q97_a2 = 3 ∧ M.numSedContra id_II_II_q97_a2 = 1 ∧ M.numResponsiones id_II_II_q97_a2 = 3 ∧
   M.resolvit id_II_II_q97_a2 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q97_a2 2 2 .distinguishedSecundumQuid ∧
   M.resolvit id_II_II_q97_a2 3 3 .distinguishedSecundumQuid
 
 def disputatio_q97_a3 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q97_a3 ∧
   M.numObiectiones id_II_II_q97_a3 = 3 ∧ M.numSedContra id_II_II_q97_a3 = 1 ∧ M.numResponsiones id_II_II_q97_a3 = 3 ∧
   M.resolvit id_II_II_q97_a3 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q97_a3 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q97_a3 3 3 .distinguishedSecundumQuid
 
 def disputatio_q97_a4 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q97_a4 ∧
   M.numObiectiones id_II_II_q97_a4 = 3 ∧ M.numSedContra id_II_II_q97_a4 = 1 ∧ M.numResponsiones id_II_II_q97_a4 = 3 ∧
   M.resolvit id_II_II_q97_a4 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q97_a4 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q97_a4 3 3 .refutedPremise
 
 def disputatio_q98_a1 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q98_a1 ∧
   M.numObiectiones id_II_II_q98_a1 = 3 ∧ M.numSedContra id_II_II_q98_a1 = 1 ∧ M.numResponsiones id_II_II_q98_a1 = 3 ∧
   M.resolvit id_II_II_q98_a1 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q98_a1 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q98_a1 3 3 .refutedPremise
 
 def disputatio_q98_a2 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q98_a2 ∧
   M.numObiectiones id_II_II_q98_a2 = 4 ∧ M.numSedContra id_II_II_q98_a2 = 1 ∧ M.numResponsiones id_II_II_q98_a2 = 4 ∧
   M.resolvit id_II_II_q98_a2 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q98_a2 2 2 .refutedPremise ∧
@@ -363,6 +377,7 @@ def disputatio_q98_a2 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
   M.resolvit id_II_II_q98_a2 4 4 .refutedPremise
 
 def disputatio_q98_a3 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q98_a3 ∧
   M.numObiectiones id_II_II_q98_a3 = 3 ∧ M.numSedContra id_II_II_q98_a3 = 1 ∧ M.numResponsiones id_II_II_q98_a3 = 3 ∧
   M.resolvit id_II_II_q98_a3 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q98_a3 2 2 .refutedPremise ∧
@@ -378,24 +393,28 @@ def disputatio_q98_a4 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
   M.resolvitSedContra id_II_II_q98_a4 4 1 .qualifiedSedContra
 
 def disputatio_q99_a1 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q99_a1 ∧
   M.numObiectiones id_II_II_q99_a1 = 3 ∧ M.numSedContra id_II_II_q99_a1 = 1 ∧ M.numResponsiones id_II_II_q99_a1 = 3 ∧
   M.resolvit id_II_II_q99_a1 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q99_a1 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q99_a1 3 3 .refutedPremise
 
 def disputatio_q99_a2 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q99_a2 ∧
   M.numObiectiones id_II_II_q99_a2 = 3 ∧ M.numSedContra id_II_II_q99_a2 = 1 ∧ M.numResponsiones id_II_II_q99_a2 = 3 ∧
   M.resolvit id_II_II_q99_a2 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q99_a2 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q99_a2 3 3 .refutedPremise
 
 def disputatio_q99_a3 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q99_a3 ∧
   M.numObiectiones id_II_II_q99_a3 = 3 ∧ M.numSedContra id_II_II_q99_a3 = 1 ∧ M.numResponsiones id_II_II_q99_a3 = 3 ∧
   M.resolvit id_II_II_q99_a3 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q99_a3 2 2 .refutedPremise ∧
   M.resolvit id_II_II_q99_a3 3 3 .distinguishedSecundumQuid
 
 def disputatio_q99_a4 (M : II_II_Q95_Q99_DeIustitiaState) : Prop :=
+  ¬ M.estArticulusNonBijectivus id_II_II_q99_a4 ∧
   M.numObiectiones id_II_II_q99_a4 = 3 ∧ M.numSedContra id_II_II_q99_a4 = 1 ∧ M.numResponsiones id_II_II_q99_a4 = 3 ∧
   M.resolvit id_II_II_q99_a4 1 1 .refutedPremise ∧
   M.resolvit id_II_II_q99_a4 2 2 .refutedPremise ∧
@@ -1088,7 +1107,7 @@ private def canonicalNonBijectivus (aid : ArticulusId) : Prop :=
   aid = id_II_II_q96_a4 ∨ aid = id_II_II_q98_a4
 
 /-- Canonical Ω₀ witness satisfying `RespondeoBody` for Verifier instantiation and mutant flipping. -/
-def canonicalWitness : II_II_Q95_Q99_DeIustitiaState where
+private def canonicalWitness : II_II_Q95_Q99_DeIustitiaState where
   ip := defaultIP
   ordoModalis := {
     necessariumAbsolute := fun _ => False

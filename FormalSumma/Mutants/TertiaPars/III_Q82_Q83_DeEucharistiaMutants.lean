@@ -38,14 +38,7 @@ private def sacerdosDegradatusAgent : RationalAgentState :=
 private def diaconusAgent : RationalAgentState :=
   stepSacramentum { paulusViator with personId := 6 } (some OrdoSacramentalis.diaconus)
 
-private def baseOrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => h
-  supp_impl_poss := fun _ h => False.elim h
-  conv_impl_poss := fun _ h => h
+private def baseOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 private def baseCounterfeitState : III_Q82_Q83_DeEucharistiaState where
   ip := defaultIP
@@ -69,7 +62,6 @@ private def baseCounterfeitState : III_Q82_Q83_DeEucharistiaState where
   distSacrSacrificium :=
     { idemRe := fun _ _ => True
       differensRatione := fun a b => a ≠ b }
-  christusPrincipalis := EntitasUniversi.deusActusPurus
   sacerdosBonus := EntitasUniversi.homo petrusViator
   sacerdosMalus := EntitasUniversi.homo sacerdosMalusAgent
   sacerdosHaereticus := EntitasUniversi.homo sacerdosHaereticusAgent
@@ -78,20 +70,9 @@ private def baseCounterfeitState : III_Q82_Q83_DeEucharistiaState where
   diaconusMinister := EntitasUniversi.homo diaconusAgent
   laicusFidelis := EntitasUniversi.homo paulusViator
   hostiaUna := EntitasUniversi.speciesEucharisticaSineSubiecto
-  ecclesiaLocus := EntitasUniversi.panisSubstantia
-  vasSacrum := EntitasUniversi.albedoInhaerens
   domusPrivata := EntitasUniversi.panisSubstantia
   defectusCasualis := EntitasUniversi.albedoInhaerens
-  personaChristi := ⟨EntitasUniversi.deusActusPurus⟩
   sacramentumEuch := EntitasUniversi.speciesEucharisticaSineSubiecto
-  triplexEucharistiae :=
-    ⟨EntitasUniversi.speciesEucharisticaSineSubiecto,
-     EntitasUniversi.deusActusPurus,
-     EntitasUniversi.homo petrusViator⟩
-  intentioConsecrandi := ⟨"intentio_consecrandi"⟩
-  esseSacramenti := ⟨EntitasUniversi.speciesEucharisticaSineSubiecto⟩
-  essentiaSacramenti := ⟨EntitasUniversi.speciesEucharisticaSineSubiecto⟩
-  ratioSacrificii := ⟨"sacrificium_eucharisticum"⟩
   predValorMissae :=
     ⟨fun _ => False, fun r _ => r = RespectusMinistriEtRitus.quoadSacramentumExOpereOperato⟩
   predCommunioAbIndignis :=

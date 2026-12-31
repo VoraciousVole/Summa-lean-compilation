@@ -76,7 +76,7 @@ def witnessState : FormalSumma.Adjudicated.I_Q112_Q116_DeGubernatione.I_Q112_Q11
   angelusMinistrans := .base .angelusMichael
   homoViator := .base (.homo petrusViator)
   daemon := .daemonSpirit
-  corpusInferius := .base .panisSubstantia
+  corpusInferius := .base .corpusNaturaleLapideum
   corpusCaeleste := .corpusSol
   providentiaOrd := .base .deusActusPurus
   fatumOrd := .base .panisSubstantia
@@ -214,7 +214,7 @@ theorem witness_satisfies_body :
       id, trivial, id, trivial, id, trivial⟩
   · -- CoreQ115_ActioCreaturaeCorporeae
     exact ⟨trivial, trivial, trivial, trivial, trivial, fun _ => trivial,
-      fun _ _ => ⟨trivial, trivial⟩, id, fun _ _ => trivial, trivial, id, trivial, rfl, id, trivial, id⟩
+      fun _ _ => ⟨trivial, trivial⟩, id, fun _ _ => trivial, trivial, id, trivial, rfl, id, trivial, id, rfl, rfl⟩
   · -- CoreQ116_DeFato
     refine ⟨id, id, trivial, trivial, trivial, trivial, ?_,
       id, trivial, trivial, trivial, id, id, trivial, trivial⟩

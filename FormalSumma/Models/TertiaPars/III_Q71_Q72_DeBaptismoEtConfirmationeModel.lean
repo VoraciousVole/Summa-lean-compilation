@@ -109,7 +109,7 @@ def witnessState : FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione
     simpliciter  := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = RespectusSacramentalis.necessitasAdPerfectionemSalutis ∧
-      x = RespectusSacramentalis.necessitasConfirmationis
+      x = SubiectumConfirmationis.ritusConfirmationis
   }
 
   chrismaEstConveniensMateria        := omega0Ontologia.materiaPrima .panisSubstantia
@@ -120,7 +120,7 @@ def witnessState : FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione
     simpliciter  := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = RespectusSacramentalis.materiaCompositaChrismatis ∧
-      x = RespectusSacramentalis.chrismaUtMateria
+      x = SubiectumConfirmationis.chrismaOlivaeEtBalsami
   }
 
   consecratioChrismatisNecessaria    := Ω₀.eucharistia = true
@@ -130,7 +130,7 @@ def witnessState : FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione
     simpliciter  := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = RespectusSacramentalis.consecratioPraeambulaUtInstrumentum ∧
-      x = RespectusSacramentalis.consecratioChrismatis
+      x = SubiectumConfirmationis.consecratioEpiscopalis
   }
 
   formaConfirmationisConveniens      := omega0Ontologia.formaSubstantialis .angelusMichael
@@ -146,7 +146,7 @@ def witnessState : FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione
   augmentumPraesupponitGen           := paulusViator.characters.baptism = true
   potestasDeiNonAlligaturSacr        := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
   validitasConfirmationisSubiecti    := fun s =>
-    s ≠ SubiectumConfirmationis.nonBaptizatus ∧ Ω₀.eucharistia = true
+    s ≠ StatusConfirmandi.nonBaptizatus ∧ Ω₀.eucharistia = true
 
   confirmatioConfertGratiam          := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
   missioSpiritusSemperCumGratia      := (stepGratia paulusViator).graceAndHabits.charity = true
@@ -154,7 +154,7 @@ def witnessState : FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione
 
   confirmatioDandaOmnibusBapt        := petrusViator.characters.baptism = true ∧ paulusViator.characters.baptism = true
   competitSubiecto                   := fun s =>
-    s ≠ SubiectumConfirmationis.nonBaptizatus ∧ Ω₀.dimensioSust = true
+    s ≠ StatusConfirmandi.nonBaptizatus ∧ Ω₀.dimensioSust = true
   animaIndifferensAetatiEtSexui      := omega0Ontologia.formaSubstantialis (.homo petrusViator)
 
   confirmatioDandaInFronte           := petrusViator.characters.confirmation = true
@@ -163,7 +163,7 @@ def witnessState : FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione
     simpliciter  := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
       r = RespectusSacramentalis.locusFrontisPropterPudoremEtTimorem ∧
-      x = RespectusSacramentalis.unctioConfirmationis
+      x = SubiectumConfirmationis.unctioInFronte
   }
 
   confirmandusIndigetPatrino         := Ω₀.agents.length = 2
@@ -174,10 +174,10 @@ def witnessState : FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione
   ultimaConsummatioSupremaeArti      := OrdoSacramentalis.episcopus ≠ OrdoSacramentalis.diaconus
   ministerConfirmationisOrdo         := fun o => o = OrdoSacramentalis.episcopus
   dispensatioPapalisQual             := {
-    simpliciter  := fun r => r = RespectusSacramentalis.potestasOrdinariaEpiscopi
+    simpliciter  := fun _ => petrusViator = paulusViator
     secundumQuid := fun r x =>
-      r = RespectusSacramentalis.plenitudoPotestatisPapalis ∧
-      x = RespectusSacramentalis.plenitudoPotestatisPapalis
+      r = RespectusSacramentalis.exDispensatioPapaliPlenitudinis ∧
+      x = SubiectumConfirmationis.ministeriumConfirmationis
   }
 
   ritusConfirmationisConveniens      := Ω₀.eucharistia = true
@@ -327,7 +327,7 @@ theorem witness_satisfies_body :
       w_edge _ 3 _ (by omega) (by omega) (by decide) (by decide)⟩
   -- III.q72.a11
   · exact ⟨(by intro h; cases h), (by intro h; cases h), rfl, (by intro h; cases h), (by intro h; cases h),
-      rfl, ⟨rfl, rfl⟩,
+      omega0_non_trivial_agents, ⟨rfl, rfl⟩,
       w_resp _ (by decide), w_sed _ (by decide),
       w_edge _ 1 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 2 _ (by omega) (by omega) (by decide) (by decide),

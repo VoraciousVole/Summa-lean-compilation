@@ -135,19 +135,12 @@ structure III_Q84_Q87_DePaenitentiaState where
   ip : ImplicitPremisesIII_Q84_Q87_DePaenitentia
   -- Kernel ontological, modal, distinction, and sacramental backbones
   U                      : Type
-  ontologia              : OntologiaPrima U
   ordoModalis            : OrdoModalis
   distinctioConceptualis : DistinctioReEtRatione Ratio
   triplexPaenitentia     : TriplexSacramentum Ratio Ratio Ratio
   -- Designated subjects in `U`
-  deus                   : U
   paenitens              : U
-  sacerdos               : U
-  viator                 : U
-  damnatus               : U
-  -- Concept-locked Lexicon & status witnesses
-  ratioSacramenti        : Ratio
-  ratioVirtutis          : Ratio
+  -- Status witness
   statusPaenitentis      : StatusViae
   -- Qualified predicates for Scholastic `distinguo` resolutions
   predOccultatioPeccati  : QualifiedPred U RespectusPaenitentiae

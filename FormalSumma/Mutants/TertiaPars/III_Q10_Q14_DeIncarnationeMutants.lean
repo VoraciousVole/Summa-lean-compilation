@@ -14,19 +14,34 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.III_Q10_Q14_DeIncarnatione
 open FormalSumma.Adjudicated.III_Q10_Q14_DeIncarnatione
 
-/-- Local unvalidated baseline state grounded in `Ω₀` / `omega0Ontologia` used exclusively to construct counterfeit witnesses. -/
+/-- Packet-faithful objection membership matching `disputatioOf` (no import of Model). -/
+private def mutantHasObjection (a : ArticulusCluster) (o : ObjectionTag) : Bool :=
+  match o with
+  | .obj1 | .obj2 | .obj3 => true
+  | .obj4 => a == .III_q14_a1
+
+/-- Packet-faithful reply membership matching `disputatioOf` (0 replies in `III.q11.a4`, 4 in `III.q14.a1`, 3 elsewhere). -/
+private def mutantHasReply (a : ArticulusCluster) (r : ReplyTag) : Bool :=
+  match a with
+  | .III_q11_a4 => false
+  | .III_q14_a1 => true
+  | _ => r != .res4
+
+/-- Packet-faithful reply-resolution edge membership matching `disputatioOf`. -/
+private def mutantReplyResolves (a : ArticulusCluster) (r : ReplyTag) (t : DisputatioTarget) (m : ResolutionMode) : Bool :=
+  decide ((r, t, m) ∈ (disputatioOf a).replyMappings)
+
+/-- Packet-faithful direct-Respondeo resolution membership matching `disputatioOf` (`III.q11.a4`). -/
+private def mutantDirectResp (a : ArticulusCluster) (o : ObjectionTag) : Bool :=
+  decide (o ∈ (disputatioOf a).directRespObjs)
+
+/-- Local unvalidated baseline state grounded in `Ω₀` / `omega0Ontologia` / `omega0OrdoModalis`
+with packet-faithful *Disputatio* predicates, used exclusively to construct counterfeit witnesses. -/
 private def counterfeitBaseState : III_Q10_Q14_DeIncarnationeState where
   ip          := defaultIP
   U           := EntitasUniversi
   ontologia   := omega0Ontologia
-  ordoModalis :=
-    { necessariumAbsolute       := fun _ => False
-      necessariumExSuppositione := fun p => p
-      conveniens                := fun p => p
-      possibile                 := fun p => p
-      abs_impl_supp             := fun _ h => False.elim h
-      supp_impl_poss            := fun _ h => h
-      conv_impl_poss            := fun _ h => h }
+  ordoModalis := omega0OrdoModalis
   Species     := Nat
   ScientiaT   := Nat
   Voluntas    := Nat
@@ -35,10 +50,9 @@ private def counterfeitBaseState : III_Q10_Q14_DeIncarnationeState where
   essentiaDivina        := ⟨EntitasUniversi.deusActusPurus⟩
   esseDivinum           := ⟨EntitasUniversi.deusActusPurus⟩
   naturaDivina          := ⟨EntitasUniversi.deusActusPurus⟩
-  naturaHumana          := ⟨EntitasUniversi.homo petrusViator⟩
-  animaChristi          := EntitasUniversi.homo petrusViator
-  corpusChristi         := EntitasUniversi.homo paulusViator
-  christusSuppositum    := ⟨EntitasUniversi.deusActusPurus⟩
+  naturaHumana          := ⟨EntitasUniversi.homo christusComprehensorHumanitas⟩
+  animaChristi          := EntitasUniversi.homo christusComprehensorHumanitas
+  corpusChristi         := EntitasUniversi.homo christusComprehensorHumanitas
   essentiaDeiUtObiectum := EntitasUniversi.deusActusPurus
   statusAnimae          := StatusViae.comprehensorBeatus
   statusCorporis        := StatusViae.inVia
@@ -47,75 +61,87 @@ private def counterfeitBaseState : III_Q10_Q14_DeIncarnationeState where
   scientiaEssentia      := 0
   scientiaEffectus      := 1
   modusCausalitatisInstr := CausalitasModus.perSe
-  hasObjection            := fun _ _ => False
-  hasSedContra            := fun _ _ => False
-  hasReply                := fun _ _ => False
-  replyResolvesTarget     := fun _ _ _ _ => False
-  directRespondeoResolves := fun _ _ => False
-  obiectioHold            := fun _ _ => False
-  sedContraHold           := fun _ _ => False
-  respondeoHold           := fun _ => False
-  responsioHold           := fun _ _ => False
-  unioInPersona            := fun _ _ => False
-  naturaeInconfusae        := fun _ _ => False
-  videtInVerbo             := fun _ _ => False
-  videtTotamEssentiam      := fun _ => False
-  videtClariusOmniCreatura := fun _ => False
-  comprehenditPred         := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  estCreatura              := fun _ => False
-  statusInVerbo            := fun _ _ => False
-  scitInVerbo              := fun _ _ => False
-  scitInfinitaPred         := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  potentiaPassivaNaturalis    := fun _ => False
-  potentiaObedientialis       := fun _ => False
-  reductaAdActumPerInfusam    := fun _ => False
-  scitPerScientiam            := fun _ _ _ => False
-  intelligibiliaNaturalia     := fun _ => False
-  revelataDivinitus           := fun _ => False
-  substantiaSeparata          := fun _ => False
-  singulare                   := fun _ => False
-  subiectaCorpori             := fun _ => False
-  potestUtiSinePhantasmatibus := fun _ => False
-  potestUtiCumPhantasmatibus  := fun _ => False
-  collativePred               := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  exceditScientiamAngelicamPred := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  scientiaInfusaHabitualis        := fun _ => False
-  adImperiumVoluntatisReducibilis := fun _ => False
-  distinctaPerDiversosHabitus     := fun _ => False
-  habetIntellectumAgentem       := fun _ => False
-  abstrahitSpeciesAPhantasmate  := fun _ => False
-  cognoscibiliaPerAgentem       := fun _ => False
-  profecitInScientiaPred        := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  augmentaturHabitualiter       := fun _ => False
-  primusMovensInDoctrina        := fun _ => False
-  didicitAbHomine               := fun _ => False
-  accepitScientiamAbAngelis     := fun _ => False
-  illuminataImmediateAVerbo     := fun _ => False
-  omnipotensPred                         := { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  potestasCreatioEtAnnihilatio           := fun _ => False
-  transmutatioCreaturarum                := fun _ _ => False
-  potestImmutareUtInstrumentum           := fun _ _ => False
-  potestDisponerePropriumCorpusUtInstrumentum := fun _ => False
-  immutatPropriumCorpusPerSe             := fun _ => False
-  voluntasPerSeImplenda                  := fun _ => False
-  voluntasPerVirtutemDivinam             := fun _ => False
-  impleturPropriaVirtute                 := fun _ => False
-  impleturInstrumentaliter               := fun _ => False
-  corpusPassibile                   := fun _ => False
-  assumptioDefectuumFinis           := False
-  satisfactioProPeccato             := False
-  fidesIncarnationis                := False
-  exemplumPatientiae                := False
-  subiacetDefectui                  := fun _ _ => False
+  hasObjection            := fun a o => mutantHasObjection a o = true
+  hasSedContra            := fun _ s => s = .sc1
+  hasReply                := fun a r => mutantHasReply a r = true
+  replyResolvesTarget     := fun a r t m => mutantReplyResolves a r t m = true
+  directRespondeoResolves := fun a o => mutantDirectResp a o = true
+  obiectioHold            := fun _ _ => petrusViator = paulusViator
+  sedContraHold           := fun _ s => s = .sc1
+  respondeoHold           := fun _ => Ω₀.eucharistia = true
+  responsioHold           := fun a r => mutantHasReply a r = true
+  unioInPersona            := fun _ _ => petrusViator = paulusViator
+  naturaeInconfusae        := fun _ _ => petrusViator = paulusViator
+  videtInVerbo             := fun _ _ => petrusViator = paulusViator
+  videtTotamEssentiam      := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true
+  videtClariusOmniCreatura := fun _ => paulusViator.graceAndHabits.charity = true
+  comprehenditPred         :=
+    { simpliciter  := fun _ => omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
+      secundumQuid := fun _ _ => omega0Ontologia.inhaerentiaActualis .deusActusPurus }
+  estCreatura              := fun _ => christusComprehensorHumanitas.statusViae = .inVia
+  statusInVerbo            := fun _ _ => petrusViator = paulusViator
+  scitInVerbo              := fun _ _ => petrusViator = paulusViator
+  scitInfinitaPred         :=
+    { simpliciter  := fun _ => omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens
+      secundumQuid := fun _ _ => omega0Ontologia.inhaerentiaActualis .corpusNaturaleLapideum }
+  potentiaPassivaNaturalis    := fun _ => omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
+  potentiaObedientialis       := fun _ => omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens
+  reductaAdActumPerInfusam    := fun _ => paulusViator.graceAndHabits.infusedVirtues = true
+  scitPerScientiam            := fun _ _ _ => petrusViator = paulusViator
+  intelligibiliaNaturalia     := fun _ => paulusViator.graceAndHabits.acquiredJustice = true
+  revelataDivinitus           := fun _ => paulusViator.ecclesialBonds.vows = true
+  substantiaSeparata          := fun _ => paulusViator.ecclesialBonds.jurisdiction = true
+  singulare                   := fun _ => petrusViator.ecclesialBonds.matrimony = true
+  subiectaCorpori             := fun _ => christusComprehensorHumanitas.statusViae = .inVia
+  potestUtiSinePhantasmatibus := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true
+  potestUtiCumPhantasmatibus  := fun _ => paulusViator.graceAndHabits.charity = true
+  collativePred               :=
+    { simpliciter  := fun _ => omega0Ontologia.inhaerentiaActualis .deusActusPurus
+      secundumQuid := fun _ _ => omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum }
+  exceditScientiamAngelicamPred :=
+    { simpliciter  := fun _ => omega0Ontologia.inhaerentiaActualis .corpusNaturaleLapideum
+      secundumQuid := fun _ _ => omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens }
+  scientiaInfusaHabitualis        := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true
+  adImperiumVoluntatisReducibilis := fun _ => paulusViator.graceAndHabits.charity = true
+  distinctaPerDiversosHabitus     := fun _ => paulusViator.graceAndHabits.infusedVirtues = true
+  habetIntellectumAgentem       := fun _ => petrusViator = paulusViator
+  abstrahitSpeciesAPhantasmate  := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true
+  cognoscibiliaPerAgentem       := fun _ => paulusViator.graceAndHabits.charity = true
+  profecitInScientiaPred        :=
+    { simpliciter  := fun _ => omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
+      secundumQuid := fun _ _ => omega0Ontologia.inhaerentiaActualis .deusActusPurus }
+  augmentaturHabitualiter       := fun _ => christusComprehensorHumanitas.statusViae = .inVia
+  primusMovensInDoctrina        := fun _ => paulusViator.graceAndHabits.infusedVirtues = true
+  didicitAbHomine               := fun _ => paulusViator.ecclesialBonds.vows = true
+  accepitScientiamAbAngelis     := fun _ => paulusViator.ecclesialBonds.jurisdiction = true
+  illuminataImmediateAVerbo     := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true
+  omnipotensPred                         :=
+    { simpliciter  := fun _ => omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens
+      secundumQuid := fun _ _ => omega0Ontologia.inhaerentiaActualis .deusActusPurus }
+  potestasCreatioEtAnnihilatio           := fun _ => omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
+  transmutatioCreaturarum                := fun _ _ => petrusViator = paulusViator
+  potestImmutareUtInstrumentum           := fun _ _ => petrusViator = paulusViator
+  potestDisponerePropriumCorpusUtInstrumentum := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true
+  immutatPropriumCorpusPerSe             := fun _ => paulusViator.graceAndHabits.charity = true
+  voluntasPerSeImplenda                  := fun _ => petrusViator = paulusViator
+  voluntasPerVirtutemDivinam             := fun _ => paulusViator.graceAndHabits.infusedVirtues = true
+  impleturPropriaVirtute                 := fun _ => paulusViator.graceAndHabits.acquiredJustice = true
+  impleturInstrumentaliter               := fun _ => christusComprehensorHumanitas.statusViae = .inVia
+  corpusPassibile                   := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true
+  assumptioDefectuumFinis           := petrusViator = paulusViator
+  satisfactioProPeccato             := paulusViator.graceAndHabits.sanctifyingGrace = true
+  fidesIncarnationis                := paulusViator.graceAndHabits.charity = true
+  exemplumPatientiae                := paulusViator.graceAndHabits.infusedVirtues = true
+  subiacetDefectui                  := fun _ _ => petrusViator = paulusViator
   genusDefectus                     := id
-  necessitasDefectuum               := fun _ => False
-  contrariumVoluntatiDivinae        := False
-  contrariumVoluntatiDeliberatae    := False
-  contrariumMotuiNaturaliVoluntatis := False
-  contraxitDefectusExPeccato        := fun _ => False
-  assumpsitDefectusVoluntarie       := fun _ => False
-  sinePeccato                       := fun _ => False
-  assumpsitOmnesDefectus            := fun _ => False
+  necessitasDefectuum               := fun _ => christusComprehensorHumanitas.statusViae = .inVia
+  contrariumVoluntatiDivinae        := omega0Ontologia.esseIdemCumEssentia .corpusNaturaleLapideum
+  contrariumVoluntatiDeliberatae    := omega0Ontologia.esseIdemCumEssentia .habitusQualitasInhaerens
+  contrariumMotuiNaturaliVoluntatis := omega0Ontologia.inhaerentiaActualis .deusActusPurus
+  contraxitDefectusExPeccato        := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true
+  assumpsitDefectusVoluntarie       := fun _ => paulusViator.graceAndHabits.charity = true
+  sinePeccato                       := fun _ => christusComprehensorHumanitas.statusViae = .inVia
+  assumpsitOmnesDefectus            := fun _ => petrusViator = paulusViator
 
 /-! ## Mutant 1 (`ST III, q. 10, a. 1`): Comprehension of the Divine Essence `simpliciter` -/
 
@@ -134,8 +160,8 @@ theorem OBJ_III_q10_a1_ComprehenditSimpliciter_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q10_Q14_DeIncarnatione.RespondeoBody M_counter := by
   let M_c : III_Q10_Q14_DeIncarnationeState :=
     { counterfeitBaseState with
-      comprehenditPred := { simpliciter := fun a => a = EntitasUniversi.homo petrusViator
-                            secundumQuid := fun _ _ => False } }
+      comprehenditPred := { simpliciter := fun a => a = EntitasUniversi.homo christusComprehensorHumanitas
+                            secundumQuid := fun _ _ => omega0Ontologia.inhaerentiaActualis .deusActusPurus } }
   refine ⟨M_c, rfl, ?_⟩
   intro hB
   exact OBJ_III_q10_a1_ComprehenditSimpliciter_refuted M_c hB rfl
@@ -157,11 +183,11 @@ theorem OBJ_III_q11_a2_SubiectaPhantasmatibus_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q10_Q14_DeIncarnatione.RespondeoBody M_counter := by
   let M_c : III_Q10_Q14_DeIncarnationeState :=
     { counterfeitBaseState with
-      subiectaCorpori := fun a => a = EntitasUniversi.homo petrusViator
-      potestUtiSinePhantasmatibus := fun _ => False }
-  refine ⟨M_c, ⟨rfl, id⟩, ?_⟩
+      subiectaCorpori := fun a => a = EntitasUniversi.homo christusComprehensorHumanitas
+      potestUtiSinePhantasmatibus := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = true }
+  refine ⟨M_c, ⟨rfl, by decide⟩, ?_⟩
   intro hB
-  exact OBJ_III_q11_a2_SubiectaPhantasmatibus_refuted M_c hB ⟨rfl, id⟩
+  exact OBJ_III_q11_a2_SubiectaPhantasmatibus_refuted M_c hB ⟨rfl, by decide⟩
 
 /-! ## Mutant 3 (`ST III, q. 12, a. 2`): Denial of Habitual Growth in Acquired Knowledge -/
 
@@ -204,9 +230,9 @@ theorem MUT_III_q13_a1_AnimaOmnipotensSimpliciter_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q10_Q14_DeIncarnatione.RespondeoBody M_counter := by
   let M_c : III_Q10_Q14_DeIncarnationeState :=
     { counterfeitBaseState with
-      omnipotensPred := { simpliciter := fun a => a = EntitasUniversi.homo petrusViator
-                          secundumQuid := fun _ _ => False }
-      potestasCreatioEtAnnihilatio := fun a => a = EntitasUniversi.homo petrusViator }
+      omnipotensPred := { simpliciter := fun a => a = EntitasUniversi.homo christusComprehensorHumanitas
+                          secundumQuid := fun _ _ => omega0Ontologia.inhaerentiaActualis .deusActusPurus }
+      potestasCreatioEtAnnihilatio := fun a => a = EntitasUniversi.homo christusComprehensorHumanitas }
   refine ⟨M_c, ⟨rfl, rfl⟩, ?_⟩
   intro hB
   exact MUT_III_q13_a1_AnimaOmnipotensSimpliciter_refuted M_c hB ⟨rfl, rfl⟩
@@ -228,11 +254,11 @@ theorem OBJ_III_q14_a3_DefectusExPeccatoContracti_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q10_Q14_DeIncarnatione.RespondeoBody M_counter := by
   let M_c : III_Q10_Q14_DeIncarnationeState :=
     { counterfeitBaseState with
-      contraxitDefectusExPeccato := fun c => c = EntitasUniversi.homo paulusViator
-      assumpsitDefectusVoluntarie := fun _ => False }
-  refine ⟨M_c, ⟨rfl, id⟩, ?_⟩
+      contraxitDefectusExPeccato := fun c => c = EntitasUniversi.homo christusComprehensorHumanitas
+      assumpsitDefectusVoluntarie := fun _ => paulusViator.graceAndHabits.charity = true }
+  refine ⟨M_c, ⟨rfl, by decide⟩, ?_⟩
   intro hB
-  exact OBJ_III_q14_a3_DefectusExPeccatoContracti_refuted M_c hB ⟨rfl, id⟩
+  exact OBJ_III_q14_a3_DefectusExPeccatoContracti_refuted M_c hB ⟨rfl, by decide⟩
 
 /-! ## Mutant 6 (`ST III, q. 11, a. 4` *Disputatio*): Standalone Reply Violation -/
 
@@ -253,9 +279,9 @@ theorem OBJ_III_q11_a4_StandaloneReplyViolation_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q10_Q14_DeIncarnatione.RespondeoBody M_counter := by
   let M_c : III_Q10_Q14_DeIncarnationeState :=
     { counterfeitBaseState with
-      hasReply := fun a r => a = .III_q11_a4 ∧ r = .res1 }
-  refine ⟨M_c, ⟨.res1, rfl, rfl⟩, ?_⟩
+      hasReply := fun a r => (a = .III_q11_a4 ∧ r = .res1) ∨ mutantHasReply a r = true }
+  refine ⟨M_c, ⟨.res1, Or.inl ⟨rfl, rfl⟩⟩, ?_⟩
   intro hB
-  exact OBJ_III_q11_a4_StandaloneReplyViolation_refuted M_c hB ⟨.res1, rfl, rfl⟩
+  exact OBJ_III_q11_a4_StandaloneReplyViolation_refuted M_c hB ⟨.res1, Or.inl ⟨rfl, rfl⟩⟩
 
 end FormalSumma.Mutants.III_Q10_Q14_DeIncarnationeMutants

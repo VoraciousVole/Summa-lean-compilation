@@ -225,7 +225,10 @@ theorem witness_satisfies_body :
     | angelusMichael => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
     | homo _ => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
     | panisSubstantia => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
+    | corpusNaturaleLapideum => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
+    | animalIrrationaleBrutum => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
     | albedoInhaerens => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
+    | habitusQualitasInhaerens => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
     | speciesEucharisticaSineSubiecto => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
   · -- CoreQ10_Aeternitas
     refine ⟨⟨trivial, trivial, trivial, trivial, trivial⟩,
@@ -240,7 +243,10 @@ theorem witness_satisfies_body :
     | angelusMichael => intro h; cases h
     | homo _ => intro h; cases h
     | panisSubstantia => intro h; cases h
+    | corpusNaturaleLapideum => intro h; cases h
+    | animalIrrationaleBrutum => intro h; cases h
     | albedoInhaerens => intro h; cases h
+    | habitusQualitasInhaerens => intro h; cases h
     | speciesEucharisticaSineSubiecto => intro h; cases h
   · -- CoreQ11_Unitas
     refine ⟨⟨id, trivial, trivial, trivial, trivial, (by dsimp [witnessState]; decide)⟩,

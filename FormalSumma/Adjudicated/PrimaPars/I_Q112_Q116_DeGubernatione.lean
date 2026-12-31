@@ -423,7 +423,9 @@ def CoreQ115_ActioCreaturaeCorporeae (M : I_Q112_Q116_DeGubernationeState) : Pro
   M.ontologia.gradus M.daemon = GradusEntis.substantiaSeparataAngelus ∧
   ¬ M.corporaCaelestiaImponuntNecessitatem ∧
   M.effectusCorporalesContingentes ∧
-  ¬ M.ordoModalis.necessariumAbsolute M.effectusCorporalesContingentes
+  ¬ M.ordoModalis.necessariumAbsolute M.effectusCorporalesContingentes ∧
+  M.ontologia.gradus M.corpusInferius = GradusEntis.substantiaCorporeaBruta ∧
+  M.ontologia.gradus M.corpusCaeleste = GradusEntis.substantiaCorporeaBruta
 
 /-- Core Thomistic theses of Question 116: *De fato* (`I.q116.a1`–`I.q116.a4`). -/
 def CoreQ116_DeFato (M : I_Q112_Q116_DeGubernationeState) : Prop :=
@@ -907,11 +909,13 @@ theorem thm_I_q115_a3 (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody 
     M.replyResolvesObjection .I_q115_a3 .res1 .obj1 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a3 .res2 .obj2 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a3 .res3 .obj3 .refutedPremise ∧
-    M.replyResolvesObjection .I_q115_a3 .res4 .obj4 .refutedPremise := by
+    M.replyResolvesObjection .I_q115_a3 .res4 .obj4 .refutedPremise ∧
+    M.ontologia.gradus M.corpusInferius = GradusEntis.substantiaCorporeaBruta ∧
+    M.ontologia.gradus M.corpusCaeleste = GradusEntis.substantiaCorporeaBruta := by
   obtain ⟨_, hDisp, _, _, _, h115, _⟩ := hB
-  rcases h115 with ⟨_, _, _, _, _, _, hCael, _⟩
+  rcases h115 with ⟨_, _, _, _, _, _, hCael, _, _, _, _, _, _, _, _, _, hInf, hSup⟩
   have hRep := (hDisp.2 .I_q115_a3).2.2.2.1
-  refine ⟨hCael, ?_, ?_, ?_, ?_⟩
+  refine ⟨hCael, ?_, ?_, ?_, ?_, hInf, hSup⟩
   · exact (hRep .res1 .obj1 .refutedPremise).mpr (by decide)
   · exact (hRep .res2 .obj2 .refutedPremise).mpr (by decide)
   · exact (hRep .res3 .obj3 .refutedPremise).mpr (by decide)
@@ -971,7 +975,7 @@ theorem thm_I_q115_a6 (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody 
     M.replyResolvesObjection .I_q115_a6 .res2 .obj2 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a6 .res3 .obj3 .distinguishedSecundumQuid := by
   obtain ⟨_, hDisp, _, _, _, h115, _⟩ := hB
-  rcases h115 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hNoNec, hCont, hNotAbs⟩
+  rcases h115 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hNoNec, hCont, hNotAbs, _, _⟩
   have hRep := (hDisp.2 .I_q115_a6).2.2.2.1
   refine ⟨hNoNec, hCont, hNotAbs, ?_, ?_, ?_⟩
   · exact (hRep .res1 .obj1 .refutedPremise).mpr (by decide)
@@ -1264,7 +1268,7 @@ theorem respondeoBody_consistent : ∃ M : I_Q112_Q116_DeGubernationeState, Resp
       id, trivial, id, trivial, id, trivial⟩
   · -- CoreQ115_ActioCreaturaeCorporeae
     exact ⟨trivial, trivial, trivial, trivial, trivial, fun _ => trivial,
-      fun _ _ => ⟨trivial, trivial⟩, id, fun _ _ => trivial, trivial, id, trivial, rfl, id, trivial, id⟩
+      fun _ _ => ⟨trivial, trivial⟩, id, fun _ _ => trivial, trivial, id, trivial, rfl, id, trivial, id, rfl, rfl⟩
   · -- CoreQ116_DeFato
     exact ⟨id, id, trivial, trivial, trivial, trivial, by decide,
       id, trivial, trivial, trivial, id, id, trivial, trivial⟩

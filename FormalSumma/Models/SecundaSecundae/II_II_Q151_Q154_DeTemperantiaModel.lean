@@ -59,15 +59,7 @@ private def expectedModus (a : ArticulusId) (k : Nat) : ModusResolutionis :=
 /-- Canonical witness state grounded in `Ω₀`, `petrusViator`, `paulusViator`, `omega0Ontologia`, and `defaultIP`. -/
 def witnessState : II_II_Q151_Q154_DeTemperantiaState where
   ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute       := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens                := fun p => p
-    possibile                 := fun p => p
-    abs_impl_supp             := fun _ h => h
-    supp_impl_poss            := fun _ h => False.elim h
-    conv_impl_poss            := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   lexMatrimonii := {
     estOrdinatioRationis := paulusViator.ecclesialBonds.matrimony = true
     adBonumCommune       := witnessUniverse.agents.length > 1

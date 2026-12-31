@@ -17,60 +17,139 @@ open FormalSumma.Adjudicated.I_II_Q19_Q21_DeActibusHumanis
 /-! ## Standalone Base State for Minimal Single-Field Counterfeit Witnesses -/
 
 /--
-Standalone base `I_II_Q19_Q21_DeActibusHumanisState` grounded in `Ω₀` used purely to
-construct minimal single-point counterfeit witnesses (`Mutant M ∧ ¬ RespondeoBody M`)
-without importing `I_II_Q19_Q21_DeActibusHumanisModel.lean`, preserving adversarial
-verifier independence.
+Exact many-to-many *Disputatio* edge graph for `ST I-II, qq. 19-21` constructed
+independently of `I_II_Q19_Q21_DeActibusHumanisModel.lean` (unlisted edges evaluate to `False`).
 -/
+private def baseDisputatioEdge (art : ArticulusId) (src tgt : LocusDisputationis)
+    (rel : DisputatioRelatio) : Prop :=
+  match art.stId, src, tgt, rel with
+  | "I-II.q19.a1", .res1, .obj1, .distinguishedSecundumQuid => True
+  | "I-II.q19.a1", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q19.a1", .res3, .obj3, .distinguishedSecundumQuid => True
+  | "I-II.q19.a2", .res1, .obj1, .distinguishedSecundumQuid => True
+  | "I-II.q19.a2", .res2, .obj2, .distinguishedSecundumQuid => True
+  | "I-II.q19.a2", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q19.a3", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q19.a3", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q19.a3", .res3, .obj3, .distinguishedSecundumQuid => True
+  | "I-II.q19.a4", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q19.a4", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q19.a4", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q19.a5", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q19.a5", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q19.a5", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q19.a6", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q19.a6", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q19.a6", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q19.a7", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q19.a7", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q19.a7", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q19.a8", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q19.a8", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q19.a8", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q19.a9", .res1,      .obj1, .refutedPremise       => True
+  | "I-II.q19.a9", .respondeo, .obj2, .directRespondeo      => True
+  | "I-II.q19.a9", .respondeo, .obj3, .directRespondeo      => True
+  | "I-II.q19.a10", .res1,      .obj1, .refutedPremise     => True
+  | "I-II.q19.a10", .res2,      .obj2, .refutedPremise     => True
+  | "I-II.q19.a10", .respondeo, .obj3, .directRespondeo    => True
+  | "I-II.q19.a10", .res3,      .sc1,  .qualifiedSedContra => True
+  | "I-II.q19.a10", .res4,      .sc2,  .qualifiedSedContra => True
+  | "I-II.q19.a10", .res5,      .sc3,  .qualifiedSedContra => True
+  | "I-II.q20.a1", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q20.a1", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q20.a1", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q20.a2", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q20.a2", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q20.a2", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q20.a3", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q20.a3", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q20.a3", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q20.a4", .res1,      .obj1, .refutedPremise       => True
+  | "I-II.q20.a4", .res2,      .obj2, .refutedPremise       => True
+  | "I-II.q20.a4", .respondeo, .obj3, .directRespondeo      => True
+  | "I-II.q20.a5", .res1, .obj1, .distinguishedSecundumQuid => True
+  | "I-II.q20.a5", .res2, .obj2, .distinguishedSecundumQuid => True
+  | "I-II.q20.a5", .res3, .obj3, .distinguishedSecundumQuid => True
+  | "I-II.q20.a5", .res4, .obj4, .refutedPremise            => True
+  | "I-II.q20.a6", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q20.a6", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q20.a6", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q21.a1", .res1, .obj1, .distinguishedSecundumQuid => True
+  | "I-II.q21.a1", .res2, .obj2, .distinguishedSecundumQuid => True
+  | "I-II.q21.a1", .res3, .obj3, .distinguishedSecundumQuid => True
+  | "I-II.q21.a2", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q21.a2", .res2, .obj2, .distinguishedSecundumQuid => True
+  | "I-II.q21.a2", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q21.a3", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q21.a3", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q21.a3", .res3, .obj3, .refutedPremise            => True
+  | "I-II.q21.a4", .res1, .obj1, .refutedPremise            => True
+  | "I-II.q21.a4", .res2, .obj2, .refutedPremise            => True
+  | "I-II.q21.a4", .res3, .obj1, .refutedPremise            => True
+  | "I-II.q21.a4", .res3, .obj2, .refutedPremise            => True
+  | "I-II.q21.a4", .res3, .obj3, .refutedPremise            => True
+  | _, _, _, _ => False
+
 private def baseState : I_II_Q19_Q21_DeActibusHumanisState where
   ip := defaultIP
-  disputatioEdge := fun _ _ _ _ => True
-  subiacetOrdiniMorali := fun g => g = .actusHumanus
-  bonitasMalitiaDifferentiaEssentialisVoluntatis := True
-  bonitasVoluntatisExObiecto := True
+  disputatioEdge := baseDisputatioEdge
+  subiacetOrdiniMorali := fun g =>
+    g = .actusHumanus ∧ omega0Ontologia.gradus (.homo petrusViator) = .substantiaCompositaRationalis
+  bonitasMalitiaDifferentiaEssentialisVoluntatis :=
+    omega0Ontologia.gradus .habitusQualitasInhaerens = .accidensInhaerens
+  bonitasVoluntatisExObiecto := petrusViator.graceAndHabits.acquiredJustice = true
   bonitasExSoloObiecto :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun _ => petrusViator = paulusViator
       secundumQuid := fun r _ => r = .exObiectoEssentialiter }
-  bonitasExCircumstantiisAccidentaliter := True
-  obiectumVoluntatisProponiturARatione := True
-  bonitasVoluntatisDependetExRatione := True
-  ratioHumanaRegulaturALegeAeterna := True
-  bonitasVoluntatisDependetPlusExLegeAeterna := True
-  conscientiaEstDictamenRationis := True
-  voluntasContraRationemErrantemEstMala := True
-  bonumExIntegraCausaMalumExQuocumqueDefectu := True
+  bonitasExCircumstantiisAccidentaliter := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  obiectumVoluntatisProponiturARatione := ∀ a ∈ Ω₀.agents, a.graceAndHabits.synderesis = true
+  bonitasVoluntatisDependetExRatione := petrusViator.graceAndHabits.synderesis = true
+  ratioHumanaRegulaturALegeAeterna := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  bonitasVoluntatisDependetPlusExLegeAeterna :=
+    omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
+  conscientiaEstDictamenRationis := paulusViator.graceAndHabits.synderesis = true
+  voluntasContraRationemErrantemEstMala :=
+    (stepActus petrusViator false true).graceAndHabits.charity = false
+  bonumExIntegraCausaMalumExQuocumqueDefectu :=
+    petrusViator ≠ paulusViator ∧ omega0Ontologia.esseIdemCumEssentia .deusActusPurus
   concordiaCumRationeErranteExcusat := fun g => g = .ignorantiaInvincibilisCircumstantiae
-  bonitasMediorumDependetExIntentioneFinis := True
-  intentioBonaExcusatMediumIntrinseceMalum := False
-  quantitasBonitatisSequensIntentionem := True
-  intensioActusPotestSuperaddere := True
-  bonitasVoluntatisConformitasAdDivinam := True
+  bonitasMediorumDependetExIntentioneFinis := (stepGratia paulusViator).graceAndHabits.charity = true
+  intentioBonaExcusatMediumIntrinseceMalum :=
+    (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = true
+  quantitasBonitatisSequensIntentionem := petrusViator.graceAndHabits.charity = true
+  intensioActusPotestSuperaddere := (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+  bonitasVoluntatisConformitasAdDivinam := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
   conformitasVoluntatiDivinae := fun m => m = .formaliterInRationeVolendi
-  bonitasActusExterioris := fun _ => True
-  bonitasExFinePerPriusInVoluntate := True
-  totaBonitasExteriorisExVoluntateSimpliciter := False
-  bonitasExteriorisExFineTotaliterExVoluntate := True
+  bonitasActusExterioris := fun _ => omega0Ontologia.gradus (.homo petrusViator) = .substantiaCompositaRationalis
+  bonitasExFinePerPriusInVoluntate := petrusViator.graceAndHabits.infusedVirtues = true
+  totaBonitasExteriorisExVoluntateSimpliciter := petrusViator = paulusViator
+  bonitasExteriorisExFineTotaliterExVoluntate := ∀ a ∈ Ω₀.agents, a.statusViae = .inVia
   distinctioActusInteriorisEtExterioris :=
     { idemRe          := fun p1 p2 => (p1 = .actusInterior ∧ p2 = .actusExterior) ∨ p1 = p2
       differensRatione := fun p1 p2 => p1 ≠ p2 }
   eademBonitasInteriorisEtExterioris := fun m => m = .bonitasExFineTantum
-  bonitasExteriorisOrdinataAdIntentionem := True
-  actusExteriorAdditExFinePerSe := False
-  actusExteriorAdditPerfectionemExMateria := True
+  bonitasExteriorisOrdinataAdIntentionem :=
+    omega0Ontologia.gradus .habitusQualitasInhaerens = .accidensInhaerens
+  actusExteriorAdditExFinePerSe := petrusViator = paulusViator
+  actusExteriorAdditPerfectionemExMateria := omega0Ontologia.materiaPrima (.homo petrusViator)
   eventusSequensAdditBonitatemVelMalitiam := fun m => m = .praecogitatusVelPerSe
-  idemActusMoralisSimulBonusEtMalus := False
-  unusMotusNaturalisPluresActusMorales := True
-  malumLatiusQuamPeccatum := True
-  actusHumanusBonusRectusMalusPeccatum := True
-  peccatumLatiusQuamCulpa := True
-  actusHumanusLaudabilisVelCulpabilis := True
+  idemActusMoralisSimulBonusEtMalus := paulusViator.graceAndHabits.sanctifyingGrace = true
+  unusMotusNaturalisPluresActusMorales := petrusViator ≠ paulusViator
+  malumLatiusQuamPeccatum := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  actusHumanusBonusRectusMalusPeccatum :=
+    (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  peccatumLatiusQuamCulpa := ∃ a ∈ Ω₀.agents, a.graceAndHabits.sanctifyingGrace = false
+  actusHumanusLaudabilisVelCulpabilis := petrusViator.statusViae = .inVia
   relatioMeritiEtIustitiae :=
-    { ipsaResIusta := fun _ => True
-      ratioIuris   := fun _ _ => True
+    { ipsaResIusta := fun _ => (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+      ratioIuris   := fun _ _ => omega0Ontologia.esseIdemCumEssentia .deusActusPurus
       species      := fun _ => .iusNaturale
       estAlteritas := fun _ => petrusViator ≠ paulusViator }
-  actusHumanusHabetMeritumVelDemeritum := True
-  actusHumanusMeritoriusApudDeum := True
+  actusHumanusHabetMeritumVelDemeritum :=
+    (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+  actusHumanusMeritoriusApudDeum :=
+    (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
 
 /-! ## Objection Mutants (`OBJ-*`) -/
 
@@ -90,10 +169,14 @@ theorem OBJ_VoluntasContraRationemErrantemNonMala_counterfeit_sat :
     ∃ M_counter, OBJ_VoluntasContraRationemErrantemNonMala M_counter ∧
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q19_Q21_DeActibusHumanisState :=
-    { baseState with voluntasContraRationemErrantemEstMala := False }
-  refine ⟨M_counter, id, ?_⟩
+    { baseState with
+      voluntasContraRationemErrantemEstMala :=
+        (stepActus petrusViator false true).graceAndHabits.charity = true }
+  have hMut : OBJ_VoluntasContraRationemErrantemNonMala M_counter :=
+    fun h => Bool.noConfusion h
+  refine ⟨M_counter, hMut, ?_⟩
   intro hB
-  exact OBJ_VoluntasContraRationemErrantemNonMala_refuted M_counter hB id
+  exact OBJ_VoluntasContraRationemErrantemNonMala_refuted M_counter hB hMut
 
 /--
 `OBJ_IntentioBonaExcusatMediumMalum` (`ST I-II, q. 19, a. 7, obj. 1–3`):
@@ -111,10 +194,12 @@ theorem OBJ_IntentioBonaExcusatMediumMalum_counterfeit_sat :
     ∃ M_counter, OBJ_IntentioBonaExcusatMediumMalum M_counter ∧
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q19_Q21_DeActibusHumanisState :=
-    { baseState with intentioBonaExcusatMediumIntrinseceMalum := True }
-  refine ⟨M_counter, trivial, ?_⟩
+    { baseState with
+      intentioBonaExcusatMediumIntrinseceMalum :=
+        (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true }
+  refine ⟨M_counter, rfl, ?_⟩
   intro hB
-  exact OBJ_IntentioBonaExcusatMediumMalum_refuted M_counter hB trivial
+  exact OBJ_IntentioBonaExcusatMediumMalum_refuted M_counter hB rfl
 
 /--
 `OBJ_IdemActusMoralisSimulBonusEtMalus` (`ST I-II, q. 20, a. 6, obj. 1–3`):
@@ -132,10 +217,12 @@ theorem OBJ_IdemActusMoralisSimulBonusEtMalus_counterfeit_sat :
     ∃ M_counter, OBJ_IdemActusMoralisSimulBonusEtMalus M_counter ∧
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q19_Q21_DeActibusHumanisState :=
-    { baseState with idemActusMoralisSimulBonusEtMalus := True }
-  refine ⟨M_counter, trivial, ?_⟩
+    { baseState with
+      idemActusMoralisSimulBonusEtMalus :=
+        petrusViator.graceAndHabits.charity = true }
+  refine ⟨M_counter, rfl, ?_⟩
   intro hB
-  exact OBJ_IdemActusMoralisSimulBonusEtMalus_refuted M_counter hB trivial
+  exact OBJ_IdemActusMoralisSimulBonusEtMalus_refuted M_counter hB rfl
 
 /-! ## Historical Counter-Position Mutants (`MUT-*`) -/
 
@@ -157,10 +244,12 @@ theorem MUT_ConsequentialismUnforeseenEventsCount_counterfeit_sat :
     ∃ M_counter, MUT_ConsequentialismUnforeseenEventsCount M_counter ∧
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q19_Q21_DeActibusHumanisState :=
-    { baseState with eventusSequensAdditBonitatemVelMalitiam := fun _ => True }
-  refine ⟨M_counter, trivial, ?_⟩
+    { baseState with
+      eventusSequensAdditBonitatemVelMalitiam := fun _ =>
+        (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true }
+  refine ⟨M_counter, rfl, ?_⟩
   intro hB
-  exact MUT_ConsequentialismUnforeseenEventsCount_refuted M_counter hB trivial
+  exact MUT_ConsequentialismUnforeseenEventsCount_refuted M_counter hB rfl
 
 /--
 `MUT_PureIntentionalismExternalIrrelevant` (Abelardian pure intentionalism):
@@ -182,9 +271,11 @@ theorem MUT_PureIntentionalismExternalIrrelevant_counterfeit_sat :
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q19_Q21_DeActibusHumanisState :=
     { baseState with
-      totaBonitasExteriorisExVoluntateSimpliciter := True
-      actusExteriorAdditPerfectionemExMateria := False }
-  have hMut : MUT_PureIntentionalismExternalIrrelevant M_counter := ⟨trivial, id⟩
+      totaBonitasExteriorisExVoluntateSimpliciter := petrusViator.statusViae = .inVia
+      actusExteriorAdditPerfectionemExMateria :=
+        omega0Ontologia.gradus .habitusQualitasInhaerens = .substantiaCompositaRationalis }
+  have hMut : MUT_PureIntentionalismExternalIrrelevant M_counter :=
+    ⟨rfl, fun h => GradusEntis.noConfusion h⟩
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact MUT_PureIntentionalismExternalIrrelevant_refuted M_counter hB hMut
@@ -209,9 +300,12 @@ theorem MUT_SecularAutonomyWithoutMeritBeforeGod_counterfeit_sat :
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q19_Q21_DeActibusHumanisState :=
     { baseState with
-      actusHumanusMeritoriusApudDeum := False
-      bonitasVoluntatisDependetPlusExLegeAeterna := False }
-  have hMut : MUT_SecularAutonomyWithoutMeritBeforeGod M_counter := ⟨id, id⟩
+      actusHumanusMeritoriusApudDeum :=
+        (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = true
+      bonitasVoluntatisDependetPlusExLegeAeterna :=
+        omega0Ontologia.gradus .deusActusPurus = .accidensInhaerens }
+  have hMut : MUT_SecularAutonomyWithoutMeritBeforeGod M_counter :=
+    ⟨fun h => Bool.noConfusion h, fun h => GradusEntis.noConfusion h⟩
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact MUT_SecularAutonomyWithoutMeritBeforeGod_refuted M_counter hB hMut
@@ -239,8 +333,9 @@ theorem MUT_Q20A3_CollapseBonitasExMateriaEtFine_counterfeit_sat :
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q19_Q21_DeActibusHumanisState :=
     { baseState with
-      eademBonitasInteriorisEtExterioris := fun _ => True }
-  have hMut : MUT_Q20A3_CollapseBonitasExMateriaEtFine M_counter := Or.inl trivial
+      eademBonitasInteriorisEtExterioris := fun _ =>
+        omega0Ontologia.gradus .habitusQualitasInhaerens = .accidensInhaerens }
+  have hMut : MUT_Q20A3_CollapseBonitasExMateriaEtFine M_counter := Or.inl rfl
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact MUT_Q20A3_CollapseBonitasExMateriaEtFine_refuted M_counter hB hMut

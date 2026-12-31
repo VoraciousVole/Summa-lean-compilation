@@ -91,6 +91,13 @@ def ratio_MaledictioSubRationeBoni : Ratio := ⟨"maledictio sub ratione boni iu
 def ratio_MaledictioIrrationalis  : Ratio := ⟨"maledictio creaturae irrationalis in ordine ad hominem"⟩
 def ratio_VenditioPlusDamnoEmergente : Ratio := ⟨"venditio plus pretio propter damnum proprium"⟩
 
+/-- Distinct subject carrier for moral qualification of cursing (`II-II.q76.a1-a2`). -/
+inductive SubiectumMaledictionis where
+  | maledictioSubRationeMali
+  | maledictioSubRationeBoni
+  | maledictioCreaturaeIrrationalis
+  deriving DecidableEq, Repr
+
 /-! ### Canonical Domain State (`II_II_Q73_Q77_DeIustitiaState`) -/
 
 /--
@@ -106,7 +113,7 @@ structure II_II_Q73_Q77_DeIustitiaState where
   ordoModalis               : OrdoModalis
   lexJustaeCommutationis     : Lex SpeciesCommutationis
   qualDetractioMortale      : QualifiedPred Ratio CausalitasModus
-  qualMaledictioIllicita    : QualifiedPred Ratio Ratio
+  qualMaledictioIllicita    : QualifiedPred SubiectumMaledictionis Ratio
   qualVenditioPlusLicita    : QualifiedPred Ratio CausalitasModus
   distSusurratioEtDetractio : DistinctioReEtRatione SpeciesPeccatiVerbi
   distCommutatioEtNegotiatio : DistinctioReEtRatione SpeciesCommutationis
@@ -427,9 +434,9 @@ def clause_q76_a1 (M : II_II_Q73_Q77_DeIustitiaState) : Prop :=
   M.maledicereProprieImperativeVelOptative ∧
   M.maledicereHominiSubRationeMaliIllicitum ∧
   M.maledicereHominiSubRationeBoniIustitiaeLicitum ∧
-  M.qualMaledictioIllicita.simpliciter ratio_MaledictioSubRationeMali ∧
-  ¬ M.qualMaledictioIllicita.simpliciter ratio_MaledictioSubRationeBoni ∧
-  M.qualMaledictioIllicita.secundumQuid ratio_MaledictioSubRationeBoni ratio_MaledictioSubRationeBoni ∧
+  M.qualMaledictioIllicita.simpliciter .maledictioSubRationeMali ∧
+  ¬ M.qualMaledictioIllicita.simpliciter .maledictioSubRationeBoni ∧
+  M.qualMaledictioIllicita.secundumQuid ratio_MaledictioSubRationeBoni .maledictioSubRationeBoni ∧
   disputatio_q76_a1 M
 
 /-- `II-II.q76.a2` clause: irrational creatures cannot be cursed *per se*, only *secundum quid* in relation to man or by signification. -/
@@ -437,8 +444,8 @@ def clause_q76_a2 (M : II_II_Q73_Q77_DeIustitiaState) : Prop :=
   ¬ M.creaturaIrrationalisSubiectaBenedictioniPerSe ∧
   M.maledicereIrrationaliUtCreaturaeDeiBlasphemia ∧
   M.maledicereIrrationaliInOrdineAdHominemLicitum ∧
-  ¬ M.qualMaledictioIllicita.simpliciter ratio_MaledictioIrrationalis ∧
-  M.qualMaledictioIllicita.secundumQuid ratio_MaledictioSubRationeBoni ratio_MaledictioIrrationalis ∧
+  ¬ M.qualMaledictioIllicita.simpliciter .maledictioCreaturaeIrrationalis ∧
+  M.qualMaledictioIllicita.secundumQuid ratio_MaledictioSubRationeBoni .maledictioCreaturaeIrrationalis ∧
   disputatio_q76_a2 M
 
 /-- `II-II.q76.a3` clause: cursing *per se* (*ex genere*) is `PeccatumMortale` against charity, venial only *per accidens*. -/
@@ -677,14 +684,14 @@ theorem thm_II_II_q76_a1 (M : II_II_Q73_Q77_DeIustitiaState) (hB : RespondeoBody
     M.maledicereProprieImperativeVelOptative ∧
     M.maledicereHominiSubRationeMaliIllicitum ∧
     M.maledicereHominiSubRationeBoniIustitiaeLicitum ∧
-    M.qualMaledictioIllicita.simpliciter ratio_MaledictioSubRationeMali ∧
-    ¬ M.qualMaledictioIllicita.simpliciter ratio_MaledictioSubRationeBoni ∧
-    M.qualMaledictioIllicita.secundumQuid ratio_MaledictioSubRationeBoni ratio_MaledictioSubRationeBoni ∧
+    M.qualMaledictioIllicita.simpliciter .maledictioSubRationeMali ∧
+    ¬ M.qualMaledictioIllicita.simpliciter .maledictioSubRationeBoni ∧
+    M.qualMaledictioIllicita.secundumQuid ratio_MaledictioSubRationeBoni .maledictioSubRationeBoni ∧
     disputatio_q76_a1 M := by
   rcases hB with ⟨⟨_, _, hIP733, _⟩, _, _, _, ⟨hA1, _⟩, _⟩
   rcases hA1 with ⟨hProp, hMali, hBoni, hSimpM, hNonSimpB, hSecB, hDisp⟩
   have hDist := (M.ip.bridge_ip_0733_maledictio_et_ratio_boni hIP733).2
-    M.qualMaledictioIllicita ratio_MaledictioSubRationeBoni ratio_MaledictioSubRationeBoni
+    M.qualMaledictioIllicita .maledictioSubRationeBoni ratio_MaledictioSubRationeBoni
     hNonSimpB hSecB
   exact ⟨hIP733, hProp, hMali, hBoni, hSimpM, hDist.1, hDist.2, hDisp⟩
 
@@ -698,13 +705,13 @@ theorem thm_II_II_q76_a2 (M : II_II_Q73_Q77_DeIustitiaState) (hB : RespondeoBody
     ¬ M.creaturaIrrationalisSubiectaBenedictioniPerSe ∧
     M.maledicereIrrationaliUtCreaturaeDeiBlasphemia ∧
     M.maledicereIrrationaliInOrdineAdHominemLicitum ∧
-    ¬ M.qualMaledictioIllicita.simpliciter ratio_MaledictioIrrationalis ∧
-    M.qualMaledictioIllicita.secundumQuid ratio_MaledictioSubRationeBoni ratio_MaledictioIrrationalis ∧
+    ¬ M.qualMaledictioIllicita.simpliciter .maledictioCreaturaeIrrationalis ∧
+    M.qualMaledictioIllicita.secundumQuid ratio_MaledictioSubRationeBoni .maledictioCreaturaeIrrationalis ∧
     disputatio_q76_a2 M := by
   rcases hB with ⟨⟨_, _, hIP733, _⟩, _, _, _, ⟨_, hA2, _⟩, _⟩
   rcases hA2 with ⟨hNonPerSe, hBlasp, hOrd, hNonSimpI, hSecI, hDisp⟩
   have hDist := distinguo_simpliciter_secundumQuid
-    M.qualMaledictioIllicita ratio_MaledictioIrrationalis ratio_MaledictioSubRationeBoni
+    M.qualMaledictioIllicita .maledictioCreaturaeIrrationalis ratio_MaledictioSubRationeBoni
     hNonSimpI hSecI
   exact ⟨hIP733, hNonPerSe, hBlasp, hOrd, hDist.1, hDist.2, hDisp⟩
 
@@ -905,10 +912,10 @@ private def canonicalWitness : II_II_Q73_Q77_DeIustitiaState where
     secundumQuid := fun m r => m = .perAccidens ∧ r = ratio_DetractioMateriaLevis
   }
   qualMaledictioIllicita := {
-    simpliciter := fun r => r = ratio_MaledictioSubRationeMali
+    simpliciter := fun s => s = .maledictioSubRationeMali
     secundumQuid := fun r x =>
       r = ratio_MaledictioSubRationeBoni ∧
-      (x = ratio_MaledictioSubRationeBoni ∨ x = ratio_MaledictioIrrationalis)
+      (x = .maledictioSubRationeBoni ∨ x = .maledictioCreaturaeIrrationalis)
   }
   qualVenditioPlusLicita := {
     simpliciter := fun _ => False
@@ -1036,8 +1043,8 @@ theorem respondeoBody_satisfiable : ∃ M : II_II_Q73_Q77_DeIustitiaState, Respo
         id_II_II_q76_a1, id_II_II_q76_a2, id_II_II_q76_a3, id_II_II_q76_a4,
         id_II_II_q77_a1, id_II_II_q77_a2, id_II_II_q77_a3, id_II_II_q77_a4,
         ratio_DetractioExIntentione, ratio_DetractioMateriaLevis,
-        ratio_MaledictioSubRationeMali, ratio_MaledictioSubRationeBoni,
-        ratio_MaledictioIrrationalis, ratio_VenditioPlusDamnoEmergente,
+        ratio_MaledictioSubRationeBoni,
+        ratio_VenditioPlusDamnoEmergente,
         estLexVera]
 
 /--

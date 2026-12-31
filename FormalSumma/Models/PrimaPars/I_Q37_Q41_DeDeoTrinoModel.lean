@@ -58,7 +58,7 @@ def witnessState : I_Q37_Q41_DeDeoTrinoState where
   distinctioRatio := ⟨fun _ _ => True, fun a b => a ≠ b⟩
   praedicatioDiligere := {
     simpliciter := fun _ => False
-    secundumQuid := fun r _ => r = "NotionaliterUtEffectuFormali"
+    secundumQuid := fun r _ => r = .notionaliterUtEffectuFormaliVelArbore
   }
   hasObjection := fun a o => objTagIndex o ≤ (disputatioOf a).objectionCount
   hasSedContra := fun a _ => 0 < (disputatioOf a).sedContraCount

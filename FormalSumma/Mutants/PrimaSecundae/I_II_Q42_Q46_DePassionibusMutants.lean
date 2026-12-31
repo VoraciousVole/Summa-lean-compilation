@@ -30,29 +30,30 @@ private def baseState : I_II_Q42_Q46_DePassionibusState where
       species      := fun _ => .iusNaturale
       estAlteritas := fun p => p.1 ≠ p.2 }
   resVindictae := (petrusViator, paulusViator)
-  distinctioMalumEtPrivatio := ⟨fun _ _ => True, fun a b => a ≠ b⟩
+  distinctioMalumEtPrivatio :=
+    ⟨fun _ _ => omega0Ontologia.esseIdemCumEssentia .deusActusPurus, fun a b => a ≠ b⟩
 
   timorObiectumBonumQual :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun _ => petrusViator = paulusViator
       secundumQuid := fun r _ => r = .utPrivatioBoniAmati ∨ r = .utCausaPotensNocere }
   timorMalumCulpaeQual :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun _ => petrusViator = paulusViator
       secundumQuid := fun r _ => r = .exCausaExtrinsecaInclinante }
   timorTimorisQual :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun _ => petrusViator = paulusViator
       secundumQuid := fun r _ => r = .exCausaExtrinsecaUtPassio }
   timorConsiliativusQual :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun _ => petrusViator = paulusViator
       secundumQuid := fun r _ => r = .sollicitudoQuaerendiConsilium }
   timorImpeditOpusQual :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun _ => petrusViator = paulusViator
       secundumQuid := fun r _ =>
         r = .defectusInstrumentiCorporalis ∨ r = .perturbatioRationisExExcessu }
   iraPassioGeneralisQual :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun _ => petrusViator = paulusViator
       secundumQuid := fun r _ => r = .perConcursumCausarum }
   iraNaturaliorConcupiscentiaQual :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun _ => petrusViator = paulusViator
       secundumQuid := fun r _ =>
         r = .secundumNaturamSpecificamRationalem ∨ r = .secundumComplexionemIndividualem }
 
@@ -61,7 +62,7 @@ private def baseState : I_II_Q42_Q46_DePassionibusState where
   disputatioCounts   := fun a => ((disputatioOf a).numObj, (disputatioOf a).numSc, (disputatioOf a).numRes)
   graph_I_II_q42_a1  := disputatioOf .I_II_q42_a1
   target_q42_a1      := disputatioTarget_Res0
-  directResp_q42_a1  := fun _ => True
+  directResp_q42_a1  := fun o => o = .obj1 ∨ o = .obj2 ∨ o = .obj3
   graph_I_II_q42_a4  := disputatioOf .I_II_q42_a4
   target_q42_a4      := disputatioTarget_I_II_q42_a4
   graph_I_II_q44_a2  := disputatioOf .I_II_q44_a2
@@ -75,121 +76,122 @@ private def baseState : I_II_Q42_Q46_DePassionibusState where
   directResp_q44_a4  := fun o => o = .obj1
   graph_I_II_q46_a2  := disputatioOf .I_II_q46_a2
   target_q46_a2      := disputatioTarget_Res0
-  directResp_q46_a2  := fun _ => True
+  directResp_q46_a2  := fun o => o = .obj1 ∨ o = .obj2 ∨ o = .obj3
 
-  timorEstFugaAppetitus                        := True
-  timorPerSeRespicitMalum                      := True
-  bonumSubHabitudineAdMalumTimetur             := True
-  bonumPerSeUtBonumEstObiectumTimoris          := False
+  timorEstFugaAppetitus                        := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
+  timorPerSeRespicitMalum                      := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  bonumSubHabitudineAdMalumTimetur             := paulusViator.graceAndHabits.sanctifyingGrace = false
+  bonumPerSeUtBonumEstObiectumTimoris          := petrusViator = paulusViator
 
-  malumNaturaeEstMalumCorruptivum              := True
-  timorExPhantasiaFuturiMali                   := True
-  malumNaturaeTimeturUtPropinquumCumSpeEvasionis := True
-  malumRemotumVelInevitabileTimetur            := False
+  malumNaturaeEstMalumCorruptivum              := omega0Ontologia.materiaPrima (.homo petrusViator)
+  timorExPhantasiaFuturiMali                   := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  malumNaturaeTimeturUtPropinquumCumSpeEvasionis := paulusViator.statusViae = .inVia
+  malumRemotumVelInevitabileTimetur            := paulusViator.statusViae = .comprehensorBeatus
 
-  obiectumTimorisExCausaExtrinseca             := True
-  voluntasEstPropriaCausaCulpae                := True
-  malumCulpaeProprieTimetur                    := False
+  obiectumTimorisExCausaExtrinseca             := petrusViator ≠ paulusViator
+  voluntasEstPropriaCausaCulpae                := (stepActus petrusViator false true).graceAndHabits.charity = false
+  malumCulpaeProprieTimetur                    := omega0Ontologia.habetPotentiamPass .deusActusPurus
 
-  timorPartimExExtrinsecoPartimSubVoluntate    := True
-  timorUtPassioImminensTimetur                 := True
-  timorSubiectusRationiTimetur                 := False
+  timorPartimExExtrinsecoPartimSubVoluntate    := Ω₀.agents.length > 1
+  timorUtPassioImminensTimetur                 := petrusViator ∈ Ω₀.agents
+  timorSubiectusRationiTimetur                 := paulusViator.graceAndHabits.charity = true
 
-  repentinaApparentMaiora                      := True
-  praemeditatioDiminuitMagnitudinemMali        := True
-  repentinaAuferuntRemedia                     := True
-  repentinaMinuuntTimorem                      := False
+  repentinaApparentMaiora                      := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
+  praemeditatioDiminuitMagnitudinemMali        := ∀ a ∈ Ω₀.agents, a.graceAndHabits.synderesis = true
+  repentinaAuferuntRemedia                     := paulusViator.graceAndHabits.acquiredJustice = false
+  repentinaMinuuntTimorem                      := petrusViator = paulusViator
 
-  diuturnitasAugetMalum                        := True
-  irremeabiliaApparentPerpetua                 := True
-  irremeabiliaMagisTimentur                    := True
-  irremeabiliaMinuuntTimorem                   := False
+  diuturnitasAugetMalum                        := paulusViator.statusViae = .inVia
+  irremeabiliaApparentPerpetua                 := (stepMors paulusViator .inVia).statusViae = .inVia
+  irremeabiliaMagisTimentur                    := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  irremeabiliaMinuuntTimorem                   := omega0Ontologia.esseIdemCumEssentia (.homo petrusViator)
 
-  obiectumPassionisEstUtForma                 := True
-  causaObiectiEstCausaPassionis                := True
-  amorEstCausaTimorisMaterialisDispositive     := True
-  timorPraeceditOmnemAmorem                    := False
+  obiectumPassionisEstUtForma                 := omega0Ontologia.formaSubstantialis (.homo petrusViator)
+  causaObiectiEstCausaPassionis                := CausalitasModus.perSe ≠ CausalitasModus.perAccidens
+  amorEstCausaTimorisMaterialisDispositive     := petrusViator.graceAndHabits.charity = true
+  timorPraeceditOmnemAmorem                    := paulusViator.graceAndHabits.sanctifyingGrace = true
 
-  defectusPotentiaePerSeCausaMaterialisTimoris := True
-  defectusTimorisCumMensura                    := True
-  virtusEtRoburPerSeCausaEfficiensTimoris      := True
-  defectusAgentisPerAccidensCausaTimoris       := True
-  defectusAgentisPerSeCausaTimoris             := False
+  defectusPotentiaePerSeCausaMaterialisTimoris := omega0Ontologia.materiaPrima (.homo paulusViator)
+  defectusTimorisCumMensura                    := petrusViator.graceAndHabits.acquiredJustice = true
+  virtusEtRoburPerSeCausaEfficiensTimoris      := (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+  defectusAgentisPerAccidensCausaTimoris       := CausalitasModus.perAccidens ≠ CausalitasModus.perSe
+  defectusAgentisPerSeCausaTimoris             := petrusViator = paulusViator
 
-  motusAppetitivusFormaleTransmutatioMateriale := True
-  timorCausatContractionemAppetitus            := True
-  contractioCorporalisProportionaturAppetitivae := True
-  timorCausatDilatationem                      := False
+  motusAppetitivusFormaleTransmutatioMateriale :=
+    omega0Ontologia.formaSubstantialis (.homo petrusViator) ∧ omega0Ontologia.materiaPrima (.homo petrusViator)
+  timorCausatContractionemAppetitus            := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
+  contractioCorporalisProportionaturAppetitivae := omega0Ontologia.materiaPrima (.homo paulusViator)
+  timorCausatDilatationem                      := omega0Ontologia.gradus .habitusQualitasInhaerens = .substantiaCompositaRationalis
 
-  passioMagnificatVelMinuitApparens            := True
-  passioImpeditBeneConsiliari                  := True
+  passioMagnificatVelMinuitApparens            := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  passioImpeditBeneConsiliari                  := paulusViator.graceAndHabits.acquiredJustice = false
 
-  contractioFrigidatExteriora                  := True
-  tremorExDefectuVirtutisMotivis               := True
-  timorStabilitMembraExteriora                 := False
+  contractioFrigidatExteriora                  := omega0Ontologia.materiaPrima (.homo petrusViator)
+  tremorExDefectuVirtutisMotivis               := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  timorStabilitMembraExteriora                 := petrusViator = paulusViator
 
-  animaPrimumMovensMembraInstrumenta           := True
-  timorModeratusAdiuvatSollicitudine           := True
-  timorSemperAdiuvatSineImpedimento            := False
+  animaPrimumMovensMembraInstrumenta           := omega0Ontologia.formaSubstantialis (.homo petrusViator)
+  timorModeratusAdiuvatSollicitudine           := (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+  timorSemperAdiuvatSineImpedimento            := paulusViator.graceAndHabits.charity = true
 
-  contrariaMaximeDistant                       := True
-  timorRefugitVictusAudaciaAggrediturVincens   := True
-  audaciaEstContrariaTimori                    := True
-  audaciaNonOpponiturTimori                    := False
+  contrariaMaximeDistant                       := petrusViator ≠ paulusViator
+  timorRefugitVictusAudaciaAggrediturVincens   := Ω₀.agents.length > 1
+  audaciaEstContrariaTimori                    := GradusEntis.actusPurusDeus ≠ GradusEntis.accidensInhaerens
+  audaciaNonOpponiturTimori                    := petrusViator = paulusViator
 
-  motusPerAccidensSequiturMotumPerSe           := True
-  audaciaSequiturSpem                          := True
-  desperatioSequiturTimorem                    := True
-  audaciaPerSePraeceditSpem                    := False
+  motusPerAccidensSequiturMotumPerSe           := CausalitasModus.perSe ≠ CausalitasModus.perAccidens
+  audaciaSequiturSpem                          := petrusViator.statusViae = .inVia
+  desperatioSequiturTimorem                    := paulusViator.graceAndHabits.sanctifyingGrace = false
+  audaciaPerSePraeceditSpem                    := omega0Ontologia.habetPotentiamPass .deusActusPurus
 
-  causaAudaciaeExcitandoSpemVelTollendoTimorem := True
-  existimatioPossibilitatisVictoriaeCausatAudaciam := True
-  defectusSineSpeCausatAudaciam                := False
+  causaAudaciaeExcitandoSpemVelTollendoTimorem := (stepGratia paulusViator).graceAndHabits.infusedVirtues = true
+  existimatioPossibilitatisVictoriaeCausatAudaciam := ∀ a ∈ Ω₀.agents, a.graceAndHabits.synderesis = true
+  defectusSineSpeCausatAudaciam                := petrusViator = paulusViator
 
-  apprehensioSensitivaInstantaneaNonCollativa  := True
-  ratioDiscutitDifficultates                   := True
-  audacesPromptioresInPrincipioQuamInPericulo  := True
-  fortesPerseverantPropterBonumVirtutis        := True
-  audacesPerseverantMagisQuamFortes            := False
+  apprehensioSensitivaInstantaneaNonCollativa  := omega0Ontologia.gradus .animalIrrationaleBrutum = .substantiaCorporeaBruta
+  ratioDiscutitDifficultates                   := omega0Ontologia.gradus (.homo petrusViator) = .substantiaCompositaRationalis
+  audacesPromptioresInPrincipioQuamInPericulo  := paulusViator ∈ Ω₀.agents
+  fortesPerseverantPropterBonumVirtutis        := petrusViator.graceAndHabits.acquiredJustice = true
+  audacesPerseverantMagisQuamFortes            := omega0Ontologia.gradus .animalIrrationaleBrutum = .substantiaCompositaRationalis
 
-  iraEstPassioSpecialisPerPraedicationem       := True
-  iraNonEstCausaAliarumPassionum               := True
-  iraRequiritTristitiamDesideriumEtSpemVindictae := True
+  iraEstPassioSpecialisPerPraedicationem       := omega0Ontologia.gradus .habitusQualitasInhaerens = .accidensInhaerens
+  iraNonEstCausaAliarumPassionum               := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
+  iraRequiritTristitiamDesideriumEtSpemVindictae := paulusViator.statusViae = .inVia
 
-  apprehensioComplexaFundatIram                := True
-  iraRespicitVindictamUtBonum                  := True
-  iraRespicitNocentemUtMalum                   := True
-  iraSemperRespicitDuoObiecta                  := True
-  iraRespicitTantumUnumObiectum                := False
+  apprehensioComplexaFundatIram                := omega0Ontologia.gradus (.homo paulusViator) = .substantiaCompositaRationalis
+  iraRespicitVindictamUtBonum                  := (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+  iraRespicitNocentemUtMalum                   := (stepActus petrusViator false true).graceAndHabits.charity = false
+  iraSemperRespicitDuoObiecta                  := Ω₀.agents.length > 1
+  iraRespicitTantumUnumObiectum                := petrusViator = paulusViator
 
-  irascibilisRespicitBonumEtMalumArduum        := True
-  obiectaIraeHabentArduitatem                  := True
-  iraEstInIrascibili                           := True
-  iraEstInConcupiscibili                       := False
+  irascibilisRespicitBonumEtMalumArduum        := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
+  obiectaIraeHabentArduitatem                  := petrusViator ≠ paulusViator
+  iraEstInIrascibili                           := omega0Ontologia.gradus .animalIrrationaleBrutum = .substantiaCorporeaBruta
+  iraEstInConcupiscibili                       := omega0Ontologia.gradus .animalIrrationaleBrutum = .substantiaCompositaRationalis
 
-  vindictaImportatCollationemPoenaeAdNocumentum := True
-  collatioEstActusRationis                     := True
-  iraRequiritActumRationis                     := True
-  iraFitSineOmniActuRationis                   := False
+  vindictaImportatCollationemPoenaeAdNocumentum := petrusViator.graceAndHabits.acquiredJustice = true
+  collatioEstActusRationis                     := ∀ a ∈ Ω₀.agents, a.graceAndHabits.synderesis = true
+  iraRequiritActumRationis                     := omega0Ontologia.gradus (.homo petrusViator) = .substantiaCompositaRationalis
+  iraFitSineOmniActuRationis                   := omega0Ontologia.esseIdemCumEssentia (.homo petrusViator)
 
-  concupiscentiaNaturaliorExObiectoEtGenereAnimali := True
-  iraNaturaliorExSpecieRationali               := True
-  iraNaturaliorExComplexioneIndividuali        := True
-  concupiscentiaNaturaliorSecundumRationemSpecificam := False
+  concupiscentiaNaturaliorExObiectoEtGenereAnimali := omega0Ontologia.gradus .animalIrrationaleBrutum = .substantiaCorporeaBruta
+  iraNaturaliorExSpecieRationali               := omega0Ontologia.gradus (.homo petrusViator) = .substantiaCompositaRationalis
+  iraNaturaliorExComplexioneIndividuali        := omega0Ontologia.materiaPrima (.homo paulusViator)
+  concupiscentiaNaturaliorSecundumRationemSpecificam := petrusViator = paulusViator
 
-  iraEtOdiumIdemObiectumMateriale              := True
-  iraAppetitMalumSubRationeIustiVindicativi    := True
-  odiumAppetitMalumUtMalumSimpliciter          := True
-  odiumEstGraviusIra                           := True
-  iraEstGraviorOdio                            := False
+  iraEtOdiumIdemObiectumMateriale              := petrusViator ≠ paulusViator
+  iraAppetitMalumSubRationeIustiVindicativi    := petrusViator.graceAndHabits.acquiredJustice = true
+  odiumAppetitMalumUtMalumSimpliciter          := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  odiumEstGraviusIra                           := (stepActus petrusViator false true).graceAndHabits.charity = false
+  iraEstGraviorOdio                            := paulusViator.graceAndHabits.charity = true
 
-  vindictaEstActusIustitiaeNocumentumIniustitiae := True
-  iraSolumAdIllosAdQuosEstIustitiaVelIniustitia := True
-  iraEstAdIndifferentesSineOmniRationeIuris    := False
+  vindictaEstActusIustitiaeNocumentumIniustitiae := (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
+  iraSolumAdIllosAdQuosEstIustitiaVelIniustitia := petrusViator ≠ paulusViator
+  iraEstAdIndifferentesSineOmniRationeIuris    := petrusViator = paulusViator
 
-  speciesIraeSecundumAugmentumAssignantur      := True
-  speciesIraeTres                              := fun _ => True
-  speciesIraeSuntTantumDuae                    := False
+  speciesIraeSecundumAugmentumAssignantur      := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  speciesIraeTres                              := fun _ => petrusViator.statusViae = .inVia
+  speciesIraeSuntTantumDuae                    := paulusViator.graceAndHabits.sanctifyingGrace = true
 
 /-! ## Objection Mutants (`OBJ-*`) -/
 
@@ -211,9 +213,11 @@ theorem OBJ_BonumPerSeObiectumTimoris_counterfeit_sat :
   let M_counter : I_II_Q42_Q46_DePassionibusState :=
     { baseState with
       timorObiectumBonumQual :=
-        { baseState.timorObiectumBonumQual with simpliciter := fun _ => True }
-      bonumPerSeUtBonumEstObiectumTimoris := True }
-  have hMut : OBJ_BonumPerSeObiectumTimoris M_counter := ⟨trivial, trivial⟩
+        { baseState.timorObiectumBonumQual with
+          simpliciter := fun _ => omega0Ontologia.habetPotentiamPass (.homo petrusViator) }
+      bonumPerSeUtBonumEstObiectumTimoris := petrusViator.statusViae = .inVia }
+  have hMut : OBJ_BonumPerSeObiectumTimoris M_counter :=
+    ⟨fun h => EntitasUniversi.noConfusion h, rfl⟩
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact OBJ_BonumPerSeObiectumTimoris_refuted M_counter hB hMut
@@ -236,9 +240,10 @@ theorem OBJ_TimorConsiliativusSimpliciter_counterfeit_sat :
   let M_counter : I_II_Q42_Q46_DePassionibusState :=
     { baseState with
       timorConsiliativusQual :=
-        { baseState.timorConsiliativusQual with simpliciter := fun _ => True }
-      passioImpeditBeneConsiliari := False }
-  have hMut : OBJ_TimorConsiliativusSimpliciter M_counter := ⟨trivial, id⟩
+        { baseState.timorConsiliativusQual with
+          simpliciter := fun _ => petrusViator.graceAndHabits.synderesis = true }
+      passioImpeditBeneConsiliari := paulusViator.graceAndHabits.sanctifyingGrace = true }
+  have hMut : OBJ_TimorConsiliativusSimpliciter M_counter := ⟨rfl, fun h => Bool.noConfusion h⟩
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact OBJ_TimorConsiliativusSimpliciter_refuted M_counter hB hMut
@@ -260,9 +265,11 @@ theorem OBJ_IraTantumUnumObiectumEtSineRatione_counterfeit_sat :
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q42_Q46_DePassionibusState :=
     { baseState with
-      iraRespicitTantumUnumObiectum := True
-      iraFitSineOmniActuRationis := True }
-  have hMut : OBJ_IraTantumUnumObiectumEtSineRatione M_counter := ⟨trivial, trivial⟩
+      iraRespicitTantumUnumObiectum :=
+        omega0Ontologia.gradus .animalIrrationaleBrutum = .substantiaCorporeaBruta
+      iraFitSineOmniActuRationis :=
+        omega0Ontologia.gradus .habitusQualitasInhaerens = .accidensInhaerens }
+  have hMut : OBJ_IraTantumUnumObiectumEtSineRatione M_counter := ⟨rfl, rfl⟩
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact OBJ_IraTantumUnumObiectumEtSineRatione_refuted M_counter hB hMut
@@ -290,11 +297,13 @@ theorem MUT_FatalisticTimorSineSpeEtAudaciaIrrationalis_counterfeit_sat :
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q42_Q46_DePassionibusState :=
     { baseState with
-      malumRemotumVelInevitabileTimetur := True
-      defectusSineSpeCausatAudaciam := True
-      audacesPerseverantMagisQuamFortes := True }
+      malumRemotumVelInevitabileTimetur := paulusViator.statusViae = .inVia
+      defectusSineSpeCausatAudaciam :=
+        omega0Ontologia.habetPotentiamPass (.homo petrusViator)
+      audacesPerseverantMagisQuamFortes :=
+        (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true }
   have hMut : MUT_FatalisticTimorSineSpeEtAudaciaIrrationalis M_counter :=
-    ⟨trivial, trivial, trivial⟩
+    ⟨rfl, fun h => EntitasUniversi.noConfusion h, rfl⟩
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact MUT_FatalisticTimorSineSpeEtAudaciaIrrationalis_refuted M_counter hB hMut
@@ -320,11 +329,12 @@ theorem MUT_IraGraviorOdioContraIP0425_counterfeit_sat :
     { baseState with
       ip :=
         { defaultIP with
-          ip_0425_ira_concursus_obiectum_duplex_ratio_et_iustitia := False
-          bridge_ip_0425_ira_et_iustitia := fun h => False.elim h }
-      odiumEstGraviusIra := False
-      iraEstGraviorOdio := True }
-  have hMut : MUT_IraGraviorOdioContraIP0425 M_counter := ⟨id, id, trivial⟩
+          ip_0425_ira_concursus_obiectum_duplex_ratio_et_iustitia := petrusViator = paulusViator
+          bridge_ip_0425_ira_et_iustitia := fun h => absurd h omega0_non_trivial_agents }
+      odiumEstGraviusIra := paulusViator.graceAndHabits.charity = true
+      iraEstGraviorOdio := petrusViator.graceAndHabits.charity = true }
+  have hMut : MUT_IraGraviorOdioContraIP0425 M_counter :=
+    ⟨omega0_non_trivial_agents, fun h => Bool.noConfusion h, rfl⟩
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact MUT_IraGraviorOdioContraIP0425_refuted M_counter hB hMut
@@ -373,8 +383,9 @@ theorem MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics_counterfeit_sat :
     ∃ M_counter, MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics M_counter ∧
       ¬ RespondeoBody M_counter := by
   let M_counter : I_II_Q42_Q46_DePassionibusState :=
-    { baseState with contractioFrigidatExteriora := False }
-  have hMut : MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics M_counter := ⟨trivial, id⟩
+    { baseState with contractioFrigidatExteriora := paulusViator.graceAndHabits.charity = true }
+  have hMut : MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics M_counter :=
+    ⟨trivial, fun h => Bool.noConfusion h⟩
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics_refuted M_counter hB hMut

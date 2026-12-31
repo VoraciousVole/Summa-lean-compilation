@@ -83,15 +83,7 @@ private def witnessResolvit (aid : ArticulusId) (res obj : Nat) (m : ModusResolu
 def witnessState : II_II_Q120_Q122_DeIustitiaState where
   ip := defaultIP
 
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   lexHumana := {
     estOrdinatioRationis := petrusViator ≠ paulusViator
     adBonumCommune       := 1 < witnessUniverse.agents.length

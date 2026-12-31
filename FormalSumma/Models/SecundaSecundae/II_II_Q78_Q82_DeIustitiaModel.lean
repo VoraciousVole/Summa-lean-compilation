@@ -121,8 +121,8 @@ def witnessState : II_II_Q78_Q82_DeIustitiaState where
     secundumQuid := fun m r => m = .perAccidens ∧ r = ratio_MutuumSubUsura
   }
   qualGraviorTransgressio := {
-    simpliciter := fun r => r = ratio_TransgressioVsOmissio
-    secundumQuid := fun c r => c = ratio_CasusGraviorParticularis ∧ r = ratio_OmissioParticularis
+    simpliciter := fun s => s = .transgressioVsOmissio
+    secundumQuid := fun c s => c = ratio_CasusGraviorParticularis ∧ s = .omissioParticularis
   }
   distReligioEtSanctitas := {
     idemRe := fun a b => (a = ratio_Religio ∧ b = ratio_Sanctitas) ∨ a = b
@@ -435,7 +435,7 @@ theorem witness_satisfies_body :
         id_II_II_q81_a1, id_II_II_q81_a2, id_II_II_q81_a3, id_II_II_q81_a4,
         id_II_II_q81_a5, id_II_II_q81_a6, id_II_II_q81_a7, id_II_II_q81_a8,
         id_II_II_q82_a1, id_II_II_q82_a2, id_II_II_q82_a3, id_II_II_q82_a4,
-        ratio_MutuumSubUsura, ratio_TransgressioVsOmissio, ratio_OmissioParticularis,
+        ratio_MutuumSubUsura,
         ratio_CasusGraviorParticularis, ratio_Religio, ratio_Sanctitas,
         ratio_PraeceptumNegativum]
 

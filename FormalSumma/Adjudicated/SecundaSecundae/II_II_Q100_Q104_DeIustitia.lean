@@ -1096,7 +1096,7 @@ theorem disputatio_all_non_bijective_landmarks
 /-! ### Constructive Consistency, Non-Vacuity, and Physics-Invariance Checks -/
 
 /-- Canonical Disputatio edge relation for `canonicalWitness`. -/
-def canonicalResolvit (aid : ArticulusId) (res obj : Nat) (mode : ModusResolutionis) : Prop :=
+private def canonicalResolvit (aid : ArticulusId) (res obj : Nat) (mode : ModusResolutionis) : Prop :=
   (aid = id_II_II_q100_a1 ∧
     ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨
      (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨
@@ -1211,7 +1211,7 @@ def canonicalResolvit (aid : ArticulusId) (res obj : Nat) (mode : ModusResolutio
      (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid)))
 
 /-- Canonical `Ω₀` witness satisfying `RespondeoBody` for Verifier instantiation and mutant flipping. -/
-def canonicalWitness : II_II_Q100_Q104_DeIustitiaState where
+private def canonicalWitness : II_II_Q100_Q104_DeIustitiaState where
   ip := defaultIP
   causalitasDeiSacramentalis := .causaPrincipalis
   causalitasMinistrorumSacramentalis := .causaInstrumentalis

@@ -222,7 +222,6 @@ structure II_II_Q27_Q31_DeCaritateState where
   numSedContra              : ArticulusId → Nat
   numResponsiones           : ArticulusId → Nat
   resolvit                  : ArticulusId → Nat → Nat → ModusResolutionis → Prop
-  resolvitSedContra         : ArticulusId → Nat → Nat → ModusResolutionis → Prop
   directeResponsus          : ArticulusId → Nat → Prop
   estArticulusNonBijectivus : ArticulusId → Prop
 
@@ -1038,7 +1037,7 @@ theorem disputatio_all_non_bijective_landmarks
 /-! ### Constructive Consistency, Non-Vacuity, and Physics-Invariance Checks -/
 
 /-- Canonical Ω₀ witness state satisfying `RespondeoBody` without `PhysicalCosmology`. -/
-def canonicalWitness : II_II_Q27_Q31_DeCaritateState where
+private def canonicalWitness : II_II_Q27_Q31_DeCaritateState where
   ip := defaultIP
   actusCaritatisPrior := .amareActivum
   genusActusCaritatis := .actusHumanus
@@ -1185,7 +1184,6 @@ def canonicalWitness : II_II_Q27_Q31_DeCaritateState where
     (aid = id_II_II_q31_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
     (aid = id_II_II_q31_a3 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨ (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
     (aid = id_II_II_q31_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise)))
-  resolvitSedContra := fun _ _ _ _ => False
   directeResponsus := fun aid obj =>
     (aid = id_II_II_q27_a5 ∧ (obj = 1 ∨ obj = 2 ∨ obj = 3)) ∨
     (aid = id_II_II_q27_a7 ∧ obj = 3) ∨

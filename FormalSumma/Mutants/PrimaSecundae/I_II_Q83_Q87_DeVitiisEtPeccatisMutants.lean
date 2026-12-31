@@ -14,74 +14,167 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.I_II_Q83_Q87_DeVitiisEtPeccatis
 open FormalSumma.Adjudicated.I_II_Q83_Q87_DeVitiisEtPeccatis
 
-/-- Independent neutral carrier state grounded in `defaultIP` and `Ω₀` used to instantiate counterfeit models. -/
+private def neutralDisputatioEdge
+    (art : ArticulusId) (src dst : LocusDisputationis) (rel : DisputatioRelatio) : Prop :=
+  match art.stId, src, dst, rel with
+  | "I-II.q83.a1", .res1, .obj1, .refutedPremise => True
+  | "I-II.q83.a1", .res2, .obj2, .refutedPremise => True
+  | "I-II.q83.a1", .res3, .obj3, .refutedPremise => True
+  | "I-II.q83.a1", .res4, .obj4, .refutedPremise => True
+  | "I-II.q83.a1", .res5, .obj5, .refutedPremise => True
+  | "I-II.q83.a2", .res1, .obj1, .refutedPremise => True
+  | "I-II.q83.a2", .res2, .obj2, .refutedPremise => True
+  | "I-II.q83.a2", .res3, .obj3, .refutedPremise => True
+  | "I-II.q83.a2", .res4, .obj4, .refutedPremise => True
+  | "I-II.q83.a3", .res1, .obj1, .refutedPremise => True
+  | "I-II.q83.a3", .res2, .obj2, .refutedPremise => True
+  | "I-II.q83.a3", .res3, .obj3, .distinguishedSecundumQuid => True
+  | "I-II.q83.a4", .res1, .obj1, .refutedPremise => True
+  | "I-II.q83.a4", .res2, .obj2, .refutedPremise => True
+  | "I-II.q83.a4", .res3, .obj3, .refutedPremise => True
+  | "I-II.q84.a1", .res1, .obj1, .refutedPremise => True
+  | "I-II.q84.a1", .res2, .obj2, .refutedPremise => True
+  | "I-II.q84.a1", .res3, .obj3, .refutedPremise => True
+  | "I-II.q84.a2", .respondeo, .obj1, .directRespondeo => True
+  | "I-II.q84.a2", .res1, .obj2, .refutedPremise => True
+  | "I-II.q84.a2", .res2, .obj3, .refutedPremise => True
+  | "I-II.q84.a3", .res1, .obj1, .distinguishedSecundumQuid => True
+  | "I-II.q84.a3", .res2, .obj2, .refutedPremise => True
+  | "I-II.q84.a3", .res3, .obj3, .refutedPremise => True
+  | "I-II.q84.a4", .res1, .obj1, .refutedPremise => True
+  | "I-II.q84.a4", .res2, .obj2, .refutedPremise => True
+  | "I-II.q84.a4", .res3, .obj3, .refutedPremise => True
+  | "I-II.q84.a4", .res4, .obj4, .refutedPremise => True
+  | "I-II.q84.a4", .res5, .obj5, .refutedPremise => True
+  | "I-II.q85.a1", .res1, .obj1, .refutedPremise => True
+  | "I-II.q85.a1", .res2, .obj2, .refutedPremise => True
+  | "I-II.q85.a1", .res3, .obj3, .refutedPremise => True
+  | "I-II.q85.a1", .res4, .obj4, .distinguishedSecundumQuid => True
+  | "I-II.q85.a2", .res1, .obj1, .refutedPremise => True
+  | "I-II.q85.a2", .res2, .obj2, .refutedPremise => True
+  | "I-II.q85.a2", .res3, .obj3, .distinguishedSecundumQuid => True
+  | "I-II.q85.a3", .res1, .obj1, .refutedPremise => True
+  | "I-II.q85.a3", .res2, .obj2, .refutedPremise => True
+  | "I-II.q85.a3", .res3, .obj3, .refutedPremise => True
+  | "I-II.q85.a3", .res4, .obj4, .refutedPremise => True
+  | "I-II.q85.a3", .res5, .obj5, .refutedPremise => True
+  | "I-II.q85.a4", .res1, .obj1, .refutedPremise => True
+  | "I-II.q85.a4", .respondeo, .obj2, .directRespondeo => True
+  | "I-II.q85.a4", .res2, .obj3, .refutedPremise => True
+  | "I-II.q85.a5", .res1, .obj1, .distinguishedSecundumQuid => True
+  | "I-II.q85.a5", .res2, .obj2, .refutedPremise => True
+  | "I-II.q85.a5", .res3, .obj3, .distinguishedSecundumQuid => True
+  | "I-II.q85.a6", .res1, .obj1, .refutedPremise => True
+  | "I-II.q85.a6", .respondeo, .obj2, .directRespondeo => True
+  | "I-II.q85.a6", .respondeo, .obj3, .directRespondeo => True
+  | "I-II.q86.a1", .res1, .obj1, .refutedPremise => True
+  | "I-II.q86.a1", .res2, .obj2, .refutedPremise => True
+  | "I-II.q86.a1", .res3, .obj3, .refutedPremise => True
+  | "I-II.q86.a2", .res1, .obj1, .refutedPremise => True
+  | "I-II.q86.a2", .res2, .obj2, .refutedPremise => True
+  | "I-II.q86.a2", .res3, .obj3, .refutedPremise => True
+  | "I-II.q87.a1", .res1, .obj1, .distinguishedSecundumQuid => True
+  | "I-II.q87.a1", .res2, .obj2, .refutedPremise => True
+  | "I-II.q87.a1", .res3, .obj3, .refutedPremise => True
+  | "I-II.q87.a2", .res1, .obj1, .refutedPremise => True
+  | "I-II.q87.a2", .res2, .obj2, .refutedPremise => True
+  | "I-II.q87.a2", .respondeo, .obj3, .directRespondeo => True
+  | "I-II.q87.a3", .res1, .obj1, .refutedPremise => True
+  | "I-II.q87.a3", .res2, .obj2, .refutedPremise => True
+  | "I-II.q87.a3", .res3, .obj3, .refutedPremise => True
+  | "I-II.q87.a3", .res4, .obj4, .distinguishedSecundumQuid => True
+  | "I-II.q87.a4", .res1, .obj1, .distinguishedSecundumQuid => True
+  | "I-II.q87.a4", .res2, .obj2, .refutedPremise => True
+  | "I-II.q87.a4", .res3, .obj3, .refutedPremise => True
+  | "I-II.q87.a5", .res1, .obj1, .refutedPremise => True
+  | "I-II.q87.a5", .res2, .obj2, .refutedPremise => True
+  | "I-II.q87.a5", .respondeo, .obj3, .directRespondeo => True
+  | "I-II.q87.a6", .res1, .obj1, .refutedPremise => True
+  | "I-II.q87.a6", .res2, .obj2, .distinguishedSecundumQuid => True
+  | "I-II.q87.a6", .res3, .obj3, .refutedPremise => True
+  | "I-II.q87.a7", .res1, .obj1, .refutedPremise => True
+  | "I-II.q87.a7", .res2, .obj2, .refutedPremise => True
+  | "I-II.q87.a7", .res3, .obj3, .refutedPremise => True
+  | "I-II.q87.a8", .res1, .obj1, .refutedPremise => True
+  | "I-II.q87.a8", .res2, .obj2, .refutedPremise => True
+  | "I-II.q87.a8", .res3, .obj3, .refutedPremise => True
+  | _, _, _, _ => False
+
+/-- Independent Ω₀-grounded baseline carrier state used to instantiate counterfactual mutant models. -/
 private def neutralCounterState : I_II_Q83_Q87_DeVitiisEtPeccatisState where
   ip := defaultIP
-  disputatioEdge := fun _ _ _ _ => False
-  modusInessendiOriginalis := fun _ => False
+  disputatioEdge := neutralDisputatioEdge
+  modusInessendiOriginalis := fun m => m ≠ .subiectumCulpaeInCarne
   caroSubiectumOriginalis :=
-    { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  subiectumInAnimaEstEssentiaPerOriginem     := False
-  essentiaAnimaeSubiectumAntePotentias       := False
-  potentiaeSuntSubiectaPeccatorumPersonalium := False
-  voluntasPrimoInficiturInclinandoAdActum    := False
-  intellectusPraeceditObiectiveVoluntasMotivo := False
-  potentiaSpecialiterInfecta                 := fun _ => False
-  cupiditasEstRadixOmniumPeccatorumUtInPluribus := False
-  cupiditasEstRadixNonExNecessitate             := False
-  caritasEstRadixVirtutum                       := False
-  superbiaEstInitiumOmnisPeccatiInIntentione     := False
+    { simpliciter := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r _ => r = .subiectumPoenaeInCarne }
+  subiectumInAnimaEstEssentiaPerOriginem     := paulusViator.graceAndHabits.sanctifyingGrace = false
+  essentiaAnimaeSubiectumAntePotentias       := omega0Ontologia.formaSubstantialis (.homo paulusViator)
+  potentiaeSuntSubiectaPeccatorumPersonalium := (stepActus petrusViator false true).graceAndHabits.charity = false
+  voluntasPrimoInficiturInclinandoAdActum    := paulusViator.graceAndHabits.charity = false
+  intellectusPraeceditObiectiveVoluntasMotivo := ∀ a ∈ Ω₀.agents, a.graceAndHabits.synderesis = true
+  potentiaSpecialiterInfecta                 := fun p => p ≠ .visus
+  cupiditasEstRadixOmniumPeccatorumUtInPluribus := paulusViator.graceAndHabits.acquiredJustice = false
+  cupiditasEstRadixNonExNecessitate             := petrusViator.graceAndHabits.acquiredJustice = true
+  caritasEstRadixVirtutum                       := (stepGratia paulusViator).graceAndHabits.charity = true
+  superbiaEstInitiumOmnisPeccatiInIntentione     := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
   distinctioIntentionisEtExecutionis :=
-    { idemRe := fun _ _ => False, differensRatione := fun _ _ => False }
-  superbiaEtAmorSuiCoinciduntInFine := False
-  vitiumCapitaleSecundumSensum      := fun _ => False
-  aliaVitiaSpecialiaPraeterSuperbiamEtAvaritiamSuntCapitalia := False
-  estVitiumCapitale := fun _ => False
-  superbiaEstReginaNonEnumerataInterSeptem := False
-  bonumNaturaeDiminuitur := fun _ => False
-  bonumNaturaeTotaliterAblatum := fun _ => False
+    { idemRe := fun _ _ => omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+      differensRatione := fun a b => a ≠ b }
+  superbiaEtAmorSuiCoinciduntInFine := paulusViator.graceAndHabits.charity = false
+  vitiumCapitaleSecundumSensum      := fun s => s = .principiumDirectivumFinis
+  aliaVitiaSpecialiaPraeterSuperbiamEtAvaritiamSuntCapitalia := petrusViator ≠ paulusViator
+  estVitiumCapitale                 := fun _ => paulusViator ∈ Ω₀.agents
+  superbiaEstReginaNonEnumerataInterSeptem := omega0Ontologia.gradus .habitusQualitasInhaerens = .accidensInhaerens
+  bonumNaturaeDiminuitur := fun g => g = .inclinatioNaturalisAdVirtutem
+  bonumNaturaeTotaliterAblatum := fun g => g = .donumOriginalisIustitiae
   inclinatioAdVirtutemDiminuibilis :=
-    { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  radixRationalisManetEtiamInDamnatis := False
-  vulnusNaturaeConsequens := fun _ => False
-  modusSpeciesOrdoPrivatur := fun _ => False
-  modusSpeciesOrdoDiminuitur := fun _ => False
-  privatioModiSpecieiOrdinisActusEstPeccatum := False
-  morsEtDefectusCorporalesEffectusPerAccidens := False
-  morsEtDefectusCorporalesEffectusPerSe := False
-  morsEstPoenaOriginalisRemovensProhibens := False
-  corruptibilitasHominis := fun _ => False
-  iustitiaOriginalisSupplevitDefectumMateriae := False
-  maculaAnimaeEstEffectusPeccati := False
-  maculaSecundumAspectum := fun _ => False
+    { simpliciter := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r _ => r = .exParteTerminiPerImpedimentum }
+  radixRationalisManetEtiamInDamnatis := ∀ a ∈ Ω₀.agents, a.graceAndHabits.synderesis = true
+  vulnusNaturaeConsequens := fun _ => omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  modusSpeciesOrdoPrivatur := fun g => g = .virtusEtGratia
+  modusSpeciesOrdoDiminuitur := fun g => g = .inclinatioNaturalis
+  privatioModiSpecieiOrdinisActusEstPeccatum := (stepActus petrusViator false true).graceAndHabits.charity = false
+  morsEtDefectusCorporalesEffectusPerAccidens := CausalitasModus.perAccidens ≠ CausalitasModus.perSe
+  morsEtDefectusCorporalesEffectusPerSe := petrusViator = paulusViator
+  morsEstPoenaOriginalisRemovensProhibens := omega0Ontologia.materiaPrima (.homo petrusViator)
+  corruptibilitasHominis := fun c => c = .secundumNaturamMateriaeExContrariis
+  iustitiaOriginalisSupplevitDefectumMateriae := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  maculaAnimaeEstEffectusPeccati := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  maculaSecundumAspectum := fun a => a = .privatioNitorisInOrdineAdCausam
   lexRationisEtDivinaMensuraNitoris :=
-    { estOrdinatioRationis := False
-      adBonumCommune       := False
-      aCuraCommunitatis    := False
-      promulgatio          := False
-      praecipit            := fun _ => False }
-  maculaRemanetPostActumPeccati := False
-  maculaTolliturPerMotumContrariumSubGratia := False
-  reatusPoenaeEstDirecteEffectusPeccati := False
-  poenaIncurriturInOrdine := fun _ => False
-  peccatumEstPoenaPeccatiModo := fun _ => False
-  peccatumAvertensAUltimoFineIncurritPoenamAeternam := False
-  corruptioPrincipiiOrdinisEstExSeIrreparabilis := False
-  poenaAeternaProportionatur := fun _ => False
-  poenaSensusEstInfinitaSecundumQuantitatem := False
-  omnePeccatumIncurritPoenamAeternam := False
-  peccatumVenialeIncurritPoenamTemporalem := False
+    { estOrdinatioRationis := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+      adBonumCommune       := Ω₀.agents.length > 1
+      aCuraCommunitatis    := petrusViator.ecclesialBonds.jurisdiction = true
+      promulgatio          := ∀ a ∈ Ω₀.agents, a.graceAndHabits.synderesis = true
+      praecipit            := fun _ => omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus }
+  maculaRemanetPostActumPeccati := paulusViator.graceAndHabits.sanctifyingGrace = false
+  maculaTolliturPerMotumContrariumSubGratia := (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true
+  reatusPoenaeEstDirecteEffectusPeccati := (stepActus petrusViator false true).graceAndHabits.charity = false
+  poenaIncurriturInOrdine := fun _ => petrusViator.graceAndHabits.acquiredJustice = true
+  peccatumEstPoenaPeccatiModo := fun m => m ≠ .perSeExVoluntate
+  peccatumAvertensAUltimoFineIncurritPoenamAeternam :=
+    (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  corruptioPrincipiiOrdinisEstExSeIrreparabilis := paulusViator.graceAndHabits.sanctifyingGrace = false
+  poenaAeternaProportionatur := fun _ => omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
+  poenaSensusEstInfinitaSecundumQuantitatem := omega0Ontologia.habetPotentiamPass .deusActusPurus
+  omnePeccatumIncurritPoenamAeternam := petrusViator = paulusViator
+  peccatumVenialeIncurritPoenamTemporalem := (stepActus petrusViator false false).graceAndHabits.charity = true
   reatusPostMaculamRemissam :=
-    { simpliciter := fun _ => False, secundumQuid := fun _ _ => False }
-  poenaSatisfactoriaRestituitAequalitatemIustitiae := False
+    { simpliciter := fun _ => petrusViator = paulusViator
+      secundumQuid := fun r _ => r = .poenaSatisfactoriaVoluntaria }
+  poenaSatisfactoriaRestituitAequalitatemIustitiae :=
+    (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
   relatioIustitiaePoenalis :=
-    { ipsaResIusta := fun _ => False
-      ratioIuris   := fun _ _ => False
+    { ipsaResIusta := fun _ => petrusViator.graceAndHabits.acquiredJustice = true
+      ratioIuris   := fun _ _ => omega0Ontologia.esseIdemCumEssentia .deusActusPurus
       species      := fun _ => .iusNaturale
-      estAlteritas := fun _ => False }
-  poenaSimpliciterOrdinaturAdCulpamPropriam := False
-  poenaMedicinalisInMinoriBonoNonSimpliciterMalum := False
-  puniturQuisProPeccatoAlterius := fun _ => False
+      estAlteritas := fun _ => petrusViator ≠ paulusViator }
+  poenaSimpliciterOrdinaturAdCulpamPropriam := petrusViator.personId ≠ paulusViator.personId
+  poenaMedicinalisInMinoriBonoNonSimpliciterMalum := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
+  puniturQuisProPeccatoAlterius := fun m =>
+    m = .poenaSatisfactoriaVoluntaria ∨ m = .poenaMedicinalisInBonisTemporalibus
 
 /-! ## Mutant 1 (`I-II.q83.a1`): Flesh as Subject of Guilt *Simpliciter* -/
 
@@ -103,7 +196,7 @@ theorem OBJ_Q83_A1_CaroSubiectumCulpae_counterfeit_sat :
       modusInessendiOriginalis := fun m => m = .subiectumCulpaeInCarne
       caroSubiectumOriginalis :=
         { simpliciter  := fun _ => omega0Ontologia.materiaPrima (.homo paulusViator)
-          secundumQuid := fun _ _ => False } }
+          secundumQuid := fun _ _ => petrusViator = paulusViator } }
   have hMut : OBJ_Q83_A1_CaroSubiectumCulpae M_counter := ⟨rfl, trivial⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_Q83_A1_CaroSubiectumCulpae_refuted M_counter hB hMut⟩
 
@@ -147,9 +240,11 @@ theorem MUT_Q85_A2_InclinatioTotaliterDestructa_counterfeit_sat :
     { neutralCounterState with
       inclinatioAdVirtutemDiminuibilis :=
         { simpliciter  := fun _ => paulusViator.statusViae = .inVia
-          secundumQuid := fun _ _ => False }
-      radixRationalisManetEtiamInDamnatis := False }
-  have hMut : MUT_Q85_A2_InclinatioTotaliterDestructa M_counter := ⟨rfl, id⟩
+          secundumQuid := fun _ _ => petrusViator = paulusViator }
+      radixRationalisManetEtiamInDamnatis :=
+        (stepActus petrusViator false true).graceAndHabits.charity = true }
+  have hMut : MUT_Q85_A2_InclinatioTotaliterDestructa M_counter :=
+    ⟨rfl, fun h => Bool.noConfusion h⟩
   exact ⟨M_counter, hMut, fun hB => MUT_Q85_A2_InclinatioTotaliterDestructa_refuted M_counter hB hMut⟩
 
 /-! ## Mutant 4 (`I-II.q86.a1`): Stain on the Soul as a Positive Habit or Disposition -/

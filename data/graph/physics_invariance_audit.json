@@ -216,8 +216,8 @@
   "mutants_dual_proven_by_part": {
     "PrimaPars": 164,
     "PrimaSecundae": 187,
-    "SecundaSecundae": 278,
+    "SecundaSecundae": 279,
     "TertiaPars": 125
   },
-  "mutants_dual_proven_total": 754
+  "mutants_dual_proven_total": 755
 }

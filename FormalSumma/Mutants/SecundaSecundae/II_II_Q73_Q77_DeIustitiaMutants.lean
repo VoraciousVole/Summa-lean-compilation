@@ -38,10 +38,10 @@ private def baseState : II_II_Q73_Q77_DeIustitiaState where
     secundumQuid := fun m r => m = .perAccidens ∧ r = ratio_DetractioMateriaLevis
   }
   qualMaledictioIllicita := {
-    simpliciter := fun r => r = ratio_MaledictioSubRationeMali
+    simpliciter := fun s => s = .maledictioSubRationeMali
     secundumQuid := fun r x =>
       r = ratio_MaledictioSubRationeBoni ∧
-      (x = ratio_MaledictioSubRationeBoni ∨ x = ratio_MaledictioIrrationalis)
+      (x = .maledictioSubRationeBoni ∨ x = .maledictioCreaturaeIrrationalis)
   }
   qualVenditioPlusLicita := {
     simpliciter := fun _ => False

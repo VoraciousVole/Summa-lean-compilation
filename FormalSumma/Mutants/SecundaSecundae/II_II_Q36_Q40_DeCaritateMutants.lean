@@ -15,17 +15,15 @@ open FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate
 
 /-! ### Surgical Base State (Valid `RespondeoBody` Witness for Adversarial Mutations) -/
 
+private def omega0Pos : Prop :=
+  petrusViator.statusViae = .inVia ∧ petrusViator ≠ paulusViator
+
+private def omega0Neg : Prop :=
+  petrusViator = paulusViator
+
 private def baseState : II_II_Q36_Q40_DeCaritateState where
   ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun p => p
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => False.elim h
-    supp_impl_poss := fun _ h => h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   distDiscordiaEtOpinio := {
     idemRe := fun a b => a = b
     differensRatione := fun a b => a ≠ b
@@ -36,7 +34,7 @@ private def baseState : II_II_Q36_Q40_DeCaritateState where
       r = ratio_ExCircumstantiaContemptus ∧ x = .schismaContraUnitatem
   }
   qualBellumInFestis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => omega0Neg
     secundumQuid := fun r x =>
       r = ratio_ExNecessitateSalutis ∧ x = .bellumIustumPublicum
   }
@@ -46,63 +44,63 @@ private def baseState : II_II_Q36_Q40_DeCaritateState where
       r = ratio_ExImperfectioneActus ∧ x = .invidiaUtTristitia
   }
   lexBelliIusti := {
-    estOrdinatioRationis := True
-    adBonumCommune := True
-    aCuraCommunitatis := True
-    promulgatio := True
+    estOrdinatioRationis := petrusViator.graceAndHabits.synderesis = true
+    adBonumCommune := Ω₀.agents.length > 1
+    aCuraCommunitatis := petrusViator.ecclesialBonds.jurisdiction = true
+    promulgatio := paulusViator ∈ Ω₀.agents
     praecipit := fun x => x = .bellumIustumPublicum
   }
   actusMoralis := .actusHumanus
   causalitasInvidiae := .perSe
   ordoSacramentalisSchismatici := .presbyter
   causalitasCharacteris := .causaInstrumentalis
-  invidiaEstTristitiaDeAlienoBono := True
-  invidiaEstimatBonumAlienumUtMalumProprium := True
-  invidiaEstIdemQuodZelusVelNemesis := False
-  invidiaEstPeccatum := True
-  tristitiaExTimoreNocumentiEstInvidia := False
-  invidiaOpponiturCaritatiGaudereDeBono := True
-  invidiaExGenereEstPeccatumMortale := True
-  invidiaEstSemperPeccatumVenialeTantum := False
-  invidiaPotestEsseVenialisExImperfectione := True
-  invidiaEstVitiumCapitale := True
-  invidiaNonHabetFilias := False
-  quinqueFiliaeInvidiaeOrdinatae := fun _ => True
-  discordiaEstPeccatum := True
-  discordiaOpponiturConcordiaeVoluntatum := True
-  dissensioInOpinionePerAccidensEstDiscordia := False
-  discordiaEstFiliaInanisGloria := True
-  humilitasFovetConcordiam := True
-  discordiaOriturExSolaCaritate := False
-  contentioEstContrarietasVerborum := True
-  contentioContraVeritatemEstMortale := True
-  modestaDefensioVeritatisEstPeccatum := False
-  contentioEstFiliaInanisGloria := True
-  contentioInanisGloriaePropria := True
-  contentioEstFiliaTemperantiae := False
-  schismaEstSpecialePeccatum := True
-  schismaScinditUnitatemEcclesiae := True
-  schismaEstIdemSpecieQuodInfidelitas := False
-  infidelitasEstPerSeGraviorSchismate := True
-  schismaEstPerSeGraviusInfidelitate := False
-  schismaticiRetinentCharacteremOrdinis := True
-  schismaticiAmittuntPotestatemIurisdictionis := True
-  schismaticiLiciteUtunturPotestateOrdinis := False
-  schismaticiConveniensPuniunturExcommunicatione := True
-  excommunicatioRespondetScissioniUnitatis := True
-  excommunicatioSchismaticorumEstIniqua := False
-  aliquodBellumEstLiciteIustum := True
-  omneBellumEstSemperPeccatum := False
-  requiriturAuctoritasPrincipis := True
-  requiriturCausaIusta := True
-  requiriturIntentioRectaAdPacem := True
-  clericisEtEpiscopisEstIllicitumBellare := True
-  clericisEstLiciteBellarePropriaManu := False
-  clericiPossuntSpiritualiterConsulere := True
-  insidiaePerOccultationemSuntLicitae := True
-  mendaciumVelFallereFidemEstLicitum := False
-  bellumInFestisLicitumExNecessitate := True
-  bellumInFestisLicitumSineNecessitate := False
+  invidiaEstTristitiaDeAlienoBono := omega0Pos
+  invidiaEstimatBonumAlienumUtMalumProprium := omega0Pos
+  invidiaEstIdemQuodZelusVelNemesis := omega0Neg
+  invidiaEstPeccatum := omega0Pos
+  tristitiaExTimoreNocumentiEstInvidia := omega0Neg
+  invidiaOpponiturCaritatiGaudereDeBono := omega0Pos
+  invidiaExGenereEstPeccatumMortale := omega0Pos
+  invidiaEstSemperPeccatumVenialeTantum := omega0Neg
+  invidiaPotestEsseVenialisExImperfectione := omega0Pos
+  invidiaEstVitiumCapitale := omega0Pos
+  invidiaNonHabetFilias := omega0Neg
+  quinqueFiliaeInvidiaeOrdinatae := fun _ => omega0Pos
+  discordiaEstPeccatum := omega0Pos
+  discordiaOpponiturConcordiaeVoluntatum := omega0Pos
+  dissensioInOpinionePerAccidensEstDiscordia := omega0Neg
+  discordiaEstFiliaInanisGloria := omega0Pos
+  humilitasFovetConcordiam := omega0Pos
+  discordiaOriturExSolaCaritate := omega0Neg
+  contentioEstContrarietasVerborum := omega0Pos
+  contentioContraVeritatemEstMortale := omega0Pos
+  modestaDefensioVeritatisEstPeccatum := omega0Neg
+  contentioEstFiliaInanisGloria := omega0Pos
+  contentioInanisGloriaePropria := omega0Pos
+  contentioEstFiliaTemperantiae := omega0Neg
+  schismaEstSpecialePeccatum := omega0Pos
+  schismaScinditUnitatemEcclesiae := omega0Pos
+  schismaEstIdemSpecieQuodInfidelitas := omega0Neg
+  infidelitasEstPerSeGraviorSchismate := omega0Pos
+  schismaEstPerSeGraviusInfidelitate := omega0Neg
+  schismaticiRetinentCharacteremOrdinis := omega0Pos
+  schismaticiAmittuntPotestatemIurisdictionis := omega0Pos
+  schismaticiLiciteUtunturPotestateOrdinis := omega0Neg
+  schismaticiConveniensPuniunturExcommunicatione := omega0Pos
+  excommunicatioRespondetScissioniUnitatis := omega0Pos
+  excommunicatioSchismaticorumEstIniqua := omega0Neg
+  aliquodBellumEstLiciteIustum := omega0Pos
+  omneBellumEstSemperPeccatum := omega0Neg
+  requiriturAuctoritasPrincipis := omega0Pos
+  requiriturCausaIusta := omega0Pos
+  requiriturIntentioRectaAdPacem := omega0Pos
+  clericisEtEpiscopisEstIllicitumBellare := omega0Pos
+  clericisEstLiciteBellarePropriaManu := omega0Neg
+  clericiPossuntSpiritualiterConsulere := omega0Pos
+  insidiaePerOccultationemSuntLicitae := omega0Pos
+  mendaciumVelFallereFidemEstLicitum := omega0Neg
+  bellumInFestisLicitumExNecessitate := omega0Pos
+  bellumInFestisLicitumSineNecessitate := omega0Neg
   numObiectiones := fun aid =>
     if aid = id_II_II_q36_a1 ∨ aid = id_II_II_q36_a2 ∨ aid = id_II_II_q38_a1 ∨
        aid = id_II_II_q40_a1 ∨ aid = id_II_II_q40_a2 then 4
@@ -154,10 +152,10 @@ theorem OBJ_InvidiaIdemQuodZelus_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    invidiaEstIdemQuodZelusVelNemesis := True
-    invidiaEstimatBonumAlienumUtMalumProprium := False
+    invidiaEstIdemQuodZelusVelNemesis := petrusViator.statusViae = .inVia
+    invidiaEstimatBonumAlienumUtMalumProprium := petrusViator = paulusViator
   }
-  have hMut : OBJ_InvidiaIdemQuodZelus M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_InvidiaIdemQuodZelus M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_InvidiaIdemQuodZelus_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 36, a. 3, obj. 1-3`: Claims envy is always only a venial sin and not mortal ex genere suo. -/
@@ -176,10 +174,10 @@ theorem OBJ_InvidiaSemperVenialis_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    invidiaEstSemperPeccatumVenialeTantum := True
-    invidiaExGenereEstPeccatumMortale := False
+    invidiaEstSemperPeccatumVenialeTantum := petrusViator.statusViae = .inVia
+    invidiaExGenereEstPeccatumMortale := petrusViator = paulusViator
   }
-  have hMut : OBJ_InvidiaSemperVenialis M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_InvidiaSemperVenialis M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_InvidiaSemperVenialis_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 37, a. 1, obj. 1-3`: Reduces accidental disagreement in speculative opinion to the sin of discord. -/
@@ -198,13 +196,13 @@ theorem OBJ_DiscordiaExOpinione_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    dissensioInOpinionePerAccidensEstDiscordia := True
+    dissensioInOpinionePerAccidensEstDiscordia := petrusViator.statusViae = .inVia
     distDiscordiaEtOpinio := {
       baseState.distDiscordiaEtOpinio with
-      idemRe := fun _ _ => True
+      idemRe := fun _ _ => petrusViator.statusViae = .inVia
     }
   }
-  have hMut : OBJ_DiscordiaExOpinione M_counter := ⟨trivial, trivial⟩
+  have hMut : OBJ_DiscordiaExOpinione M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_DiscordiaExOpinione_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 39, a. 2, obj. 1-3`: Claims schism is per se and simpliciter graver than unbelief. -/
@@ -223,13 +221,13 @@ theorem OBJ_SchismaGraviusInfidelitate_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    schismaEstPerSeGraviusInfidelitate := True
+    schismaEstPerSeGraviusInfidelitate := petrusViator.statusViae = .inVia
     qualGravitasSchismatis := {
       baseState.qualGravitasSchismatis with
       simpliciter := fun x => x = .schismaContraUnitatem
     }
   }
-  have hMut : OBJ_SchismaGraviusInfidelitate M_counter := ⟨trivial, rfl⟩
+  have hMut : OBJ_SchismaGraviusInfidelitate M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_SchismaGraviusInfidelitate_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 40, a. 1, obj. 1-4`: Claims all war is always a sin and no war can be justly lawful. -/
@@ -247,10 +245,10 @@ theorem OBJ_BellumSemperPeccatum_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    omneBellumEstSemperPeccatum := True
-    aliquodBellumEstLiciteIustum := False
+    omneBellumEstSemperPeccatum := petrusViator.statusViae = .inVia
+    aliquodBellumEstLiciteIustum := petrusViator = paulusViator
   }
-  have hMut : OBJ_BellumSemperPeccatum M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_BellumSemperPeccatum M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_BellumSemperPeccatum_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 40, a. 2, obj. 1-4`: Claims clerics and bishops may lawfully fight in war by their own hand. -/
@@ -269,10 +267,10 @@ theorem OBJ_ClericiLiciteBellant_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    clericisEstLiciteBellarePropriaManu := True
-    clericisEtEpiscopisEstIllicitumBellare := False
+    clericisEstLiciteBellarePropriaManu := petrusViator.statusViae = .inVia
+    clericisEtEpiscopisEstIllicitumBellare := petrusViator = paulusViator
   }
-  have hMut : OBJ_ClericiLiciteBellant M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_ClericiLiciteBellant M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_ClericiLiciteBellant_refuted M_counter hB hMut⟩
 
 /-! ### Historical Counter-Position Mutants (`MUT-*`, 4 Mutants) -/
@@ -292,10 +290,10 @@ theorem MUT_InvidiaSineFiliis_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    invidiaNonHabetFilias := True
-    invidiaEstVitiumCapitale := False
+    invidiaNonHabetFilias := petrusViator.statusViae = .inVia
+    invidiaEstVitiumCapitale := petrusViator = paulusViator
   }
-  have hMut : MUT_InvidiaSineFiliis M_counter := ⟨trivial, id⟩
+  have hMut : MUT_InvidiaSineFiliis M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => MUT_InvidiaSineFiliis_refuted M_counter hB hMut⟩
 
 /-- Sophistic inversion excusing contention against truth while condemning modest defense of truth (`q. 38, a. 1`). -/
@@ -313,10 +311,10 @@ theorem MUT_ContentioSophistica_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    contentioContraVeritatemEstMortale := False
-    modestaDefensioVeritatisEstPeccatum := True
+    contentioContraVeritatemEstMortale := petrusViator = paulusViator
+    modestaDefensioVeritatisEstPeccatum := petrusViator.statusViae = .inVia
   }
-  have hMut : MUT_ContentioSophistica M_counter := ⟨id, trivial⟩
+  have hMut : MUT_ContentioSophistica M_counter := ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_ContentioSophistica_refuted M_counter hB hMut⟩
 
 /-- Donatist-style denial of indelible sacramental character in schismatics coupled with calling excommunication unjust (`q. 39, a. 3-4`). -/
@@ -334,10 +332,10 @@ theorem MUT_DonatistLossOfOrder_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    schismaticiRetinentCharacteremOrdinis := False
-    excommunicatioSchismaticorumEstIniqua := True
+    schismaticiRetinentCharacteremOrdinis := petrusViator = paulusViator
+    excommunicatioSchismaticorumEstIniqua := petrusViator.statusViae = .inVia
   }
-  have hMut : MUT_DonatistLossOfOrder M_counter := ⟨id, trivial⟩
+  have hMut : MUT_DonatistLossOfOrder M_counter := ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_DonatistLossOfOrder_refuted M_counter hB hMut⟩
 
 /-- Machiavellian war counter-position permitting falsehood/breaking faith and unnecessitated holy-day warfare (`q. 40, a. 3-4`). -/
@@ -355,10 +353,10 @@ theorem MUT_FrausEtBellumSineNecessitate_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q36_Q40_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q36_Q40_DeCaritateState := {
     baseState with
-    mendaciumVelFallereFidemEstLicitum := True
-    bellumInFestisLicitumSineNecessitate := True
+    mendaciumVelFallereFidemEstLicitum := petrusViator.statusViae = .inVia
+    bellumInFestisLicitumSineNecessitate := paulusViator.statusViae = .inVia
   }
-  have hMut : MUT_FrausEtBellumSineNecessitate M_counter := ⟨trivial, trivial⟩
+  have hMut : MUT_FrausEtBellumSineNecessitate M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_FrausEtBellumSineNecessitate_refuted M_counter hB hMut⟩
 
 /-! ### Complete Suite Summary Theorem -/

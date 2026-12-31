@@ -142,10 +142,10 @@ def witnessState : II_II_Q73_Q77_DeIustitiaState where
     secundumQuid := fun m r => m = .perAccidens ∧ r = ratio_DetractioMateriaLevis
   }
   qualMaledictioIllicita := {
-    simpliciter := fun r => r = ratio_MaledictioSubRationeMali
+    simpliciter := fun s => s = .maledictioSubRationeMali
     secundumQuid := fun r x =>
       r = ratio_MaledictioSubRationeBoni ∧
-      (x = ratio_MaledictioSubRationeBoni ∨ x = ratio_MaledictioIrrationalis)
+      (x = .maledictioSubRationeBoni ∨ x = .maledictioCreaturaeIrrationalis)
   }
   qualVenditioPlusLicita := {
     simpliciter := fun _ => False
@@ -348,8 +348,8 @@ theorem witness_satisfies_body :
         id_II_II_q76_a1, id_II_II_q76_a2, id_II_II_q76_a3, id_II_II_q76_a4,
         id_II_II_q77_a1, id_II_II_q77_a2, id_II_II_q77_a3, id_II_II_q77_a4,
         ratio_DetractioExIntentione, ratio_DetractioMateriaLevis,
-        ratio_MaledictioSubRationeMali, ratio_MaledictioSubRationeBoni,
-        ratio_MaledictioIrrationalis, ratio_VenditioPlusDamnoEmergente]
+        ratio_MaledictioSubRationeBoni,
+        ratio_VenditioPlusDamnoEmergente]
 
 /-! ### Non-Triviality Witnesses (`|D| > 1`) -/
 

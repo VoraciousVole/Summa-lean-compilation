@@ -41,7 +41,10 @@ def bonitasRank : EntitasUniversi → Nat
   | .angelusMichael                  => 80
   | .homo s                          => if s.graceAndHabits.sanctifyingGrace then 60 else 40
   | .panisSubstantia                 => 20
+  | .animalIrrationaleBrutum         => 25
+  | .corpusNaturaleLapideum          => 18
   | .speciesEucharisticaSineSubiecto => 15
+  | .habitusQualitasInhaerens        => 12
   | .albedoInhaerens                 => 10
 
 /-- Eternal law witness satisfying all four essential conditions of `ST I-II, q. 90, a. 4`. -/
@@ -58,7 +61,10 @@ def witnessRatio : EntitasUniversi → Ratio
   | .angelusMichael                  => ⟨"SubstantiaSeparata"⟩
   | .homo _                          => ⟨"AnimalRationale"⟩
   | .panisSubstantia                 => ⟨"SubstantiaCorporea"⟩
+  | .corpusNaturaleLapideum          => ⟨"SubstantiaNaturalis"⟩
+  | .animalIrrationaleBrutum         => ⟨"AnimalBrutum"⟩
   | .albedoInhaerens                 => ⟨"AccidensInhaerens"⟩
+  | .habitusQualitasInhaerens        => ⟨"HabitusQualitas"⟩
   | .speciesEucharisticaSineSubiecto => ⟨"SpeciesSacramentalisSineSubiecto"⟩
 
 /-- Qualified divine willing over `RespectusVoluntatis`, separating consequent/good-pleasure will from antecedent/sign will using `paulusViator`. -/
@@ -299,7 +305,10 @@ theorem witness_core_q19 : CoreQ19_Voluntas witnessState := by
       | deusActusPurus => exact ⟨trivial, trivial⟩
       | angelusMichael => exact ⟨trivial, trivial⟩
       | panisSubstantia => exact ⟨trivial, trivial⟩
+      | corpusNaturaleLapideum => exact ⟨trivial, trivial⟩
+      | animalIrrationaleBrutum => exact ⟨trivial, trivial⟩
       | albedoInhaerens => exact ⟨trivial, trivial⟩
+      | habitusQualitasInhaerens => exact ⟨trivial, trivial⟩
       | speciesEucharisticaSineSubiecto => exact ⟨trivial, trivial⟩
     · exact ⟨.homo paulusViator, trivial, ⟨rfl, rfl⟩, fun h => h⟩
   -- a.7
@@ -323,7 +332,10 @@ theorem witness_core_q19 : CoreQ19_Voluntas witnessState := by
       | deusActusPurus => exact hMal
       | angelusMichael => exact hMal
       | panisSubstantia => exact hMal
+      | corpusNaturaleLapideum => exact hMal
+      | animalIrrationaleBrutum => exact hMal
       | albedoInhaerens => exact hMal
+      | habitusQualitasInhaerens => exact hMal
       | speciesEucharisticaSineSubiecto => exact hMal
     · intro m _
       exact ⟨fun h => h, fun h => by

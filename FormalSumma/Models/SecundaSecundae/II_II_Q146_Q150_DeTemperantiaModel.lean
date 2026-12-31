@@ -123,15 +123,7 @@ private def witnessResolvitSedContra (aid : ArticulusId) (res sc : Nat) (m : Mod
 def witnessState : II_II_Q146_Q150_DeTemperantiaState where
   ip := defaultIP
 
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   lexEcclesiasticaIeiunii := {
     estOrdinatioRationis := petrusViator ≠ paulusViator
     adBonumCommune       := 1 < witnessUniverse.agents.length

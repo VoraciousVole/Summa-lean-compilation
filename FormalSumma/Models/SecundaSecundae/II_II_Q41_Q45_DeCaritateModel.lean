@@ -442,7 +442,6 @@ def witnessState : FormalSumma.Adjudicated.II_II_Q41_Q45_DeCaritate.II_II_Q41_Q4
     | "II-II.q45.a5" => res = obj ∧ 1 ≤ res ∧ res ≤ 3 ∧ mode = .refutedPremise
     | "II-II.q45.a6" => res = obj ∧ 1 ≤ res ∧ res ≤ 3 ∧ mode = .refutedPremise
     | _ => False
-  resolvitSedContra := fun _ _ _ _ => False
   directeResponsus := fun aid obj =>
     match aid.stId with
     | "II-II.q41.a1" => obj = 2

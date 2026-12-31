@@ -201,7 +201,6 @@ structure II_II_Q68_Q72_DeIustitiaState where
   numSedContra              : ArticulusId → Nat
   numResponsiones           : ArticulusId → Nat
   resolvit                  : ArticulusId → Nat → Nat → ModusResolutionis → Prop
-  directeResponsus          : ArticulusId → Nat → Prop
   estArticulusNonBijectivus : ArticulusId → Prop
 
 /-! ### Restrictive Disputatio Predicates (All 20 Bijective Articles) -/
@@ -919,7 +918,7 @@ theorem disputatio_all_twenty_bijective
 /-! ### Constructive Consistency, Non-Vacuity, and Physics-Invariance Checks -/
 
 /-- Canonical Ω₀ witness satisfying `RespondeoBody` for Verifier instantiation and mutant flipping. -/
-def canonicalWitness : II_II_Q68_Q72_DeIustitiaState where
+private def canonicalWitness : II_II_Q68_Q72_DeIustitiaState where
   ip := defaultIP
   ordoModalis := {
     necessariumAbsolute := fun _ => False
@@ -1023,7 +1022,6 @@ def canonicalWitness : II_II_Q68_Q72_DeIustitiaState where
     (res = 3 ∧ obj = 3 ∧
       if aid = id_II_II_q68_a3 then mode = .distinguishedSecundumQuid
       else mode = .refutedPremise)
-  directeResponsus := fun _ _ => False
   estArticulusNonBijectivus := fun _ => False
 
 /--

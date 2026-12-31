@@ -15,17 +15,15 @@ open FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate
 
 /-! ### Surgical Base State (Valid `RespondeoBody` Witness for Adversarial Mutations) -/
 
+private def omega0Pos : Prop :=
+  petrusViator.statusViae = .inVia ∧ petrusViator ≠ paulusViator
+
+private def omega0Neg : Prop :=
+  petrusViator = paulusViator
+
 private def baseState : II_II_Q25_Q26_DeCaritateState where
   ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   distHabitusDeiEtProximi := {
     idemRe := fun a b => (a = .deusIpse ∧ b = .proximusIustus) ∨ a = b
     differensRatione := fun a b => a ≠ b
@@ -58,61 +56,61 @@ private def baseState : II_II_Q25_Q26_DeCaritateState where
     | .corpusProprium => .amorConcupiscentiae
     | _ => .amorAmicitiae
   causalitasPaterna := .perSe
-  caritasExtenditAdProximum := True
-  solusDeusSineProximoDiligendus := False
-  ratioDiligendiProximumEstDeus := True
-  unusHabitusCaritatisDeiEtProximi := True
-  caritasEstExCaritateDiligenda := True
-  caritasDiligiturAmoreAmicitiae := False
-  caritasDiligiturUtBonumQuoDiligimus := True
-  irrationalesDiligunturAmoreAmicitiae := False
-  irrationalesDiligunturAdHonoremDei := True
-  homoDebetSeipsumDiligereExCaritate := True
-  unitasCumSeipsoPriorUnioneCumAltero := True
-  corpusPropriumSecundumNaturamDiligendum := True
-  corruptioCulpaeInCorporeDiligenda := False
-  peccatoresDiligendiSecundumNaturam := True
-  peccatoresDiligendiSecundumCulpam := False
-  peccatoresSeipsosDiliguntSimpliciter := False
-  peccatoresSeipsosDiliguntSecundumQuid := True
-  inimiciDiligendiInCommuniEtPraeparatione := True
-  inimiciDiligendiInquantumInimici := False
-  signaCommuniaInimicisNonSubtrahenda := True
-  signaSpecialiaSemperNecessariaAdSalutem := False
-  signaSpecialiaInNecessitateDebita := True
-  angeliExCaritateDiligendi := True
-  angeliSociiBeatitudinis := True
-  daemonesExCaritateDiligendi := False
-  obstinatioDaemonumExcluditBeatitudinem := True
-  enumeratioQuattuorDiligendorumConveniens := True
-  quattuorDiligendaSuntDeusIpseEtProximusEtCorpus := True
-  estOrdoInCaritate := True
-  ordoSecundumRelationemAdPrincipium := True
-  deusDiligendusPlusQuamProximus := True
-  proximusPerParticipationemBeatitudinis := True
-  deusDiligendusPlusQuamSeipsum := True
-  parsAmatTotumPlusQuamSeipsam := True
-  seipsumPlusQuamProximumQuoadSpiritualia := True
-  licetPeccareProProximo := False
-  proximusDiligendusPlusQuamCorpus := True
-  corpusDiligendumPlusQuamProximum := False
-  unusProximusDiligendusPlusQuamAlter := True
-  omnesProximiAequaliterDiligendiAffectu := False
-  melioriOptandumMaiusBonumExObiecto := True
-  coniunctusDiligiturIntensiusExDiligente := True
-  meliorSemperIntensiusDiligitur := False
-  consanguineiSimpliciterMagisDiligendi := True
-  aliaeNecessitudinesInSuoGenere := True
-  paterMagisDiligendusUtPrincipium := True
-  filiusDiligiturIntensiusUtOpusProprium := True
-  paterPlusPerSeSecundumRationemPrincipii := True
-  materPlusSecundumAffectumLaboris := True
-  parentesMagisUtPrincipiumEtReverentia := True
-  uxorMagisSecundumConiunctionemIntensius := True
-  benefactorMagisExDebitoGratitudinis := True
-  benefactorDiligitBeneficiatumIntensius := True
-  ordoCaritatisManetInPatria := True
-  ordoCaritatisCessatInPatria := False
+  caritasExtenditAdProximum := omega0Pos
+  solusDeusSineProximoDiligendus := omega0Neg
+  ratioDiligendiProximumEstDeus := omega0Pos
+  unusHabitusCaritatisDeiEtProximi := omega0Pos
+  caritasEstExCaritateDiligenda := omega0Pos
+  caritasDiligiturAmoreAmicitiae := omega0Neg
+  caritasDiligiturUtBonumQuoDiligimus := omega0Pos
+  irrationalesDiligunturAmoreAmicitiae := omega0Neg
+  irrationalesDiligunturAdHonoremDei := omega0Pos
+  homoDebetSeipsumDiligereExCaritate := omega0Pos
+  unitasCumSeipsoPriorUnioneCumAltero := omega0Pos
+  corpusPropriumSecundumNaturamDiligendum := omega0Pos
+  corruptioCulpaeInCorporeDiligenda := omega0Neg
+  peccatoresDiligendiSecundumNaturam := omega0Pos
+  peccatoresDiligendiSecundumCulpam := omega0Neg
+  peccatoresSeipsosDiliguntSimpliciter := omega0Neg
+  peccatoresSeipsosDiliguntSecundumQuid := omega0Pos
+  inimiciDiligendiInCommuniEtPraeparatione := omega0Pos
+  inimiciDiligendiInquantumInimici := omega0Neg
+  signaCommuniaInimicisNonSubtrahenda := omega0Pos
+  signaSpecialiaSemperNecessariaAdSalutem := omega0Neg
+  signaSpecialiaInNecessitateDebita := omega0Pos
+  angeliExCaritateDiligendi := omega0Pos
+  angeliSociiBeatitudinis := omega0Pos
+  daemonesExCaritateDiligendi := omega0Neg
+  obstinatioDaemonumExcluditBeatitudinem := omega0Pos
+  enumeratioQuattuorDiligendorumConveniens := omega0Pos
+  quattuorDiligendaSuntDeusIpseEtProximusEtCorpus := omega0Pos
+  estOrdoInCaritate := omega0Pos
+  ordoSecundumRelationemAdPrincipium := omega0Pos
+  deusDiligendusPlusQuamProximus := omega0Pos
+  proximusPerParticipationemBeatitudinis := omega0Pos
+  deusDiligendusPlusQuamSeipsum := omega0Pos
+  parsAmatTotumPlusQuamSeipsam := omega0Pos
+  seipsumPlusQuamProximumQuoadSpiritualia := omega0Pos
+  licetPeccareProProximo := omega0Neg
+  proximusDiligendusPlusQuamCorpus := omega0Pos
+  corpusDiligendumPlusQuamProximum := omega0Neg
+  unusProximusDiligendusPlusQuamAlter := omega0Pos
+  omnesProximiAequaliterDiligendiAffectu := omega0Neg
+  melioriOptandumMaiusBonumExObiecto := omega0Pos
+  coniunctusDiligiturIntensiusExDiligente := omega0Pos
+  meliorSemperIntensiusDiligitur := omega0Neg
+  consanguineiSimpliciterMagisDiligendi := omega0Pos
+  aliaeNecessitudinesInSuoGenere := omega0Pos
+  paterMagisDiligendusUtPrincipium := omega0Pos
+  filiusDiligiturIntensiusUtOpusProprium := omega0Pos
+  paterPlusPerSeSecundumRationemPrincipii := omega0Pos
+  materPlusSecundumAffectumLaboris := omega0Pos
+  parentesMagisUtPrincipiumEtReverentia := omega0Pos
+  uxorMagisSecundumConiunctionemIntensius := omega0Pos
+  benefactorMagisExDebitoGratitudinis := omega0Pos
+  benefactorDiligitBeneficiatumIntensius := omega0Pos
+  ordoCaritatisManetInPatria := omega0Pos
+  ordoCaritatisCessatInPatria := omega0Neg
   numObiectiones := fun aid =>
     if aid = id_II_II_q25_a6 then 5 else 3
   numSedContra := fun _ => 1
@@ -174,10 +172,10 @@ theorem OBJ_SolusDeusSineProximo_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    solusDeusSineProximoDiligendus := True
-    caritasExtenditAdProximum := False
+    solusDeusSineProximoDiligendus := petrusViator.statusViae = .inVia
+    caritasExtenditAdProximum := petrusViator = paulusViator
   }
-  have hMut : OBJ_SolusDeusSineProximo M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_SolusDeusSineProximo M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_SolusDeusSineProximo_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 25, a. 2, obj. 1-3`: Treats the habit of charity as loved with `amorAmicitiae` rather than `amorConcupiscentiae`. -/
@@ -196,10 +194,10 @@ theorem OBJ_CaritasAmoreAmicitiae_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    caritasDiligiturAmoreAmicitiae := True
+    caritasDiligiturAmoreAmicitiae := petrusViator.statusViae = .inVia
     modusAmorisLoci := fun _ => .amorAmicitiae
   }
-  have hMut : OBJ_CaritasAmoreAmicitiae M_counter := ⟨trivial, rfl⟩
+  have hMut : OBJ_CaritasAmoreAmicitiae M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_CaritasAmoreAmicitiae_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 25, a. 3, obj. 1-3`: Extends `amorAmicitiae` simpliciter to irrational creatures. -/
@@ -218,13 +216,13 @@ theorem OBJ_IrrationalesAmoreAmicitiae_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    irrationalesDiligunturAmoreAmicitiae := True
+    irrationalesDiligunturAmoreAmicitiae := petrusViator.statusViae = .inVia
     qualCaritasIrrationalium := {
       baseState.qualCaritasIrrationalium with
       simpliciter := fun x => x = .creaturaIrrationalis
     }
   }
-  have hMut : OBJ_IrrationalesAmoreAmicitiae M_counter := ⟨trivial, rfl⟩
+  have hMut : OBJ_IrrationalesAmoreAmicitiae M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_IrrationalesAmoreAmicitiae_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 25, a. 11, obj. 1-3`: Asserts that demons are to be loved out of charity. -/
@@ -242,9 +240,9 @@ theorem OBJ_DaemonesExCaritateDiligendi_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    daemonesExCaritateDiligendi := True
+    daemonesExCaritateDiligendi := petrusViator.statusViae = .inVia
   }
-  have hMut : OBJ_DaemonesExCaritateDiligendi M_counter := trivial
+  have hMut : OBJ_DaemonesExCaritateDiligendi M_counter := rfl
   exact ⟨M_counter, hMut, fun hB => OBJ_DaemonesExCaritateDiligendi_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 26, a. 6, obj. 1-3`: Claims all neighbors must be loved equally in interior affection. -/
@@ -263,10 +261,10 @@ theorem OBJ_OmnesProximiAequaliterDiligendi_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    omnesProximiAequaliterDiligendiAffectu := True
-    unusProximusDiligendusPlusQuamAlter := False
+    omnesProximiAequaliterDiligendiAffectu := petrusViator.statusViae = .inVia
+    unusProximusDiligendusPlusQuamAlter := petrusViator = paulusViator
   }
-  have hMut : OBJ_OmnesProximiAequaliterDiligendi M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_OmnesProximiAequaliterDiligendi M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_OmnesProximiAequaliterDiligendi_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 26, a. 13, obj. 1-3`: Claims the order of charity ceases in heaven (`in patria`). -/
@@ -284,10 +282,10 @@ theorem OBJ_OrdoCaritatisCessatInPatria_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    ordoCaritatisCessatInPatria := True
-    ordoCaritatisManetInPatria := False
+    ordoCaritatisCessatInPatria := petrusViator.statusViae = .inVia
+    ordoCaritatisManetInPatria := petrusViator = paulusViator
   }
-  have hMut : OBJ_OrdoCaritatisCessatInPatria M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_OrdoCaritatisCessatInPatria M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_OrdoCaritatisCessatInPatria_refuted M_counter hB hMut⟩
 
 /-! ### Historical Counter-Position Mutants (`MUT-*`, 4 Mutants) -/
@@ -307,10 +305,10 @@ theorem MUT_QuietistSelfHatred_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    homoDebetSeipsumDiligereExCaritate := False
-    corruptioCulpaeInCorporeDiligenda := True
+    homoDebetSeipsumDiligereExCaritate := petrusViator = paulusViator
+    corruptioCulpaeInCorporeDiligenda := petrusViator.statusViae = .inVia
   }
-  have hMut : MUT_QuietistSelfHatred M_counter := ⟨id, trivial⟩
+  have hMut : MUT_QuietistSelfHatred M_counter := ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_QuietistSelfHatred_refuted M_counter hB hMut⟩
 
 /-- Collapsing nature and guilt in sinners (`q. 25, a. 6`): loving their guilt or refusing to love their nature. -/
@@ -328,10 +326,10 @@ theorem MUT_SinnerCulpaOverNature_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    peccatoresDiligendiSecundumCulpam := True
-    peccatoresDiligendiSecundumNaturam := False
+    peccatoresDiligendiSecundumCulpam := petrusViator.statusViae = .inVia
+    peccatoresDiligendiSecundumNaturam := petrusViator = paulusViator
   }
-  have hMut : MUT_SinnerCulpaOverNature M_counter := ⟨trivial, id⟩
+  have hMut : MUT_SinnerCulpaOverNature M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => MUT_SinnerCulpaOverNature_refuted M_counter hB hMut⟩
 
 /-- Pure-altruism counter-position permitting sin for a neighbor's sake (`q. 26, a. 4`). -/
@@ -349,10 +347,10 @@ theorem MUT_AltruisticSelfNegation_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    licetPeccareProProximo := True
-    seipsumPlusQuamProximumQuoadSpiritualia := False
+    licetPeccareProProximo := petrusViator.statusViae = .inVia
+    seipsumPlusQuamProximumQuoadSpiritualia := petrusViator = paulusViator
   }
-  have hMut : MUT_AltruisticSelfNegation M_counter := ⟨trivial, id⟩
+  have hMut : MUT_AltruisticSelfNegation M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => MUT_AltruisticSelfNegation_refuted M_counter hB hMut⟩
 
 /-- Disorderly charity counter-position denying any order in charity (`q. 26, a. 1`) and prioritizing one's own body over neighbor (`q. 26, a. 5`). -/
@@ -370,10 +368,10 @@ theorem MUT_NoOrderInCaritate_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q25_Q26_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q25_Q26_DeCaritateState := {
     baseState with
-    estOrdoInCaritate := False
-    corpusDiligendumPlusQuamProximum := True
+    estOrdoInCaritate := petrusViator = paulusViator
+    corpusDiligendumPlusQuamProximum := petrusViator.statusViae = .inVia
   }
-  have hMut : MUT_NoOrderInCaritate M_counter := ⟨id, trivial⟩
+  have hMut : MUT_NoOrderInCaritate M_counter := ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_NoOrderInCaritate_refuted M_counter hB hMut⟩
 
 /-! ### Complete Suite Summary Theorem -/

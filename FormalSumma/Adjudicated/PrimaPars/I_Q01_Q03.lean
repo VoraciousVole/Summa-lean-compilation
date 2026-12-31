@@ -1166,11 +1166,11 @@ theorem respondeoBody_consistent : ∃ M : I_Q01_Q03State, RespondeoBody M := by
       cases x <;> cases hx
   }
   let ordM : OrdoModalis := {
-    necessariumAbsolute := fun p => p
+    necessariumAbsolute := fun _ => False
     necessariumExSuppositione := fun p => p
     conveniens := fun p => p
     possibile := fun p => p
-    abs_impl_supp := fun _ h => h
+    abs_impl_supp := fun _ h => False.elim h
     supp_impl_poss := fun _ h => h
     conv_impl_poss := fun _ h => h
   }

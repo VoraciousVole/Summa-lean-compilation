@@ -266,7 +266,6 @@ structure II_II_Q41_Q45_DeCaritateState where
   numSedContra              : ArticulusId → Nat
   numResponsiones           : ArticulusId → Nat
   resolvit                  : ArticulusId → Nat → Nat → ModusResolutionis → Prop
-  resolvitSedContra         : ArticulusId → Nat → Nat → ModusResolutionis → Prop
   directeResponsus          : ArticulusId → Nat → Prop
   estArticulusNonBijectivus : ArticulusId → Prop
 
@@ -1430,7 +1429,6 @@ private def canonicalWitness : II_II_Q41_Q45_DeCaritateState where
     | "II-II.q45.a5" => res = obj ∧ 1 ≤ res ∧ res ≤ 3 ∧ mode = .refutedPremise
     | "II-II.q45.a6" => res = obj ∧ 1 ≤ res ∧ res ≤ 3 ∧ mode = .refutedPremise
     | _ => False
-  resolvitSedContra := fun _ _ _ _ => False
   directeResponsus := fun aid obj =>
     match aid.stId with
     | "II-II.q41.a1" => obj = 2

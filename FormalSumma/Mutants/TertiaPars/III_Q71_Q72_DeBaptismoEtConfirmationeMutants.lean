@@ -183,7 +183,7 @@ theorem OBJ_MinisterInferior_CausaPrincipalis_counterfeit_sat :
 /-- Objection counter-position (`III.q72.a1`) collapsing Confirmation's necessity *ad perfectionem
 salutis* into absolute necessity *simpliciter* without qualification. -/
 def OBJ_Confirmatio_NecessariaSimpliciter (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
-  M.necessitasConfirmationisQual.simpliciter RespectusSacramentalis.necessitasConfirmationis
+  M.necessitasConfirmationisQual.simpliciter SubiectumConfirmationis.ritusConfirmationis
 
 theorem OBJ_Confirmatio_NecessariaSimpliciter_refuted :
     ∀ M, FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione.RespondeoBody M →
@@ -198,7 +198,7 @@ theorem OBJ_Confirmatio_NecessariaSimpliciter_counterfeit_sat :
   let M_counter : III_Q71_Q72_DeBaptismoEtConfirmationeState :=
     { counterfeitBase with
       necessitasConfirmationisQual := {
-        simpliciter  := fun r => r = RespectusSacramentalis.necessitasConfirmationis
+        simpliciter  := fun x => x = SubiectumConfirmationis.ritusConfirmationis
         secundumQuid := fun _ _ => False
       } }
   have hSat : OBJ_Confirmatio_NecessariaSimpliciter M_counter := rfl
@@ -209,7 +209,7 @@ theorem OBJ_Confirmatio_NecessariaSimpliciter_counterfeit_sat :
 /-- Counter-position (`III.q72.a6`) claiming Confirmation can be validly conferred upon an
 unbaptized subject, severing spiritual growth (*augmentum*) from prior spiritual birth (*generatio*). -/
 def MUT_Confirmatio_SineBaptismo (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
-  M.validitasConfirmationisSubiecti SubiectumConfirmationis.nonBaptizatus
+  M.validitasConfirmationisSubiecti StatusConfirmandi.nonBaptizatus
 
 theorem MUT_Confirmatio_SineBaptismo_refuted :
     ∀ M, FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione.RespondeoBody M →
@@ -223,7 +223,7 @@ theorem MUT_Confirmatio_SineBaptismo_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.III_Q71_Q72_DeBaptismoEtConfirmatione.RespondeoBody M_counter := by
   let M_counter : III_Q71_Q72_DeBaptismoEtConfirmationeState :=
     { counterfeitBase with
-      validitasConfirmationisSubiecti := fun s => s = SubiectumConfirmationis.nonBaptizatus }
+      validitasConfirmationisSubiecti := fun s => s = StatusConfirmandi.nonBaptizatus }
   have hSat : MUT_Confirmatio_SineBaptismo M_counter := rfl
   exact ⟨M_counter, hSat, fun hB => MUT_Confirmatio_SineBaptismo_refuted M_counter hB hSat⟩
 

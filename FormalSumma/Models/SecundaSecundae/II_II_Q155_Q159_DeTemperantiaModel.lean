@@ -53,14 +53,7 @@ def witnessState :
     FormalSumma.Adjudicated.II_II_Q155_Q159_DeTemperantia.II_II_Q155_Q159_DeTemperantiaState where
   ip := defaultIP
 
-  ordoModalis :=
-    { necessariumAbsolute := fun _ => False
-      necessariumExSuppositione := fun _ => False
-      conveniens := fun p => p
-      possibile := fun p => p
-      abs_impl_supp := fun _ h => h
-      supp_impl_poss := fun _ h => False.elim h
-      conv_impl_poss := fun _ h => h }
+  ordoModalis := omega0OrdoModalis
   qualContinentiaSecundumQuid :=
     { simpliciter := fun _ => False
       secundumQuid := fun c _ => c = CausalitasModus.perAccidens }
@@ -255,7 +248,6 @@ def witnessState :
     else if a.stId == "II-II.q158.a1" || a.stId == "II-II.q158.a2" then 4
     else 3
   resolvit := fun _ i j _ => i = j
-  directeResponsus := fun _ _ => True
   estArticulusNonBijectivus := fun _ => False
 
 /--

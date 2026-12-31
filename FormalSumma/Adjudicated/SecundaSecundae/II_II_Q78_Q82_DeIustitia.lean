@@ -98,6 +98,12 @@ def ratio_Religio                  : Ratio := ⟨"religio"⟩
 def ratio_Sanctitas                : Ratio := ⟨"sanctitas"⟩
 def ratio_PraeceptumNegativum      : Ratio := ⟨"praeceptum negativum contra iniuriam"⟩
 
+/-- Distinct subject carrier for comparative gravity of transgression vs. omission (`II-II.q79.a4`). -/
+inductive SubiectumComparisonisPeccati where
+  | transgressioVsOmissio
+  | omissioParticularis
+  deriving DecidableEq, Repr
+
 /-! ### Canonical Domain State (`II_II_Q78_Q82_DeIustitiaState`) -/
 
 /--
@@ -113,7 +119,7 @@ structure II_II_Q78_Q82_DeIustitiaState where
   ordoModalis               : OrdoModalis
   lexPraecepti              : Lex Ratio
   qualMutuumSubUsura        : QualifiedPred Ratio CausalitasModus
-  qualGraviorTransgressio   : QualifiedPred Ratio Ratio
+  qualGraviorTransgressio   : QualifiedPred SubiectumComparisonisPeccati Ratio
   distReligioEtSanctitas    : DistinctioReEtRatione Ratio
 
   -- Quaestio 78 (De peccato usurae, aa. 1-4)
@@ -564,9 +570,9 @@ def clause_q79_a4 (M : II_II_Q78_Q82_DeIustitiaState) : Prop :=
   M.transgressioSimpliciterGraviorOmissione ∧
   ¬ M.omissioSimpliciterGraviorTransgressione ∧
   M.aliquaOmissioGraviorAliquaTransgressione ∧
-  M.qualGraviorTransgressio.simpliciter ratio_TransgressioVsOmissio ∧
-  ¬ M.qualGraviorTransgressio.simpliciter ratio_OmissioParticularis ∧
-  M.qualGraviorTransgressio.secundumQuid ratio_CasusGraviorParticularis ratio_OmissioParticularis ∧
+  M.qualGraviorTransgressio.simpliciter .transgressioVsOmissio ∧
+  ¬ M.qualGraviorTransgressio.simpliciter .omissioParticularis ∧
+  M.qualGraviorTransgressio.secundumQuid ratio_CasusGraviorParticularis .omissioParticularis ∧
   disputatio_q79_a4 M
 
 /-- `II-II.q80.a1` clause: annexed virtues agree *ad alterum* while falling short by equality or legal debt. -/
@@ -868,14 +874,14 @@ theorem thm_II_II_q79_a4 (M : II_II_Q78_Q82_DeIustitiaState) (hB : RespondeoBody
     M.transgressioSimpliciterGraviorOmissione ∧
     ¬ M.omissioSimpliciterGraviorTransgressione ∧
     M.aliquaOmissioGraviorAliquaTransgressione ∧
-    M.qualGraviorTransgressio.simpliciter ratio_TransgressioVsOmissio ∧
-    ¬ M.qualGraviorTransgressio.simpliciter ratio_OmissioParticularis ∧
-    M.qualGraviorTransgressio.secundumQuid ratio_CasusGraviorParticularis ratio_OmissioParticularis ∧
+    M.qualGraviorTransgressio.simpliciter .transgressioVsOmissio ∧
+    ¬ M.qualGraviorTransgressio.simpliciter .omissioParticularis ∧
+    M.qualGraviorTransgressio.secundumQuid ratio_CasusGraviorParticularis .omissioParticularis ∧
     disputatio_q79_a4 M := by
   rcases hB with ⟨⟨_, hIP, _⟩, _, ⟨_, _, _, hA4⟩, _⟩
   rcases hA4 with ⟨hModT, hModO, hTSimp, hNonOSimp, hAliq, hQSimp, hQNon, hQSec, hDisp⟩
   have hDist := distinguo_simpliciter_secundumQuid
-    M.qualGraviorTransgressio ratio_OmissioParticularis ratio_CasusGraviorParticularis hQNon hQSec
+    M.qualGraviorTransgressio .omissioParticularis ratio_CasusGraviorParticularis hQNon hQSec
   refine ⟨hIP, hModT, hModO, ?_, hTSimp, hNonOSimp, hAliq, hQSimp, hDist.1, hDist.2, hDisp⟩
   rw [hModT, hModO]; decide
 
@@ -1166,8 +1172,8 @@ private def canonicalWitness : II_II_Q78_Q82_DeIustitiaState where
     secundumQuid := fun m r => m = .perAccidens ∧ r = ratio_MutuumSubUsura
   }
   qualGraviorTransgressio := {
-    simpliciter := fun r => r = ratio_TransgressioVsOmissio
-    secundumQuid := fun c r => c = ratio_CasusGraviorParticularis ∧ r = ratio_OmissioParticularis
+    simpliciter := fun s => s = .transgressioVsOmissio
+    secundumQuid := fun c s => c = ratio_CasusGraviorParticularis ∧ s = .omissioParticularis
   }
   distReligioEtSanctitas := {
     idemRe := fun a b =>
@@ -1370,7 +1376,7 @@ theorem respondeoBody_satisfiable : ∃ M : II_II_Q78_Q82_DeIustitiaState, Respo
         id_II_II_q81_a1, id_II_II_q81_a2, id_II_II_q81_a3, id_II_II_q81_a4,
         id_II_II_q81_a5, id_II_II_q81_a6, id_II_II_q81_a7, id_II_II_q81_a8,
         id_II_II_q82_a1, id_II_II_q82_a2, id_II_II_q82_a3, id_II_II_q82_a4,
-        ratio_MutuumSubUsura, ratio_TransgressioVsOmissio, ratio_OmissioParticularis,
+        ratio_MutuumSubUsura,
         ratio_CasusGraviorParticularis, ratio_Religio, ratio_Sanctitas,
         ratio_PraeceptumNegativum]
 

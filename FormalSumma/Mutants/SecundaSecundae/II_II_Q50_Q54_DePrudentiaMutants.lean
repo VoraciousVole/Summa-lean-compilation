@@ -43,7 +43,7 @@ private def baseCounterState : II_II_Q50_Q54_DePrudentiaState where
   }
   qualImprudentiaGenerale := {
     simpliciter := fun _ => False
-    secundumQuid := fun r x => r = ratio_GeneralisQuoadErrorem ∧ x = ratio_Prudentia
+    secundumQuid := fun r x => r = ratio_GeneralisQuoadErrorem ∧ x = .vitiumImprudentiae
   }
   qualNegligentiaMortale := {
     simpliciter := fun _ => False

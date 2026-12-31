@@ -34,17 +34,7 @@ theorem witness_domain_non_trivial :
   · intro h
     cases h
 
-private def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun _ => False
-  necessariumExSuppositione := fun p => p
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => False.elim h
-  supp_impl_poss := fun _ h => h
-  conv_impl_poss := fun _ h => h
-
-private def paenitensStatusDamnatus : RationalAgentState :=
-  stepMors paulusViator StatusViae.damnatus
+private def witnessOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 /-- Canonical model state instantiating `III_Q84_Q87_DePaenitentiaState` over `EntitasUniversi`,
 grounded in `Ω₀`, `petrusViator`, `paulusViator`, `omega0Ontologia`, and `defaultIP`. -/
@@ -52,7 +42,6 @@ def witnessState :
     FormalSumma.Adjudicated.III_Q84_Q87_DePaenitentia.III_Q84_Q87_DePaenitentiaState where
   ip := defaultIP
   U := EntitasUniversi
-  ontologia := omega0Ontologia
   ordoModalis := witnessOrdoModalis
   distinctioConceptualis :=
     { idemRe := fun _ _ => True
@@ -61,13 +50,7 @@ def witnessState :
     ⟨⟨"actus_paenitentis_et_absolutio"⟩,
      ⟨"poenitentia_interior"⟩,
      ⟨"remissio_peccati"⟩⟩
-  deus := EntitasUniversi.deusActusPurus
   paenitens := EntitasUniversi.homo paulusViator
-  sacerdos := EntitasUniversi.homo petrusViator
-  viator := EntitasUniversi.homo paulusViator
-  damnatus := EntitasUniversi.homo paenitensStatusDamnatus
-  ratioSacramenti := ⟨"sacramentum_paenitentiae"⟩
-  ratioVirtutis := ⟨"virtus_paenitentiae"⟩
   statusPaenitentis := paulusViator.statusViae
   predOccultatioPeccati :=
     ⟨fun _ => False, fun r _ => r = RespectusPaenitentiae.quoadOccultationemInActuPeccati⟩

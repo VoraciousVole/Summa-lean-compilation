@@ -35,14 +35,14 @@ theorem witnessUniverse_non_trivial :
     injection h with hEq
     exact omega0_non_trivial_agents hEq
 
-/-- Modal ordering separating fittingness (`conveniens`) from absolute necessity (`necessariumAbsolute`). -/
+/-- Modal ordering separating fittingness (`conveniens`) and suppositional necessity from absolute necessity (`necessariumAbsolute`). -/
 def witnessOrdoModalis : OrdoModalis where
   necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
+  necessariumExSuppositione := fun p => p
   conveniens                := fun p => p
   possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
+  abs_impl_supp             := fun _ h => False.elim h
+  supp_impl_poss            := fun _ h => h
   conv_impl_poss            := fun _ h => h
 
 /-- Explicit `I_Q15_Q18_DeDeoUnoState` grounded in `Ω₀`, `petrusViator`, and `omega0Ontologia`. -/

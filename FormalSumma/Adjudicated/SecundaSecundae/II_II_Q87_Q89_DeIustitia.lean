@@ -117,7 +117,6 @@ structure II_II_Q87_Q89_DeIustitiaState where
   -- Kernel structural interfaces
   ordoModalis                  : OrdoModalis
   lexEcclesiasticaDecimarum    : Lex GenusBonorumDecimae
-  lexVetusIudicialis           : Lex GenusPraeceptiLegis
   qualPraeceptumDecimae        : QualifiedPred Ratio DerivatioLegis
   qualVotumExpediens           : QualifiedPred Ratio CausalitasModus
   qualIuramentumPerCreaturas   : QualifiedPred Ratio CausalitasModus
@@ -1255,7 +1254,7 @@ theorem disputatio_II_II_q89_a6_non_bijective
 /-! ### Constructive Consistency, Non-Vacuity, and Physics-Invariance Checks -/
 
 /-- Canonical kernel-grounded witness instantiating `II_II_Q87_Q89_DeIustitiaState` over `defaultIP`. -/
-def canonicalWitness : II_II_Q87_Q89_DeIustitiaState where
+private def canonicalWitness : II_II_Q87_Q89_DeIustitiaState where
   ip := defaultIP
   ordoModalis := {
     necessariumAbsolute := fun _ => False
@@ -1273,13 +1272,6 @@ def canonicalWitness : II_II_Q87_Q89_DeIustitiaState where
     promulgatio := True
     praecipit := fun g =>
       g = .fructusTerraeEtAnimalium ∨ g = .lucrumIndustriaeLicitae
-  }
-  lexVetusIudicialis := {
-    estOrdinatioRationis := True
-    adBonumCommune := True
-    aCuraCommunitatis := True
-    promulgatio := True
-    praecipit := fun g => g = .iudiciale
   }
   qualPraeceptumDecimae := {
     simpliciter := fun r => r = ratio_DebitumSustentationisMinistrorum

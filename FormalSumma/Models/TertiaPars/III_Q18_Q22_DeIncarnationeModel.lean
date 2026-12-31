@@ -37,15 +37,9 @@ theorem witnessEntitates_distinct :
     EntitasUniversi.homo petrusViator ≠ EntitasUniversi.homo paulusViator := by
   decide
 
-/-- Canonical `OrdoModalis` witness separating `conveniens` from `necessariumAbsolute`. -/
-private def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
-  conv_impl_poss            := fun _ h => h
+/-- Canonical `OrdoModalis` witness separating `conveniens` and `necessariumExSuppositione`
+from `necessariumAbsolute`. -/
+private def witnessOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 /-- Canonical `SystemaTrinitarium` over `EntitasUniversi` anchored to `deusActusPurus`. -/
 private def witnessTrinitas : SystemaTrinitarium EntitasUniversi where
@@ -69,7 +63,6 @@ def witnessState : III_Q18_Q22_DeIncarnationeState where
   ip               := defaultIP
   U                := EntitasUniversi
   EssentiaDivina   := EntitasUniversi
-  ontologia        := omega0Ontologia
   ordoModalis      := witnessOrdoModalis
   trinitas         := witnessTrinitas
   christus              := EntitasUniversi.homo petrusViator
@@ -80,11 +73,6 @@ def witnessState : III_Q18_Q22_DeIncarnationeState where
   voluntasDivina        := EntitasUniversi.deusActusPurus
   voluntasHumana        := EntitasUniversi.homo petrusViator
   voluntasSensualitatis := EntitasUniversi.homo paulusViator
-  esseGratiae       := ⟨EntitasUniversi.homo petrusViator⟩
-  essentiaSacerdotii := ⟨EntitasUniversi.homo petrusViator⟩
-  ratioVoluntatis   := ⟨"Voluntas"⟩
-  ratioMeriti       := ⟨"Meritum"⟩
-  ratioSacerdotii   := ⟨"Sacerdotium"⟩
   predSensualitasVoluntas := ⟨fun _ => False, fun r _ => r = .secundumParticipationemSensualitatis⟩
   predVoluntasPluralis    := ⟨fun _ => False, fun r _ => r = .secundumActusEtRationes⟩
   predLiberumArbitrium    := ⟨fun _ => False, fun r _ => r = .secundumRationemUtRatio⟩

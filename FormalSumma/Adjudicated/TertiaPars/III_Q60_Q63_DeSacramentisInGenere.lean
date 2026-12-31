@@ -91,6 +91,14 @@ inductive SubiectumCharacteris where
   | corpus
   deriving DecidableEq, Repr
 
+/-- Distinct subject carrier for qualified (`simpliciter` vs. `secundum quid`) predications across `ST III, qq. 60-63`. -/
+inductive SubiectumQualificationisSacramentalis where
+  | signumSacramentale
+  | sacramentumNovaeLegis
+  | characterSacramentalis
+  | sacerdotiumChristiParticipatum
+  deriving DecidableEq, Repr
+
 /-- Qualified (`secundum quid`) respects employed in `distinguo` operations across `ST III, qq. 60-63`. -/
 inductive RespectusSacramentalis where
   | signumSensibilePerSe
@@ -204,7 +212,7 @@ structure III_Q60_Q63_DeSacramentisInGenereState where
   significatTripliciter             : RespectusSignificationis → Prop
   estResSensibilis                  : Prop
   cognitioHumanaPerSensibilia       : Prop
-  sensibilitasQualificata           : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  sensibilitasQualificata           : QualifiedPred SubiectumQualificationisSacramentalis RespectusSacramentalis
   requiritRemSensibilemDeterminatam : Prop
   exInstitutioneDivinaMateria       : Prop
   arbitriumHumanumSufficit          : Prop
@@ -229,7 +237,7 @@ structure III_Q60_Q63_DeSacramentisInGenereState where
   sacramentaNovaeCausantGratiam    : Prop
   modusCausandiSacramentum         : ModusCausalitatisSacramentalis → Prop
   deusSolusCausaPrincipalis        : Prop
-  causalitasGratiaeQual            : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  causalitasGratiaeQual            : QualifiedPred SubiectumQualificationisSacramentalis RespectusSacramentalis
   gratiaSacramentalisAdditAuxilium : Prop
   auxiliumAdFinemSacramenti        : Prop
   continetGratiam                  : ModusContinendiGratiam → Prop
@@ -247,12 +255,12 @@ structure III_Q60_Q63_DeSacramentisInGenereState where
   -- Question 63: Secondary Effect — Indelible Sacramental Character (aa. 1-6)
   sacramentaImprimuntCharacterem : Prop
   deputatioAdCultumDivinum       : Prop
-  characterQualificatus          : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  characterQualificatus          : QualifiedPred SubiectumQualificationisSacramentalis RespectusSacramentalis
   genusCharacteris               : GenusCharacteris
   estCharacterChristi            : Prop
   participatSacerdotiumChristi   : Prop
   sacerdotiumChristiAeternum     : Prop
-  sacerdotiumQualificatum        : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  sacerdotiumQualificatum        : QualifiedPred SubiectumQualificationisSacramentalis RespectusSacramentalis
   subiectumCharacteris           : SubiectumCharacteris
   subiectumGratiaeSanctificantis : SubiectumCharacteris
   characterEstIndelebilis        : Prop
@@ -326,11 +334,11 @@ def Body_III_q60_a3 (M : III_Q60_Q63_DeSacramentisInGenereState) : Prop :=
 def Body_III_q60_a4 (M : III_Q60_Q63_DeSacramentisInGenereState) : Prop :=
   M.estResSensibilis ∧
   M.cognitioHumanaPerSensibilia ∧
-  M.sensibilitasQualificata.simpliciter RespectusSacramentalis.signumSensibilePerSe ∧
-  ¬ M.sensibilitasQualificata.simpliciter RespectusSacramentalis.resSpiritualisSignificata ∧
+  ¬ M.sensibilitasQualificata.simpliciter
+    SubiectumQualificationisSacramentalis.signumSacramentale ∧
   M.sensibilitasQualificata.secundumQuid
     RespectusSacramentalis.resSpiritualisSignificata
-    RespectusSacramentalis.resSpiritualisSignificata ∧
+    SubiectumQualificationisSacramentalis.signumSacramentale ∧
   M.respondeoHold id_III_q60_a4 ∧
   M.sedContraHold id_III_q60_a4 1 ∧
   M.nexusResolvit ⟨id_III_q60_a4, 1, some 1, ModusResolutionis.distinguishedSecundumQuid⟩ ∧
@@ -438,10 +446,11 @@ def Body_III_q62_a1 (M : III_Q60_Q63_DeSacramentisInGenereState) : Prop :=
   M.modusCausandiSacramentum ModusCausalitatisSacramentalis.causaInstrumentalis ∧
   ¬ M.modusCausandiSacramentum ModusCausalitatisSacramentalis.causaPrincipalis ∧
   M.deusSolusCausaPrincipalis ∧
-  ¬ M.causalitasGratiaeQual.simpliciter RespectusSacramentalis.causaPrincipalisGratiae ∧
+  ¬ M.causalitasGratiaeQual.simpliciter
+    SubiectumQualificationisSacramentalis.sacramentumNovaeLegis ∧
   M.causalitasGratiaeQual.secundumQuid
     RespectusSacramentalis.causaInstrumentalisGratiae
-    RespectusSacramentalis.causaInstrumentalisGratiae ∧
+    SubiectumQualificationisSacramentalis.sacramentumNovaeLegis ∧
   M.respondeoHold id_III_q62_a1 ∧
   M.sedContraHold id_III_q62_a1 1 ∧
   M.nexusResolvit ⟨id_III_q62_a1, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -509,10 +518,11 @@ def Body_III_q62_a6 (M : III_Q60_Q63_DeSacramentisInGenereState) : Prop :=
 def Body_III_q63_a1 (M : III_Q60_Q63_DeSacramentisInGenereState) : Prop :=
   M.sacramentaImprimuntCharacterem ∧
   M.deputatioAdCultumDivinum ∧
-  ¬ M.characterQualificatus.simpliciter RespectusSacramentalis.gratiaSanctificans ∧
+  ¬ M.characterQualificatus.simpliciter
+    SubiectumQualificationisSacramentalis.characterSacramentalis ∧
   M.characterQualificatus.secundumQuid
     RespectusSacramentalis.deputatioAdCultumDivinum
-    RespectusSacramentalis.deputatioAdCultumDivinum ∧
+    SubiectumQualificationisSacramentalis.characterSacramentalis ∧
   M.respondeoHold id_III_q63_a1 ∧
   M.sedContraHold id_III_q63_a1 1 ∧
   M.nexusResolvit ⟨id_III_q63_a1, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -533,10 +543,11 @@ def Body_III_q63_a2 (M : III_Q60_Q63_DeSacramentisInGenereState) : Prop :=
 def Body_III_q63_a3 (M : III_Q60_Q63_DeSacramentisInGenereState) : Prop :=
   M.estCharacterChristi ∧
   M.participatSacerdotiumChristi ∧
-  ¬ M.sacerdotiumQualificatum.simpliciter RespectusSacramentalis.plenitudoCapitis ∧
+  ¬ M.sacerdotiumQualificatum.simpliciter
+    SubiectumQualificationisSacramentalis.sacerdotiumChristiParticipatum ∧
   M.sacerdotiumQualificatum.secundumQuid
     RespectusSacramentalis.participatioSacerdotiiChristi
-    RespectusSacramentalis.participatioSacerdotiiChristi ∧
+    SubiectumQualificationisSacramentalis.sacerdotiumChristiParticipatum ∧
   M.respondeoHold id_III_q63_a3 ∧
   M.sedContraHold id_III_q63_a3 1 ∧
   M.nexusResolvit ⟨id_III_q63_a3, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -659,23 +670,23 @@ theorem thm_III_q60_a3 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
 theorem thm_III_q60_a4 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : RespondeoBody M) :
     M.estResSensibilis ∧
     M.cognitioHumanaPerSensibilia ∧
-    M.sensibilitasQualificata.simpliciter RespectusSacramentalis.signumSensibilePerSe ∧
-    (¬ M.sensibilitasQualificata.simpliciter RespectusSacramentalis.resSpiritualisSignificata ∧
+    (¬ M.sensibilitasQualificata.simpliciter
+        SubiectumQualificationisSacramentalis.signumSacramentale ∧
       M.sensibilitasQualificata.secundumQuid
         RespectusSacramentalis.resSpiritualisSignificata
-        RespectusSacramentalis.resSpiritualisSignificata) ∧
+        SubiectumQualificationisSacramentalis.signumSacramentale) ∧
     M.ip.ip_0601_sensible_sign_epistemic_proportionality ∧
     ¬ M.obiectioHold id_III_q60_a4 1 ∧
     ¬ M.obiectioHold id_III_q60_a4 2 ∧
     ¬ M.obiectioHold id_III_q60_a4 3 := by
   rcases hB with ⟨hDisp, hIP, _, _, _, hA4, _⟩
-  rcases hA4 with ⟨hSens, hCog, hSimpSign, hNonSimpRes, hSecRes, _, _, hN1, hN2, hN3⟩
+  rcases hA4 with ⟨hSens, hCog, hNonSimpRes, hSecRes, _, _, hN1, hN2, hN3⟩
   have hDist := distinguo_simpliciter_secundumQuid
     M.sensibilitasQualificata
-    RespectusSacramentalis.resSpiritualisSignificata
+    SubiectumQualificationisSacramentalis.signumSacramentale
     RespectusSacramentalis.resSpiritualisSignificata
     hNonSimpRes hSecRes
-  exact ⟨hSens, hCog, hSimpSign, hDist, hIP.1,
+  exact ⟨hSens, hCog, hDist, hIP.1,
     (hDisp.2.1 _ 1 1 hN1).2, (hDisp.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--
@@ -841,17 +852,23 @@ theorem thm_III_q62_a1 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
     M.modusCausandiSacramentum ModusCausalitatisSacramentalis.causaInstrumentalis ∧
     ¬ M.modusCausandiSacramentum ModusCausalitatisSacramentalis.causaPrincipalis ∧
     M.deusSolusCausaPrincipalis ∧
-    (¬ M.causalitasGratiaeQual.simpliciter RespectusSacramentalis.causaPrincipalisGratiae ∧
+    (¬ M.causalitasGratiaeQual.simpliciter
+        SubiectumQualificationisSacramentalis.sacramentumNovaeLegis ∧
       M.causalitasGratiaeQual.secundumQuid
         RespectusSacramentalis.causaInstrumentalisGratiae
-        RespectusSacramentalis.causaInstrumentalisGratiae) ∧
+        SubiectumQualificationisSacramentalis.sacramentumNovaeLegis) ∧
     M.ip.ip_0604_instrumental_causality_and_transient_power ∧
     ¬ M.obiectioHold id_III_q62_a1 1 ∧
     ¬ M.obiectioHold id_III_q62_a1 2 ∧
     ¬ M.obiectioHold id_III_q62_a1 3 := by
   rcases hB with ⟨hDisp, hIP, _, _, _, _, _, _, _, _, _, _, _, _, hC1, _⟩
   rcases hC1 with ⟨hCaus, hInst, hNoPrinc, hDeus, hNonSimp, hSec, _, _, hN1, hN2, hN3⟩
-  refine ⟨hCaus, hInst, hNoPrinc, hDeus, ⟨hNonSimp, hSec⟩, hIP.2.2.2.1,
+  have hDist := distinguo_simpliciter_secundumQuid
+    M.causalitasGratiaeQual
+    SubiectumQualificationisSacramentalis.sacramentumNovaeLegis
+    RespectusSacramentalis.causaInstrumentalisGratiae
+    hNonSimp hSec
+  refine ⟨hCaus, hInst, hNoPrinc, hDeus, hDist, hIP.2.2.2.1,
     (hDisp.1 _ 1 1 hN1).2, (hDisp.2.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--
@@ -956,17 +973,23 @@ theorem thm_III_q62_a6 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
 theorem thm_III_q63_a1 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : RespondeoBody M) :
     M.sacramentaImprimuntCharacterem ∧
     M.deputatioAdCultumDivinum ∧
-    (¬ M.characterQualificatus.simpliciter RespectusSacramentalis.gratiaSanctificans ∧
+    (¬ M.characterQualificatus.simpliciter
+        SubiectumQualificationisSacramentalis.characterSacramentalis ∧
       M.characterQualificatus.secundumQuid
         RespectusSacramentalis.deputatioAdCultumDivinum
-        RespectusSacramentalis.deputatioAdCultumDivinum) ∧
+        SubiectumQualificationisSacramentalis.characterSacramentalis) ∧
     M.ip.ip_0605_character_faculty_and_indelibility ∧
     ¬ M.obiectioHold id_III_q63_a1 1 ∧
     ¬ M.obiectioHold id_III_q63_a1 2 ∧
     ¬ M.obiectioHold id_III_q63_a1 3 := by
   rcases hB with ⟨hDisp, hIP, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD1, _⟩
   rcases hD1 with ⟨hImp, hDep, hNonSimp, hSec, _, _, hN1, hN2, hN3⟩
-  exact ⟨hImp, hDep, ⟨hNonSimp, hSec⟩, hIP.2.2.2.2,
+  have hDist := distinguo_simpliciter_secundumQuid
+    M.characterQualificatus
+    SubiectumQualificationisSacramentalis.characterSacramentalis
+    RespectusSacramentalis.deputatioAdCultumDivinum
+    hNonSimp hSec
+  exact ⟨hImp, hDep, hDist, hIP.2.2.2.2,
     (hDisp.1 _ 1 1 hN1).2, (hDisp.2.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--
@@ -1000,17 +1023,23 @@ theorem thm_III_q63_a2 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
 theorem thm_III_q63_a3 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : RespondeoBody M) :
     M.estCharacterChristi ∧
     M.participatSacerdotiumChristi ∧
-    (¬ M.sacerdotiumQualificatum.simpliciter RespectusSacramentalis.plenitudoCapitis ∧
+    (¬ M.sacerdotiumQualificatum.simpliciter
+        SubiectumQualificationisSacramentalis.sacerdotiumChristiParticipatum ∧
       M.sacerdotiumQualificatum.secundumQuid
         RespectusSacramentalis.participatioSacerdotiiChristi
-        RespectusSacramentalis.participatioSacerdotiiChristi) ∧
+        SubiectumQualificationisSacramentalis.sacerdotiumChristiParticipatum) ∧
     M.ip.ip_0605_character_faculty_and_indelibility ∧
     ¬ M.obiectioHold id_III_q63_a3 1 ∧
     ¬ M.obiectioHold id_III_q63_a3 2 ∧
     ¬ M.obiectioHold id_III_q63_a3 3 := by
   rcases hB with ⟨hDisp, hIP, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD3, _⟩
   rcases hD3 with ⟨hChr, hPart, hNonSimp, hSec, _, _, hN1, hN2, hN3⟩
-  exact ⟨hChr, hPart, ⟨hNonSimp, hSec⟩, hIP.2.2.2.2,
+  have hDist := distinguo_simpliciter_secundumQuid
+    M.sacerdotiumQualificatum
+    SubiectumQualificationisSacramentalis.sacerdotiumChristiParticipatum
+    RespectusSacramentalis.participatioSacerdotiiChristi
+    hNonSimp hSec
+  exact ⟨hChr, hPart, hDist, hIP.2.2.2.2,
     (hDisp.1 _ 1 1 hN1).2, (hDisp.2.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--

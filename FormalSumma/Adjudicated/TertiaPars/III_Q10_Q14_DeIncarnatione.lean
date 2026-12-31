@@ -273,7 +273,6 @@ structure III_Q10_Q14_DeIncarnationeState where
   naturaHumana          : Natura U
   animaChristi          : U
   corpusChristi         : U
-  christusSuppositum    : Suppositum U
   essentiaDeiUtObiectum : U
   -- Kernel state & distinction witnesses
   statusAnimae          : StatusViae

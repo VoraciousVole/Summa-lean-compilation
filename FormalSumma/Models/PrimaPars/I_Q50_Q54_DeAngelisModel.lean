@@ -47,15 +47,8 @@ def deAngelisOntologia : OntologiaPrima DeAngelisEntity where
   inhaerens_actualis := fun x hx => omega0Ontologia.inhaerens_actualis (toCanonicalEntity x) hx
   species_sine_subiecto := fun x hx => omega0Ontologia.species_sine_subiecto (toCanonicalEntity x) hx
 
-/-- Standard modal order for the canonical witness. -/
-def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun p => p
-  necessariumExSuppositione := fun p => p
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => h
-  supp_impl_poss := fun _ h => h
-  conv_impl_poss := fun _ h => h
+/-- Non-collapsing canonical modal order from `Ω₀` (`FormalSumma.Models.omega0OrdoModalis`). -/
+def witnessOrdoModalis : OrdoModalis := FormalSumma.Models.omega0OrdoModalis
 
 /--
 Canonical `I_Q50_Q54_DeAngelisState` witness grounded in `Ω₀` (`petrusViator`,

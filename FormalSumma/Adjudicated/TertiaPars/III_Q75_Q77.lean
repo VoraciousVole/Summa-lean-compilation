@@ -142,11 +142,6 @@ structure III_Q75_Q77State where
   dimensioPanis      : U
   dimensioVini       : U
   sacramentum        : U
-  -- Concept-locked Lexicon witnesses
-  esseSpeciei        : Esse U
-  essentiaAccidentis : Essentia U
-  naturaPanis        : Natura U
-  ratioConversionis  : Ratio
   -- Qualified predicates for Scholastic `distinguo` resolutions
   predPraesentia     : QualifiedPred U RespectusEucharisticus
   predAnnihilatio    : QualifiedPred U RespectusEucharisticus

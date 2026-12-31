@@ -166,7 +166,10 @@ def gradusPerfectionisWitness : DeCreatioEntity → Nat
   | .entitas (.homo _)                        => 60
   | .mundusUnus                               => 50
   | .entitas .panisSubstantia                 => 30
+  | .entitas .animalIrrationaleBrutum         => 35
+  | .entitas .corpusNaturaleLapideum          => 25
   | .entitas .speciesEucharisticaSineSubiecto => 20
+  | .entitas .habitusQualitasInhaerens        => 15
   | .entitas .albedoInhaerens                 => 10
   | .privatioCulpa                            => 0
   | .privatioPoena                            => 0
@@ -348,7 +351,10 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
         | angelusMichael => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
         | homo s => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
         | panisSubstantia => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
+        | corpusNaturaleLapideum => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
+        | animalIrrationaleBrutum => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
         | albedoInhaerens => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
+        | habitusQualitasInhaerens => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
         | speciesEucharisticaSineSubiecto => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
       | mundusUnus => exact ⟨trivial, (fun h => by cases h), ⟨rfl, trivial, rfl⟩⟩
       | privatioCulpa => cases hEns
@@ -359,9 +365,12 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
         cases e with
         | homo s => exact ⟨trivial, trivial, ⟨rfl, trivial, rfl⟩, fun h => by cases h⟩
         | panisSubstantia => exact ⟨trivial, trivial, ⟨rfl, trivial, rfl⟩, fun h => by cases h⟩
+        | corpusNaturaleLapideum => exact ⟨trivial, trivial, ⟨rfl, trivial, rfl⟩, fun h => by cases h⟩
+        | animalIrrationaleBrutum => exact ⟨trivial, trivial, ⟨rfl, trivial, rfl⟩, fun h => by cases h⟩
         | deusActusPurus => cases hMat
         | angelusMichael => cases hMat
         | albedoInhaerens => cases hMat
+        | habitusQualitasInhaerens => cases hMat
         | speciesEucharisticaSineSubiecto => cases hMat
       | mundusUnus => cases hMat
       | privatioCulpa => cases hMat
@@ -431,7 +440,10 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
         | homo _ => trivial
         | deusActusPurus => cases hImg
         | panisSubstantia => cases hImg
+        | corpusNaturaleLapideum => cases hImg
+        | animalIrrationaleBrutum => cases hImg
         | albedoInhaerens => cases hImg
+        | habitusQualitasInhaerens => cases hImg
         | speciesEucharisticaSineSubiecto => cases hImg
       | mundusUnus => cases hImg
       | privatioCulpa => cases hImg
@@ -446,6 +458,9 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
         | deusActusPurus => rcases hMod with h | h <;> cases h
         | angelusMichael => rcases hMod with h | h <;> cases h
         | homo _ => rcases hMod with h | h <;> cases h
+        | corpusNaturaleLapideum => rcases hMod with h | h <;> cases h
+        | animalIrrationaleBrutum => rcases hMod with h | h <;> cases h
+        | habitusQualitasInhaerens => rcases hMod with h | h <;> cases h
         | speciesEucharisticaSineSubiecto => rcases hMod with h | h <;> cases h
       | mundusUnus => rcases hMod with h | h <;> cases h
       | privatioCulpa => rcases hMod with h | h <;> cases h

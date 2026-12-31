@@ -169,7 +169,6 @@ structure III_Q01_Q03_DeIncarnationeState where
   suppositumChristi    : Suppositum U
   personaVerbi         : U
   essePersonaleChristi : Esse U
-  essentiaUnicaDivina  : Essentia U
   unioHypostatica      : U
   actusAssumptionis    : U
   relatioUnionis       : U
@@ -195,11 +194,8 @@ structure III_Q01_Q03_DeIncarnationeState where
   promovetInBonum               : Prop
   removetMalum                  : Prop
   iustitiaReparationis          : Prop
-  peccatum                      : Prop
   peccatumOriginale             : Prop
-  peccatumActuale               : Prop
   ordinatioScripturae           : Prop
-  incarnatioSiNonFuissetPeccatum : Prop
   incarnatioExOrdinationeScripturae : StatusHypotheticusHominis → Prop
   remissioPeccatiOriginalis     : Prop
   remissioPeccatiActualis       : Prop

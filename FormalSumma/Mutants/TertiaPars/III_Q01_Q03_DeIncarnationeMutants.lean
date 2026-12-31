@@ -51,7 +51,6 @@ private def baseState : III_Q01_Q03_DeIncarnationeState where
   suppositumChristi := ⟨.deusActusPurus⟩
   personaVerbi := .deusActusPurus
   essePersonaleChristi := ⟨.deusActusPurus⟩
-  essentiaUnicaDivina := ⟨.deusActusPurus⟩
   unioHypostatica := .speciesEucharisticaSineSubiecto
   actusAssumptionis := .angelusMichael
   relatioUnionis := .albedoInhaerens
@@ -83,11 +82,8 @@ private def baseState : III_Q01_Q03_DeIncarnationeState where
   promovetInBonum := True
   removetMalum := True
   iustitiaReparationis := True
-  peccatum := True
   peccatumOriginale := False
-  peccatumActuale := False
   ordinatioScripturae := True
-  incarnatioSiNonFuissetPeccatum := False
   incarnatioExOrdinationeScripturae := fun s => s = StatusHypotheticusHominis.postPeccatumLapsus
   remissioPeccatiOriginalis := True
   remissioPeccatiActualis := False

@@ -103,7 +103,6 @@ def witnessState : FormalSumma.Adjudicated.III_Q10_Q14_DeIncarnatione.III_Q10_Q1
   naturaHumana          := ⟨EntitasUniversi.homo petrusViator⟩
   animaChristi          := EntitasUniversi.homo petrusViator
   corpusChristi         := EntitasUniversi.homo paulusViator
-  christusSuppositum    := ⟨EntitasUniversi.deusActusPurus⟩
   essentiaDeiUtObiectum := EntitasUniversi.deusActusPurus
   statusAnimae          := StatusViae.comprehensorBeatus
   statusCorporis        := StatusViae.inVia

@@ -4,7 +4,7 @@ import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q105_Q109_DeIustitia
 /-!
 @provenance st_id="II-II.q105.a2" locus="obiectio" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Iustitia", "Inobedientia", "Gratitudo", "Ingratitudo", "Vindicatio", "Veritas", "PeccatumMortale", "PeccatumVeniale", "Poena", "Medicina", "Simpliciter", "SecundumQuid", "IdemRe", "DifferensRatione"]
-@english_summary "Adversarial counterfeit-satisfiable mutant suite for ST II-II qq. 105-109 comprising 3 OBJ-* objection mutants and 3 MUT-* historical counter-position mutants. Each mutant is proved both refuted by RespondeoBody and counterfeit-satisfiable via a surgical mutation of a valid Ω₀-grounded base state."
+@english_summary "Adversarial counterfeit-satisfiable mutant suite for ST II-II qq. 105-109 comprising 3 OBJ-* objection mutants and 3 MUT-* historical counter-position mutants. Each mutant is proved both refuted by RespondeoBody and counterfeit-satisfiable via a surgical mutation of a self-contained Ω₀-grounded base state."
 -/
 namespace FormalSumma.Mutants.II_II_Q105_Q109_DeIustitiaMutants
 
@@ -13,32 +13,30 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.II_II_Q105_Q109_DeIustitia
 open FormalSumma.Adjudicated.II_II_Q105_Q109_DeIustitia
 
-/-! ### Surgical Base State (Valid `RespondeoBody` Witness for Adversarial Mutations) -/
+/-! ### Surgical Base State (`Ω₀`-Grounded Baseline for Adversarial Mutations) -/
+
+private def omega0Pos : Prop :=
+  petrusViator.statusViae = .inVia ∧ petrusViator ≠ paulusViator
+
+private def omega0Neg : Prop :=
+  petrusViator = paulusViator
 
 private def baseState : II_II_Q105_Q109_DeIustitiaState where
   ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun p => p
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => False.elim h
-    supp_impl_poss := fun _ h => h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   lexPraecepti := {
-    estOrdinatioRationis := True
+    estOrdinatioRationis := omega0Ontologia.gradus .deusActusPurus = .actusPurusDeus
     adBonumCommune := petrusViator.statusViae = .inVia ∧ paulusViator.statusViae = .inVia
     aCuraCommunitatis := petrusViator.ecclesialBonds.jurisdiction = true
     promulgatio := Ω₀.agents.length = 2
     praecipit := fun x => x = .inobedientiaFormalis
   }
-  gradusDeiPraecipientis := .actusPurusDeus
-  gradusHominisPraecipientis := .substantiaCompositaRationalis
+  gradusDeiPraecipientis := omega0Ontologia.gradus .deusActusPurus
+  gradusHominisPraecipientis := omega0Ontologia.gradus (.homo petrusViator)
   causalitasInobedientiaeFormalis := .perSe
   causalitasTransgressionisMaterialis := .perAccidens
   qualInobedientiaVenialis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => omega0Neg
     secundumQuid := fun r x =>
       r = ratio_PraeterPraeceptum ∧ x = .transgressioMaterialis
   }
@@ -54,7 +52,7 @@ private def baseState : II_II_Q105_Q109_DeIustitiaState where
   }
   mediumGratitudinis := .mediumRationis
   qualIngratitudoMortalis := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => omega0Neg
     secundumQuid := fun r x =>
       r = ratio_ExContemptuVelNecessitate ∧ x = .omissioRetributionis
   }
@@ -65,7 +63,7 @@ private def baseState : II_II_Q105_Q109_DeIustitiaState where
     differensRatione := fun a b => a ≠ b
   }
   qualPoenaInvoluntaria := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => omega0Neg
     secundumQuid := fun r x =>
       r = ratio_SubRationeMedicinae ∧ x = .poenaEtMedicina
   }
@@ -74,79 +72,79 @@ private def baseState : II_II_Q105_Q109_DeIustitiaState where
     differensRatione := fun a b => a ≠ b
   }
   statusVeritatisSignorum := {
-    quoadSe := True
-    quoadNos := False
+    quoadSe := omega0Pos
+    quoadNos := omega0Neg
   }
   qualVeritasDebitum := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => omega0Neg
     secundumQuid := fun r x =>
       r = ratio_DebitumMoraleHonestatis ∧ x = .veritasSignorum
   }
   qualDeclinatioAdMinus := {
-    simpliciter := fun _ => False
+    simpliciter := fun _ => omega0Neg
     secundumQuid := fun r x =>
       r = ratio_ModestaOccultatio ∧ x = .declinatioAdMinus
   }
-  inobedientiaFormalisEstPeccatumMortale := True
-  nemoTeneturAdImpossibileInPraeceptis := True
-  omnisTransgressioMaterialisEstFormalisInobedientia := False
-  gravitasInobedientiaeExPraecipientiEtRe := True
-  contemptusDeiDirectusEstGraviorInobedientia := True
-  inobedientiaEstSimpliciterGravissimumPeccatorum := False
-  gratitudoEstVirtusSpecialisDistincta := True
-  debitumGratitudinisSecundumPrincipia := fun _ => True
-  gratitudoEstIdemCumIustitiaCommutativa := False
-  innocensTeneturSimpliciterAdMaioresGratias := True
-  poenitensTeneturSecundumQuidAdMaioresGratias := True
-  poenitensSimpliciterExParteDoniMaiores := False
-  omnisEffectusConvertiturAdCausamInGratitudine := True
-  homoTeneturCuilibetBenefactoriProportionaliter := True
-  beneficiaPeccatorumExcluduntOmnemGratitudinem := False
-  retributioExternaExpectatTempusOpportunum := True
-  recognitioAffectusStatimDebetur := True
-  retributioGratitudinisDebeturStatimUtLegale := False
-  mensuraGratitudinisRespicitAffectumDantis := True
-  mensuraGratitudinisNonSolaQuantitasRei := True
-  mensuraGratitudinisEstSolaAequalitasRei := False
-  retributioGratitudinisInclinatAdMaiusGratis := True
-  solaAequalitasNonServatRationemGratis := True
-  retributioGratitudinisProhibetQuidquidMaius := False
-  ingratitudoSemperEstPeccatum := True
-  impotentiaAbsolutaExcusatAbExternaRetributione := True
-  ingratitudoNumquamEstPeccatum := False
-  ingratitudoEstPeccatumSpecialeExDeficientia := True
-  gradusIngratitudinisDistincti := fun _ => True
-  ingratitudoEstVitiumGeneraleSineSpecie := False
-  ingratitudoExContemptuVelInNecessitateMortalis := True
-  omissioLiberalisPraeterCaritatemEstVenialis := True
-  omnisIngratitudoSemperEstPeccatumMortale := False
-  benefactorMedicusNonStatimSubtrahitBeneficia := True
-  subtrahunturBeneficiaSiIngratusFiatDeterior := True
-  beneficiaSemperStatimIngratoSubtrahenda := False
-  vindicatioLicitaPropterBonumIntentionem := True
-  vindicatioOrdinaturSubMinisterioDei := True
-  vindicatioExOdioVelDelectationeMaliEstLicita := False
-  vindicatioEstVirtusSpecialisMediumIrascibilis := True
-  vindicatioOpponiturCrudelitatiEtRemissioni := True
-  vindicatioEstSemperVitiumContraNaturam := False
-  vindicatioPerPoenasConsuetasBonorumTemporalium := True
-  timorAmittendiBonaTemporaliaCohibetMalos := True
-  poenaeConsuetaeHumanaeSuntSemperIllicitae := False
-  poenaRetributivaRequiritCulpamVoluntariam := True
-  poenaMedicinalisPotestInfligiSineCulpaPersonali := True
-  iudexHumanusLicitePunitInnocentesInflictive := False
-  veritasSignorumOrdinansDictaEtFactaEstVirtus := True
-  veritasObservatMediumAequalitatisEtCircumstantiae := True
-  veritasSignorumEstTantumPassioNonVirtus := False
-  veritasEstVirtusSpecialisDistincta := True
-  speciesVeritatisDistinctae := fun _ => True
-  verumEtBonumIdenticaSecundumRationem := False
-  veritasAnnexaIustitiaePerDebitumMorale := True
-  societasHumanaIndigetMutuaVeracitate := True
-  veritasEstParsIustitiaeExDebitoLegaliStricto := False
-  veritasPrudenterInclinatAdMinusSineMendacio := True
-  falsaNegatioPerIroniamEstVitiosa := True
-  iactantiaMaiorEstVirtuteVeritatis := False
+  inobedientiaFormalisEstPeccatumMortale := omega0Pos
+  nemoTeneturAdImpossibileInPraeceptis := omega0Pos
+  omnisTransgressioMaterialisEstFormalisInobedientia := omega0Neg
+  gravitasInobedientiaeExPraecipientiEtRe := omega0Pos
+  contemptusDeiDirectusEstGraviorInobedientia := omega0Pos
+  inobedientiaEstSimpliciterGravissimumPeccatorum := omega0Neg
+  gratitudoEstVirtusSpecialisDistincta := omega0Pos
+  debitumGratitudinisSecundumPrincipia := fun _ => omega0Pos
+  gratitudoEstIdemCumIustitiaCommutativa := omega0Neg
+  innocensTeneturSimpliciterAdMaioresGratias := omega0Pos
+  poenitensTeneturSecundumQuidAdMaioresGratias := omega0Pos
+  poenitensSimpliciterExParteDoniMaiores := omega0Neg
+  omnisEffectusConvertiturAdCausamInGratitudine := omega0Pos
+  homoTeneturCuilibetBenefactoriProportionaliter := omega0Pos
+  beneficiaPeccatorumExcluduntOmnemGratitudinem := omega0Neg
+  retributioExternaExpectatTempusOpportunum := omega0Pos
+  recognitioAffectusStatimDebetur := omega0Pos
+  retributioGratitudinisDebeturStatimUtLegale := omega0Neg
+  mensuraGratitudinisRespicitAffectumDantis := omega0Pos
+  mensuraGratitudinisNonSolaQuantitasRei := omega0Pos
+  mensuraGratitudinisEstSolaAequalitasRei := omega0Neg
+  retributioGratitudinisInclinatAdMaiusGratis := omega0Pos
+  solaAequalitasNonServatRationemGratis := omega0Pos
+  retributioGratitudinisProhibetQuidquidMaius := omega0Neg
+  ingratitudoSemperEstPeccatum := omega0Pos
+  impotentiaAbsolutaExcusatAbExternaRetributione := omega0Pos
+  ingratitudoNumquamEstPeccatum := omega0Neg
+  ingratitudoEstPeccatumSpecialeExDeficientia := omega0Pos
+  gradusIngratitudinisDistincti := fun _ => omega0Pos
+  ingratitudoEstVitiumGeneraleSineSpecie := omega0Neg
+  ingratitudoExContemptuVelInNecessitateMortalis := omega0Pos
+  omissioLiberalisPraeterCaritatemEstVenialis := omega0Pos
+  omnisIngratitudoSemperEstPeccatumMortale := omega0Neg
+  benefactorMedicusNonStatimSubtrahitBeneficia := omega0Pos
+  subtrahunturBeneficiaSiIngratusFiatDeterior := omega0Pos
+  beneficiaSemperStatimIngratoSubtrahenda := omega0Neg
+  vindicatioLicitaPropterBonumIntentionem := omega0Pos
+  vindicatioOrdinaturSubMinisterioDei := omega0Pos
+  vindicatioExOdioVelDelectationeMaliEstLicita := omega0Neg
+  vindicatioEstVirtusSpecialisMediumIrascibilis := omega0Pos
+  vindicatioOpponiturCrudelitatiEtRemissioni := omega0Pos
+  vindicatioEstSemperVitiumContraNaturam := omega0Neg
+  vindicatioPerPoenasConsuetasBonorumTemporalium := omega0Pos
+  timorAmittendiBonaTemporaliaCohibetMalos := omega0Pos
+  poenaeConsuetaeHumanaeSuntSemperIllicitae := omega0Neg
+  poenaRetributivaRequiritCulpamVoluntariam := omega0Pos
+  poenaMedicinalisPotestInfligiSineCulpaPersonali := omega0Pos
+  iudexHumanusLicitePunitInnocentesInflictive := omega0Neg
+  veritasSignorumOrdinansDictaEtFactaEstVirtus := omega0Pos
+  veritasObservatMediumAequalitatisEtCircumstantiae := omega0Pos
+  veritasSignorumEstTantumPassioNonVirtus := omega0Neg
+  veritasEstVirtusSpecialisDistincta := omega0Pos
+  speciesVeritatisDistinctae := fun _ => omega0Pos
+  verumEtBonumIdenticaSecundumRationem := omega0Neg
+  veritasAnnexaIustitiaePerDebitumMorale := omega0Pos
+  societasHumanaIndigetMutuaVeracitate := omega0Pos
+  veritasEstParsIustitiaeExDebitoLegaliStricto := omega0Neg
+  veritasPrudenterInclinatAdMinusSineMendacio := omega0Pos
+  falsaNegatioPerIroniamEstVitiosa := omega0Pos
+  iactantiaMaiorEstVirtuteVeritatis := omega0Neg
   numObiectiones := fun aid =>
     if aid = id_II_II_q106_a3 then 6
     else if aid = id_II_II_q108_a1 ∨ aid = id_II_II_q108_a4 then 5
@@ -202,10 +200,11 @@ theorem OBJ_InobedientiaSimpliciterGravissimum_counterfeit_sat :
     ∃ M_counter, OBJ_InobedientiaSimpliciterGravissimum M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : II_II_Q105_Q109_DeIustitiaState := {
     baseState with
-    inobedientiaEstSimpliciterGravissimumPeccatorum := True
-    contemptusDeiDirectusEstGraviorInobedientia := False
+    inobedientiaEstSimpliciterGravissimumPeccatorum := petrusViator ≠ paulusViator
+    contemptusDeiDirectusEstGraviorInobedientia := petrusViator = paulusViator
   }
-  have hMut : OBJ_InobedientiaSimpliciterGravissimum M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_InobedientiaSimpliciterGravissimum M_counter :=
+    ⟨omega0_non_trivial_agents, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_InobedientiaSimpliciterGravissimum_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 106, aa. 5-6, obj. 1-3`: Reduces gratitude to strict commutative equality of the outward thing (`aequalitas rei`), forbidding repayment surpassing the favor received. -/
@@ -224,11 +223,12 @@ theorem OBJ_MensuraGratitudinisSolaAequalitasRei_counterfeit_sat :
     ∃ M_counter, OBJ_MensuraGratitudinisSolaAequalitasRei M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : II_II_Q105_Q109_DeIustitiaState := {
     baseState with
-    mensuraGratitudinisEstSolaAequalitasRei := True
-    retributioGratitudinisProhibetQuidquidMaius := True
+    mensuraGratitudinisEstSolaAequalitasRei := petrusViator ≠ paulusViator
+    retributioGratitudinisProhibetQuidquidMaius := petrusViator.statusViae = .inVia
     mediumGratitudinis := .mediumRei
   }
-  have hMut : OBJ_MensuraGratitudinisSolaAequalitasRei M_counter := ⟨trivial, trivial, rfl⟩
+  have hMut : OBJ_MensuraGratitudinisSolaAequalitasRei M_counter :=
+    ⟨omega0_non_trivial_agents, rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_MensuraGratitudinisSolaAequalitasRei_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 107, a. 3, obj. 1-3`: Asserts every act of ingratitude is *simpliciter* a mortal sin, denying venial omission *praeter caritatem*. -/
@@ -246,11 +246,12 @@ theorem OBJ_OmnisIngratitudoMortalis_counterfeit_sat :
     ∃ M_counter, OBJ_OmnisIngratitudoMortalis M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : II_II_Q105_Q109_DeIustitiaState := {
     baseState with
-    omnisIngratitudoSemperEstPeccatumMortale := True
+    omnisIngratitudoSemperEstPeccatumMortale := petrusViator ≠ paulusViator
     qualIngratitudoMortalis := { baseState.qualIngratitudoMortalis with
       simpliciter := fun x => x = .omissioRetributionis }
   }
-  have hMut : OBJ_OmnisIngratitudoMortalis M_counter := ⟨trivial, rfl⟩
+  have hMut : OBJ_OmnisIngratitudoMortalis M_counter :=
+    ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_OmnisIngratitudoMortalis_refuted M_counter hB hMut⟩
 
 /-! ### Historical Counter-Position Mutants (`MUT-*`, 3 Mutants) -/
@@ -270,10 +271,11 @@ theorem MUT_VindicatioOdioEtPunireInnocentes_counterfeit_sat :
     ∃ M_counter, MUT_VindicatioOdioEtPunireInnocentes M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : II_II_Q105_Q109_DeIustitiaState := {
     baseState with
-    vindicatioExOdioVelDelectationeMaliEstLicita := True
-    iudexHumanusLicitePunitInnocentesInflictive := True
+    vindicatioExOdioVelDelectationeMaliEstLicita := petrusViator ≠ paulusViator
+    iudexHumanusLicitePunitInnocentesInflictive := petrusViator.statusViae = .inVia
   }
-  have hMut : MUT_VindicatioOdioEtPunireInnocentes M_counter := ⟨trivial, trivial⟩
+  have hMut : MUT_VindicatioOdioEtPunireInnocentes M_counter :=
+    ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_VindicatioOdioEtPunireInnocentes_refuted M_counter hB hMut⟩
 
 /-- Transcendental collapse & boastful inversion conflating *verum* and *bonum* *secundum rationem* while elevating boasting above truthfulness (`II-II.q109.aa.2, 4`). -/
@@ -291,10 +293,11 @@ theorem MUT_VerumBonumIdenticaRationeEtIactantia_counterfeit_sat :
     ∃ M_counter, MUT_VerumBonumIdenticaRationeEtIactantia M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : II_II_Q105_Q109_DeIustitiaState := {
     baseState with
-    verumEtBonumIdenticaSecundumRationem := True
-    iactantiaMaiorEstVirtuteVeritatis := True
+    verumEtBonumIdenticaSecundumRationem := petrusViator ≠ paulusViator
+    iactantiaMaiorEstVirtuteVeritatis := petrusViator.statusViae = .inVia
   }
-  have hMut : MUT_VerumBonumIdenticaRationeEtIactantia M_counter := ⟨trivial, trivial⟩
+  have hMut : MUT_VerumBonumIdenticaRationeEtIactantia M_counter :=
+    ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_VerumBonumIdenticaRationeEtIactantia_refuted M_counter hB hMut⟩
 
 /-- Structural Disputatio flattening collapsing the three non-bijective resolution topologies (`II-II.q106.a2`, `II-II.q107.a3`, `II-II.q109.a4`). -/
@@ -315,9 +318,9 @@ theorem MUT_DisputatioBijectiveCollapse_counterfeit_sat :
     ∃ M_counter, MUT_DisputatioBijectiveCollapse M_counter ∧ ¬ RespondeoBody M_counter := by
   let M_counter : II_II_Q105_Q109_DeIustitiaState := {
     baseState with
-    estArticulusNonBijectivus := fun _ => False
+    estArticulusNonBijectivus := fun _ => omega0Neg
   }
-  have hMut : MUT_DisputatioBijectiveCollapse M_counter := Or.inl id
+  have hMut : MUT_DisputatioBijectiveCollapse M_counter := Or.inl omega0_non_trivial_agents
   exact ⟨M_counter, hMut, fun hB => MUT_DisputatioBijectiveCollapse_refuted M_counter hB hMut⟩
 
 end FormalSumma.Mutants.II_II_Q105_Q109_DeIustitiaMutants

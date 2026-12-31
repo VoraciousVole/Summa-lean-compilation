@@ -109,7 +109,7 @@ theorem exitus_reditus_ontological_coherence :
    trivial,
    rfl,
    trivial,
-   by simp [omega0Ontologia],
+   by simp [omega0Ontologia, gradusOf],
    FormalSumma.Models.III_Q75_Q77Model.witnessStatus_is_transsubstantiatio⟩
 
 end FormalSumma.GlobalCoherence

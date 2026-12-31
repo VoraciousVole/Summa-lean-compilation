@@ -213,7 +213,6 @@ private def counterfeitBase :
     else if a.stId == "II-II.q158.a1" || a.stId == "II-II.q158.a2" then 4
     else 3
   resolvit := fun _ i j _ => i = j
-  directeResponsus := fun _ _ => True
   estArticulusNonBijectivus := fun _ => False
 
 /-! ### Adversarial Objection & Counter-Position Mutants (`OBJ_*` / `MUT_*`) -/

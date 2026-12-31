@@ -10,146 +10,163 @@ import FormalSumma.Adjudicated.PrimaPars.I_Q50_Q54_DeAngelis
 namespace FormalSumma.Mutants.I_Q50_Q54_DeAngelisMutants
 
 open FormalSumma.Kernel
+open FormalSumma.Models
 open FormalSumma.ImplicitPremises.I_Q50_Q54_DeAngelis
 open FormalSumma.Adjudicated.I_Q50_Q54_DeAngelis
 
-/-- Minimal carrier type for constructing counterfeit mutant states independently of the model module. -/
+/-- Carrier extending `EntitasUniversi` (from `Ω₀`) with a second separated substance
+(`angelusGabriel`) for constructing independent counterfactual mutant witnesses. -/
 private inductive MutantEntity where
-  | deusM
-  | angelus1M
-  | angelus2M
-  | corpusM
+  | base (e : EntitasUniversi)
+  | angelusGabriel
   deriving DecidableEq, Repr
 
+private def toCanonicalEntity : MutantEntity → EntitasUniversi
+  | .base e => e
+  | .angelusGabriel => .angelusMichael
+
 private def mutantOntologia : OntologiaPrima MutantEntity where
-  gradus := fun
-    | .deusM => .actusPurusDeus
-    | .angelus1M => .substantiaSeparataAngelus
-    | .angelus2M => .substantiaSeparataAngelus
-    | .corpusM => .substantiaCorporeaBruta
-  esseIdemCumEssentia := fun x => x = .deusM
-  habetPotentiamPass := fun x => x ≠ .deusM
-  materiaPrima := fun x => x = .corpusM
-  formaSubstantialis := fun _ => True
-  aptitudoAdSubiectum := fun _ => False
-  inhaerentiaActualis := fun _ => False
-  actusPurus_simplicitas := fun x hx => by
-    cases x with
-    | deusM => exact ⟨rfl, (fun h => h rfl), (fun h => by cases h)⟩
-    | angelus1M => cases hx
-    | angelus2M => cases hx
-    | corpusM => cases hx
-  accidens_aptitudo := fun x hx => by cases x <;> cases hx <;> contradiction
-  inhaerens_actualis := fun x hx => by cases x <;> cases hx
-  species_sine_subiecto := fun x hx => by cases x <;> cases hx
+  gradus := fun x => omega0Ontologia.gradus (toCanonicalEntity x)
+  esseIdemCumEssentia := fun x => omega0Ontologia.esseIdemCumEssentia (toCanonicalEntity x)
+  habetPotentiamPass := fun x => omega0Ontologia.habetPotentiamPass (toCanonicalEntity x)
+  materiaPrima := fun x => omega0Ontologia.materiaPrima (toCanonicalEntity x)
+  formaSubstantialis := fun x => omega0Ontologia.formaSubstantialis (toCanonicalEntity x)
+  aptitudoAdSubiectum := fun x => omega0Ontologia.aptitudoAdSubiectum (toCanonicalEntity x)
+  inhaerentiaActualis := fun x => omega0Ontologia.inhaerentiaActualis (toCanonicalEntity x)
+  actusPurus_simplicitas := fun x hx => omega0Ontologia.actusPurus_simplicitas (toCanonicalEntity x) hx
+  accidens_aptitudo := fun x hx => omega0Ontologia.accidens_aptitudo (toCanonicalEntity x) hx
+  inhaerens_actualis := fun x hx => omega0Ontologia.inhaerens_actualis (toCanonicalEntity x) hx
+  species_sine_subiecto := fun x hx => omega0Ontologia.species_sine_subiecto (toCanonicalEntity x) hx
 
-private def mutantOrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun p => p
-  necessariumExSuppositione := fun p => p
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => h
-  supp_impl_poss := fun _ h => h
-  conv_impl_poss := fun _ h => h
-
-/-- Baseline carrier state used solely to construct counterfeit witnesses for mutants. -/
+/-- Baseline `Ω₀`-grounded carrier state used solely to construct counterfeit witnesses for mutants. -/
 private def counterfeitBaseState : I_Q50_Q54_DeAngelisState where
   ip := defaultIP
   U := MutantEntity
   ontologia := mutantOntologia
-  ordoModalis := mutantOrdoModalis
-  deus := .deusM
+  ordoModalis := omega0OrdoModalis
+  deus := .base .deusActusPurus
   Locus := MutantEntity
   Species := MutantEntity
   Tempus := Bool
   CorpusAssumptum := Unit
   Actio := PotentiaAnimica
-  hasObjection := fun _ _ => False
+  hasObjection := fun a o =>
+    match a, o with
+    | .I_q52_a1, .obj1 => True | .I_q52_a1, .obj2 => True | .I_q52_a1, .obj3 => True
+    | .I_q52_a2, .obj1 => True | .I_q52_a2, .obj2 => True | .I_q52_a2, .obj3 => True
+    | .I_q53_a2, .obj1 => True | .I_q53_a2, .obj2 => True | .I_q53_a2, _ => False
+    | .I_q54_a5, .obj1 => True | .I_q54_a5, .obj2 => True | .I_q54_a5, .obj3 => True
+    | _, _ => False
   hasSedContra := fun _ _ => True
-  hasReply := fun _ _ => False
-  replyResolvesTarget := fun _ _ _ _ => False
-  directRespondeoResolves := fun _ _ => False
-  perfectioUniversi := True
-  assimilatioEffectusAdCausam := True
-  intelligereActusCorporis := False
-  omneCorpusDeterminatumAdHicEtNunc := True
-  angelus := fun x => x = .angelus1M ∨ x = .angelus2M
-  corpus := fun x => x = .corpusM
-  incorporea := fun x => x ≠ .corpusM
-  creaturaIntellectualis := fun x => x = .angelus1M ∨ x = .angelus2M
-  eademMateriaUniversaliter := False
-  materiaDividiturSubQuantitate := True
-  compositaExMateriaEtForma := fun x => x = .corpusM
-  formaSubsistens := fun x => x = .angelus1M ∨ x = .angelus2M
-  distinctioIntellectualisImplRealis := False
-  multitudoAngelorumMaxima := True
-  exceditMultitudinemMaterialem := True
+  hasReply := fun a r =>
+    match a, r with
+    | .I_q52_a1, _ => False
+    | .I_q52_a2, _ => False
+    | .I_q53_a2, .res1 => True | .I_q53_a2, .res2 => True | .I_q53_a2, .res3 => True
+    | .I_q53_a2, _ => False
+    | .I_q54_a5, _ => False
+    | _, _ => True
+  replyResolvesTarget := fun a r t m => (r, t, m) ∈ (disputatioOf a).replyMappings
+  directRespondeoResolves := fun a o => o ∈ (disputatioOf a).directRespObjs
+  perfectioUniversi := petrusViator ≠ paulusViator
+  assimilatioEffectusAdCausam := petrusViator ≠ paulusViator
+  intelligereActusCorporis := petrusViator = paulusViator
+  omneCorpusDeterminatumAdHicEtNunc :=
+    omega0Ontologia.gradus .corpusNaturaleLapideum = .substantiaCorporeaBruta
+  angelus := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
+  corpus := fun x => x = .base .corpusNaturaleLapideum
+  incorporea := fun x =>
+    x = .base .deusActusPurus ∨ x = .base .angelusMichael ∨ x = .angelusGabriel
+  creaturaIntellectualis := fun x =>
+    x = .base .angelusMichael ∨ x = .angelusGabriel ∨
+    x = .base (.homo petrusViator) ∨ x = .base (.homo paulusViator)
+  eademMateriaUniversaliter := petrusViator = paulusViator
+  materiaDividiturSubQuantitate := petrusViator ≠ paulusViator
+  compositaExMateriaEtForma := fun x =>
+    (∃ s, x = .base (.homo s)) ∨ x = .base .corpusNaturaleLapideum
+  formaSubsistens := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
+  distinctioIntellectualisImplRealis := petrusViator = paulusViator
+  multitudoAngelorumMaxima := petrusViator ≠ paulusViator
+  exceditMultitudinemMaterialem := petrusViator ≠ paulusViator
   speciesOf := fun x => x
-  individuatioPerMateriam := True
-  corruptioPerSeparationemFormae := True
-  essePerSeConvenitFormae := True
-  incorruptibilisSecundumNaturam := fun x => x = .angelus1M ∨ x = .angelus2M
-  obiectumIntelligibileSupraTempus := True
-  unioCorporisNaturalis := ⟨fun _ => False, fun _ _ => False⟩
-  animaHumanaImperfectaInGenereInt := fun _ => False
-  angelusPerfectusInNaturaInt := fun x => x = .angelus1M ∨ x = .angelus2M
-  habetCorpusNaturaliterUnitum := fun _ => False
-  visioImaginariaTantum := False
-  visioCorporeaCommunisOmnibus := True
-  interdumAssumitCorpus := fun x _ => x = .angelus1M ∨ x = .angelus2M
-  exercetOperaCommuniaInAssumpto := fun x _ => x = .angelus1M ∨ x = .angelus2M
+  individuatioPerMateriam := petrusViator ≠ paulusViator
+  corruptioPerSeparationemFormae := petrusViator ≠ paulusViator
+  essePerSeConvenitFormae := petrusViator ≠ paulusViator
+  incorruptibilisSecundumNaturam := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
+  obiectumIntelligibileSupraTempus := petrusViator ≠ paulusViator
+  unioCorporisNaturalis :=
+    ⟨fun _ => False,
+     fun r x => r = .imperfectioIntellectusHumani ∧ x = .base (.homo petrusViator)⟩
+  animaHumanaImperfectaInGenereInt := fun x =>
+    x = .base (.homo petrusViator) ∨ x = .base (.homo paulusViator)
+  angelusPerfectusInNaturaInt := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
+  habetCorpusNaturaliterUnitum := fun x => ∃ s, x = .base (.homo s)
+  visioImaginariaTantum := petrusViator = paulusViator
+  visioCorporeaCommunisOmnibus := petrusViator ≠ paulusViator
+  interdumAssumitCorpus := fun x _ => x = .base .angelusMichael ∨ x = .angelusGabriel
+  exercetOperaCommuniaInAssumpto := fun x _ => x = .base .angelusMichael ∨ x = .angelusGabriel
   exercetOperaPropriaVitaeInAssumpto := fun _ _ => False
-  potentiaEtActusSuntEiusdem := True
-  inLocoQual := fun m x l => m = .definitive ∧ (x = .angelus1M ∨ x = .angelus2M) ∧ l = x
+  potentiaEtActusSuntEiusdem := petrusViator ≠ paulusViator
+  inLocoQual := fun m x l =>
+    (m = .circumscriptive ∧ x = .base .corpusNaturaleLapideum) ∨
+    (m = .definitive ∧ (x = .base .angelusMichael ∨ x = .angelusGabriel) ∧ l = x) ∨
+    (m = .repletive ∧ x = .base .deusActusPurus)
   analogiaLociCorpusEtAngelus := .aequivocum
-  quantitasDimensiva := fun x => x = .corpusM
-  quantitasVirtualis := fun x => x = .angelus1M ∨ x = .angelus2M
-  applicatioVirtutis := fun x l => (x = .angelus1M ∨ x = .angelus2M) ∧ l = x
-  commensuraturLoco := fun _ _ => False
-  contineturALoco := fun _ _ => False
-  continetLocumVirtualiter := fun x l => (x = .angelus1M ∨ x = .angelus2M) ∧ l = x
-  virtusEtEssentiaFinita := fun x => x ≠ .deusM
-  inUnoLocoTantum := fun x => x = .angelus1M ∨ x = .angelus2M
-  ubique := fun x => x = .deusM
+  quantitasDimensiva := fun x => x = .base .corpusNaturaleLapideum
+  quantitasVirtualis := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
+  applicatioVirtutis := fun x l => (x = .base .angelusMichael ∨ x = .angelusGabriel) ∧ l = x
+  commensuraturLoco := fun x _ => x = .base .corpusNaturaleLapideum
+  contineturALoco := fun x _ => x = .base .corpusNaturaleLapideum
+  continetLocumVirtualiter := fun x l => (x = .base .angelusMichael ∨ x = .angelusGabriel) ∧ l = x
+  virtusEtEssentiaFinita := fun x => x ≠ .base .deusActusPurus
+  inUnoLocoTantum := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
+  ubique := fun x => x = .base .deusActusPurus
   locusPunctalisTantum := fun _ => False
-  duaeCausaeCompletaeImmediatae := False
-  angelusBeatus := fun x => x = .angelus1M ∨ x = .angelus2M
-  potestMoveriLocaliter := fun _ x => x = .angelus1M ∨ x = .angelus2M
+  duaeCausaeCompletaeImmediatae := petrusViator = paulusViator
+  angelusBeatus := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
+  potestMoveriLocaliter := fun _ x => x = .base .angelusMichael ∨ x = .angelusGabriel
   analogiaMotusCorpusEtAngelus := .aequivocum
-  successioContactuumVirtutis := fun x => x = .angelus1M ∨ x = .angelus2M
+  successioContactuumVirtutis := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
   transitPerMedium := fun m _ => m = .continuus
-  infinitaMediaInPotentia := fun _ _ => True
-  numeratioActuInfinitorum := False
+  infinitaMediaInPotentia := fun _ _ => petrusViator ≠ paulusViator
+  numeratioActuInfinitorum := petrusViator = paulusViator
   motusInInstanti := fun _ => False
-  motusInTempore := fun _ x t => (x = .angelus1M ∨ x = .angelus2M) ∧ t = true
+  motusInTempore := fun _ x t => (x = .base .angelusMichael ∨ x = .angelusGabriel) ∧ t = true
   motusTerminusAlteriusMotus := fun _ => False
   tempusCaeleste := false
   tempusAngelicum := true
-  actioActusVirtutis := True
-  intelligereIdemCumSubstantia := fun x => x = .deusM
-  intelligereSubsistensUnicum := True
-  gradusInIntelligendo := True
+  actioActusVirtutis := petrusViator ≠ paulusViator
+  intelligereIdemCumSubstantia := fun x => x = .base .deusActusPurus
+  intelligereSubsistensUnicum := petrusViator ≠ paulusViator
+  gradusInIntelligendo := petrusViator ≠ paulusViator
   genusActionis := fun _ => .manensInAgente
-  actioTransiensImmutatExterius := True
+  actioTransiensImmutatExterius := petrusViator ≠ paulusViator
   intelligereActio := .intellectus
   velleActio := .voluntas
   sentireActio := .sensus
-  actionisInfinitasQual := ⟨fun _ => True, fun _ _ => True⟩
+  actionisInfinitasQual :=
+    ⟨fun a => a = .intellectus ∨ a = .voluntas,
+     fun r a => r = ⟨"sensibile"⟩ ∧ a = .sensus⟩
   ratioVerum := ⟨"verum"⟩
   ratioBonum := ⟨"bonum"⟩
   ratioSensibile := ⟨"sensibile"⟩
-  esseDeterminatumAdGenusEtSpeciem := fun x => x ≠ .deusM
-  esseInfinitumSimpliciter := fun x => x = .deusM
-  intelligereIdemCumEsse := fun x => x = .deusM
-  virtusIntellectivaIdemCumEssentia := fun x => x = .deusM
-  potentiaOrdinaturAdActum := True
-  intellectusAgensPossQual := ⟨fun _ => False, fun _ _ => True⟩
-  intelligibiliaInPotentia := fun _ => False
-  intelligibiliaInActuPrimo := fun _ => True
-  habetPotentiam := fun p _ => p = .intellectus ∨ p = .voluntas
+  esseDeterminatumAdGenusEtSpeciem := fun x => x ≠ .base .deusActusPurus
+  esseInfinitumSimpliciter := fun x => x = .base .deusActusPurus
+  intelligereIdemCumEsse := fun x => x = .base .deusActusPurus
+  virtusIntellectivaIdemCumEssentia := fun x => x = .base .deusActusPurus
+  potentiaOrdinaturAdActum := petrusViator ≠ paulusViator
+  intellectusAgensPossQual :=
+    ⟨fun _ => False,
+     fun r x => r = .aequivoceTantum ∧ (x = .base .angelusMichael ∨ x = .angelusGabriel)⟩
+  intelligibiliaInPotentia := fun x => ∃ s, x = .base (.homo s)
+  intelligibiliaInActuPrimo := fun x => x = .base .angelusMichael ∨ x = .angelusGabriel
+  habetPotentiam := fun p x =>
+    (x = .base .angelusMichael ∨ x = .angelusGabriel) ∧ (p = .intellectus ∨ p = .voluntas)
   potentiaPerOrganumCorporeum := fun p =>
     p = .sensus ∨ p = .memoriaSensitiva ∨ p = .imaginatio
-  cognitioSensitivaAngelicaQual := ⟨fun _ => False, fun _ _ => True⟩
+  cognitioSensitivaAngelicaQual :=
+    ⟨fun _ => False,
+     fun r x => r = .secundumSimilitudinemVelMentem ∧ (x = .base .angelusMichael ∨ x = .angelusGabriel)⟩
 
 /-! ## Mutant 1: Avicebron's Universal Hylomorphism (`I.q50.a2`) -/
 
@@ -169,7 +186,7 @@ theorem MUT_AvicebronHylomorphismus_counterfeit_sat :
   refine ⟨{ counterfeitBaseState with
             eademMateriaUniversaliter := True
             compositaExMateriaEtForma := fun _ => True }, ?_, ?_⟩
-  · exact ⟨trivial, ⟨.angelus1M, Or.inl rfl, trivial⟩⟩
+  · exact ⟨trivial, ⟨.base .angelusMichael, Or.inl rfl, trivial⟩⟩
   · intro hB
     obtain ⟨_, _, ⟨_, hA2, _, _, _⟩, _, _, _, _⟩ := hB
     exact hA2.2.1 trivial
@@ -189,11 +206,11 @@ theorem OBJ_DuoAngeliUniusSpeciei_refuted :
 
 theorem OBJ_DuoAngeliUniusSpeciei_counterfeit_sat :
     ∃ M_counter, OBJ_DuoAngeliUniusSpeciei M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ counterfeitBaseState with speciesOf := fun _ => .deusM }, ?_, ?_⟩
-  · exact ⟨.angelus1M, .angelus2M, Or.inl rfl, Or.inr rfl, (fun h => by cases h), rfl⟩
+  refine ⟨{ counterfeitBaseState with speciesOf := fun _ => .base .deusActusPurus }, ?_, ?_⟩
+  · exact ⟨.base .angelusMichael, .angelusGabriel, Or.inl rfl, Or.inr rfl, (fun h => by cases h), rfl⟩
   · intro hB
     obtain ⟨_, _, ⟨_, _, _, hA4, _⟩, _, _, _, _⟩ := hB
-    exact hA4.2.2 .angelus1M .angelus2M (Or.inl rfl) (Or.inr rfl) (fun h => by cases h) rfl
+    exact hA4.2.2 (.base .angelusMichael) .angelusGabriel (Or.inl rfl) (Or.inr rfl) (fun h => by cases h) rfl
 
 /-! ## Mutant 3: Co-Location of Two Angels in the Same Place (`I.q52.a3`) -/
 
@@ -215,7 +232,8 @@ theorem OBJ_DuoAngeliInEodemLoco_counterfeit_sat :
   refine ⟨{ counterfeitBaseState with
             duaeCausaeCompletaeImmediatae := True
             inLocoQual := fun m _ _ => m = .definitive }, ?_, ?_⟩
-  · exact ⟨trivial, ⟨.angelus1M, .angelus2M, .deusM, Or.inl rfl, Or.inr rfl, (fun h => by cases h), rfl, rfl⟩⟩
+  · exact ⟨trivial, ⟨.base .angelusMichael, .angelusGabriel, .base .deusActusPurus,
+      Or.inl rfl, Or.inr rfl, (fun h => by cases h), rfl, rfl⟩⟩
   · intro hB
     obtain ⟨_, _, _, _, ⟨_, _, hA3⟩, _, _⟩ := hB
     exact hA3.1 trivial
@@ -236,10 +254,10 @@ theorem MUT_MotusAngelicusInInstanti_refuted :
 theorem MUT_MotusAngelicusInInstanti_counterfeit_sat :
     ∃ M_counter, MUT_MotusAngelicusInInstanti M_counter ∧ ¬ RespondeoBody M_counter := by
   refine ⟨{ counterfeitBaseState with motusInInstanti := fun _ => True }, ?_, ?_⟩
-  · exact ⟨.angelus1M, Or.inl rfl, trivial⟩
+  · exact ⟨.base .angelusMichael, Or.inl rfl, trivial⟩
   · intro hB
     obtain ⟨_, _, _, _, _, ⟨_, _, hA3⟩, _⟩ := hB
-    exact (hA3.2 .angelus1M (Or.inl rfl)).2.1 trivial
+    exact (hA3.2 (.base .angelusMichael) (Or.inl rfl)).2.1 trivial
 
 /-! ## Mutant 5: Identity of Angelic Intellection and Power with Substance/Essence (`I.q54.a1–a3`) -/
 
@@ -263,9 +281,9 @@ theorem MUT_IntelligereIdemCumEssentiaAngeli_counterfeit_sat :
             intelligereIdemCumSubstantia := fun _ => True
             intelligereIdemCumEsse := fun _ => True
             virtusIntellectivaIdemCumEssentia := fun _ => True }, ?_, ?_⟩
-  · exact ⟨.angelus1M, Or.inl rfl, trivial, trivial, trivial⟩
+  · exact ⟨.base .angelusMichael, Or.inl rfl, trivial, trivial, trivial⟩
   · intro hB
     obtain ⟨_, _, _, _, _, _, ⟨hA1, _, _, _, _⟩⟩ := hB
-    exact hA1.2.2.2.2 .angelus1M (Or.inl rfl) trivial
+    exact hA1.2.2.2.2 (.base .angelusMichael) (Or.inl rfl) trivial
 
 end FormalSumma.Mutants.I_Q50_Q54_DeAngelisMutants

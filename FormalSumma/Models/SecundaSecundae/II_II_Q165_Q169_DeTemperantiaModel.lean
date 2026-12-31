@@ -33,15 +33,8 @@ theorem witnessUniverse_non_trivial_domain :
   · simp [witnessUniverse, Ω₀]
   · simp [witnessUniverse, Ω₀]
 
-/-- Grounded Thomistic modal order separating `conveniens` from `necessariumAbsolute`. -/
-def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => h
-  supp_impl_poss := fun _ h => False.elim h
-  conv_impl_poss := fun _ h => h
+/-- Grounded Thomistic modal order (`omega0OrdoModalis`) separating `conveniens` and `necessariumExSuppositione` from `necessariumAbsolute`. -/
+def witnessOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 /-- Grounded Scholastic `QualifiedPred` denying `simpliciter` while conceding `secundumQuid .perAccidens`. -/
 def witnessQualifiedPred : QualifiedPred Ratio CausalitasModus where

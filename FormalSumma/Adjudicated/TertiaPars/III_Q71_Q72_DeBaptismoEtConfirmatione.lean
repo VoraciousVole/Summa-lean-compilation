@@ -82,11 +82,20 @@ inductive ElementumFormaeConfirmationis where
   deriving DecidableEq, Repr
 
 /-- Recipient conditions regarding baptismal character and age/status (`III.q72.a6`, `a8`). -/
-inductive SubiectumConfirmationis where
+inductive StatusConfirmandi where
   | infansBaptizatus
   | adultusBaptizatus
   | moribundusBaptizatus
   | nonBaptizatus
+  deriving DecidableEq, Repr
+
+/-- Distinct subject carrier for qualified (`simpliciter` vs. `secundum quid`) predications across `ST III, q. 72`. -/
+inductive SubiectumConfirmationis where
+  | ritusConfirmationis
+  | chrismaOlivaeEtBalsami
+  | consecratioEpiscopalis
+  | unctioInFronte
+  | ministeriumConfirmationis
   deriving DecidableEq, Repr
 
 /-- Ecclesial liturgical components of the Confirmation rite (`III.q72.a12`). -/
@@ -110,6 +119,7 @@ inductive RespectusSacramentalis where
   | locusFrontisPropterPudoremEtTimorem
   | potestasOrdinariaEpiscopi
   | plenitudoPotestatisPapalis
+  | exDispensatioPapaliPlenitudinis
   deriving DecidableEq, Repr
 
 /-- Canonical register tag shared across the cluster (`S4_SACRAMENTAL`). -/
@@ -201,16 +211,16 @@ structure III_Q71_Q72_DeBaptismoEtConfirmationeState where
   confirmatioEstVerumSacramentum  : Prop
   distinctaAGenerationePerAugment : Prop
   confirmatioConfertRoburSpiritus : Prop
-  necessitasConfirmationisQual    : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  necessitasConfirmationisQual    : QualifiedPred SubiectumConfirmationis RespectusSacramentalis
   -- Article 2: Chrism as fitting matter (`RES_2->OBJ_2` distinguished)
   chrismaEstConveniensMateria     : Prop
   chrismaComponiturEx             : ComponentumChrismatis → Prop
-  materiaConfirmationisQual       : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  materiaConfirmationisQual       : QualifiedPred SubiectumConfirmationis RespectusSacramentalis
   -- Article 3: Prior episcopal consecration of chrism (`RES_2->OBJ_2` distinguished)
   consecratioChrismatisNecessaria : Prop
   christusNonUsusUnctioneVisibili : Prop
   chrismaRequiritFormamInstrumenti : Prop
-  consecratioChrismatisQual       : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  consecratioChrismatisQual       : QualifiedPred SubiectumConfirmationis RespectusSacramentalis
   -- Article 4: Proper form of Confirmation
   formaConfirmationisConveniens   : Prop
   formaExprimit                   : ElementumFormaeConfirmationis → Prop
@@ -223,19 +233,19 @@ structure III_Q71_Q72_DeBaptismoEtConfirmationeState where
   characterPraesupponitBaptismum  : Prop
   augmentumPraesupponitGen        : Prop
   potestasDeiNonAlligaturSacr     : Prop
-  validitasConfirmationisSubiecti : SubiectumConfirmationis → Prop
+  validitasConfirmationisSubiecti : StatusConfirmandi → Prop
   -- Article 7: Bestowal of sanctifying grace
   confirmatioConfertGratiam       : Prop
   missioSpiritusSemperCumGratia   : Prop
   additSpecialemGratiamRoboris    : Prop
   -- Article 8: Universal recipients among the baptized
   confirmatioDandaOmnibusBapt     : Prop
-  competitSubiecto                : SubiectumConfirmationis → Prop
+  competitSubiecto                : StatusConfirmandi → Prop
   animaIndifferensAetatiEtSexui   : Prop
   -- Article 9: Unction on the forehead (`RES_3->OBJ_3` distinguished)
   confirmatioDandaInFronte        : Prop
   fronsSedesPudorisEtTimoris      : Prop
-  locusUnctionisQual              : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  locusUnctionisQual              : QualifiedPred SubiectumConfirmationis RespectusSacramentalis
   -- Article 10: Need for a confirmed sponsor
   confirmandusIndigetPatrino      : Prop
   patrinusIpseConfirmatusDebet    : Prop
@@ -244,7 +254,7 @@ structure III_Q71_Q72_DeBaptismoEtConfirmationeState where
   confirmatioPerSolosEpiscoposOrd : Prop
   ultimaConsummatioSupremaeArti   : Prop
   ministerConfirmationisOrdo      : OrdoSacramentalis → Prop
-  dispensatioPapalisQual          : QualifiedPred RespectusSacramentalis RespectusSacramentalis
+  dispensatioPapalisQual          : QualifiedPred SubiectumConfirmationis RespectusSacramentalis
   -- Article 12: Fittingness of the ecclesial rite
   ritusConfirmationisConveniens   : Prop
   praesentiaChristiPromissa       : Prop
@@ -337,10 +347,10 @@ def Body_III_q72_a1 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
   M.confirmatioEstVerumSacramentum ∧
   M.distinctaAGenerationePerAugment ∧
   M.confirmatioConfertRoburSpiritus ∧
-  ¬ M.necessitasConfirmationisQual.simpliciter RespectusSacramentalis.necessitasConfirmationis ∧
+  ¬ M.necessitasConfirmationisQual.simpliciter SubiectumConfirmationis.ritusConfirmationis ∧
   M.necessitasConfirmationisQual.secundumQuid
     RespectusSacramentalis.necessitasAdPerfectionemSalutis
-    RespectusSacramentalis.necessitasConfirmationis ∧
+    SubiectumConfirmationis.ritusConfirmationis ∧
   M.ordoModalis.conveniens M.confirmatioEstVerumSacramentum ∧
   ¬ M.ordoModalis.necessariumAbsolute M.confirmatioEstVerumSacramentum ∧
   M.respondeoHold id_III_q72_a1 ∧
@@ -355,10 +365,10 @@ def Body_III_q72_a2 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
   M.chrismaEstConveniensMateria ∧
   M.chrismaComponiturEx ComponentumChrismatis.oleumOlivae ∧
   M.chrismaComponiturEx ComponentumChrismatis.balsamum ∧
-  ¬ M.materiaConfirmationisQual.simpliciter RespectusSacramentalis.chrismaUtMateria ∧
+  ¬ M.materiaConfirmationisQual.simpliciter SubiectumConfirmationis.chrismaOlivaeEtBalsami ∧
   M.materiaConfirmationisQual.secundumQuid
     RespectusSacramentalis.materiaCompositaChrismatis
-    RespectusSacramentalis.chrismaUtMateria ∧
+    SubiectumConfirmationis.chrismaOlivaeEtBalsami ∧
   M.respondeoHold id_III_q72_a2 ∧
   M.sedContraHold id_III_q72_a2 1 ∧
   M.nexusResolvit ⟨id_III_q72_a2, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -371,10 +381,10 @@ def Body_III_q72_a3 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
   M.consecratioChrismatisNecessaria ∧
   M.christusNonUsusUnctioneVisibili ∧
   M.chrismaRequiritFormamInstrumenti ∧
-  ¬ M.consecratioChrismatisQual.simpliciter RespectusSacramentalis.consecratioChrismatis ∧
+  ¬ M.consecratioChrismatisQual.simpliciter SubiectumConfirmationis.consecratioEpiscopalis ∧
   M.consecratioChrismatisQual.secundumQuid
     RespectusSacramentalis.consecratioPraeambulaUtInstrumentum
-    RespectusSacramentalis.consecratioChrismatis ∧
+    SubiectumConfirmationis.consecratioEpiscopalis ∧
   M.respondeoHold id_III_q72_a3 ∧
   M.sedContraHold id_III_q72_a3 1 ∧
   M.nexusResolvit ⟨id_III_q72_a3, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -410,9 +420,9 @@ def Body_III_q72_a6 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
   M.characterPraesupponitBaptismum ∧
   M.augmentumPraesupponitGen ∧
   M.potestasDeiNonAlligaturSacr ∧
-  M.validitasConfirmationisSubiecti SubiectumConfirmationis.infansBaptizatus ∧
-  M.validitasConfirmationisSubiecti SubiectumConfirmationis.adultusBaptizatus ∧
-  ¬ M.validitasConfirmationisSubiecti SubiectumConfirmationis.nonBaptizatus ∧
+  M.validitasConfirmationisSubiecti StatusConfirmandi.infansBaptizatus ∧
+  M.validitasConfirmationisSubiecti StatusConfirmandi.adultusBaptizatus ∧
+  ¬ M.validitasConfirmationisSubiecti StatusConfirmandi.nonBaptizatus ∧
   M.respondeoHold id_III_q72_a6 ∧
   M.sedContraHold id_III_q72_a6 1 ∧
   M.nexusResolvit ⟨id_III_q72_a6, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -435,10 +445,10 @@ def Body_III_q72_a7 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
 /-- `III.q72.a8`: Confirmation should be given to all baptized persons regardless of age, sex, or proximity to death (4 OBJ / 4 RES). -/
 def Body_III_q72_a8 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
   M.confirmatioDandaOmnibusBapt ∧
-  M.competitSubiecto SubiectumConfirmationis.infansBaptizatus ∧
-  M.competitSubiecto SubiectumConfirmationis.adultusBaptizatus ∧
-  M.competitSubiecto SubiectumConfirmationis.moribundusBaptizatus ∧
-  ¬ M.competitSubiecto SubiectumConfirmationis.nonBaptizatus ∧
+  M.competitSubiecto StatusConfirmandi.infansBaptizatus ∧
+  M.competitSubiecto StatusConfirmandi.adultusBaptizatus ∧
+  M.competitSubiecto StatusConfirmandi.moribundusBaptizatus ∧
+  ¬ M.competitSubiecto StatusConfirmandi.nonBaptizatus ∧
   M.animaIndifferensAetatiEtSexui ∧
   M.respondeoHold id_III_q72_a8 ∧
   M.sedContraHold id_III_q72_a8 1 ∧
@@ -451,10 +461,10 @@ def Body_III_q72_a8 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
 def Body_III_q72_a9 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
   M.confirmatioDandaInFronte ∧
   M.fronsSedesPudorisEtTimoris ∧
-  ¬ M.locusUnctionisQual.simpliciter RespectusSacramentalis.unctioConfirmationis ∧
+  ¬ M.locusUnctionisQual.simpliciter SubiectumConfirmationis.unctioInFronte ∧
   M.locusUnctionisQual.secundumQuid
     RespectusSacramentalis.locusFrontisPropterPudoremEtTimorem
-    RespectusSacramentalis.unctioConfirmationis ∧
+    SubiectumConfirmationis.unctioInFronte ∧
   M.respondeoHold id_III_q72_a9 ∧
   M.sedContraHold id_III_q72_a9 1 ∧
   M.nexusResolvit ⟨id_III_q72_a9, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -479,10 +489,10 @@ def Body_III_q72_a11 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) : Prop :=
   M.ministerConfirmationisOrdo OrdoSacramentalis.episcopus ∧
   ¬ M.ministerConfirmationisOrdo OrdoSacramentalis.presbyter ∧
   ¬ M.ministerConfirmationisOrdo OrdoSacramentalis.diaconus ∧
-  M.dispensatioPapalisQual.simpliciter RespectusSacramentalis.potestasOrdinariaEpiscopi ∧
+  ¬ M.dispensatioPapalisQual.simpliciter SubiectumConfirmationis.ministeriumConfirmationis ∧
   M.dispensatioPapalisQual.secundumQuid
-    RespectusSacramentalis.plenitudoPotestatisPapalis
-    RespectusSacramentalis.plenitudoPotestatisPapalis ∧
+    RespectusSacramentalis.exDispensatioPapaliPlenitudinis
+    SubiectumConfirmationis.ministeriumConfirmationis ∧
   M.respondeoHold id_III_q72_a11 ∧
   M.sedContraHold id_III_q72_a11 1 ∧
   M.nexusResolvit ⟨id_III_q72_a11, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -612,10 +622,10 @@ theorem thm_III_q72_a1 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : Re
     M.confirmatioEstVerumSacramentum ∧
     M.distinctaAGenerationePerAugment ∧
     M.confirmatioConfertRoburSpiritus ∧
-    (¬ M.necessitasConfirmationisQual.simpliciter RespectusSacramentalis.necessitasConfirmationis ∧
+    (¬ M.necessitasConfirmationisQual.simpliciter SubiectumConfirmationis.ritusConfirmationis ∧
       M.necessitasConfirmationisQual.secundumQuid
         RespectusSacramentalis.necessitasAdPerfectionemSalutis
-        RespectusSacramentalis.necessitasConfirmationis) ∧
+        SubiectumConfirmationis.ritusConfirmationis) ∧
     M.ordoModalis.conveniens M.confirmatioEstVerumSacramentum ∧
     ¬ M.ordoModalis.necessariumAbsolute M.confirmatioEstVerumSacramentum ∧
     M.ip.ip_0713_analogia_generationis_augmenti_et_prioritas ∧
@@ -639,10 +649,10 @@ theorem thm_III_q72_a2 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : Re
     M.chrismaEstConveniensMateria ∧
     M.chrismaComponiturEx ComponentumChrismatis.oleumOlivae ∧
     M.chrismaComponiturEx ComponentumChrismatis.balsamum ∧
-    (¬ M.materiaConfirmationisQual.simpliciter RespectusSacramentalis.chrismaUtMateria ∧
+    (¬ M.materiaConfirmationisQual.simpliciter SubiectumConfirmationis.chrismaOlivaeEtBalsami ∧
       M.materiaConfirmationisQual.secundumQuid
         RespectusSacramentalis.materiaCompositaChrismatis
-        RespectusSacramentalis.chrismaUtMateria) ∧
+        SubiectumConfirmationis.chrismaOlivaeEtBalsami) ∧
     M.ip.ip_0714_hylomorphismus_chrismatis_et_missio_spiritus ∧
     ¬ M.obiectioHold id_III_q72_a2 1 ∧
     ¬ M.obiectioHold id_III_q72_a2 2 ∧
@@ -664,10 +674,10 @@ theorem thm_III_q72_a3 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : Re
     M.consecratioChrismatisNecessaria ∧
     M.christusNonUsusUnctioneVisibili ∧
     M.chrismaRequiritFormamInstrumenti ∧
-    (¬ M.consecratioChrismatisQual.simpliciter RespectusSacramentalis.consecratioChrismatis ∧
+    (¬ M.consecratioChrismatisQual.simpliciter SubiectumConfirmationis.consecratioEpiscopalis ∧
       M.consecratioChrismatisQual.secundumQuid
         RespectusSacramentalis.consecratioPraeambulaUtInstrumentum
-        RespectusSacramentalis.consecratioChrismatis) ∧
+        SubiectumConfirmationis.consecratioEpiscopalis) ∧
     M.ip.ip_0714_hylomorphismus_chrismatis_et_missio_spiritus ∧
     ¬ M.obiectioHold id_III_q72_a3 1 ∧
     ¬ M.obiectioHold id_III_q72_a3 2 ∧
@@ -726,9 +736,9 @@ theorem thm_III_q72_a6 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : Re
     M.characterPraesupponitBaptismum ∧
     M.augmentumPraesupponitGen ∧
     M.potestasDeiNonAlligaturSacr ∧
-    M.validitasConfirmationisSubiecti SubiectumConfirmationis.infansBaptizatus ∧
-    M.validitasConfirmationisSubiecti SubiectumConfirmationis.adultusBaptizatus ∧
-    ¬ M.validitasConfirmationisSubiecti SubiectumConfirmationis.nonBaptizatus ∧
+    M.validitasConfirmationisSubiecti StatusConfirmandi.infansBaptizatus ∧
+    M.validitasConfirmationisSubiecti StatusConfirmandi.adultusBaptizatus ∧
+    ¬ M.validitasConfirmationisSubiecti StatusConfirmandi.nonBaptizatus ∧
     M.ip.ip_0713_analogia_generationis_augmenti_et_prioritas ∧
     ¬ M.obiectioHold id_III_q72_a6 1 ∧
     ¬ M.obiectioHold id_III_q72_a6 2 ∧
@@ -765,10 +775,10 @@ theorem thm_III_q72_a7 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : Re
 -/
 theorem thm_III_q72_a8 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : RespondeoBody M) :
     M.confirmatioDandaOmnibusBapt ∧
-    M.competitSubiecto SubiectumConfirmationis.infansBaptizatus ∧
-    M.competitSubiecto SubiectumConfirmationis.adultusBaptizatus ∧
-    M.competitSubiecto SubiectumConfirmationis.moribundusBaptizatus ∧
-    ¬ M.competitSubiecto SubiectumConfirmationis.nonBaptizatus ∧
+    M.competitSubiecto StatusConfirmandi.infansBaptizatus ∧
+    M.competitSubiecto StatusConfirmandi.adultusBaptizatus ∧
+    M.competitSubiecto StatusConfirmandi.moribundusBaptizatus ∧
+    ¬ M.competitSubiecto StatusConfirmandi.nonBaptizatus ∧
     M.animaIndifferensAetatiEtSexui ∧
     M.ip.ip_0713_analogia_generationis_augmenti_et_prioritas ∧
     ¬ M.obiectioHold id_III_q72_a8 1 ∧
@@ -788,10 +798,10 @@ theorem thm_III_q72_a8 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : Re
 theorem thm_III_q72_a9 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : RespondeoBody M) :
     M.confirmatioDandaInFronte ∧
     M.fronsSedesPudorisEtTimoris ∧
-    (¬ M.locusUnctionisQual.simpliciter RespectusSacramentalis.unctioConfirmationis ∧
+    (¬ M.locusUnctionisQual.simpliciter SubiectumConfirmationis.unctioInFronte ∧
       M.locusUnctionisQual.secundumQuid
         RespectusSacramentalis.locusFrontisPropterPudoremEtTimorem
-        RespectusSacramentalis.unctioConfirmationis) ∧
+        SubiectumConfirmationis.unctioInFronte) ∧
     M.ip.ip_0715_hierarchia_consummativa_et_signum_frontis ∧
     ¬ M.obiectioHold id_III_q72_a9 1 ∧
     ¬ M.obiectioHold id_III_q72_a9 2 ∧
@@ -832,17 +842,19 @@ theorem thm_III_q72_a11 (M : III_Q71_Q72_DeBaptismoEtConfirmationeState) (hB : R
     M.ministerConfirmationisOrdo OrdoSacramentalis.episcopus ∧
     ¬ M.ministerConfirmationisOrdo OrdoSacramentalis.presbyter ∧
     ¬ M.ministerConfirmationisOrdo OrdoSacramentalis.diaconus ∧
-    (M.dispensatioPapalisQual.simpliciter RespectusSacramentalis.potestasOrdinariaEpiscopi ∧
+    (¬ M.dispensatioPapalisQual.simpliciter SubiectumConfirmationis.ministeriumConfirmationis ∧
       M.dispensatioPapalisQual.secundumQuid
-        RespectusSacramentalis.plenitudoPotestatisPapalis
-        RespectusSacramentalis.plenitudoPotestatisPapalis) ∧
+        RespectusSacramentalis.exDispensatioPapaliPlenitudinis
+        SubiectumConfirmationis.ministeriumConfirmationis) ∧
     M.ip.ip_0715_hierarchia_consummativa_et_signum_frontis ∧
     ¬ M.obiectioHold id_III_q72_a11 1 ∧
     ¬ M.obiectioHold id_III_q72_a11 2 ∧
     ¬ M.obiectioHold id_III_q72_a11 3 := by
   rcases hB with ⟨hDisp, hIP, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h72_11, _⟩
-  rcases h72_11 with ⟨hEp, hUlt, hOrdEp, hNoPr, hNoDi, hSimp, hSec, _, _, hN1, hN2, hN3⟩
-  exact ⟨hEp, hUlt, hOrdEp, hNoPr, hNoDi, ⟨hSimp, hSec⟩, hIP.2.2.2.2,
+  rcases h72_11 with ⟨hEp, hUlt, hOrdEp, hNoPr, hNoDi, hNoSimp, hSec, _, _, hN1, hN2, hN3⟩
+  exact ⟨hEp, hUlt, hOrdEp, hNoPr, hNoDi,
+    distinguo_simpliciter_secundumQuid M.dispensatioPapalisQual _ _ hNoSimp hSec,
+    hIP.2.2.2.2,
     (hDisp.1 _ 1 1 hN1).2, (hDisp.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--

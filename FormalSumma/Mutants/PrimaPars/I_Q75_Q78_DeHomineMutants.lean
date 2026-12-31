@@ -17,17 +17,10 @@ open FormalSumma.Adjudicated.I_Q75_Q78_DeHomine
 private inductive MutantEntity where
   | base (e : EntitasUniversi)
   | anima (state : RationalAgentState)
-  | animaBruta
   | corpus (state : RationalAgentState)
-  | parsCorporis
-  | formaAliena
   | potentiaIntellectiva
   | potentiaSensitiva
   | potentiaVegetativa
-  | actusIntellectus
-  | actusSensus
-  | obiectumIntellectus
-  | obiectumSensus
   deriving DecidableEq, Repr
 
 private def mutantOntologia : OntologiaPrima MutantEntity where
@@ -35,17 +28,10 @@ private def mutantOntologia : OntologiaPrima MutantEntity where
     match x with
     | .base e => omega0Ontologia.gradus e
     | .anima _ => GradusEntis.substantiaCompositaRationalis
-    | .animaBruta => GradusEntis.substantiaCorporeaBruta
     | .corpus _ => GradusEntis.substantiaCompositaRationalis
-    | .parsCorporis => GradusEntis.substantiaCompositaRationalis
-    | .formaAliena => GradusEntis.substantiaCorporeaBruta
     | .potentiaIntellectiva => GradusEntis.accidensInhaerens
     | .potentiaSensitiva => GradusEntis.accidensInhaerens
     | .potentiaVegetativa => GradusEntis.accidensInhaerens
-    | .actusIntellectus => GradusEntis.accidensInhaerens
-    | .actusSensus => GradusEntis.accidensInhaerens
-    | .obiectumIntellectus => GradusEntis.substantiaCorporeaBruta
-    | .obiectumSensus => GradusEntis.substantiaCorporeaBruta
   esseIdemCumEssentia := fun x =>
     match x with
     | .base e => omega0Ontologia.esseIdemCumEssentia e
@@ -57,42 +43,37 @@ private def mutantOntologia : OntologiaPrima MutantEntity where
   materiaPrima := fun x =>
     match x with
     | .base e => omega0Ontologia.materiaPrima e
-    | .corpus _ | .parsCorporis => True
+    | .corpus _ => True
     | _ => False
   formaSubstantialis := fun x =>
     match x with
     | .base e => omega0Ontologia.formaSubstantialis e
-    | .anima _ | .animaBruta | .formaAliena => True
+    | .anima _ => True
     | _ => False
   aptitudoAdSubiectum := fun x =>
     match x with
     | .base e => omega0Ontologia.aptitudoAdSubiectum e
-    | .potentiaIntellectiva | .potentiaSensitiva | .potentiaVegetativa
-    | .actusIntellectus | .actusSensus => True
+    | .potentiaIntellectiva | .potentiaSensitiva | .potentiaVegetativa => True
     | _ => False
   inhaerentiaActualis := fun x =>
     match x with
     | .base e => omega0Ontologia.inhaerentiaActualis e
-    | .potentiaIntellectiva | .potentiaSensitiva | .potentiaVegetativa
-    | .actusIntellectus | .actusSensus => True
+    | .potentiaIntellectiva | .potentiaSensitiva | .potentiaVegetativa => True
     | _ => False
   actusPurus_simplicitas := by
     intro x hx
     cases x with
     | base e => exact omega0Ontologia.actusPurus_simplicitas e hx
-    | anima _ | animaBruta | corpus _ | parsCorporis | formaAliena
-    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa
-    | actusIntellectus | actusSensus | obiectumIntellectus | obiectumSensus =>
+    | anima _ | corpus _
+    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa =>
       cases hx
   accidens_aptitudo := by
     intro x hx
     cases x with
     | base e => exact omega0Ontologia.accidens_aptitudo e hx
-    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa
-    | actusIntellectus | actusSensus =>
+    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa =>
       trivial
-    | anima _ | animaBruta | corpus _ | parsCorporis | formaAliena
-    | obiectumIntellectus | obiectumSensus =>
+    | anima _ | corpus _ =>
       cases hx with
       | inl h => cases h
       | inr h => cases h
@@ -100,19 +81,16 @@ private def mutantOntologia : OntologiaPrima MutantEntity where
     intro x hx
     cases x with
     | base e => exact omega0Ontologia.inhaerens_actualis e hx
-    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa
-    | actusIntellectus | actusSensus =>
+    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa =>
       trivial
-    | anima _ | animaBruta | corpus _ | parsCorporis | formaAliena
-    | obiectumIntellectus | obiectumSensus =>
+    | anima _ | corpus _ =>
       cases hx
   species_sine_subiecto := by
     intro x hx
     cases x with
     | base e => exact omega0Ontologia.species_sine_subiecto e hx
-    | anima _ | animaBruta | corpus _ | parsCorporis | formaAliena
-    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa
-    | actusIntellectus | actusSensus | obiectumIntellectus | obiectumSensus =>
+    | anima _ | corpus _
+    | potentiaIntellectiva | potentiaSensitiva | potentiaVegetativa =>
       cases hx
 
 private def mutantModalis : OrdoModalis where
@@ -154,19 +132,13 @@ private def baseState : I_Q75_Q78_DeHomineState where
   homoAlter := .base (.homo paulusViator)
   animaHumana := .anima petrusViator
   animaHumanaAltera := .anima paulusViator
-  animaBruta := .animaBruta
+  animaBruta := .base .animalIrrationaleBrutum
   corpusHumanum := .corpus petrusViator
   corpusHumanumAlterum := .corpus paulusViator
-  parsCorporis := .parsCorporis
-  formaAliena := .formaAliena
   accidensAliquod := .base .albedoInhaerens
   potentiaIntellectiva := .potentiaIntellectiva
   potentiaSensitiva := .potentiaSensitiva
   potentiaVegetativa := .potentiaVegetativa
-  actusIntellectus := .actusIntellectus
-  actusSensus := .actusSensus
-  obiectumIntellectus := .obiectumIntellectus
-  obiectumSensus := .obiectumSensus
   ratioIntellectus := ⟨"verum_intelligibile"⟩
   ratioSensus := ⟨"sensibile_particulare"⟩
   hasObjection := fun a o =>

@@ -36,7 +36,7 @@ private def baseCounterState : I_Q112_Q116_DeGubernationeState where
   angelusMinistrans := .angelusMichael
   homoViator := .homo petrusViator
   daemon := .angelusMichael
-  corpusInferius := .panisSubstantia
+  corpusInferius := .corpusNaturaleLapideum
   corpusCaeleste := .panisSubstantia
   providentiaOrd := .deusActusPurus
   fatumOrd := .panisSubstantia

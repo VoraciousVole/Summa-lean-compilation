@@ -94,14 +94,14 @@ def trinitarianOntologia : OntologiaPrima EnsTrinitarium where
 theorem trinitarianOntologia_gradus_omega0 (e : EntitasUniversi) :
     trinitarianOntologia.gradus (.universi e) = omega0Ontologia.gradus e := rfl
 
-/-- Three-tier modal structure separating fittingness (`conveniens`) from absolute necessity. -/
+/-- Three-tier modal structure separating fittingness (`conveniens`) and suppositional necessity from absolute necessity. -/
 def trinitarianModalitas : OrdoModalis where
   necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
+  necessariumExSuppositione := fun p => p
   conveniens                := fun p => p
   possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
+  abs_impl_supp             := fun _ h => False.elim h
+  supp_impl_poss            := fun _ h => h
   conv_impl_poss            := fun _ h => h
 
 /-- Canonical `SystemaTrinitarium` mapping Father, Son, and Holy Spirit to opposed personal relations. -/
@@ -164,6 +164,7 @@ def isNaturaeRationis : EnsTrinitarium → Prop
 /-- Inhering or sacramental accidental predicate over `EnsTrinitarium`. -/
 def isAccidensInhaer : EnsTrinitarium → Prop
   | .universi .albedoInhaerens                => True
+  | .universi .habitusQualitasInhaerens       => True
   | .universi .speciesEucharisticaSineSubiecto => True
   | _                                         => False
 
@@ -173,7 +174,10 @@ def ratioOf : EnsTrinitarium → Ratio
   | .universi .angelusMichael                  => ⟨"substantiaSeparata"⟩
   | .universi (.homo _)                        => ⟨"substantiaRationalis"⟩
   | .universi .panisSubstantia                 => ⟨"substantiaCorporea"⟩
+  | .universi .corpusNaturaleLapideum          => ⟨"substantiaNaturalis"⟩
+  | .universi .animalIrrationaleBrutum         => ⟨"animalBrutum"⟩
   | .universi .albedoInhaerens                 => ⟨"accidensInhaerens"⟩
+  | .universi .habitusQualitasInhaerens        => ⟨"habitusQualitas"⟩
   | .universi .speciesEucharisticaSineSubiecto => ⟨"speciesSacramentalis"⟩
   | .relatioDivina .paternitas                 => ⟨"paternitas"⟩
   | .relatioDivina .filiatio                   => ⟨"filiatio"⟩

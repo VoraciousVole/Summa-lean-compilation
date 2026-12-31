@@ -9,7 +9,126 @@ import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q90_Q94_DeIustitia
 namespace FormalSumma.Mutants.II_II_Q90_Q94_DeIustitiaMutants
 
 open FormalSumma.Kernel
+open FormalSumma.Models
+open FormalSumma.ImplicitPremises.II_II_Q90_Q94_DeIustitia
 open FormalSumma.Adjudicated.II_II_Q90_Q94_DeIustitia
+
+private def omega0Pos : Prop :=
+  petrusViator.statusViae = .inVia ∧ petrusViator ≠ paulusViator
+
+private def omega0Neg : Prop :=
+  petrusViator = paulusViator
+
+/-- Self-contained `Ω₀`-grounded baseline state (no Model import) for counterfeit mutant construction. -/
+private def baseCounterState : II_II_Q90_Q94_DeIustitiaState where
+  ip := defaultIP
+  ordoModalis := omega0OrdoModalis
+  actusAdiurantis := .actusHumanus
+  qualAdiuratioIrrationalis := {
+    simpliciter := fun _ => omega0Neg
+    secundumQuid := fun r x =>
+      r = ratio_RelataAdMoventem ∧ x = .adiuratioCreaturaeIrrationalis
+  }
+  distEssentiaEtEffectusDei := {
+    idemRe := fun a b => a = b
+    differensRatione := fun a b => a ≠ b
+  }
+  statusLaudisDei := {
+    quoadSe := omega0Pos
+    quoadNos := omega0Neg
+  }
+  mediumReligionis := .mediumRationis
+  causalitasSuperstitionis := .perSe
+  qualExcessusCultus := {
+    simpliciter := fun _ => omega0Neg
+    secundumQuid := fun r x =>
+      r = ratio_ExQuantitateProportionis ∧ x = .excessusProportionisInCultu
+  }
+  lexCultusDivini := {
+    estOrdinatioRationis := petrusViator.graceAndHabits.synderesis = true
+    adBonumCommune := 1 < Ω₀.agents.length
+    aCuraCommunitatis := petrusViator.ecclesialBonds.jurisdiction = true
+    promulgatio := paulusViator ∈ Ω₀.agents
+    praecipit := fun x => x = .lausVocalisEtCordis
+  }
+  derivatioLegisCultus := .determinatio
+  gradusSoliDeoDebitus := .actusPurusDeus
+  analogiaLatriaeUtActus := .univocum
+  analogiaLatriaeUtVirtus := .aequivocum
+  qualGravitasIdololatriae := {
+    simpliciter := fun x => x = .idololatriaUtGravisPeccatum
+    secundumQuid := fun r x =>
+      r = ratio_ExPartePeccantis ∧ x = .idololatriaUtGravisPeccatum
+  }
+  adiuratioHominisPerDeprecationemLicita := omega0Pos
+  adiuratioSubditiPerNecessitatemLicita := omega0Pos
+  adiuratioNonSubditiPerNecessitatemIllicita := omega0Pos
+  omnisAdiuratioHominisIllicita := omega0Neg
+  adiuratioDaemonumPerCompulsionemLicita := omega0Pos
+  adiuratioDaemonumPerDeprecationemIllicita := omega0Pos
+  adiuratioDaemonumPerDeprecationemLicita := omega0Neg
+  adiuratioIrrationalisInSeVana := omega0Pos
+  adiuratioIrrationalisAdMoventemLicita := omega0Pos
+  adiuratioIrrationalisInSeEfficax := omega0Neg
+  lausVocalisPropterUtilitatemLaudantium := omega0Pos
+  lausCordisExcitaturPerLaudemOris := omega0Pos
+  lausOrisInformatDeumIgnorantem := omega0Neg
+  cantusInLaudeDeiEstConveniens := omega0Pos
+  cantusDisponitAffectumAdDevotionem := omega0Pos
+  cantusEstNecessariusAbsoluteProOmnibus := omega0Neg
+  superstitioEstVitiumReligioniContrarium := omega0Pos
+  superstitioExceditSecundumProportionem := omega0Pos
+  superstitioEstVitiumPerDefectumTantum := omega0Neg
+  superstitioHabetPluresSpecies := omega0Pos
+  speciesSuperstitionisDistinctae := fun _ => omega0Pos
+  superstitioEstSpeciesUnicaIndivisibilis := omega0Neg
+  cultusDeiVeriPotestHaberePerniciosum := omega0Pos
+  observatioFigurarumVeterumNuncFalsa := omega0Pos
+  cultusDeiVeriNumquamPotestEsseFalsus := omega0Neg
+  excessusAbsolutusInCultuDeiImpossibilis := omega0Pos
+  superfluumSecundumRegulamEtFinemPossibile := omega0Pos
+  superfluumAbsolutumInCultuDeiEstPossibile := omega0Neg
+  idololatriaEstSpeciesSuperstitionis := omega0Pos
+  latriaUtActusUnivocaUtVirtusAequivoca := omega0Pos
+  idololatriaEstActusVeracisReligionis := omega0Neg
+  idololatriaEstPeccatum := omega0Pos
+  latriaSoliDeoIncreatoEstIncommunicabilis := omega0Pos
+  simulatioExternaIdololatriaeEstInnocens := omega0Neg
+  idololatriaExPartePeccatiEstGravissima := omega0Pos
+  exPartePeccantisAliudPotestEsseGravius := omega0Pos
+  idololatriaEstSemperLevePeccatumVeniale := omega0Neg
+  causaDispositivaIdololatriaeExParteHominis := omega0Pos
+  causaCompletivaExParteDaemonum := omega0Pos
+  triplexCausaDispositivaHumana := fun _ => omega0Pos
+  causaIdololatriaeNullaExParteHominis := omega0Neg
+  numObiectiones := fun aid =>
+    if aid = id_II_II_q91_a2 ∨ aid = id_II_II_q94_a3 then 5
+    else if aid = id_II_II_q94_a1 then 4
+    else 3
+  numSedContra := fun _ => 1
+  numResponsiones := fun aid =>
+    if aid = id_II_II_q91_a2 ∨ aid = id_II_II_q94_a3 then 5
+    else if aid = id_II_II_q94_a1 then 4
+    else if aid = id_II_II_q90_a3 then 0
+    else if aid = id_II_II_q94_a2 then 2
+    else 3
+  resolvit := fun aid res obj mode =>
+    (aid = id_II_II_q90_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
+    (aid = id_II_II_q90_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q91_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q91_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨ (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise) ∨ (res = 5 ∧ obj = 5 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q92_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q92_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q93_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q93_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q94_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨ (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q94_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q94_a3 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨ (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise) ∨ (res = 5 ∧ obj = 5 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q94_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise)))
+  directeResponsus := fun aid obj =>
+    aid = id_II_II_q90_a3 ∧ (obj = 1 ∨ obj = 2 ∨ obj = 3)
+  estArticulusNonBijectivus := fun aid =>
+    aid = id_II_II_q90_a3 ∨ aid = id_II_II_q94_a2
 
 /--
 @provenance st_id="II-II.q90.a2" locus="obiectio" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -26,9 +145,9 @@ theorem OBJ_q90_a2_DemonicDeprecationLawful_refuted :
 
 theorem OBJ_q90_a2_DemonicDeprecationLawful_counterfeit_sat :
     ∃ M_counter, OBJ_q90_a2_DemonicDeprecationLawful M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ canonicalWitness with adiuratioDaemonumPerDeprecationemLicita := True }, trivial, ?_⟩
+  refine ⟨{ baseCounterState with adiuratioDaemonumPerDeprecationemLicita := petrusViator.statusViae = .inVia }, rfl, ?_⟩
   intro hB
-  exact (thm_II_II_q90_a2 _ hB).2.2.2 trivial
+  exact (thm_II_II_q90_a2 _ hB).2.2.2 rfl
 
 /--
 @provenance st_id="II-II.q91.a2" locus="obiectio" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -45,9 +164,9 @@ theorem OBJ_q91_a2_SacredSongStrictlyNecessary_refuted :
 
 theorem OBJ_q91_a2_SacredSongStrictlyNecessary_counterfeit_sat :
     ∃ M_counter, OBJ_q91_a2_SacredSongStrictlyNecessary M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ canonicalWitness with cantusEstNecessariusAbsoluteProOmnibus := True }, trivial, ?_⟩
+  refine ⟨{ baseCounterState with cantusEstNecessariusAbsoluteProOmnibus := petrusViator.statusViae = .inVia }, rfl, ?_⟩
   intro hB
-  exact (thm_II_II_q91_a2 _ hB).2.2.2.1 trivial
+  exact (thm_II_II_q91_a2 _ hB).2.2.2.1 rfl
 
 /--
 @provenance st_id="II-II.q92.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -64,11 +183,11 @@ theorem MUT_q92_a1_SuperstitionByDefectOnly_refuted :
 
 theorem MUT_q92_a1_SuperstitionByDefectOnly_counterfeit_sat :
     ∃ M_counter, MUT_q92_a1_SuperstitionByDefectOnly M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ canonicalWitness with
-              superstitioEstVitiumPerDefectumTantum := True
-              mediumReligionis := .mediumRei }, ⟨trivial, rfl⟩, ?_⟩
+  refine ⟨{ baseCounterState with
+              superstitioEstVitiumPerDefectumTantum := petrusViator.statusViae = .inVia
+              mediumReligionis := .mediumRei }, ⟨rfl, rfl⟩, ?_⟩
   intro hB
-  exact (thm_II_II_q92_a1 _ hB).2.2.2.1 trivial
+  exact (thm_II_II_q92_a1 _ hB).2.2.2.1 rfl
 
 /--
 @provenance st_id="II-II.q93.a2" locus="obiectio" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -85,9 +204,9 @@ theorem OBJ_q93_a2_AbsoluteExcessInWorshipPossible_refuted :
 
 theorem OBJ_q93_a2_AbsoluteExcessInWorshipPossible_counterfeit_sat :
     ∃ M_counter, OBJ_q93_a2_AbsoluteExcessInWorshipPossible M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ canonicalWitness with superfluumAbsolutumInCultuDeiEstPossibile := True }, trivial, ?_⟩
+  refine ⟨{ baseCounterState with superfluumAbsolutumInCultuDeiEstPossibile := petrusViator.statusViae = .inVia }, rfl, ?_⟩
   intro hB
-  exact (thm_II_II_q93_a2 _ hB).2.2.2.1 trivial
+  exact (thm_II_II_q93_a2 _ hB).2.2.2.1 rfl
 
 /--
 @provenance st_id="II-II.q94.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -104,9 +223,9 @@ theorem MUT_q94_a2_ExternalIdolatrySimulationInnocent_refuted :
 
 theorem MUT_q94_a2_ExternalIdolatrySimulationInnocent_counterfeit_sat :
     ∃ M_counter, MUT_q94_a2_ExternalIdolatrySimulationInnocent M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ canonicalWitness with simulatioExternaIdololatriaeEstInnocens := True }, trivial, ?_⟩
+  refine ⟨{ baseCounterState with simulatioExternaIdololatriaeEstInnocens := petrusViator.statusViae = .inVia }, rfl, ?_⟩
   intro hB
-  exact (thm_II_II_q94_a2 _ hB).2.2.2.1 trivial
+  exact (thm_II_II_q94_a2 _ hB).2.2.2.1 rfl
 
 /--
 @provenance st_id="II-II.q94.a3" locus="obiectio" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -123,8 +242,8 @@ theorem OBJ_q94_a3_IdolatryAlwaysVenial_refuted :
 
 theorem OBJ_q94_a3_IdolatryAlwaysVenial_counterfeit_sat :
     ∃ M_counter, OBJ_q94_a3_IdolatryAlwaysVenial M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ canonicalWitness with idololatriaEstSemperLevePeccatumVeniale := True }, trivial, ?_⟩
+  refine ⟨{ baseCounterState with idololatriaEstSemperLevePeccatumVeniale := petrusViator.statusViae = .inVia }, rfl, ?_⟩
   intro hB
-  exact (thm_II_II_q94_a3 _ hB).2.2.2.1 trivial
+  exact (thm_II_II_q94_a3 _ hB).2.2.2.1 rfl
 
 end FormalSumma.Mutants.II_II_Q90_Q94_DeIustitiaMutants

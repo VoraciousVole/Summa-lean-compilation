@@ -20,14 +20,14 @@ def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 /-- Definitional identity linking `witnessUniverse` to `Ω₀`. -/
 theorem witnessUniverse_eq_omega0 : witnessUniverse = Ω₀ := rfl
 
-/-- Three-tier Thomistic modality instance separating `conveniens` and `possibile` from absolute necessity. -/
+/-- Three-tier Thomistic modality instance separating `necessariumExSuppositione`, `conveniens`, and `possibile` from absolute necessity. -/
 def witnessModalis : OrdoModalis where
   necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
+  necessariumExSuppositione := fun p => p
   conveniens                := fun p => p
   possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
+  abs_impl_supp             := fun _ h => False.elim h
+  supp_impl_poss            := fun _ h => h
   conv_impl_poss            := fun _ h => h
 
 /-- Constructive model state for `ST I, qq. 98-102` grounded in `Ω₀`, `petrusViator`,

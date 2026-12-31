@@ -139,18 +139,12 @@ structure III_Q79_Q81_DeEucharistiaState where
   -- Designated subjects & sacramental entities
   eucharistia         : U
   corpusChristiVerum  : U
-  sanguisChristi      : U
   speciesPanis        : U
-  speciesVini         : U
   homoViator          : U
   angelus             : U
   animalIrrationale   : U
   peccator            : U
   iustus              : U
-  -- Concept-locked Lexicon witnesses
-  esseGratiae         : Esse U
-  naturaHumana        : Natura U
-  ratioSacramenti     : Ratio
   -- Qualified predicates for Scholastic `distinguo` resolutions
   predCollatioGratiae      : QualifiedPred U RespectusEucharisticus
   predNutrimentumVivorum   : QualifiedPred U RespectusEucharisticus

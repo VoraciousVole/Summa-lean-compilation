@@ -49,14 +49,14 @@ def witnessOntologia : OntologiaPrima DeAngelisEntity where
   inhaerens_actualis     := fun x hx => omega0Ontologia.inhaerens_actualis (toEntitas x) hx
   species_sine_subiecto  := fun x hx => omega0Ontologia.species_sine_subiecto (toEntitas x) hx
 
-/-- Three-tier modal witness preserving `conveniens → possibile` without collapsing into necessity. -/
+/-- Three-tier modal witness preserving `necessariumExSuppositione` and `conveniens → possibile` without collapsing into absolute necessity. -/
 def witnessModalis : OrdoModalis where
   necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
+  necessariumExSuppositione := fun p => p
   conveniens                := fun p => p
   possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
+  abs_impl_supp             := fun _ h => False.elim h
+  supp_impl_poss            := fun _ h => h
   conv_impl_poss            := fun _ h => h
 
 def witnessHasObjectionBool (a : ArticulusCluster) (o : ObjectionTag) : Bool :=

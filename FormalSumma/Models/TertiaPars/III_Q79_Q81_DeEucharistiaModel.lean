@@ -22,16 +22,9 @@ def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 /-- Exact `rfl` unification of `witnessUniverse` with `Ω₀`. -/
 theorem witnessUniverse_eq_omega0 : witnessUniverse = Ω₀ := rfl
 
-/-- Non-collapsing Thomistic modality separating `conveniens` from `necessariumAbsolute`
-(`ST III, q. 1, a. 2`), preventing trivial modal collapse in the model witness. -/
-def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
-  conv_impl_poss            := fun _ h => h
+/-- Non-collapsing Thomistic modality separating `conveniens` and `necessariumExSuppositione`
+from `necessariumAbsolute` (`ST III, q. 1, a. 2`), preventing modal collapse in the model witness. -/
+def witnessOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 /-- Consecration status witnessing authentic `Transsubstantiatio` without annihilation
 and with dimensive quantity sustained *sine subiecto* (`ST III, q. 80, a. 12`). -/
@@ -177,18 +170,12 @@ def witnessState : III_Q79_Q81_DeEucharistiaState where
   -- Designated subjects & sacramental entities in `Ω₀`
   eucharistia        := .speciesEucharisticaSineSubiecto
   corpusChristiVerum := .deusActusPurus
-  sanguisChristi     := .deusActusPurus
   speciesPanis       := .speciesEucharisticaSineSubiecto
-  speciesVini        := .speciesEucharisticaSineSubiecto
   homoViator         := .homo petrusViator
   angelus            := .angelusMichael
   animalIrrationale  := .panisSubstantia
   peccator           := .homo paulusViator
   iustus             := .homo petrusViator
-  -- Concept-locked Lexicon witnesses
-  esseGratiae     := ⟨.speciesEucharisticaSineSubiecto⟩
-  naturaHumana    := ⟨.homo petrusViator⟩
-  ratioSacramenti := ⟨"SacramentumEucharistiae"⟩
   -- Qualified predicates for Scholastic `distinguo` resolutions
   predCollatioGratiae :=
     { simpliciter  := fun _ => False

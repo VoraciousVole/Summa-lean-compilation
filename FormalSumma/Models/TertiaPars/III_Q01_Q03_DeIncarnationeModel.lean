@@ -52,19 +52,18 @@ def witnessState : III_Q01_Q03_DeIncarnationeState where
   ordoModalis := witnessOrdoModalis
   trinitas := witnessTrinitas
   naturaDivina := ⟨.deusActusPurus⟩
-  naturaHumana := ⟨.homo petrusViator⟩
+  naturaHumana := ⟨.homo christusComprehensorHumanitas⟩
   naturaHumanaAltera := ⟨.homo paulusViator⟩
-  animaChristi := .homo petrusViator
-  corpusChristi := .panisSubstantia
+  animaChristi := .homo christusComprehensorHumanitas
+  corpusChristi := .homo christusComprehensorHumanitas
   suppositumChristi := ⟨.deusActusPurus⟩
   personaVerbi := .deusActusPurus
   essePersonaleChristi := ⟨.deusActusPurus⟩
-  essentiaUnicaDivina := ⟨.deusActusPurus⟩
-  unioHypostatica := .speciesEucharisticaSineSubiecto
+  unioHypostatica := .habitusQualitasInhaerens
   actusAssumptionis := .angelusMichael
-  relatioUnionis := .albedoInhaerens
-  gratiaUnionis := .speciesEucharisticaSineSubiecto
-  gratiaHabitualis := .albedoInhaerens
+  relatioUnionis := .habitusQualitasInhaerens
+  gratiaUnionis := .deusActusPurus
+  gratiaHabitualis := .habitusQualitasInhaerens
   ratioUnionis := ⟨"unio_relatio_creata"⟩
   ratioAssumptionis := ⟨"assumptio_actus_directionalis"⟩
   distinctioPersonaHypostasis :=
@@ -79,11 +78,11 @@ def witnessState : III_Q01_Q03_DeIncarnationeState where
   qualMaximaUnionum :=
     ⟨fun _ => False,
      fun r x => r = RespectusIncarnationis.inOrdineUnionisCreaturaeAdDeum ∧
-       x = .speciesEucharisticaSineSubiecto⟩
+       x = .habitusQualitasInhaerens⟩
   qualGratiaNaturalis :=
     ⟨fun _ => False,
      fun r x => r = RespectusIncarnationis.exPartePersonaeAbInstanti ∧
-       x = .speciesEucharisticaSineSubiecto⟩
+       x = .deusActusPurus⟩
   incarnatio := True
   bonumDiffusivumSui := True
   communicatioSummaCreaturae := True
@@ -91,11 +90,8 @@ def witnessState : III_Q01_Q03_DeIncarnationeState where
   promovetInBonum := True
   removetMalum := True
   iustitiaReparationis := True
-  peccatum := True
   peccatumOriginale := True
-  peccatumActuale := True
   ordinatioScripturae := True
-  incarnatioSiNonFuissetPeccatum := False
   incarnatioExOrdinationeScripturae := fun s => s = StatusHypotheticusHominis.postPeccatumLapsus
   remissioPeccatiOriginalis := True
   remissioPeccatiActualis := True
@@ -112,21 +108,21 @@ def witnessState : III_Q01_Q03_DeIncarnationeState where
   unioInPersona := True
   unioInSupposito := True
   unioAnimaeEtCorporis := True
-  formaSubstantialisCorporis := fun a c => a = .homo petrusViator ∧ c = .panisSubstantia
+  formaSubstantialisCorporis := fun a c => a = .homo christusComprehensorHumanitas ∧ c = .homo christusComprehensorHumanitas
   unioAccidentaliter := False
   unioPerSeInPersona := True
-  estAccidensInhaerens := fun x => x = .albedoInhaerens
+  estAccidensInhaerens := fun x => x = .habitusQualitasInhaerens
   unioEstAliquidCreatum := True
-  relatioRealisInCreatura := fun x => x = .speciesEucharisticaSineSubiecto
+  relatioRealisInCreatura := fun x => x = .habitusQualitasInhaerens
   relatioRationisInDeo := True
   idemUnioEtAssumptio := False
-  assumptioDirecta := fun x y => x = .deusActusPurus ∧ y = .homo petrusViator
-  unioPerGratiam := fun g => g = .speciesEucharisticaSineSubiecto
+  assumptioDirecta := fun x y => x = .deusActusPurus ∧ y = .homo christusComprehensorHumanitas
+  unioPerGratiam := fun g => g = .deusActusPurus
   gratiaHabitualisConsequens := True
   gratiaUnionisSuperatNaturam := True
   meritaPraecesserunt := fun _ => False
   meritumRequirereSuppositum := True
-  assumitPersona := fun p n => p = PersonaDivina.filius ∧ n = ⟨.homo petrusViator⟩
+  assumitPersona := fun p n => p = PersonaDivina.filius ∧ n = ⟨.homo christusComprehensorHumanitas⟩
   virtusOperativaDivina := fun x => x = .deusActusPurus
   principiumActusAssumptionis := fun x => x = .deusActusPurus
   terminusAssumptionis := fun x => x = .deusActusPurus
@@ -206,7 +202,7 @@ theorem witness_satisfies_body :
   · -- q3_a6
     exact ⟨id, fun _ _ _ => trivial, trivial, trivial, trivial, trivial, trivial⟩
   · -- q3_a7
-    exact ⟨by simp [witnessState, omega0_non_trivial_agents], fun _ _ _ _ => trivial, trivial, trivial, trivial, trivial, trivial⟩
+    exact ⟨by dsimp [witnessState]; decide, fun _ _ _ _ => trivial, trivial, trivial, trivial, trivial, trivial⟩
   · -- q3_a8
     exact ⟨rfl, by simp [witnessState], by simp [witnessState], rfl, rfl, rfl, ⟨rfl, rfl⟩, trivial, trivial, trivial, trivial, trivial⟩
 

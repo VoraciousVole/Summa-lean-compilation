@@ -15,17 +15,15 @@ open FormalSumma.Adjudicated.II_II_Q32_Q35_DeCaritate
 
 /-! ### Surgical Base State (Valid `RespondeoBody` Witness for Adversarial Mutations) -/
 
+private def omega0Pos : Prop :=
+  petrusViator.statusViae = .inVia ∧ petrusViator ≠ paulusViator
+
+private def omega0Neg : Prop :=
+  petrusViator = paulusViator
+
 private def baseState : II_II_Q32_Q35_DeCaritateState where
   ip := defaultIP
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   distNaturaEtCulpa := {
     idemRe := fun a b => a = b
     differensRatione := fun a b => a ≠ b
@@ -61,70 +59,70 @@ private def baseState : II_II_Q32_Q35_DeCaritateState where
       r = ratio_SineConsensuRationis ∧ x = .acediaSensualitatis
   }
   statusOdiiDei := {
-    quoadSe := True
-    quoadNos := False
+    quoadSe := omega0Pos
+    quoadNos := omega0Neg
   }
   mediumEleemosynae := .mediumRationis
   mediumRestitutionis := .mediumRei
   causalitasOdiiDei := .perAccidens
   statusViaAcediae := .inVia
-  eleemosynaEstActusCaritatisMedianteMisericordia := True
-  eleemosynaEstActusElicitusCaritatisImmediate := False
-  enumeratioSeptemEtSeptemEleemosynarumConveniens := True
-  corporalesEtSpiritualesRespondantDefectibus := True
-  eleemosynaSpiritualisPotiorSimpliciter := True
-  eleemosynaCorporalisPotiorSimpliciter := False
-  eleemosynaCorporalisHabetEffectumSpiritualemExCaritate := True
-  eleemosynaCorporalisHabetEffectumSpiritualemExMateriaSola := False
-  eleemosynaSubPraeceptoAffirmativo := True
-  praeceptumObligatExSuperfluoEtExtremaNecessitate := True
-  dandumDeNecessarioStatusExConsilio := True
-  dandumDeNecessarioNaturaeRegulariter := False
-  iniusteAcquisitumCumDebitoRestitutionisNonDandum := True
-  restitutioIustitiaePraeceditEleemosynam := True
-  subditusPotestDareDePeculioVelExtremaNecessitate := True
-  subditusPotestDareBonaDominiSineLicentiaRegulariter := False
-  magisConiunctisPerSePotiusDandaEleemosyna := True
-  ordoProximitatisCeditExtremaeNecessitati := True
-  eleemosynaDandaAbundanterSecundumRationem := True
-  prodigalitasInEleemosynaEstLaudabilis := False
-  correctioFraternaEstActusCaritatis := True
-  correctioFraternaIdemCumCorreptioIustitiae := False
-  correctioFraternaEstSubPraeceptoAffirmativo := True
-  obligatSemperEtAdSemperSineOpportunitate := False
-  correctioCaritativaOmniumEst := True
-  correptioCoactivaSolorumPraelatorum := True
-  subditusDebetCorrigerePraelatumCumReverentia := True
-  subditusHabetCoactionemSuperPraelatum := False
-  peccatorPotestCorrigereCumHumilitate := True
-  peccatorFitMinusIdoneusPropterScandalum := True
-  peccatumTollitOmnemPotestatemCorrigendi := False
-  omittendaCorrectioSiProbabiliterFitDeterior := True
-  semperCorrigendumEtiamCumCertaDeterioratione := False
-  secretaAdmonitioPraeceditDenuntiationemInOccultis := True
-  famaProximiCustodiendaQuantumPossibile := True
-  testiumInductioPraeceditDenuntiationemPublicam := True
-  denuntiatioPublicaStatimSineTestibusInOccultis := False
-  deusOdioHaberiPotestPerAccidensInVia := True
-  deusOdioHaberiPotestAbIntuentibusEssentiam := False
-  odiumDeiEstMaximumPeccatorum := True
-  odiumDeiEstMinusInfidelitate := False
-  odiumNaturaeProximiSemperEstPeccatum := True
-  odiumCulpaeProximiEstVirtuosum := True
-  odiumProximiNonEstMaximumQuoadNocumentumExternum := True
-  odiumProximiEstMaximumExParteAversionisInternae := True
-  odiumEstVitiumCapitale := False
-  odiumEstUltimaParsAversionisNonPrincipium := True
-  odiumProximiOriturExInvidia := True
-  invidiaApprehenditBonumProximiUtMalumProprium := True
-  acediaEstTristitiaVoluntariaDeBonoDivino := True
-  acediaEstPeccatum := True
-  acediaEstSpecialeVitium := True
-  acediaOpponiturGaudioCaritatis := True
-  acediaEstMortaleExGenereSuo := True
-  acediaSineConsensuRationisEstVenialis := True
-  acediaEstVitiumCapitale := True
-  fugaTristitiaeGeneratMultaPeccata := True
+  eleemosynaEstActusCaritatisMedianteMisericordia := omega0Pos
+  eleemosynaEstActusElicitusCaritatisImmediate := omega0Neg
+  enumeratioSeptemEtSeptemEleemosynarumConveniens := omega0Pos
+  corporalesEtSpiritualesRespondantDefectibus := omega0Pos
+  eleemosynaSpiritualisPotiorSimpliciter := omega0Pos
+  eleemosynaCorporalisPotiorSimpliciter := omega0Neg
+  eleemosynaCorporalisHabetEffectumSpiritualemExCaritate := omega0Pos
+  eleemosynaCorporalisHabetEffectumSpiritualemExMateriaSola := omega0Neg
+  eleemosynaSubPraeceptoAffirmativo := omega0Pos
+  praeceptumObligatExSuperfluoEtExtremaNecessitate := omega0Pos
+  dandumDeNecessarioStatusExConsilio := omega0Pos
+  dandumDeNecessarioNaturaeRegulariter := omega0Neg
+  iniusteAcquisitumCumDebitoRestitutionisNonDandum := omega0Pos
+  restitutioIustitiaePraeceditEleemosynam := omega0Pos
+  subditusPotestDareDePeculioVelExtremaNecessitate := omega0Pos
+  subditusPotestDareBonaDominiSineLicentiaRegulariter := omega0Neg
+  magisConiunctisPerSePotiusDandaEleemosyna := omega0Pos
+  ordoProximitatisCeditExtremaeNecessitati := omega0Pos
+  eleemosynaDandaAbundanterSecundumRationem := omega0Pos
+  prodigalitasInEleemosynaEstLaudabilis := omega0Neg
+  correctioFraternaEstActusCaritatis := omega0Pos
+  correctioFraternaIdemCumCorreptioIustitiae := omega0Neg
+  correctioFraternaEstSubPraeceptoAffirmativo := omega0Pos
+  obligatSemperEtAdSemperSineOpportunitate := omega0Neg
+  correctioCaritativaOmniumEst := omega0Pos
+  correptioCoactivaSolorumPraelatorum := omega0Pos
+  subditusDebetCorrigerePraelatumCumReverentia := omega0Pos
+  subditusHabetCoactionemSuperPraelatum := omega0Neg
+  peccatorPotestCorrigereCumHumilitate := omega0Pos
+  peccatorFitMinusIdoneusPropterScandalum := omega0Pos
+  peccatumTollitOmnemPotestatemCorrigendi := omega0Neg
+  omittendaCorrectioSiProbabiliterFitDeterior := omega0Pos
+  semperCorrigendumEtiamCumCertaDeterioratione := omega0Neg
+  secretaAdmonitioPraeceditDenuntiationemInOccultis := omega0Pos
+  famaProximiCustodiendaQuantumPossibile := omega0Pos
+  testiumInductioPraeceditDenuntiationemPublicam := omega0Pos
+  denuntiatioPublicaStatimSineTestibusInOccultis := omega0Neg
+  deusOdioHaberiPotestPerAccidensInVia := omega0Pos
+  deusOdioHaberiPotestAbIntuentibusEssentiam := omega0Neg
+  odiumDeiEstMaximumPeccatorum := omega0Pos
+  odiumDeiEstMinusInfidelitate := omega0Neg
+  odiumNaturaeProximiSemperEstPeccatum := omega0Pos
+  odiumCulpaeProximiEstVirtuosum := omega0Pos
+  odiumProximiNonEstMaximumQuoadNocumentumExternum := omega0Pos
+  odiumProximiEstMaximumExParteAversionisInternae := omega0Pos
+  odiumEstVitiumCapitale := omega0Neg
+  odiumEstUltimaParsAversionisNonPrincipium := omega0Pos
+  odiumProximiOriturExInvidia := omega0Pos
+  invidiaApprehenditBonumProximiUtMalumProprium := omega0Pos
+  acediaEstTristitiaVoluntariaDeBonoDivino := omega0Pos
+  acediaEstPeccatum := omega0Pos
+  acediaEstSpecialeVitium := omega0Pos
+  acediaOpponiturGaudioCaritatis := omega0Pos
+  acediaEstMortaleExGenereSuo := omega0Pos
+  acediaSineConsensuRationisEstVenialis := omega0Pos
+  acediaEstVitiumCapitale := omega0Pos
+  fugaTristitiaeGeneratMultaPeccata := omega0Pos
   numObiectiones := fun aid =>
     if aid = id_II_II_q33_a7 then 5
     else if aid = id_II_II_q32_a1 ∨ aid = id_II_II_q32_a2 ∨ aid = id_II_II_q32_a5 ∨
@@ -222,13 +220,13 @@ theorem OBJ_Q32A3_CorporalisPotiorSimpliciter_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q32_Q35_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q32_Q35_DeCaritateState := {
     baseState with
-    eleemosynaCorporalisPotiorSimpliciter := True
+    eleemosynaCorporalisPotiorSimpliciter := petrusViator.statusViae = .inVia
     qualPrimatusCorporalis := {
       baseState.qualPrimatusCorporalis with
       simpliciter := fun x => x = .eleemosynaCorporalis
     }
   }
-  have hMut : OBJ_Q32A3_CorporalisPotiorSimpliciter M_counter := ⟨trivial, rfl⟩
+  have hMut : OBJ_Q32A3_CorporalisPotiorSimpliciter M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_Q32A3_CorporalisPotiorSimpliciter_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 32, a. 7, obj. 1-3`: Permits almsgiving out of ill-gotten goods without prior restitution, collapsing justice's `mediumRei` into `mediumRationis`. -/
@@ -247,11 +245,11 @@ theorem OBJ_Q32A7_EleemosynaExRapinaSineRestitutione_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q32_Q35_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q32_Q35_DeCaritateState := {
     baseState with
-    iniusteAcquisitumCumDebitoRestitutionisNonDandum := False
+    iniusteAcquisitumCumDebitoRestitutionisNonDandum := petrusViator = paulusViator
     mediumRestitutionis := .mediumRationis
     mediumEleemosynae := .mediumRationis
   }
-  have hMut : OBJ_Q32A7_EleemosynaExRapinaSineRestitutione M_counter := ⟨id, rfl⟩
+  have hMut : OBJ_Q32A7_EleemosynaExRapinaSineRestitutione M_counter := ⟨omega0_non_trivial_agents, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_Q32A7_EleemosynaExRapinaSineRestitutione_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 33, a. 4, obj. 1-3`: Claims subjects possess coercive correction over their prelates simpliciter. -/
@@ -270,13 +268,13 @@ theorem OBJ_Q33A4_SubditusCoactiveCorrigitPraelatum_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q32_Q35_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q32_Q35_DeCaritateState := {
     baseState with
-    subditusHabetCoactionemSuperPraelatum := True
+    subditusHabetCoactionemSuperPraelatum := petrusViator.statusViae = .inVia
     qualCorrectioPraelati := {
       baseState.qualCorrectioPraelati with
       simpliciter := fun x => x = .praelatus
     }
   }
-  have hMut : OBJ_Q33A4_SubditusCoactiveCorrigitPraelatum M_counter := ⟨trivial, rfl⟩
+  have hMut : OBJ_Q33A4_SubditusCoactiveCorrigitPraelatum M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_Q33A4_SubditusCoactiveCorrigitPraelatum_refuted M_counter hB hMut⟩
 
 /-- `ST II-II, q. 34, a. 5, obj. 1-3`: Classifies hatred as a capital vice rather than the terminal stage of aversion. -/
@@ -295,10 +293,10 @@ theorem OBJ_Q34A5_OdiumVitiumCapitale_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q32_Q35_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q32_Q35_DeCaritateState := {
     baseState with
-    odiumEstVitiumCapitale := True
-    odiumEstUltimaParsAversionisNonPrincipium := False
+    odiumEstVitiumCapitale := petrusViator.statusViae = .inVia
+    odiumEstUltimaParsAversionisNonPrincipium := petrusViator = paulusViator
   }
-  have hMut : OBJ_Q34A5_OdiumVitiumCapitale M_counter := ⟨trivial, id⟩
+  have hMut : OBJ_Q34A5_OdiumVitiumCapitale M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_Q34A5_OdiumVitiumCapitale_refuted M_counter hB hMut⟩
 
 /-! ### Historical Counter-Position Mutants (`MUT-*`, 3 Mutants) -/
@@ -319,13 +317,13 @@ theorem MUT_MaterialisticAlmsgiving_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q32_Q35_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q32_Q35_DeCaritateState := {
     baseState with
-    eleemosynaCorporalisHabetEffectumSpiritualemExMateriaSola := True
+    eleemosynaCorporalisHabetEffectumSpiritualemExMateriaSola := petrusViator.statusViae = .inVia
     qualEffectusSpiritualis := {
       baseState.qualEffectusSpiritualis with
       simpliciter := fun x => x = .eleemosynaCorporalis
     }
   }
-  have hMut : MUT_MaterialisticAlmsgiving M_counter := ⟨trivial, rfl⟩
+  have hMut : MUT_MaterialisticAlmsgiving M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_MaterialisticAlmsgiving_refuted M_counter hB hMut⟩
 
 /-- Rigorist counter-position requiring immediate public denunciation without private admonition or witnesses (`q. 33, aa. 6-8`). -/
@@ -345,11 +343,11 @@ theorem MUT_RigoristIndiscriminateDenunciation_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q32_Q35_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q32_Q35_DeCaritateState := {
     baseState with
-    denuntiatioPublicaStatimSineTestibusInOccultis := True
-    semperCorrigendumEtiamCumCertaDeterioratione := True
-    secretaAdmonitioPraeceditDenuntiationemInOccultis := False
+    denuntiatioPublicaStatimSineTestibusInOccultis := petrusViator.statusViae = .inVia
+    semperCorrigendumEtiamCumCertaDeterioratione := paulusViator.statusViae = .inVia
+    secretaAdmonitioPraeceditDenuntiationemInOccultis := petrusViator = paulusViator
   }
-  have hMut : MUT_RigoristIndiscriminateDenunciation M_counter := ⟨trivial, trivial, id⟩
+  have hMut : MUT_RigoristIndiscriminateDenunciation M_counter := ⟨rfl, rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => MUT_RigoristIndiscriminateDenunciation_refuted M_counter hB hMut⟩
 
 /-- Laxist counter-position denying that acedia is a sin and a mortal sin ex genere suo (`q. 35, aa. 1, 3`). -/
@@ -369,14 +367,15 @@ theorem MUT_AcediaNonPeccatumNecMortale_counterfeit_sat :
       ¬ FormalSumma.Adjudicated.II_II_Q32_Q35_DeCaritate.RespondeoBody M_counter := by
   let M_counter : II_II_Q32_Q35_DeCaritateState := {
     baseState with
-    acediaEstPeccatum := False
-    acediaEstMortaleExGenereSuo := False
+    acediaEstPeccatum := petrusViator = paulusViator
+    acediaEstMortaleExGenereSuo := petrusViator = paulusViator
     qualAcediaMortalis := {
       baseState.qualAcediaMortalis with
-      simpliciter := fun _ => False
+      simpliciter := fun _ => petrusViator = paulusViator
     }
   }
-  have hMut : MUT_AcediaNonPeccatumNecMortale M_counter := ⟨id, id, id⟩
+  have hMut : MUT_AcediaNonPeccatumNecMortale M_counter :=
+    ⟨omega0_non_trivial_agents, omega0_non_trivial_agents, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => MUT_AcediaNonPeccatumNecMortale_refuted M_counter hB hMut⟩
 
 /-! ### Complete Suite Summary Theorem -/

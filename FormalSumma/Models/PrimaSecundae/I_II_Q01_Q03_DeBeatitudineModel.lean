@@ -213,7 +213,10 @@ theorem witness_satisfies_body :
       | angelusMichael => exact Or.inr (fun h => EntitasUniversi.noConfusion h)
       | homo _ => exact Or.inr (fun h => EntitasUniversi.noConfusion h)
       | panisSubstantia => exact Or.inr (fun h => EntitasUniversi.noConfusion h)
+      | corpusNaturaleLapideum => exact Or.inr (fun h => EntitasUniversi.noConfusion h)
+      | animalIrrationaleBrutum => exact Or.inr (fun h => EntitasUniversi.noConfusion h)
       | albedoInhaerens => exact Or.inr (fun h => EntitasUniversi.noConfusion h)
+      | habitusQualitasInhaerens => exact Or.inr (fun h => EntitasUniversi.noConfusion h)
       | speciesEucharisticaSineSubiecto => exact Or.inr (fun h => EntitasUniversi.noConfusion h)
   · -- RespondeoQ2
     dsimp [RespondeoQ2, witnessState, omega0Ontologia, gradusOf]

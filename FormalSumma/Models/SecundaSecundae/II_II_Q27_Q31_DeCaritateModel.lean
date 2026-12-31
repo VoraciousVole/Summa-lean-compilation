@@ -94,15 +94,7 @@ def witnessState : II_II_Q27_Q31_DeCaritateState where
     secundumQuid := fun r x => r = ratio_PraeparatioAnimi ∧ x = .beneficentiaActus
   }
   mediumBeneficentiae := .mediumRationis
-  ordoModalis := {
-    necessariumAbsolute := fun _ => False
-    necessariumExSuppositione := fun _ => False
-    conveniens := fun p => p
-    possibile := fun p => p
-    abs_impl_supp := fun _ h => h
-    supp_impl_poss := fun _ h => False.elim h
-    conv_impl_poss := fun _ h => h
-  }
+  ordoModalis := omega0OrdoModalis
   amareMagisPropriumCaritatisQuamAmari := petrusViator.graceAndHabits.charity = true
   amariMagisPropriumCaritatisQuamAmare := paulusViator.graceAndHabits.charity = true
   virtusPerficiturPerPropriumActum := (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
@@ -169,13 +161,46 @@ def witnessState : II_II_Q27_Q31_DeCaritateState where
     (stepGratia paulusViator).graceAndHabits.synderesis = true
   beneficentiaEstVirtusSpecialis := paulusViator.graceAndHabits.infusedVirtues = true
   beneficentiaNonHabetNovamRationemObiecti := petrusViator.graceAndHabits.charity = true
-  numObiectiones := canonicalWitness.numObiectiones
-  numSedContra := canonicalWitness.numSedContra
-  numResponsiones := canonicalWitness.numResponsiones
-  resolvit := canonicalWitness.resolvit
-  resolvitSedContra := canonicalWitness.resolvitSedContra
-  directeResponsus := canonicalWitness.directeResponsus
-  estArticulusNonBijectivus := canonicalWitness.estArticulusNonBijectivus
+  numObiectiones := fun aid =>
+    if aid = id_II_II_q29_a2 ∨ aid = id_II_II_q30_a3 ∨ aid = id_II_II_q31_a3 then 4 else 3
+  numSedContra := fun _ => 1
+  numResponsiones := fun aid =>
+    if aid = id_II_II_q29_a2 ∨ aid = id_II_II_q30_a3 ∨ aid = id_II_II_q31_a3 then 4
+    else if aid = id_II_II_q27_a7 ∨ aid = id_II_II_q29_a4 ∨ aid = id_II_II_q31_a4 then 2
+    else if aid = id_II_II_q27_a5 then 0
+    else 3
+  resolvit := fun aid res obj mode =>
+    (aid = id_II_II_q27_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q27_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q27_a3 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q27_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q27_a6 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q27_a7 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q27_a8 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q28_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
+    (aid = id_II_II_q28_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q28_a3 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q28_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q29_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid))) ∨
+    (aid = id_II_II_q29_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 4 ∧ obj = 4 ∧ mode = .distinguishedSecundumQuid))) ∨
+    (aid = id_II_II_q29_a3 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q29_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q30_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q30_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q30_a3 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨ (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q30_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q31_a1 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q31_a2 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q31_a3 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .distinguishedSecundumQuid) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise) ∨ (res = 3 ∧ obj = 3 ∧ mode = .refutedPremise) ∨ (res = 4 ∧ obj = 4 ∧ mode = .refutedPremise))) ∨
+    (aid = id_II_II_q31_a4 ∧ ((res = 1 ∧ obj = 1 ∧ mode = .refutedPremise) ∨ (res = 2 ∧ obj = 2 ∧ mode = .refutedPremise)))
+  directeResponsus := fun aid obj =>
+    (aid = id_II_II_q27_a5 ∧ (obj = 1 ∨ obj = 2 ∨ obj = 3)) ∨
+    (aid = id_II_II_q27_a7 ∧ obj = 3) ∨
+    (aid = id_II_II_q29_a4 ∧ obj = 2) ∨
+    (aid = id_II_II_q31_a4 ∧ obj = 3)
+  estArticulusNonBijectivus := fun aid =>
+    aid = id_II_II_q27_a5 ∨ aid = id_II_II_q27_a7 ∨
+    aid = id_II_II_q29_a4 ∨ aid = id_II_II_q31_a4
 
 /--
 @provenance st_id="II-II.q27.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -198,8 +223,8 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
   · simp [body_q30, witnessState, witnessUniverse, Ω₀,
           omega0Ontologia, petrusViator, paulusViator, ratio_QuoadNosInOperibus]
   · simp [body_q31, witnessState, witnessUniverse, Ω₀,
-          stepGratia, petrusViator, paulusViator, ratio_PraeparatioAnimi]
-  · simp [body_disputatio, witnessState, canonicalWitness,
+          omega0OrdoModalis, stepGratia, petrusViator, paulusViator, ratio_PraeparatioAnimi]
+  · simp [body_disputatio, witnessState,
           disputatio_q27_a1, disputatio_q27_a2, disputatio_q27_a3, disputatio_q27_a4,
           disputatio_q27_a5, disputatio_q27_a6, disputatio_q27_a7, disputatio_q27_a8,
           disputatio_q28_a1, disputatio_q28_a2, disputatio_q28_a3, disputatio_q28_a4,

@@ -1171,7 +1171,7 @@ theorem thm_cluster_all_26 (M : II_II_Q09_Q13_DeFideState) (hB : RespondeoBody M
 /-! ## Constructive Consistency & Non-Vacuity Witnesses -/
 
 /-- Canonical constructive inhabitant of `II_II_Q09_Q13_DeFideState` over `defaultIP`. -/
-def canonicalWitness : II_II_Q09_Q13_DeFideState where
+private def canonicalWitness : II_II_Q09_Q13_DeFideState where
   ip := defaultIP
   ordoModalis := {
     necessariumAbsolute := fun _ => False

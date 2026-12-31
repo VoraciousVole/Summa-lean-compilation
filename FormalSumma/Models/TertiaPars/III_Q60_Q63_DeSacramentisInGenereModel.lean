@@ -75,8 +75,10 @@ def witnessState : III_Q60_Q63_DeSacramentisInGenereState where
   estResSensibilis                  := Ω₀.dimensioSust = true
   cognitioHumanaPerSensibilia       := petrusViator ∈ Ω₀.agents ∧ omega0Ontologia.materiaPrima .panisSubstantia
   sensibilitasQualificata           := {
-    simpliciter  := fun r => r = RespectusSacramentalis.signumSensibilePerSe
-    secundumQuid := fun r x => r = x ∧ r = RespectusSacramentalis.resSpiritualisSignificata
+    simpliciter  := fun _ => petrusViator = paulusViator
+    secundumQuid := fun r x =>
+      r = RespectusSacramentalis.resSpiritualisSignificata ∧
+      x = SubiectumQualificationisSacramentalis.signumSacramentale
   }
   requiritRemSensibilemDeterminatam := Ω₀.eucharistia = true ∧ Ω₀.dimensioSust = true
   exInstitutioneDivinaMateria       := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
@@ -108,8 +110,10 @@ def witnessState : III_Q60_Q63_DeSacramentisInGenereState where
   modusCausandiSacramentum         := fun m => m = ModusCausalitatisSacramentalis.causaInstrumentalis
   deusSolusCausaPrincipalis        := ∀ x : EntitasUniversi, omega0Ontologia.esseIdemCumEssentia x → x = .deusActusPurus
   causalitasGratiaeQual            := {
-    simpliciter  := fun r => r = RespectusSacramentalis.signumSensibilePerSe
-    secundumQuid := fun r x => r = x ∧ r = RespectusSacramentalis.causaInstrumentalisGratiae
+    simpliciter  := fun _ => petrusViator = paulusViator
+    secundumQuid := fun r x =>
+      r = RespectusSacramentalis.causaInstrumentalisGratiae ∧
+      x = SubiectumQualificationisSacramentalis.sacramentumNovaeLegis
   }
   gratiaSacramentalisAdditAuxilium := (stepGratia paulusViator).graceAndHabits.infusedVirtues = true
   auxiliumAdFinemSacramenti        := (stepGratia paulusViator).graceAndHabits.charity = true
@@ -131,16 +135,20 @@ def witnessState : III_Q60_Q63_DeSacramentisInGenereState where
   sacramentaImprimuntCharacterem  := petrusViator.characters.baptism = true ∧ paulusViator.characters.baptism = true
   deputatioAdCultumDivinum        := petrusViator.characters.orders = some OrdoSacramentalis.presbyter
   characterQualificatus           := {
-    simpliciter  := fun r => r = RespectusSacramentalis.signumSensibilePerSe
-    secundumQuid := fun r x => r = x ∧ r = RespectusSacramentalis.deputatioAdCultumDivinum
+    simpliciter  := fun _ => petrusViator = paulusViator
+    secundumQuid := fun r x =>
+      r = RespectusSacramentalis.deputatioAdCultumDivinum ∧
+      x = SubiectumQualificationisSacramentalis.characterSacramentalis
   }
   genusCharacteris                := GenusCharacteris.potentiaSpiritualisInstrumentalis
   estCharacterChristi             := petrusViator.characters.baptism = true ∧ petrusViator.characters.confirmation = true
   participatSacerdotiumChristi    := petrusViator.characters.orders = some OrdoSacramentalis.presbyter
   sacerdotiumChristiAeternum      := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
   sacerdotiumQualificatum         := {
-    simpliciter  := fun r => r = RespectusSacramentalis.signumSensibilePerSe
-    secundumQuid := fun r x => r = x ∧ r = RespectusSacramentalis.participatioSacerdotiiChristi
+    simpliciter  := fun _ => petrusViator = paulusViator
+    secundumQuid := fun r x =>
+      r = RespectusSacramentalis.participatioSacerdotiiChristi ∧
+      x = SubiectumQualificationisSacramentalis.sacerdotiumChristiParticipatum
   }
   subiectumCharacteris            := SubiectumCharacteris.potentiaIntellectiva
   subiectumGratiaeSanctificantis  := SubiectumCharacteris.essentiaAnimae
@@ -219,7 +227,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
       w_edge _ 2 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 3 _ (by omega) (by omega) (by decide) (by decide)⟩
   -- III.q60.a4
-  · exact ⟨rfl, ⟨by decide, trivial⟩, rfl, (by intro h; cases h), ⟨rfl, rfl⟩,
+  · exact ⟨rfl, ⟨by decide, trivial⟩, omega0_non_trivial_agents, ⟨rfl, rfl⟩,
       w_resp _ (by decide), w_sed _ (by decide),
       w_edge _ 1 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 2 _ (by omega) (by omega) (by decide) (by decide),
@@ -269,7 +277,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
       w_edge _ 2 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 3 _ (by omega) (by omega) (by decide) (by decide)⟩
   -- III.q62.a1
-  · exact ⟨rfl, rfl, (by intro h; cases h), fun _ hx => hx, (by intro h; cases h), ⟨rfl, rfl⟩,
+  · exact ⟨rfl, rfl, (by intro h; cases h), fun _ hx => hx, omega0_non_trivial_agents, ⟨rfl, rfl⟩,
       w_resp _ (by decide), w_sed _ (by decide),
       w_edge _ 1 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 2 _ (by omega) (by omega) (by decide) (by decide),
@@ -304,7 +312,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
       w_edge _ 2 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 3 _ (by omega) (by omega) (by decide) (by decide)⟩
   -- III.q63.a1
-  · exact ⟨⟨rfl, rfl⟩, rfl, (by intro h; cases h), ⟨rfl, rfl⟩,
+  · exact ⟨⟨rfl, rfl⟩, rfl, omega0_non_trivial_agents, ⟨rfl, rfl⟩,
       w_resp _ (by decide), w_sed _ (by decide),
       w_edge _ 1 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 2 _ (by omega) (by omega) (by decide) (by decide),
@@ -316,7 +324,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
       w_edge _ 3 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 4 _ (by omega) (by omega) (by decide) (by decide)⟩
   -- III.q63.a3
-  · exact ⟨⟨rfl, rfl⟩, rfl, (by intro h; cases h), ⟨rfl, rfl⟩,
+  · exact ⟨⟨rfl, rfl⟩, rfl, omega0_non_trivial_agents, ⟨rfl, rfl⟩,
       w_resp _ (by decide), w_sed _ (by decide),
       w_edge _ 1 _ (by omega) (by omega) (by decide) (by decide),
       w_edge _ 2 _ (by omega) (by omega) (by decide) (by decide),

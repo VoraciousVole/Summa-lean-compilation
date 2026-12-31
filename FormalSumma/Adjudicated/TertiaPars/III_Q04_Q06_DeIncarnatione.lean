@@ -119,24 +119,16 @@ abbrev id_III_q6_a6 : ArticulusId := ⟨"III.q6.a6"⟩
 structure III_Q04_Q06_DeIncarnationeState where
   -- Explicit Scholastic / Aristotelian / Patristic bridge bundle (`IP-0041`..`IP-0045`)
   ip : ImplicitPremisesIII_Q04_Q06_DeIncarnatione
-  -- Kernel metaphysical, modal, and Trinitarian anchors
+  -- Kernel metaphysical and modal anchors
   U               : Type
-  EssentiaDivina  : Type
   onto            : OntologiaPrima U
   modalis         : OrdoModalis
-  trinitas        : SystemaTrinitarium EssentiaDivina
   personaAssumens : PersonaDivina
   -- Designated Christological / anthropological witnesses
   verbumDei          : U
   naturaHumanaChristi : U
-  suppositumChristi  : Suppositum U
-  naturaNomen        : Natura U
-  essentiaNomen      : Essentia U
-  essePersonaliter   : Esse U
-  ratioAssumptionis  : Ratio
   caroChristi        : U
   animaChristi       : U
-  mensChristi        : U
   gratiaHabitualis   : U
   -- Qualified predicates for Scholastic `distinguo` resolutions (`III.q4.a4`, `III.q5.a2`, `III.q6.a1`, `III.q6.a4`, `III.q6.a5`)
   predAssumptioAbstracta    : QualifiedPred U RespectusIncarnationis

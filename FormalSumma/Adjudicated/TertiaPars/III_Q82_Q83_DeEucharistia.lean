@@ -117,7 +117,6 @@ structure III_Q82_Q83_DeEucharistiaState where
   statutaEccl : Lex U
   distSacrSacrificium : DistinctioReEtRatione Ratio
   -- Designated ministerial, sacramental, and liturgical entities
-  christusPrincipalis  : U
   sacerdosBonus        : U
   sacerdosMalus        : U
   sacerdosHaereticus   : U
@@ -126,18 +125,9 @@ structure III_Q82_Q83_DeEucharistiaState where
   diaconusMinister     : U
   laicusFidelis        : U
   hostiaUna            : U
-  ecclesiaLocus        : U
-  vasSacrum            : U
   domusPrivata         : U
   defectusCasualis     : U
-  -- Concept-locked Lexicon & Kernel sacramental witnesses
-  personaChristi       : Suppositum U
   sacramentumEuch      : U
-  triplexEucharistiae  : TriplexSacramentum U U U
-  intentioConsecrandi  : Ratio
-  esseSacramenti       : Esse U
-  essentiaSacramenti   : Essentia U
-  ratioSacrificii      : Ratio
   -- Qualified predicates for Scholastic `distinguo` and `concedo secundum quid`
   predValorMissae      : QualifiedPred U RespectusMinistriEtRitus
   predCommunioAbIndignis : QualifiedPred U RespectusMinistriEtRitus

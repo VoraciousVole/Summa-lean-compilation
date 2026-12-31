@@ -50,15 +50,8 @@ def witnessSacraDoctrina : SacraDoctrina ScientiaWitness where
   revelatioDivina    := fun s => s = .sacraDoctrina ∨ s = .scientiaDei
   subalternatio      := True
 
-/-- Canonical three-tier Thomistic modal order separating absolute necessity, suppositional necessity, and fittingness. -/
-def witnessOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun p => p
-  necessariumExSuppositione := fun p => p
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => h
-  conv_impl_poss            := fun _ h => h
+/-- Canonical non-collapsing Thomistic modal order imported from `Ω₀` (`omega0OrdoModalis`). -/
+def witnessOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 /--
 @non_trivial_witness
@@ -120,7 +113,7 @@ def witnessState : I_Q01_Q03State where
   habitusScientiae                := fun s => s ≠ .scientiaDei
   scientiaQualificata             := {
     simpliciter  := fun s => s = .sacraDoctrina ∨ s = .scientiaDei
-    secundumQuid := fun _ s => s = .sacraDoctrina ∨ s = .scientiaDei
+    secundumQuid := fun r s => s = .sacraDoctrina ∨ (r = .speculativa ∧ s = .metaphysica)
   }
   ratioFormalis                   := fun
     | .scientiaDei          => ⟨"divinitusRevelabile"⟩
@@ -376,7 +369,10 @@ theorem witness_satisfies_body :
     | angelusMichael => exact ⟨by dsimp [witnessState]; decide, by dsimp [witnessState]; decide⟩
     | homo _ => exact ⟨(by intro h; cases h), (by intro h; cases h)⟩
     | panisSubstantia => exact ⟨by dsimp [witnessState]; decide, by dsimp [witnessState]; decide⟩
+    | corpusNaturaleLapideum => exact ⟨by dsimp [witnessState]; decide, by dsimp [witnessState]; decide⟩
+    | animalIrrationaleBrutum => exact ⟨by dsimp [witnessState]; decide, by dsimp [witnessState]; decide⟩
     | albedoInhaerens => exact ⟨by dsimp [witnessState]; decide, by dsimp [witnessState]; decide⟩
+    | habitusQualitasInhaerens => exact ⟨by dsimp [witnessState]; decide, by dsimp [witnessState]; decide⟩
     | speciesEucharisticaSineSubiecto =>
       exact ⟨by dsimp [witnessState]; decide, by dsimp [witnessState]; decide⟩
 

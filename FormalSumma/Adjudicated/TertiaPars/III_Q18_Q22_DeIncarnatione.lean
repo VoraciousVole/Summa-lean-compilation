@@ -120,7 +120,6 @@ structure III_Q18_Q22_DeIncarnationeState where
   -- Kernel metaphysical, modal, and Trinitarian anchors
   U              : Type
   EssentiaDivina : Type
-  ontologia      : OntologiaPrima U
   ordoModalis    : OrdoModalis
   trinitas       : SystemaTrinitarium EssentiaDivina
   -- Designated Christological subjects, natures, and wills
@@ -132,12 +131,6 @@ structure III_Q18_Q22_DeIncarnationeState where
   voluntasDivina        : U
   voluntasHumana        : U
   voluntasSensualitatis : U
-  -- Concept-locked Lexicon witnesses
-  esseGratiae       : Esse U
-  essentiaSacerdotii : Essentia U
-  ratioVoluntatis   : Ratio
-  ratioMeriti       : Ratio
-  ratioSacerdotii   : Ratio
   -- Qualified predicates for Scholastic `distinguo` resolutions
   predSensualitasVoluntas : QualifiedPred U RespectusChristologicus
   predVoluntasPluralis    : QualifiedPred U RespectusChristologicus

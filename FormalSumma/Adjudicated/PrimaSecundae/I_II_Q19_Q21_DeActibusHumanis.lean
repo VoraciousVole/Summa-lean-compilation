@@ -225,7 +225,11 @@ def clause_q19_a9 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
     M.bonitasVoluntatisConformitasAdDivinam) ∧
   M.disputatioEdge ⟨"I-II.q19.a9"⟩ .res1 .obj1 .refutedPremise ∧
   M.disputatioEdge ⟨"I-II.q19.a9"⟩ .respondeo .obj2 .directRespondeo ∧
-  M.disputatioEdge ⟨"I-II.q19.a9"⟩ .respondeo .obj3 .directRespondeo
+  M.disputatioEdge ⟨"I-II.q19.a9"⟩ .respondeo .obj3 .directRespondeo ∧
+  (∀ r ∈ [LocusDisputationis.res1, .res2, .res3, .res4, .res5],
+    ¬ M.disputatioEdge ⟨"I-II.q19.a9"⟩ r .obj2 .refutedPremise) ∧
+  (∀ r ∈ [LocusDisputationis.res1, .res2, .res3, .res4, .res5],
+    ¬ M.disputatioEdge ⟨"I-II.q19.a9"⟩ r .obj3 .refutedPremise)
 
 /-- `I-II.q19.a10` core doctrinal clause (non-bijective *Disputatio*): formal vs. material conformity to Divine will (`IP-0193`). -/
 def clause_q19_a10 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
@@ -237,7 +241,9 @@ def clause_q19_a10 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
   M.disputatioEdge ⟨"I-II.q19.a10"⟩ .respondeo .obj3 .directRespondeo ∧
   M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res3 .sc1 .qualifiedSedContra ∧
   M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res4 .sc2 .qualifiedSedContra ∧
-  M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .sc3 .qualifiedSedContra
+  M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .sc3 .qualifiedSedContra ∧
+  (∀ r ∈ [LocusDisputationis.res1, .res2, .res3, .res4, .res5],
+    ¬ M.disputatioEdge ⟨"I-II.q19.a10"⟩ r .obj3 .refutedPremise)
 
 /-- `I-II.q20.a1` core doctrinal clause: priority of interior will vs. matter/circumstances in external act (`IP-0194`). -/
 def clause_q20_a1 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
@@ -271,7 +277,9 @@ def clause_q20_a4 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
     M.actusExteriorAdditPerfectionemExMateria) ∧
   M.disputatioEdge ⟨"I-II.q20.a4"⟩ .res1 .obj1 .refutedPremise ∧
   M.disputatioEdge ⟨"I-II.q20.a4"⟩ .res2 .obj2 .refutedPremise ∧
-  M.disputatioEdge ⟨"I-II.q20.a4"⟩ .respondeo .obj3 .directRespondeo
+  M.disputatioEdge ⟨"I-II.q20.a4"⟩ .respondeo .obj3 .directRespondeo ∧
+  (∀ r ∈ [LocusDisputationis.res1, .res2, .res3, .res4, .res5],
+    ¬ M.disputatioEdge ⟨"I-II.q20.a4"⟩ r .obj3 .refutedPremise)
 
 /-- `I-II.q20.a5` core doctrinal clause: foreseen / *per se* consequences add to moral weight (`IP-0194`). -/
 def clause_q20_a5 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
@@ -493,10 +501,14 @@ theorem thm_I_II_q19_a9 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : Respondeo
     M.bonitasVoluntatisConformitasAdDivinam ∧
     M.disputatioEdge ⟨"I-II.q19.a9"⟩ .res1 .obj1 .refutedPremise ∧
     M.disputatioEdge ⟨"I-II.q19.a9"⟩ .respondeo .obj2 .directRespondeo ∧
-    M.disputatioEdge ⟨"I-II.q19.a9"⟩ .respondeo .obj3 .directRespondeo := by
+    M.disputatioEdge ⟨"I-II.q19.a9"⟩ .respondeo .obj3 .directRespondeo ∧
+    (∀ r ∈ [LocusDisputationis.res1, .res2, .res3, .res4, .res5],
+      ¬ M.disputatioEdge ⟨"I-II.q19.a9"⟩ r .obj2 .refutedPremise) ∧
+    (∀ r ∈ [LocusDisputationis.res1, .res2, .res3, .res4, .res5],
+      ¬ M.disputatioEdge ⟨"I-II.q19.a9"⟩ r .obj3 .refutedPremise) := by
   have hIP := hB.1.2.2.1
-  have ⟨hCore, hR1, hD2, hD3⟩ := hB.2.2.2.2.2.2.2.2.2.1
-  exact ⟨hCore hIP, hR1, hD2, hD3⟩
+  have ⟨hCore, hR1, hD2, hD3, hN2, hN3⟩ := hB.2.2.2.2.2.2.2.2.2.1
+  exact ⟨hCore hIP, hR1, hD2, hD3, hN2, hN3⟩
 
 /--
 @provenance st_id="I-II.q19.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -511,11 +523,13 @@ theorem thm_I_II_q19_a10 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : Responde
     M.disputatioEdge ⟨"I-II.q19.a10"⟩ .respondeo .obj3 .directRespondeo ∧
     M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res3 .sc1 .qualifiedSedContra ∧
     M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res4 .sc2 .qualifiedSedContra ∧
-    M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .sc3 .qualifiedSedContra := by
+    M.disputatioEdge ⟨"I-II.q19.a10"⟩ .res5 .sc3 .qualifiedSedContra ∧
+    (∀ r ∈ [LocusDisputationis.res1, .res2, .res3, .res4, .res5],
+      ¬ M.disputatioEdge ⟨"I-II.q19.a10"⟩ r .obj3 .refutedPremise) := by
   have hIP := hB.1.2.2.1
-  have ⟨hCore, hR1, hR2, hD3, hR3, hR4, hR5⟩ := hB.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨hCore, hR1, hR2, hD3, hR3, hR4, hR5, hN3⟩ := hB.2.2.2.2.2.2.2.2.2.2.1
   have ⟨hForm, hNMat⟩ := hCore hIP
-  exact ⟨hForm, hNMat, hR1, hR2, hD3, hR3, hR4, hR5⟩
+  exact ⟨hForm, hNMat, hR1, hR2, hD3, hR3, hR4, hR5, hN3⟩
 
 /-! ## Question 20: De bonitate et malitia exteriorum actuum humanorum (`I-II.q20.a1` – `I-II.q20.a6`) -/
 
@@ -575,11 +589,13 @@ theorem thm_I_II_q20_a4 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : Respondeo
     M.actusExteriorAdditPerfectionemExMateria ∧
     M.disputatioEdge ⟨"I-II.q20.a4"⟩ .res1 .obj1 .refutedPremise ∧
     M.disputatioEdge ⟨"I-II.q20.a4"⟩ .res2 .obj2 .refutedPremise ∧
-    M.disputatioEdge ⟨"I-II.q20.a4"⟩ .respondeo .obj3 .directRespondeo := by
+    M.disputatioEdge ⟨"I-II.q20.a4"⟩ .respondeo .obj3 .directRespondeo ∧
+    (∀ r ∈ [LocusDisputationis.res1, .res2, .res3, .res4, .res5],
+      ¬ M.disputatioEdge ⟨"I-II.q20.a4"⟩ r .obj3 .refutedPremise) := by
   have hIP := hB.1.2.2.2.1
-  have ⟨hCore, hR1, hR2, hD3⟩ := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ⟨hCore, hR1, hR2, hD3, hN3⟩ := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have ⟨hNFin, hMat⟩ := hCore hIP
-  exact ⟨hNFin, hMat, hR1, hR2, hD3⟩
+  exact ⟨hNFin, hMat, hR1, hR2, hD3, hN3⟩
 
 /--
 @provenance st_id="I-II.q20.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -698,13 +714,13 @@ theorem disputatio_non_bijective_all_4 (M : I_II_Q19_Q21_DeActibusHumanisState) 
     (M.disputatioEdge ⟨"I-II.q21.a4"⟩ .res3 .obj1 .refutedPremise ∧
       M.disputatioEdge ⟨"I-II.q21.a4"⟩ .res3 .obj2 .refutedPremise ∧
       M.disputatioEdge ⟨"I-II.q21.a4"⟩ .res3 .obj3 .refutedPremise) := by
-  have h19_9 := thm_I_II_q19_a9 M hB
-  have h19_10 := thm_I_II_q19_a10 M hB
-  have h20_4 := thm_I_II_q20_a4 M hB
+  obtain ⟨_, _, h9_d2, h9_d3, _⟩ := thm_I_II_q19_a9 M hB
+  obtain ⟨_, _, _, _, h10_d3, h10_sc1, h10_sc2, h10_sc3, _⟩ := thm_I_II_q19_a10 M hB
+  obtain ⟨_, _, _, _, h20_d3, _⟩ := thm_I_II_q20_a4 M hB
   have h21_4 := thm_I_II_q21_a4 M hB
-  exact ⟨⟨h19_9.2.2.1, h19_9.2.2.2⟩,
-         ⟨h19_10.2.2.2.2.1, h19_10.2.2.2.2.2.1, h19_10.2.2.2.2.2.2.1, h19_10.2.2.2.2.2.2.2⟩,
-         h20_4.2.2.2.2,
+  exact ⟨⟨h9_d2, h9_d3⟩,
+         ⟨h10_d3, h10_sc1, h10_sc2, h10_sc3⟩,
+         h20_d3,
          ⟨h21_4.2.2.2.1, h21_4.2.2.2.2.1, h21_4.2.2.2.2.2⟩⟩
 
 /-- Aggregate certificate tying all 20 article theorems of `I_II_Q19_Q21_DeActibusHumanis` together. -/

@@ -16,35 +16,7 @@ open FormalSumma.Models
 
 /-! ### Self-Contained Base Witness Over `Ω₀` (For Minimal Single-Field Mutations) -/
 
-private def baseOrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun _ => False
-  necessariumExSuppositione := fun _ => False
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
-  supp_impl_poss            := fun _ h => False.elim h
-  conv_impl_poss            := fun _ h => h
-
-private def baseTrinitas : SystemaTrinitarium EntitasUniversi where
-  essentiaUnica    := .deusActusPurus
-  essentiaPersonae := fun _ => .deusActusPurus
-  idemReCumEssentia := fun _ => rfl
-  relatioConstitutiva := fun
-    | .pater           => .paternitas
-    | .filius          => .filiatio
-    | .spiritusSanctus => .spiratioPassiva
-  distinctioOppositione := by
-    intro p q hpq
-    cases p <;> cases q
-    · exact absurd rfl hpq
-    · decide
-    · decide
-    · decide
-    · exact absurd rfl hpq
-    · decide
-    · decide
-    · decide
-    · exact absurd rfl hpq
+private def baseOrdoModalis : OrdoModalis := omega0OrdoModalis
 
 private def baseNexus : List NexusDisputationis :=
   [ ⟨id_III_q4_a1, 1, 1, .refutedPremise⟩
@@ -101,21 +73,13 @@ private def baseNexus : List NexusDisputationis :=
 private def baseState : III_Q04_Q06_DeIncarnationeState where
   ip              := defaultIP
   U               := EntitasUniversi
-  EssentiaDivina  := EntitasUniversi
   onto            := omega0Ontologia
   modalis         := baseOrdoModalis
-  trinitas        := baseTrinitas
   personaAssumens := .filius
   verbumDei           := .deusActusPurus
   naturaHumanaChristi := .homo petrusViator
-  suppositumChristi   := ⟨.deusActusPurus⟩
-  naturaNomen         := ⟨.homo petrusViator⟩
-  essentiaNomen       := ⟨.homo petrusViator⟩
-  essePersonaliter    := ⟨.deusActusPurus⟩
-  ratioAssumptionis   := ⟨"UnioHypostatica"⟩
   caroChristi         := .homo petrusViator
   animaChristi        := .homo petrusViator
-  mensChristi         := .homo petrusViator
   gratiaHabitualis    := .albedoInhaerens
   predAssumptioAbstracta :=
     { simpliciter  := fun _ => False

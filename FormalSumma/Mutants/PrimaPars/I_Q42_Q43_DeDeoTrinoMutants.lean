@@ -29,28 +29,20 @@ private def counterSysTrin : SystemaTrinitarium CounterEssentia where
     intro p q hpq
     cases p <;> cases q <;> first | exact False.elim (hpq rfl) | decide
 
-private def counterOrdoModalis : OrdoModalis where
-  necessariumAbsolute := fun _ => False
-  necessariumExSuppositione := fun p => p
-  conveniens := fun p => p
-  possibile := fun p => p
-  abs_impl_supp := fun _ h => False.elim h
-  supp_impl_poss := fun _ h => h
-  conv_impl_poss := fun _ h => h
-
-/-- Baseline record mutated one field at a time to produce counterfeit witnesses. -/
+/-- Baseline record grounded in `Ω₀` (`omega0Ontologia`, `petrusViator`, `paulusViator`, `omega0OrdoModalis`) mutated one field at a time to produce counterfeit witnesses. -/
 private def counterfeitBase : I_Q42_Q43_DeDeoTrinoState where
   ip := defaultIP
   EssentiaDivina := CounterEssentia
   sysTrin := counterSysTrin
-  ordoModalis := counterOrdoModalis
-  distinctioAeternitasOrdo := ⟨fun _ _ => True, fun a b => a ≠ b⟩
+  ordoModalis := omega0OrdoModalis
+  distinctioAeternitasOrdo := ⟨fun _ _ => petrusViator ≠ paulusViator, fun a b => a ≠ b⟩
   OntologiaU := EntitasUniversi
   ontologia := omega0Ontologia
   deusActusPurus := .deusActusPurus
   subordinatioFilii := {
-    simpliciter := fun _ => False
-    secundumQuid := fun r p => p = .filius ∧ r = .secundumNaturamHumanam
+    simpliciter := fun _ => petrusViator = paulusViator
+    secundumQuid := fun r p =>
+      p = .filius ∧ r = .secundumNaturamHumanam ∧ petrusViator ≠ paulusViator
   }
   hasObjection := fun a o =>
     match a, o with
@@ -69,80 +61,82 @@ private def counterfeitBase : I_Q42_Q43_DeDeoTrinoState where
   replyResolvesTarget := fun a r t m => (r, t, m) ∈ (disputatioOf a).replyMappings
   directRespondeoResolves := fun a o => o ∈ (disputatioOf a).directRespObjs
   graph_I_q43_a8 := disputatio_I_q43_a8
-  aequalitasNegatioMaiorisEtMinoris := True
+  aequalitasNegatioMaiorisEtMinoris := petrusViator ≠ paulusViator
   quantitasInDivinisEstEssentia := fun
-    | .quantitasMolis => False
-    | .quantitasVirtutis => True
-  aequalitasInDivinisPersonis := True
-  inaequalitasTollitUnitatemEssentiae := True
-  generatioFiliiPerNaturamNonVoluntatem := True
-  naturaPatrisAbAeternoPerfecta := True
-  actioGenerationisNonSuccessiva := True
-  exclusaCausaPosterioritatis := fun _ => True
+    | .quantitasMolis => petrusViator = paulusViator
+    | .quantitasVirtutis => petrusViator ≠ paulusViator
+  aequalitasInDivinisPersonis := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  inaequalitasTollitUnitatemEssentiae := petrusViator ≠ paulusViator
+  generatioFiliiPerNaturamNonVoluntatem := petrusViator ≠ paulusViator
+  naturaPatrisAbAeternoPerfecta := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  actioGenerationisNonSuccessiva := petrusViator ≠ paulusViator
+  exclusaCausaPosterioritatis := fun _ => petrusViator ≠ paulusViator
   personaProcedensCoaeternaPrincipio := fun
-    | .pater => False
-    | .filius => True
-    | .spiritusSanctus => True
-  ordoSemperAdPrincipium := True
-  principiumSecundumOriginemSinePrioritate := True
-  ordoNaturaeInDivinis := True
-  magnitudoDeiEstPerfectioNaturae := True
-  filiusAequalisPatriInMagnitudine := True
-  virtusPatrisNonDefectiva := True
-  transmutatioSuccessivaExclusa := True
-  inexistentiaMutua := fun _ _ _ => True
-  verbumManetInDicente := True
-  potentiaAgendiSequiturPerfectionemNaturae := True
-  aequalisInPotestate := fun _ _ => True
-  missioImportatProcessionemEtNovumModum := True
+    | .pater => petrusViator = paulusViator
+    | .filius => petrusViator ≠ paulusViator
+    | .spiritusSanctus => petrusViator ≠ paulusViator
+  ordoSemperAdPrincipium := petrusViator ≠ paulusViator
+  principiumSecundumOriginemSinePrioritate := petrusViator ≠ paulusViator
+  ordoNaturaeInDivinis := petrusViator ≠ paulusViator
+  magnitudoDeiEstPerfectioNaturae := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  filiusAequalisPatriInMagnitudine := petrusViator ≠ paulusViator
+  virtusPatrisNonDefectiva := petrusViator ≠ paulusViator
+  transmutatioSuccessivaExclusa := petrusViator ≠ paulusViator
+  inexistentiaMutua := fun _ _ _ => petrusViator ≠ paulusViator
+  verbumManetInDicente := petrusViator ≠ paulusViator
+  potentiaAgendiSequiturPerfectionemNaturae := petrusViator ≠ paulusViator
+  aequalisInPotestate := fun _ _ => petrusViator ≠ paulusViator
+  missioImportatProcessionemEtNovumModum := petrusViator ≠ paulusViator
   modusMissionisDivinae := fun
-    | .secundumImperium => False
-    | .secundumConsilium => False
-    | .secundumOriginem => True
-  missioSineMotuLocaliEtMutationeDivina := True
+    | .secundumImperium => petrusViator = paulusViator
+    | .secundumConsilium => petrusViator = paulusViator
+    | .secundumOriginem => petrusViator ≠ paulusViator
+  missioSineMotuLocaliEtMutationeDivina := petrusViator ≠ paulusViator
   personaMittiturConveniens := fun
-    | .pater => False
-    | .filius => True
-    | .spiritusSanctus => True
-  terminusOriginisProprietas := fun _ => True
-  missioEtDatioTantumTemporales := True
-  generatioEtSpiratioTantumAeternae := True
-  processioEtExitusAeternaeEtTemporales := True
-  modusPraesentiaeInCreatura := fun _ => True
-  inhabitatioUtInTemploPerSolamGratiam := True
-  potestasFruendiPerGratiamGratumFacientem := True
-  missioInvisibilisPerSolamGratiam := True
-  missioImportatProcessionemAbAlio := True
-  paterNonEstAbAlio := True
+    | .pater => petrusViator = paulusViator
+    | .filius => petrusViator ≠ paulusViator
+    | .spiritusSanctus => petrusViator ≠ paulusViator
+  terminusOriginisProprietas := fun _ => petrusViator ≠ paulusViator
+  missioEtDatioTantumTemporales := petrusViator ≠ paulusViator
+  generatioEtSpiratioTantumAeternae := petrusViator ≠ paulusViator
+  processioEtExitusAeternaeEtTemporales := petrusViator ≠ paulusViator
+  modusPraesentiaeInCreatura := fun _ => petrusViator ≠ paulusViator
+  inhabitatioUtInTemploPerSolamGratiam := petrusViator ≠ paulusViator
+  potestasFruendiPerGratiamGratumFacientem := petrusViator.graceAndHabits.sanctifyingGrace = true
+  missioInvisibilisPerSolamGratiam := petrusViator.graceAndHabits.sanctifyingGrace = true
+  missioImportatProcessionemAbAlio := petrusViator ≠ paulusViator
+  paterNonEstAbAlio := petrusViator ≠ paulusViator
   personaEstAbAlio := fun
-    | .pater => False
-    | .filius => True
-    | .spiritusSanctus => True
+    | .pater => petrusViator = paulusViator
+    | .filius => petrusViator ≠ paulusViator
+    | .spiritusSanctus => petrusViator ≠ paulusViator
   missioInvisibilisConvenit := fun
-    | .pater => False
-    | .filius => True
-    | .spiritusSanctus => True
-  totaTrinitasInhabitatMentemPerGratiam := True
-  missioInvisibilisExigitInhabitationem := True
-  missioInvisibilisExigitInnovationemGratiae := True
-  missioInvisibilisAdOmnesCumDuobus := True
-  manuductioPerVisibiliaAdInvisibilia := True
-  missioVisibilisConveniensProp := True
+    | .pater => petrusViator = paulusViator
+    | .filius => petrusViator ≠ paulusViator
+    | .spiritusSanctus => petrusViator ≠ paulusViator
+  totaTrinitasInhabitatMentemPerGratiam := petrusViator ≠ paulusViator
+  missioInvisibilisExigitInhabitationem := petrusViator ≠ paulusViator
+  missioInvisibilisExigitInnovationemGratiae := petrusViator ≠ paulusViator
+  missioInvisibilisAdOmnesCumDuobus := petrusViator ≠ paulusViator
+  manuductioPerVisibiliaAdInvisibilia := Ω₀.eucharistia = true
+  missioVisibilisConveniensProp := Ω₀.dimensioSust = true
   missioVisibilisManifestatInvisibilem := fun p m =>
-    (p = .filius ∧ m = .auctorSanctificationis) ∨
-    (p = .spiritusSanctus ∧ m = .indiciumEtDonumSanctificationis)
+    ((p = .filius ∧ m = .auctorSanctificationis) ∨
+     (p = .spiritusSanctus ∧ m = .indiciumEtDonumSanctificationis)) ∧
+    petrusViator ≠ paulusViator
   personaMittiturAbOriginante := fun sender sent aspect =>
     match aspect with
     | .principiumPersonaeMissae =>
-      (sender = .pater ∧ sent = .filius) ∨
-      ((sender = .pater ∨ sender = .filius) ∧ sent = .spiritusSanctus)
+      ((sender = .pater ∧ sent = .filius) ∨
+       ((sender = .pater ∨ sender = .filius) ∧ sent = .spiritusSanctus)) ∧
+      petrusViator ≠ paulusViator
     | .principiumEffectusCreati =>
-      sent = .filius ∨ sent = .spiritusSanctus
+      (sent = .filius ∨ sent = .spiritusSanctus) ∧ petrusViator ≠ paulusViator
   totaTrinitasMittitSecundumEffectum := fun
-    | .pater => False
-    | .filius => True
-    | .spiritusSanctus => True
-  homoNonDatSpiritumSanctum := True
+    | .pater => petrusViator = paulusViator
+    | .filius => petrusViator ≠ paulusViator
+    | .spiritusSanctus => petrusViator ≠ paulusViator
+  homoNonDatSpiritumSanctum := petrusViator.personId ≠ paulusViator.personId
 
 /-! ### Mutant 1: Arian Subordinationism — Son Subordinate Simpliciter (`ST I, q. 42, a. 1 ad 3`) -/
 
