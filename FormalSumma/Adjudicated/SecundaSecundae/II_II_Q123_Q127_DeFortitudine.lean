@@ -522,9 +522,9 @@ theorem thm_II_II_q123_a12 (M : II_II_Q123_Q127_DeFortitudineState) (hB : Respon
     M.ordoCardinalium .prudentia < M.ordoCardinalium .iustitia ∧
     M.ordoCardinalium .iustitia < M.ordoCardinalium .fortitudo ∧
     M.ordoCardinalium .fortitudo < M.ordoCardinalium .temperantia ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "fortitudoExcellitOmnesVirtutes") ∧
-      P.secundumQuid (Ratio.mk "firmitasContraTimoremMortis") (Ratio.mk "fortitudoExcellitOmnesVirtutes")) ∧
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "fortitudoExcellitOmnesVirtutes") ∧
+      P.secundumQuid (Ratio.mk "firmitasContraTimoremMortis") (SubiectumFortitudinis.mk "fortitudoExcellitOmnesVirtutes")) ∧
     M.vincula_q123_a12 = disputatio_II_II_q123_a12 ∧
     (M.disp_q123_a12.responsio ⟨0, by decide⟩ → ¬ M.disp_q123_a12.obiectum ⟨0, by decide⟩) ∧
     (M.disp_q123_a12.responsio ⟨1, by decide⟩ → ¬ M.disp_q123_a12.obiectum ⟨1, by decide⟩) ∧
@@ -569,9 +569,9 @@ theorem thm_II_II_q124_a2 (M : II_II_Q123_Q127_DeFortitudineState) (hB : Respond
 -/
 theorem thm_II_II_q124_a3 (M : II_II_Q123_Q127_DeFortitudineState) (hB : RespondeoBody M) :
     M.martyriumMaximaPerfectioSecundumQuid ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "martyriumPraestatCaritati") ∧
-      P.secundumQuid (Ratio.mk "excellensGenusActusFortitudinis") (Ratio.mk "martyriumPraestatCaritati")) := by
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "martyriumPraestatCaritati") ∧
+      P.secundumQuid (Ratio.mk "excellensGenusActusFortitudinis") (SubiectumFortitudinis.mk "martyriumPraestatCaritati")) := by
   have h1233 := M.ip.bridge_ip_1233_martyrium_et_imperium (rb_ip hB).2.2.1
   exact ⟨(rb_q124 hB).2.2.1, h1233.2.2⟩
 
@@ -637,12 +637,12 @@ theorem thm_II_II_q125_a3 (M : II_II_Q123_Q127_DeFortitudineState) (hB : Respond
 -/
 theorem thm_II_II_q125_a4 (M : II_II_Q123_Q127_DeFortitudineState) (hB : RespondeoBody M) :
     M.timorNonExcusatSimpliciterDiminuitPeccatum ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      P.simpliciter (Ratio.mk "actusExMetuVoluntarius") ∧
-      P.secundumQuid (Ratio.mk "involuntariumMixtum") (Ratio.mk "actusExMetuVoluntarius")) ∧
-    (∃ (Q : QualifiedPred Ratio Ratio),
-      ¬ Q.simpliciter (Ratio.mk "timorExcusatAPeccato") ∧
-      Q.secundumQuid (Ratio.mk "cumTollitUsumRationis") (Ratio.mk "timorExcusatAPeccato")) ∧
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      P.simpliciter (SubiectumFortitudinis.mk "actusExMetuVoluntarius") ∧
+      P.secundumQuid (Ratio.mk "involuntariumMixtum") (SubiectumFortitudinis.mk "actusExMetuVoluntarius")) ∧
+    (∃ (Q : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ Q.simpliciter (SubiectumFortitudinis.mk "timorExcusatAPeccato") ∧
+      Q.secundumQuid (Ratio.mk "cumTollitUsumRationis") (SubiectumFortitudinis.mk "timorExcusatAPeccato")) ∧
     M.vincula_q125_a4 = disputatio_II_II_q125_a4 ∧
     (M.disp_q125_a4.responsio ⟨0, by decide⟩ → ¬ M.disp_q125_a4.obiectum ⟨0, by decide⟩) ∧
     (M.disp_q125_a4.responsio ⟨1, by decide⟩ →
@@ -684,9 +684,9 @@ theorem thm_II_II_q126_a2 (M : II_II_Q123_Q127_DeFortitudineState) (hB : Respond
 -/
 theorem thm_II_II_q127_a1 (M : II_II_Q123_Q127_DeFortitudineState) (hB : RespondeoBody M) :
     M.audaciaIndifferensSecundumSePeccatumExExcessu ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "audaciaPassioEstPeccatum") ∧
-      P.secundumQuid (Ratio.mk "excessusUltraMediumRationis") (Ratio.mk "audaciaPassioEstPeccatum")) := by
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "audaciaPassioEstPeccatum") ∧
+      P.secundumQuid (Ratio.mk "excessusUltraMediumRationis") (SubiectumFortitudinis.mk "audaciaPassioEstPeccatum")) := by
   have h1235 := M.ip.bridge_ip_1235_intimiditas_et_audacia (rb_ip hB).2.2.2.2
   exact ⟨(rb_q127 hB).1, h1235.2.2⟩
 

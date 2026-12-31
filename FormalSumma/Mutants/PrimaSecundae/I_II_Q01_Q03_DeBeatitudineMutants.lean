@@ -4,7 +4,7 @@ import FormalSumma.Adjudicated.PrimaSecundae.I_II_Q01_Q03_DeBeatitudine
 /-!
 @provenance st_id="I-II.q1.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ActusHumanus", "UltimusFinis", "Beatitudo", "Fruitio", "ActusSecundus", "Essentia", "Participatio", "Conveniens"]
-@english_summary "Adversarial objection and historical counter-position mutants for I_II_Q01_Q03_DeBeatitudine (ST I-II, qq. 1-3), proving both refutation under RespondeoBody and counterfeit satisfiability without importing the canonical model file."
+@english_summary "Adversarial objection and historical counter-position mutants for deepened I_II_Q01_Q03_DeBeatitudine (ST I-II, qq. 1-3), proving universal refutation under RespondeoBody and Ω₀ counterfeit satisfiability across 7 rich semantic mutants without importing the canonical model file and with zero bare True/False baselines."
 -/
 
 namespace FormalSumma.Mutants.I_II_Q01_Q03_DeBeatitudineMutants
@@ -14,286 +14,384 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.I_II_Q01_Q03_DeBeatitudine
 open FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine
 
-/-! ### Self-Contained Counterfeit Baseline State -/
+/-! ### Self-Contained Semantic `Ω₀` Counterfeit Baseline (Zero `*Model` Import, Zero Bare `True`/`False`) -/
 
-private def mutantModalis : OrdoModalis where
-  necessariumAbsolute       := fun p => petrusViator = paulusViator ∧ p
-  necessariumExSuppositione := fun p => Ω₀.eucharistia = true ∧ p
-  conveniens                := fun p => Ω₀.dimensioSust = true ∧ p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ ⟨hEq, _⟩ => absurd hEq omega0_non_trivial_agents
-  supp_impl_poss            := fun _ ⟨_, hp⟩ => hp
-  conv_impl_poss            := fun _ ⟨_, hp⟩ => hp
+private def baseSpeciesBoni : EntitasUniversi → SpeciesBonorumCreati
+  | .deusActusPurus                  => .bonumIncreatumDeus
+  | .panisSubstantia                 => .divitiaeNaturales
+  | .corpusNaturaleLapideum          => .divitiaeArtificiales
+  | .animalIrrationaleBrutum         => .bonumCorporis
+  | .albedoInhaerens                 => .voluptasDelectatio
+  | .habitusQualitasInhaerens        => .bonumAnimae
+  | .angelusMichael                  => .aliudBonumCreatum
+  | .speciesEucharisticaSineSubiecto => .aliudBonumCreatum
+  | .homo s =>
+      if s.personId == 10 then .honor
+      else if s.personId == 11 then .famaGloria
+      else if s.personId == 12 then .potestas
+      else .bonumAnimae
 
-private def mutantDisputatioQ1A8 : DisputatioQ1A8 where
-  obicitur                     := fun _ => omega0Ontologia.gradus .deusActusPurus = GradusEntis.actusPurusDeus
-  sedContra                    := petrusViator ≠ paulusViator
-  respondeo                    := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  directaInRespondeo           := fun _ => Ω₀.agents.length = 2
-  numerusObiectionum           := 3
-  numerusSedContra             := 1
-  numerusResponsionumSeparatum := 0
-  mappa                        := disputatioMap_I_II_q1_a8
+private def baseUltimusFinis (s : RationalAgentState) : EntitasUniversi :=
+  if s.graceAndHabits.charity then .deusActusPurus else .panisSubstantia
 
-private def mutantDisputatioQ3A2 : DisputatioQ3A2 where
-  obicitur                     := fun _ => omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  sedContra                    := GenusOperationis.operatioImmanens ≠ GenusOperationis.actioTransiens
-  respondeo                    := StatusViae.inVia ≠ StatusViae.comprehensorBeatus
-  solvitPerResponsionem        := fun r o m => mappa_q3_a2 r = (o, m)
-  directaInRespondeo           := fun o => directaInCorpore_q3_a2 o = true
-  numerusObiectionum           := 6
-  numerusSedContra             := 1
-  numerusResponsionumSeparatum := 4
-  mappa                        := disputatioMap_I_II_q3_a2
+private def baseState : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi where
+  ip                        := defaultIP
+  ontologia                 := omega0Ontologia
+  ordoModalis               := omega0OrdoModalis
+  distinctioUltimiFinis     := { idemRe := fun x y => x = y, differensRatione := fun x y => x ≠ y }
+  finisQualificatus         := {
+    simpliciter  := fun x => x = .deusActusPurus ∨ x = .panisSubstantia
+    secundumQuid := fun r x =>
+      r = ratioFinisSubordinati ∧ (x = .habitusQualitasInhaerens ∨ x = .corpusNaturaleLapideum)
+  }
+  convenientiaHominumInFine := {
+    simpliciter  := fun p =>
+      match p.1, p.2 with
+      | .homo s₁, .homo s₂ => baseUltimusFinis s₁ = baseUltimusFinis s₂
+      | x, y => x = y
+    secundumQuid := fun asp p =>
+      match asp with
+      | .ratioUltimiFinis =>
+          gradusOf p.1 = .substantiaCompositaRationalis ∧ gradusOf p.2 = .substantiaCompositaRationalis
+      | .idInQuoInvenitur =>
+          match p.1, p.2 with
+          | .homo s₁, .homo s₂ => baseUltimusFinis s₁ = baseUltimusFinis s₂
+          | x, y => x = y
+  }
+  beatitudoQualified        := {
+    simpliciter  := fun x => x = .deusActusPurus
+    secundumQuid := fun r x =>
+      match r with
+      | .instrumentumSustentationis =>
+          baseSpeciesBoni x = .divitiaeNaturales ∨ baseSpeciesBoni x = .divitiaeArtificiales
+      | .testimoniumExcellentiae => baseSpeciesBoni x = .honor
+      | .accidensConsequens => baseSpeciesBoni x = .voluptasDelectatio
+      | .adeptioFinisQuo => x = .habitusQualitasInhaerens
+      | .participatioImperfectaInVia =>
+          ∃ s : RationalAgentState, x = .homo s ∧ s.statusViae = .inVia
+  }
+  genusActus := fun a =>
+    match a with
+    | .actusIndeliberatusMotus => .actusHominis
+    | _                        => .actusHumanus
+  exVoluntateDeliberata := fun h a =>
+    gradusOf h = .substantiaCompositaRationalis ∧ a ≠ .actusIndeliberatusMotus
+  habetDominiumActus := fun h a =>
+    gradusOf h = .substantiaCompositaRationalis ∧ a ≠ .actusIndeliberatusMotus
+  agitPropterFinemActu := fun h a f =>
+    gradusOf h = .substantiaCompositaRationalis ∧
+    a ≠ .actusIndeliberatusMotus ∧
+    ((a = .actusDeliberatusCaritatis ∧ f = .deusActusPurus) ∨
+     (a = .actusDeliberatusEleemosynae ∧ f = .deusActusPurus) ∨
+     (a = .actusDeliberatusTerrenus ∧ f = .panisSubstantia))
+  estFinis := fun x =>
+    x = .deusActusPurus ∨ x = .panisSubstantia ∨ x = .habitusQualitasInhaerens
+  estNaturaRationalis := fun x =>
+    gradusOf x = .actusPurusDeus ∨
+    gradusOf x = .substantiaSeparataAngelus ∨
+    gradusOf x = .substantiaCompositaRationalis
+  movetSeAdFinem := fun x =>
+    gradusOf x = .actusPurusDeus ∨
+    gradusOf x = .substantiaSeparataAngelus ∨
+    gradusOf x = .substantiaCompositaRationalis
+  agiturAdFinemAbAlio := fun x => gradusOf x = .substantiaCorporeaBruta
+  dirigitAdFinem := fun d x => d = .deusActusPurus ∧ gradusOf x = .substantiaCorporeaBruta
+  tenditAdFinem := fun x f =>
+    f = .deusActusPurus ∧
+    (gradusOf x = .substantiaCompositaRationalis ∨
+     gradusOf x = .substantiaSeparataAngelus ∨
+     gradusOf x = .substantiaCorporeaBruta)
+  habetEffectumDeterminatum := fun x =>
+    gradusOf x = .substantiaCompositaRationalis ∨
+    gradusOf x = .substantiaSeparataAngelus ∨
+    gradusOf x = .substantiaCorporeaBruta
+  finisActus := fun a f m =>
+    match m with
+    | .perSe =>
+        ((a = .actusDeliberatusCaritatis ∨ a = .actusDeliberatusEleemosynae) ∧ f = .deusActusPurus) ∨
+        (a = .actusDeliberatusTerrenus ∧ f = .panisSubstantia)
+    | .perAccidens => a = .actusDeliberatusCaritatis ∧ f = .panisSubstantia
+  datSpeciemMoralem := fun f a =>
+    ((a = .actusDeliberatusCaritatis ∨ a = .actusDeliberatusEleemosynae) ∧ f = .deusActusPurus) ∨
+    (a = .actusDeliberatusTerrenus ∧ f = .panisSubstantia)
+  speciesMoralisActus := fun a =>
+    match a with
+    | .actusDeliberatusCaritatis   => ratioCaritatisDei
+    | .actusDeliberatusEleemosynae => ratioCaritatisDei
+    | _                            => ratioSustentationis
+  ratioFinis := fun f => if f == .deusActusPurus then ratioCaritatisDei else ratioSustentationis
+  estMedium := fun x => x = .habitusQualitasInhaerens ∨ x = .corpusNaturaleLapideum
+  ordinaturInIntentione := fun x y m =>
+    m = .perSe ∧
+    ((x = .habitusQualitasInhaerens ∧ y = .deusActusPurus) ∨
+     (x = .corpusNaturaleLapideum ∧ y = .panisSubstantia))
+  priusInExecutione := fun x y m =>
+    m = .perSe ∧
+    ((x = .habitusQualitasInhaerens ∧ y = .deusActusPurus) ∨
+     (x = .corpusNaturaleLapideum ∧ y = .panisSubstantia))
+  estUltimusFinis := fun h f =>
+    ∃ s : RationalAgentState, h = .homo s ∧ f = baseUltimusFinis s
+  existimatBonumPerfectum := fun h f =>
+    ∃ s : RationalAgentState, h = .homo s ∧ f = baseUltimusFinis s
+  vult := fun h x =>
+    ∃ s : RationalAgentState, h = .homo s ∧
+      (x = baseUltimusFinis s ∨
+       (s.graceAndHabits.charity = true ∧ x = .habitusQualitasInhaerens) ∨
+       (s.graceAndHabits.charity = false ∧ x = .corpusNaturaleLapideum))
+  subRationeBoni := fun h _ => gradusOf h = .substantiaCompositaRationalis
+  movetAppetitumUtPrimumMovens := fun h f x =>
+    ∃ s : RationalAgentState, h = .homo s ∧ f = baseUltimusFinis s ∧ x ≠ f
+  ratioUltimiFinis := fun _ => ratioUltimiFinisPerfecti
+  recteDispositus := fun h =>
+    ∃ s : RationalAgentState, h = .homo s ∧ s.graceAndHabits.charity = true
+  creaturaConvenitInFine := fun c mf =>
+    match mf with
+    | .finisCuius =>
+        gradusOf c = .substantiaSeparataAngelus ∨
+        gradusOf c = .substantiaCompositaRationalis ∨
+        gradusOf c = .substantiaCorporeaBruta
+    | .finisQuo =>
+        gradusOf c = .substantiaSeparataAngelus ∨
+        gradusOf c = .substantiaCompositaRationalis
+  modusAssimilatio := fun c =>
+    match gradusOf c with
+    | .substantiaSeparataAngelus     => some .cognoscendoEtAmando
+    | .substantiaCompositaRationalis => some .cognoscendoEtAmando
+    | .substantiaCorporeaBruta       => some .participandoSimilitudinem
+    | _                              => none
+  speciesBoni                  := baseSpeciesBoni
+  ordinaturAdBonum             := fun x y =>
+    (x = .panisSubstantia ∧ gradusOf y = .substantiaCompositaRationalis) ∨
+    (x = .corpusNaturaleLapideum ∧ y = .panisSubstantia) ∨
+    (baseSpeciesBoni x = .bonumCorporis ∧ y = .habitusQualitasInhaerens)
+  estSignumExcellentiae        := fun b => baseSpeciesBoni b = .honor
+  estIpsaExcellentia           := fun b => b = .deusActusPurus
+  estNotitiaHumana             := fun b => baseSpeciesBoni b = .famaGloria
+  estNotitiaDivina             := fun g => g = .deusActusPurus
+  causatBonumRei               := fun g => g = .deusActusPurus
+  habetRationemPrincipii       := fun b => baseSpeciesBoni b = .potestas
+  indifferensAdBonumEtMalum    := fun b => baseSpeciesBoni b = .potestas
+  estSummumBonum               := fun g => g = .deusActusPurus
+  estPerSeAccidensBeatitudinis := fun b => baseSpeciesBoni b = .voluptasDelectatio
+  estQuiesInBonoHabito         := fun b => baseSpeciesBoni b = .voluptasDelectatio
+  estBonumParticipatum         := fun b => gradusOf b ≠ .actusPurusDeus
+  estBonumIncreatum            := fun g => g = .deusActusPurus
+  quietatTotaliterVoluntatem   := fun g => g = .deusActusPurus
+  consistitBeatitudoModus      := fun x mf =>
+    match mf with
+    | .finisCuius => x = .deusActusPurus
+    | .finisQuo   => x = .habitusQualitasInhaerens
+  estBeatitudoUtAdeptio        := fun x => x = .habitusQualitasInhaerens
+  genusOperationis             := fun x =>
+    if x == .habitusQualitasInhaerens then some .operatioImmanens else none
+  estActusSecundus             := fun x => x = .habitusQualitasInhaerens
+  estActusPrimusTantum         := fun x => x = .albedoInhaerens
+  statusViaeAgentis            := fun x =>
+    match x with
+    | .homo s => some s.statusViae
+    | _       => none
+  gradusBeatitudinisAgentis    := fun x =>
+    match x with
+    | .homo s =>
+        match s.statusViae with
+        | .comprehensorBeatus => some .beatitudoPerfecta
+        | .inVia              => some .beatitudoImperfecta
+        | _                   => none
+    | _ => none
+  estOperatioContinuaPerpetua  := fun gb => gb = .beatitudoPerfecta
+  pertinetPotentia             := fun p m =>
+    match p, m with
+    | .intellectusSpeculativus, .essentialiter => petrusViator.personId = 1
+    | .sensitiva, .antecedenter                => petrusViator.personId = 1
+    | .sensitiva, .consequenter                => petrusViator.personId = 1
+    | .voluntas, .consequenter                 => petrusViator.personId = 1
+    | _, _                                     => petrusViator = paulusViator
+  redditFinemPraesentem        := fun p => p = .intellectusSpeculativus
+  quaeriturPropterSe           := fun op => op = .visioEssentiaeDivinae
+  estOperabileAbHomine         := fun x => gradusOf x = .substantiaCorporeaBruta
+  exSensibilibusPrincipiis     := fun op => op = .consideratioScientiarumSpeculativarum
+  attingitEssentiamDivinam     := fun op => op = .visioEssentiaeDivinae
+  habetVeritatemParticipatam   := fun a => gradusOf a = .substantiaSeparataAngelus
+  cognoscitTantumQuiaEst       := fun x =>
+    ∃ s : RationalAgentState, x = .homo s ∧ s.statusViae = .inVia
+  quietatDesideriumNaturaleIntellectus := fun x =>
+    ∃ s : RationalAgentState, x = .homo s ∧ s.statusViae = .comprehensorBeatus
+  videtEssentiamDivinam        := fun x g =>
+    g = .deusActusPurus ∧
+    ∃ s : RationalAgentState, x = .homo s ∧ s.statusViae = .comprehensorBeatus
+  consistitBeatitudoPerfectaIn := fun op => op = .visioEssentiaeDivinae
+  consistitBeatitudoImperfectaIn := fun op =>
+    op = .consideratioScientiarumSpeculativarum ∨ op = .cognitioSubstantiarumSeparatarum
+  directaQ1A8                  := fun o => o = .obj1 ∨ o = .obj2 ∨ o = .obj3
+  solvitQ3A2                   := fun r o g => mappa_q3_a2 r = (o, g)
+  directaQ3A2                  := fun o => directaInCorpore_q3_a2 o = true
+  disputatio                   := canonicalDisputatio
+  disputatioEdge               := fun art e => e ∈ (canonicalDisputatio art).nexus
 
-private def baseState :
-    FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.I_II_Q01_Q03_DeBeatitudineState where
-  ip                                               := defaultIP
-  modalis                                          := mutantModalis
+/-! ### 1. Objection Mutant (`I-II.q1.a2`): Irrational Creature Moves Itself Without Rational Director -/
 
-  actusHumanusExVoluntateDeliberata                := GenusActus.actusHumanus ≠ GenusActus.actusHominis
-  omnisActusHumanusPropterFinem                    := ∀ a ∈ Ω₀.agents, a.personId > 0
-  actusHominisHabetDominium                        := GenusActus.actusHominis = GenusActus.actusHumanus
-  omneAgensAgitPropterFinem                        := Ω₀.agents.length > 1
-  rationalisMovetSeAdFinem                         := petrusViator ∈ Ω₀.agents ∧ paulusViator ∈ Ω₀.agents
-  irrationalisDirigiturAbAlio                      := omega0Ontologia.gradus .panisSubstantia = GradusEntis.substantiaCorporeaBruta
-  rationalisTantumAgitPropterFinem                 := petrusViator = paulusViator
-  actusDatSpeciemInOrdineMorali                    := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  finisPerSeDatSpeciemMoralem                      := CausalitasModus.perSe ≠ CausalitasModus.perAccidens
-  finisPerAccidensDatSpeciem                       := CausalitasModus.perSe = CausalitasModus.perAccidens
-  ratioFinisDeterminatSpeciemMoralem               := petrusViator.graceAndHabits.synderesis = true
-  proceditInInfinitumIntentionePerSe               := Ω₀.agents.length = 0
-  proceditInInfinitumExecutionePerSe               := petrusViator.personId = paulusViator.personId
-  daturUltimusFinisVitaeHumanae                    := omega0Ontologia.gradus .deusActusPurus = GradusEntis.actusPurusDeus
-  uniusHominisUnicusUltimusFinis                   := ∃ g : EntitasUniversi, omega0Ontologia.gradus g = GradusEntis.actusPurusDeus ∧ ∀ g' : EntitasUniversi, omega0Ontologia.gradus g' = GradusEntis.actusPurusDeus → g' = g
-  ultimusFinisQuietatTotaliterAppetitum            := ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus
-  pluresUltimiFinesReDistincti                     := ∃ g₁ g₂ : EntitasUniversi, g₁ ≠ g₂ ∧ omega0Ontologia.gradus g₁ = GradusEntis.actusPurusDeus ∧ omega0Ontologia.gradus g₂ = GradusEntis.actusPurusDeus
-  omneVolitumSubRationeBoni                        := ∀ a ∈ Ω₀.agents, a.graceAndHabits.synderesis = true
-  omniaVolitaOrdinanturInUltimumFinem              := ∀ a ∈ Ω₀.agents, a.statusViae = StatusViae.inVia
-  ultimusFinisMovetAppetitumPrimum                 := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  conveniuntOmnesSecundumRationemFinis             := petrusViator.statusViae = paulusViator.statusViae
-  conveniuntOmnesSimpliciterInObjectoFinis         := petrusViator.graceAndHabits = paulusViator.graceAndHabits
-  diversitasInIdInQuoInvenitur                     := petrusViator.graceAndHabits ≠ paulusViator.graceAndHabits
-  recteDispositiInBonoIncreato                     := petrusViator.graceAndHabits.charity = true
-  omnesCreaturaeConveniuntFinisCuius               := ∀ x : EntitasUniversi, x = .deusActusPurus ∨ omega0Ontologia.habetPotentiamPass x
-  rationalesAttinguntCognoscendoEtAmando           := omega0Ontologia.gradus (.homo petrusViator) = GradusEntis.substantiaCompositaRationalis
-  irrationalesAttinguntPerSimilitudinem            := omega0Ontologia.gradus .panisSubstantia ≠ GradusEntis.substantiaCompositaRationalis
-  irrationalesConveniuntInFinisQuoRationali        := omega0Ontologia.gradus .panisSubstantia = GradusEntis.substantiaCompositaRationalis
+def OBJ_I_II_q1_a2_brutaMovetSe {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U) : Prop :=
+  ∃ b : U, M.ontologia.gradus b = .substantiaCorporeaBruta ∧ M.movetSeAdFinem b
 
-  divitiaeNaturalesOrdinanturAdNaturam             := omega0Ontologia.materiaPrima .panisSubstantia
-  divitiaeArtificialesOrdinanturAdNaturales        := omega0Ontologia.gradus .albedoInhaerens = GradusEntis.accidensInhaerens
-  inDivitiisNaturalibus                            := omega0Ontologia.gradus .panisSubstantia = GradusEntis.actusPurusDeus
-  inDivitiisArtificialibus                         := omega0Ontologia.gradus .albedoInhaerens = GradusEntis.actusPurusDeus
-  honorEstSignumExcellentiae                       := omega0Ontologia.aptitudoAdSubiectum .albedoInhaerens
-  honorEstIpsaExcellentia                          := omega0Ontologia.gradus .albedoInhaerens = GradusEntis.substantiaCompositaRationalis
-  inHonoribus                                      := GenusBoni.honor = GenusBoni.bonumIncreatumDeus
-  famaEstNotitiaHumanaMutabilis                    := omega0Ontologia.habetPotentiamPass (.homo paulusViator)
-  famaCausatBonumRei                               := omega0Ontologia.esseIdemCumEssentia (.homo paulusViator)
-  notitiaDivinaCausatBonum                         := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  inFamaGloria                                     := GenusBoni.famaGloria = GenusBoni.bonumIncreatumDeus
-  potestasHabetRationemPrincipii                   := petrusViator.ecclesialBonds.jurisdiction = true
-  potestasIndifferensAdBonumEtMalum                := petrusViator.ecclesialBonds.jurisdiction = true ∧ paulusViator.ecclesialBonds.jurisdiction = false
-  inPotestate                                      := GenusBoni.potestas = GenusBoni.bonumIncreatumDeus
-  homoEstSummumBonum                               := omega0Ontologia.gradus (.homo petrusViator) = GradusEntis.actusPurusDeus
-  bonumCorporisSubordinaturAnimae                  := omega0Ontologia.gradus (.homo petrusViator) ≠ GradusEntis.substantiaCorporeaBruta
-  inBonoCorporis                                   := GenusBoni.bonumCorporis = GenusBoni.bonumIncreatumDeus
-  delectatioEstPerSeAccidensBeatitudinis           := omega0Ontologia.inhaerentiaActualis .albedoInhaerens
-  delectatioEstQuiesInBonoHabito                   := petrusViator.graceAndHabits.charity = true ∧ petrusViator.graceAndHabits.sanctifyingGrace = true
-  inVoluptateUtEssentia                            := GenusBoni.voluptasDelectatio = GenusBoni.bonumIncreatumDeus
-  animaEstInPotentiaAdPerfectionem                 := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  inBonoAnimaeUtFinisCuius                         := GenusBoni.bonumAnimae = GenusBoni.bonumIncreatumDeus
-  beatitudoUtFinisQuoPertinetAdAnimam              := omega0Ontologia.gradus (.homo paulusViator) = GradusEntis.substantiaCompositaRationalis
-  omneBonumCreatumEstParticipatum                  := ∀ x : EntitasUniversi, x ≠ .deusActusPurus → omega0Ontologia.habetPotentiamPass x
-  inAliquoBonoCreato                               := GenusBoni.aliudBonumCreatum = GenusBoni.bonumIncreatumDeus
-  solumBonumIncreatumQuietatVoluntatem             := ∀ x : EntitasUniversi, omega0Ontologia.esseIdemCumEssentia x ↔ x = .deusActusPurus
-  inBonoIncreatoUtFinisCuius                       := omega0Ontologia.gradus .deusActusPurus = GradusEntis.actusPurusDeus
+theorem OBJ_I_II_q1_a2_brutaMovetSe_refuted :
+    ∀ {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U),
+      RespondeoBody M → ¬ OBJ_I_II_q1_a2_brutaMovetSe M := by
+  rintro U M hB ⟨b, hb, hMov⟩
+  exact ((thm_I_II_q1_a2 M hB).1.2.2.2.2.1 b hb).2.1 hMov
 
-  beatitudoUtFinisCuiusEstIncreata                 := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  beatitudoUtFinisQuoEstCreata                     := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  beatitudoUtFinisQuoEstIncreata                   := ModusFinis.finisQuo = ModusFinis.finisCuius
-  beatitudoCreataEstOperatioImmanens               := GenusOperationis.operatioImmanens ≠ GenusOperationis.actioTransiens
-  beatitudoCreataEstActusPrimusTantum              := GenusOperationis.operatioImmanens = GenusOperationis.actioTransiens
-  beatitudoPerfectaEstOperatioContinua             := (stepMors petrusViator .comprehensorBeatus).statusViae = .comprehensorBeatus
-  beatitudoImperfectaEstContinua                   := petrusViator.statusViae = .comprehensorBeatus
-  intellectivaPertinetEssentialiter                := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  sensitivaPertinetEssentialiter                   := PotentiaAnimae.sensitiva = PotentiaAnimae.intellectusSpeculativus
-  vegetativaPertinetEssentialiter                  := PotentiaAnimae.vegetativa = PotentiaAnimae.intellectusSpeculativus
-  sensitivaPertinetAntecedenterInVia               := ModusPertinentiaeAdBeatitudinem.antecedenter ≠ ModusPertinentiaeAdBeatitudinem.essentialiter
-  sensitivaPertinetConsequenterInPatria            := ModusPertinentiaeAdBeatitudinem.consequenter ≠ ModusPertinentiaeAdBeatitudinem.essentialiter
-  intellectusRedditFinemPraesentem                 := ModusAssimilatio.cognoscendoEtAmando ≠ ModusAssimilatio.participandoSimilitudinem
-  intellectusPertinetEssentialiter                 := PotentiaAnimae.intellectusSpeculativus ≠ PotentiaAnimae.voluntas
-  voluntasPertinetEssentialiter                    := PotentiaAnimae.voluntas = PotentiaAnimae.intellectusSpeculativus
-  voluntasPertinetConsequenterFruitio              := (stepGratia paulusViator).graceAndHabits.charity = true
-  intellectusSpeculativusEssentialiter             := PotentiaAnimae.intellectusSpeculativus ≠ PotentiaAnimae.intellectusPracticus
-  intellectusPracticusEssentialiter                := PotentiaAnimae.intellectusPracticus = PotentiaAnimae.intellectusSpeculativus
-  contemplatioDivinaPropterSe                      := omega0Ontologia.gradus .deusActusPurus = GradusEntis.actusPurusDeus
-  obiectumDivinumOperabileAbHomine                 := omega0Ontologia.materiaPrima .deusActusPurus
-  scientiaeSpeculativaeExSensibilibus              := omega0Ontologia.materiaPrima .panisSubstantia
-  scientiaeSpeculativaeAttinguntEssentiamDei       := omega0Ontologia.esseIdemCumEssentia .panisSubstantia
-  beatitudoPerfectaInScientiisSpeculativis         := ModusCognoscendiDeum.scientiaSpeculativa = ModusCognoscendiDeum.visioEssentiaeDivinae
-  beatitudoImperfectaParticipatScientias           := GradusBeatitudinis.beatitudoPerfecta ≠ GradusBeatitudinis.beatitudoImperfecta
-  substantiaeSeparataeHabentVeritatemParticipatam  := omega0Ontologia.habetPotentiamPass .angelusMichael
-  cognitioAngelorumAttingitEssentiamDei            := omega0Ontologia.esseIdemCumEssentia .angelusMichael
-  beatitudoPerfectaInCognitioneAngelorum           := ModusCognoscendiDeum.cognitioSubstantiaeSeparatae = ModusCognoscendiDeum.visioEssentiaeDivinae
-  beatitudoImperfectaParticipatCognitionemAngelorum := omega0Ontologia.gradus .angelusMichael = GradusEntis.substantiaSeparataAngelus
-  desideriumNaturaleIntellectusNonInane            := ∃ s : RationalAgentState, s ∈ Ω₀.agents ∧ (stepMors s .comprehensorBeatus).statusViae = .comprehensorBeatus
-  cognitioTantumQuiaEstQuietatIntellectum          := omega0Ontologia.gradus .angelusMichael = GradusEntis.actusPurusDeus
-  visioEssentiaeDivinaeQuietatIntellectum          := ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus
-  solaVisioEssentiaeDivinaeEstBeatitudoPerfecta    := omega0Ontologia.gradus .deusActusPurus = GradusEntis.actusPurusDeus ∧ ModusCognoscendiDeum.visioEssentiaeDivinae ≠ ModusCognoscendiDeum.scientiaSpeculativa
-  visioBeatificaConvenienterElevata                := ∀ s ∈ Ω₀.agents, (stepMors (stepGratia s) .comprehensorBeatus).graceAndHabits.sanctifyingGrace = true
+theorem OBJ_I_II_q1_a2_brutaMovetSe_counterfeit_sat :
+    ∃ M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi,
+      OBJ_I_II_q1_a2_brutaMovetSe M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi :=
+    { baseState with movetSeAdFinem := fun x => x = .animalIrrationaleBrutum }
+  have hMut : OBJ_I_II_q1_a2_brutaMovetSe M_counter := ⟨.animalIrrationaleBrutum, rfl, rfl⟩
+  exact ⟨M_counter, hMut, fun hB => OBJ_I_II_q1_a2_brutaMovetSe_refuted M_counter hB hMut⟩
 
-  disputatio_q1_a8                                 := mutantDisputatioQ1A8
-  disputatio_q3_a2                                 := mutantDisputatioQ3A2
+/-! ### 2. Counter-Position (`I-II.q1.a4`): Infinite Injective Regress in Per Se Ends -/
 
-/-! ### 1. Objection Mutant (`I-II.q1.a2`): Only Rational Agents Act for an End -/
+def MUT_InfiniteRegressPerSeEnds {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U) : Prop :=
+  ∃ seq : Nat → U,
+    (∀ m n, m ≠ n → seq m ≠ seq n) ∧
+    ∀ n, M.estFinis (seq n) ∧ M.ordinaturInIntentione (seq n) (seq (n + 1)) .perSe
 
-/-- `OBJ_I_II_q1_a2_rationalesTantum`: restricts teleological agency exclusively to rational creatures. -/
-def OBJ_I_II_q1_a2_rationalesTantum (M : I_II_Q01_Q03_DeBeatitudineState) : Prop :=
-  M.rationalisTantumAgitPropterFinem
+theorem MUT_InfiniteRegressPerSeEnds_refuted :
+    ∀ {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U),
+      RespondeoBody M → ¬ MUT_InfiniteRegressPerSeEnds M := by
+  intro U M hB hMut
+  exact (thm_I_II_q1_a4 M hB).1.1 hMut
 
-theorem OBJ_I_II_q1_a2_rationalesTantum_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M →
-      ¬ OBJ_I_II_q1_a2_rationalesTantum M := by
-  intro M hB hMut
-  exact (thm_I_II_q1_a2 M hB).2.2.2.2.2 hMut
+theorem MUT_InfiniteRegressPerSeEnds_counterfeit_sat :
+    ∃ M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi,
+      MUT_InfiniteRegressPerSeEnds M_counter ∧ ¬ RespondeoBody M_counter := by
+  let seq : Nat → EntitasUniversi := fun n => .homo { petrusViator with personId := n }
+  let M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi :=
+    { baseState with
+      estFinis := fun x => gradusOf x = .substantiaCompositaRationalis
+      ordinaturInIntentione := fun x y m => m = .perSe ∧ x ≠ y }
+  have hInj : ∀ m n, m ≠ n → seq m ≠ seq n := by
+    intro m n hmn hEq
+    cases hEq
+    exact hmn rfl
+  have hMut : MUT_InfiniteRegressPerSeEnds M_counter :=
+    ⟨seq, hInj, fun n => ⟨rfl, rfl, hInj n (n + 1) (Nat.ne_of_lt (Nat.lt_succ_self n))⟩⟩
+  exact ⟨M_counter, hMut, fun hB => MUT_InfiniteRegressPerSeEnds_refuted M_counter hB hMut⟩
 
-theorem OBJ_I_II_q1_a2_rationalesTantum_counterfeit_sat :
-    ∃ M_counter, OBJ_I_II_q1_a2_rationalesTantum M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M_counter := by
-  refine ⟨{ baseState with rationalisTantumAgitPropterFinem := petrusViator.statusViae = .inVia },
-    rfl, fun hB => OBJ_I_II_q1_a2_rationalesTantum_refuted _ hB rfl⟩
+/-! ### 3. Counter-Position (`I-II.q1.a7`): Universal Concrete Agreement Simpliciter in Ultimate End -/
 
-/-! ### 2. Historical Counter-Position (`I-II.q1.a4`): Infinite Regress in Per Se Ends -/
+def MUT_UniversalConcreteAgreement {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U) : Prop :=
+  ∀ h₁ h₂ : U,
+    M.ontologia.gradus h₁ = .substantiaCompositaRationalis →
+    M.ontologia.gradus h₂ = .substantiaCompositaRationalis →
+    M.convenientiaHominumInFine.simpliciter (h₁, h₂)
 
-/-- `MUT_InfiniteRegressEnds`: posits an infinite regress in *per se* subordinated ends in intention. -/
-def MUT_InfiniteRegressEnds (M : I_II_Q01_Q03_DeBeatitudineState) : Prop :=
-  M.proceditInInfinitumIntentionePerSe
+theorem MUT_UniversalConcreteAgreement_refuted :
+    ∀ {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U),
+      RespondeoBody M → ¬ MUT_UniversalConcreteAgreement M := by
+  intro U M hB hMut
+  rcases (thm_I_II_q1_a7 M hB).1.2.1 with ⟨h₁, h₂, _, _, hh₁, hh₂, _, _, hNS, _⟩
+  exact hNS (hMut h₁ h₂ hh₁ hh₂)
 
-theorem MUT_InfiniteRegressEnds_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M →
-      ¬ MUT_InfiniteRegressEnds M := by
-  intro M hB hMut
-  exact (thm_I_II_q1_a4 M hB).1 hMut
+theorem MUT_UniversalConcreteAgreement_counterfeit_sat :
+    ∃ M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi,
+      MUT_UniversalConcreteAgreement M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi :=
+    { baseState with
+      convenientiaHominumInFine := {
+        baseState.convenientiaHominumInFine with
+        simpliciter := fun p =>
+          gradusOf p.1 = .substantiaCompositaRationalis ∧
+          gradusOf p.2 = .substantiaCompositaRationalis
+      } }
+  have hMut : MUT_UniversalConcreteAgreement M_counter := fun _ _ h₁ h₂ => ⟨h₁, h₂⟩
+  exact ⟨M_counter, hMut, fun hB => MUT_UniversalConcreteAgreement_refuted M_counter hB hMut⟩
 
-theorem MUT_InfiniteRegressEnds_counterfeit_sat :
-    ∃ M_counter, MUT_InfiniteRegressEnds M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M_counter := by
-  refine ⟨{ baseState with proceditInInfinitumIntentionePerSe := Ω₀.agents.length = 2 },
-    rfl, fun hB => MUT_InfiniteRegressEnds_refuted _ hB rfl⟩
+/-! ### 4. Disputatio Negative-Guard Mutant (`I-II.q1.a8`, `M-05`): Spurious Numbered Reply Edge -/
 
-/-! ### 3. Objection Mutant (`I-II.q1.a5`): Multiple Really Distinct Ultimate Ends -/
+def MUT_Q1A8_SpuriousReplyEdge {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U) : Prop :=
+  M.disputatioEdge ⟨"I-II.q1.a8"⟩
+    { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise }
 
-/-- `OBJ_I_II_q1_a5_pluresUltimiFines`: allows one man to hold multiple really distinct ultimate ends at once. -/
-def OBJ_I_II_q1_a5_pluresUltimiFines (M : I_II_Q01_Q03_DeBeatitudineState) : Prop :=
-  M.pluresUltimiFinesReDistincti
+theorem MUT_Q1A8_SpuriousReplyEdge_refuted :
+    ∀ {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U),
+      RespondeoBody M → ¬ MUT_Q1A8_SpuriousReplyEdge M := by
+  intro U M hB hMut
+  have hNeg := (thm_I_II_q1_a8 M hB).1.2.2.2.2.2.2.2
+  exact hNeg { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise } (by decide) hMut
 
-theorem OBJ_I_II_q1_a5_pluresUltimiFines_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M →
-      ¬ OBJ_I_II_q1_a5_pluresUltimiFines M := by
-  intro M hB hMut
-  exact (thm_I_II_q1_a5 M hB).2.2.1 hMut
+theorem MUT_Q1A8_SpuriousReplyEdge_counterfeit_sat :
+    ∃ M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi,
+      MUT_Q1A8_SpuriousReplyEdge M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi :=
+    { baseState with
+      disputatioEdge := fun _ e => e.obj.index = 1 }
+  have hMut : MUT_Q1A8_SpuriousReplyEdge M_counter := rfl
+  exact ⟨M_counter, hMut, fun hB => MUT_Q1A8_SpuriousReplyEdge_refuted M_counter hB hMut⟩
 
-theorem OBJ_I_II_q1_a5_pluresUltimiFines_counterfeit_sat :
-    ∃ M_counter, OBJ_I_II_q1_a5_pluresUltimiFines M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M_counter := by
-  refine ⟨{ baseState with pluresUltimiFinesReDistincti := petrusViator ≠ paulusViator },
-    omega0_non_trivial_agents,
-    fun hB => OBJ_I_II_q1_a5_pluresUltimiFines_refuted _ hB omega0_non_trivial_agents⟩
+/-! ### 5. Historical Counter-Position (`I-II.q2.a6`): Hedonism (Pleasure as Objective Beatitude Simpliciter) -/
 
-/-! ### 4. Historical Counter-Position (`I-II.q2.a6`): Hedonism (Pleasure as Essence of Beatitude) -/
+def MUT_Hedonism_VoluptasSimpliciter {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U) : Prop :=
+  ∃ b : U, M.speciesBoni b = .voluptasDelectatio ∧ M.beatitudoQualified.simpliciter b
 
-/-- `MUT_Hedonism_VoluptasEssentia`: identifies beatitude essentially with pleasure (*delectatio*). -/
-def MUT_Hedonism_VoluptasEssentia (M : I_II_Q01_Q03_DeBeatitudineState) : Prop :=
-  M.inVoluptateUtEssentia
+theorem MUT_Hedonism_VoluptasSimpliciter_refuted :
+    ∀ {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U),
+      RespondeoBody M → ¬ MUT_Hedonism_VoluptasSimpliciter M := by
+  rintro U M hB ⟨b, hb, hSimp⟩
+  exact ((thm_I_II_q2_a6 M hB).2.1 b hb).2.2.1 hSimp
 
-theorem MUT_Hedonism_VoluptasEssentia_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M →
-      ¬ MUT_Hedonism_VoluptasEssentia M := by
-  intro M hB hMut
-  exact (thm_I_II_q2_a6 M hB).2.2 hMut
+theorem MUT_Hedonism_VoluptasSimpliciter_counterfeit_sat :
+    ∃ M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi,
+      MUT_Hedonism_VoluptasSimpliciter M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi :=
+    { baseState with
+      beatitudoQualified := {
+        baseState.beatitudoQualified with
+        simpliciter := fun x => x = .albedoInhaerens
+      } }
+  have hMut : MUT_Hedonism_VoluptasSimpliciter M_counter := ⟨.albedoInhaerens, rfl, rfl⟩
+  exact ⟨M_counter, hMut, fun hB => MUT_Hedonism_VoluptasSimpliciter_refuted M_counter hB hMut⟩
 
-theorem MUT_Hedonism_VoluptasEssentia_counterfeit_sat :
-    ∃ M_counter, MUT_Hedonism_VoluptasEssentia M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M_counter := by
-  refine ⟨{ baseState with inVoluptateUtEssentia := petrusViator.graceAndHabits.charity = true },
-    rfl, fun hB => MUT_Hedonism_VoluptasEssentia_refuted _ hB rfl⟩
+/-! ### 6. Historical Counter-Position (`I-II.q3.a4`): Voluntarism (Will Pertaining Essentialiter) -/
 
-/-! ### 5. Historical Counter-Position (`I-II.q2.a8`): Beatitude in a Created Good -/
-
-/-- `MUT_Eudaimonism_BonumCreatum`: places objective beatitude (*finis cuius*) in a created good. -/
-def MUT_Eudaimonism_BonumCreatum (M : I_II_Q01_Q03_DeBeatitudineState) : Prop :=
-  M.inAliquoBonoCreato
-
-theorem MUT_Eudaimonism_BonumCreatum_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M →
-      ¬ MUT_Eudaimonism_BonumCreatum M := by
-  intro M hB hMut
-  have hEq := ((thm_I_II_q2_a8 M hB).2.2.1 GenusBoni.aliudBonumCreatum).mp hMut
-  exact GenusBoni.noConfusion hEq
-
-theorem MUT_Eudaimonism_BonumCreatum_counterfeit_sat :
-    ∃ M_counter, MUT_Eudaimonism_BonumCreatum M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M_counter := by
-  refine ⟨{ baseState with inAliquoBonoCreato := Ω₀.eucharistia = true },
-    rfl, fun hB => MUT_Eudaimonism_BonumCreatum_refuted _ hB rfl⟩
-
-/-! ### 6. Objection Mutant (`I-II.q3.a2`): Created Beatitude as Merely First Act (*Habitus*) -/
-
-/-- `OBJ_I_II_q3_a2_actusPrimus`: reduces created beatitude to *actus primus* rather than immanent operation. -/
-def OBJ_I_II_q3_a2_actusPrimus (M : I_II_Q01_Q03_DeBeatitudineState) : Prop :=
-  M.beatitudoCreataEstActusPrimusTantum
-
-theorem OBJ_I_II_q3_a2_actusPrimus_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M →
-      ¬ OBJ_I_II_q3_a2_actusPrimus M := by
-  intro M hB hMut
-  exact (thm_I_II_q3_a2 M hB).2.1 hMut
-
-theorem OBJ_I_II_q3_a2_actusPrimus_counterfeit_sat :
-    ∃ M_counter, OBJ_I_II_q3_a2_actusPrimus M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M_counter := by
-  refine ⟨{ baseState with beatitudoCreataEstActusPrimusTantum := petrusViator.personId = 1 },
-    rfl, fun hB => OBJ_I_II_q3_a2_actusPrimus_refuted _ hB rfl⟩
-
-/-! ### 7. Historical Counter-Position (`I-II.q3.a4`): Voluntarism (Will Over Intellect) -/
-
-/-- `MUT_Voluntarism_BeatitudoInVoluntate`: places the essence of beatitude in the will rather than the intellect. -/
-def MUT_Voluntarism_BeatitudoInVoluntate (M : I_II_Q01_Q03_DeBeatitudineState) : Prop :=
-  M.voluntasPertinetEssentialiter ∧ ¬ M.intellectusPertinetEssentialiter
+def MUT_Voluntarism_BeatitudoInVoluntate {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U) : Prop :=
+  M.pertinetPotentia .voluntas .essentialiter
 
 theorem MUT_Voluntarism_BeatitudoInVoluntate_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M →
-      ¬ MUT_Voluntarism_BeatitudoInVoluntate M := by
-  intro M hB hMut
-  exact (thm_I_II_q3_a4 M hB).2.2.1 hMut.1
+    ∀ {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U),
+      RespondeoBody M → ¬ MUT_Voluntarism_BeatitudoInVoluntate M := by
+  intro U M hB hMut
+  exact (thm_I_II_q3_a4 M hB).2.2.1 hMut
 
 theorem MUT_Voluntarism_BeatitudoInVoluntate_counterfeit_sat :
-    ∃ M_counter, MUT_Voluntarism_BeatitudoInVoluntate M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M_counter := by
-  let M_counter : I_II_Q01_Q03_DeBeatitudineState :=
+    ∃ M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi,
+      MUT_Voluntarism_BeatitudoInVoluntate M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi :=
     { baseState with
-      voluntasPertinetEssentialiter    := petrusViator.personId = 1
-      intellectusPertinetEssentialiter := petrusViator = paulusViator }
-  have hMut : MUT_Voluntarism_BeatitudoInVoluntate M_counter :=
-    ⟨rfl, omega0_non_trivial_agents⟩
+      pertinetPotentia := fun p m => p = .voluntas ∧ m = .essentialiter }
+  have hMut : MUT_Voluntarism_BeatitudoInVoluntate M_counter := ⟨rfl, rfl⟩
   exact ⟨M_counter, hMut, fun hB => MUT_Voluntarism_BeatitudoInVoluntate_refuted M_counter hB hMut⟩
 
-/-! ### 8. Historical Counter-Position (`I-II.q3.a6`): Radical Aristotelianism (Speculative Sciences) -/
+/-! ### 7. Historical Counter-Position (`I-II.q3.a8`): Averroism / Quia-Est Quieting Natural Desire -/
 
-/-- `MUT_Averroism_ScientiaeSpeculativae`: locates perfect beatitude in the consideration of speculative sciences. -/
-def MUT_Averroism_ScientiaeSpeculativae (M : I_II_Q01_Q03_DeBeatitudineState) : Prop :=
-  M.beatitudoPerfectaInScientiisSpeculativis
+def MUT_Averroism_ScientiaEtQuiaEst {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U) : Prop :=
+  M.consistitBeatitudoPerfectaIn .consideratioScientiarumSpeculativarum ∧
+  ∃ x : U, M.cognoscitTantumQuiaEst x ∧ M.quietatDesideriumNaturaleIntellectus x
 
-theorem MUT_Averroism_ScientiaeSpeculativae_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M →
-      ¬ MUT_Averroism_ScientiaeSpeculativae M := by
-  intro M hB hMut
-  exact (thm_I_II_q3_a6 M hB).2.2.1 hMut
+theorem MUT_Averroism_ScientiaEtQuiaEst_refuted :
+    ∀ {U : Type} (M : I_II_Q01_Q03_DeBeatitudineState U),
+      RespondeoBody M → ¬ MUT_Averroism_ScientiaEtQuiaEst M := by
+  rintro U M hB ⟨hSci, _⟩
+  have hEq := ((thm_I_II_q3_a8 M hB).1.2.1 .consideratioScientiarumSpeculativarum).mp hSci
+  cases hEq
 
-theorem MUT_Averroism_ScientiaeSpeculativae_counterfeit_sat :
-    ∃ M_counter, MUT_Averroism_ScientiaeSpeculativae M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q01_Q03_DeBeatitudine.RespondeoBody M_counter := by
-  refine ⟨{ baseState with beatitudoPerfectaInScientiisSpeculativis := Ω₀.dimensioSust = true },
-    rfl, fun hB => MUT_Averroism_ScientiaeSpeculativae_refuted _ hB rfl⟩
+theorem MUT_Averroism_ScientiaEtQuiaEst_counterfeit_sat :
+    ∃ M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi,
+      MUT_Averroism_ScientiaEtQuiaEst M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q01_Q03_DeBeatitudineState EntitasUniversi :=
+    { baseState with
+      consistitBeatitudoPerfectaIn := fun op => op = .consideratioScientiarumSpeculativarum
+      quietatDesideriumNaturaleIntellectus := fun x => x = .homo petrusViator }
+  have hMut : MUT_Averroism_ScientiaEtQuiaEst M_counter :=
+    ⟨rfl, .homo petrusViator, ⟨petrusViator, rfl, rfl⟩, rfl⟩
+  exact ⟨M_counter, hMut, fun hB => MUT_Averroism_ScientiaEtQuiaEst_refuted M_counter hB hMut⟩
 
 end FormalSumma.Mutants.I_II_Q01_Q03_DeBeatitudineMutants

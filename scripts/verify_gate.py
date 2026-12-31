@@ -528,6 +528,77 @@ def check_phase_3(errors: List[str]) -> None:
     if missing_files == 0 and bad_mutants == 0 and bad_vacuous == 0:
         ok("All 132 Authentic ST blocks pass isolation, Ω₀ model, mutant, and non-vacuity checks")
 
+    # Wave 4 hardened anti-pattern checks (M-14)
+    # 1. Zero Mutant -> Model imports & mandatory Ω₀ grounding in Mutants/
+    mutant_files = sorted((FORMAL_DIR / "Mutants").rglob("*.lean")) if (FORMAL_DIR / "Mutants").exists() else []
+    bad_mut_imports = 0
+    bad_mut_omega = 0
+    omega_tokens = (
+        "petrusViator",
+        "paulusViator",
+        "christusComprehensorHumanitas",
+        "omega0Ontologia",
+        "omega0OrdoModalis",
+        "EntitasUniversi",
+        "Ω₀",
+    )
+    for mf in mutant_files:
+        clean_m = strip_lean_comments(mf.read_text(encoding="utf-8"))
+        for imp in re.findall(r"(?m)^\s*import\s+([A-Za-z0-9_.]+)", clean_m):
+            if imp.startswith("FormalSumma.Models.") and imp != "FormalSumma.Models.CanonicalUniverse":
+                bad_mut_imports += 1
+                fail(f"Mutant->Model leak: {mf.relative_to(REPO_ROOT)} imports {imp}", errors)
+        if "import FormalSumma.Models.CanonicalUniverse" not in clean_m or not any(tok in clean_m for tok in omega_tokens):
+            bad_mut_omega += 1
+            fail(f"{mf.relative_to(REPO_ROOT)} lacks CanonicalUniverse (Ω₀) grounding", errors)
+    if bad_mut_imports == 0 and bad_mut_omega == 0:
+        ok(f"All {len(mutant_files)} Mutants modules isolated from Models/* and grounded in Ω₀")
+
+    # 2. Zero public canonicalWitness/canonicalResolvit leaks & zero non-Unit QualifiedPred α α conflations in Adjudicated/
+    adj_files = sorted((FORMAL_DIR / "Adjudicated").rglob("*.lean")) if (FORMAL_DIR / "Adjudicated").exists() else []
+    bad_pub_witness = 0
+    bad_qual_conflation = 0
+    for af in adj_files:
+        clean_a = strip_lean_comments(af.read_text(encoding="utf-8"))
+        m_pub = re.search(r"(?m)^\s*(?:noncomputable\s+)?def\s+canonical(?:Witness|Resolvit)\b", clean_a)
+        if m_pub:
+            bad_pub_witness += 1
+            fail(f"Public internal witness leak in {af.relative_to(REPO_ROOT)}: {m_pub.group(0).strip()}", errors)
+        for m_qp in re.finditer(r"\bQualifiedPred\s+([A-Za-z0-9_.]+)\s+\1\b", clean_a):
+            if m_qp.group(1) != "Unit":
+                bad_qual_conflation += 1
+                fail(f"Carrier/respect conflation QualifiedPred {m_qp.group(1)} {m_qp.group(1)} in {af.relative_to(REPO_ROOT)}", errors)
+    if bad_pub_witness == 0 and bad_qual_conflation == 0:
+        ok(f"All {len(adj_files)} Adjudicated modules free of public canonicalWitness leaks and QualifiedPred α α conflations")
+
+    # 3. Zero OrdoModalis tier collapses in Models/
+    model_files = [
+        p for p in sorted((FORMAL_DIR / "Models").rglob("*.lean"))
+        if p.name.endswith("Model.lean")
+    ]
+    bad_modal_collapse = 0
+    for modf in model_files:
+        clean_mod = strip_lean_comments(modf.read_text(encoding="utf-8"))
+        if re.search(r"necessariumAbsolute\s*:=\s*fun\s+(\w+)\s*=>\s*\1\s*(?=\n|$|,|\})", clean_mod):
+            bad_modal_collapse += 1
+            fail(f"OrdoModalis necessariumAbsolute := id collapse in {modf.relative_to(REPO_ROOT)}", errors)
+        if re.search(r"necessariumExSuppositione\s*:=\s*fun\s+_\s*=>\s*False\s*(?=\n|$|,|\})", clean_mod):
+            bad_modal_collapse += 1
+            fail(f"OrdoModalis necessariumExSuppositione := False collapse in {modf.relative_to(REPO_ROOT)}", errors)
+    if bad_modal_collapse == 0:
+        ok(f"All {len(model_files)} Models free of OrdoModalis abs=id and abs=supp=False collapses")
+
+    # 4. Zero bridge-free ImplicitPremises modules
+    ip_all = sorted((FORMAL_DIR / "ImplicitPremises").glob("*.lean"))
+    no_bridge_ips = [
+        p.name for p in ip_all
+        if "bridge_ip_" not in strip_lean_comments(p.read_text(encoding="utf-8"))
+    ]
+    if no_bridge_ips:
+        fail(f"{len(no_bridge_ips)} ImplicitPremises module(s) lack bridge_ip_* rules: {no_bridge_ips[:10]}", errors)
+    else:
+        ok(f"All {len(ip_all)} ImplicitPremises modules carry deductive bridge_ip_* rules")
+
 
 def check_phase_4(errors: List[str]) -> None:
     print("=== Phase 4 Checks (GlobalCoherence, PhysicsInvariance, AUDIT_REPORT.md) ===")
@@ -547,11 +618,36 @@ def check_phase_4(errors: List[str]) -> None:
     if not pi.exists() or not pia.exists():
         fail("Missing FormalSumma/PhysicsInvariance.lean or data/graph/physics_invariance_audit.json", errors)
     else:
-        ptxt = pi.read_text(encoding="utf-8")
-        if "AristotelianPtolemaicCosmology" in ptxt and "ModernDetachedCosmology" in ptxt:
-            ok("PhysicsInvariance.lean & physics_invariance_audit.json verified")
+        ptxt = strip_lean_comments(pi.read_text(encoding="utf-8"))
+        pia_json = json.loads(pia.read_text(encoding="utf-8"))
+        missing_iso = pia_json.get("adjudicated_module_physics_coupling", {}).get("flagged_blocks_missing_isolation")
+        if re.search(r"def\s+CoreDoctrinalSynthesis\s*\(\s*_\s*:\s*PhysicalCosmology\s*\)", ptxt):
+            fail("PhysicsInvariance.lean CoreDoctrinalSynthesis ignores its PhysicalCosmology parameter", errors)
+        elif missing_iso is None or len(missing_iso) != 0:
+            fail(f"physics_invariance_audit.json reports flagged_blocks_missing_isolation: {missing_iso}", errors)
+        elif "AristotelianPtolemaicCosmology" in ptxt and "ModernDetachedCosmology" in ptxt:
+            ok("PhysicsInvariance.lean & physics_invariance_audit.json verified (0 leaky blocks, active cosmology parameter)")
         else:
             fail("PhysicsInvariance.lean missing dual cosmology instantiation check", errors)
+
+    # 5. Zero compiler warnings/errors in Lake .trace files (when .lake/build exists)
+    lake_build_dir = REPO_ROOT / ".lake" / "build"
+    if lake_build_dir.exists():
+        trace_warnings = 0
+        for tf in sorted(lake_build_dir.rglob("*.trace")):
+            try:
+                tdata = json.loads(tf.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            for entry in tdata.get("log", []):
+                lvl = entry.get("level") or entry.get("severity") or "info"
+                msg_txt = entry.get("message", "").strip()
+                if lvl in ("warning", "error") or any(k in msg_txt.lower() for k in ("unused variable", "unused simp", "declaration uses 'sorry'")):
+                    trace_warnings += 1
+                    if trace_warnings <= 5:
+                        fail(f"Lake trace {lvl} in {tf.name}: {msg_txt[:120]}", errors)
+        if trace_warnings == 0:
+            ok("Lake .trace compiler diagnostic scan clean (0 warnings, 0 errors)")
 
     rep = REPO_ROOT / "AUDIT_REPORT.md"
     if not rep.exists():

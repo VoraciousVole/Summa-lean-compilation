@@ -4,7 +4,7 @@ import FormalSumma.Adjudicated.PrimaSecundae.I_II_Q54_Q58_DeHabitibusEtVirtutibu
 /-!
 @provenance st_id="I-II.q54.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Habitus", "Virtus", "PotentiaPassiva", "Natura", "Ratio", "Simpliciter", "SecundumQuid", "Iustitia", "Electio", "Imperium", "MediumRationis", "MediumRei"]
-@english_summary "Independent adversarial mutant suite for ST I-II, qq. 54-58 (De habitibus et virtutibus), defining 8 distinct OBJ_* and MUT_* counter-positions flipping key doctrinal and Disputatio fields, proving every mutant is refuted by RespondeoBody and admits a counterfeit state falsifying RespondeoBody."
+@english_summary "Independent adversarial mutant suite for deepened ST I-II, qq. 54-58 (De habitibus et virtutibus), completely replacing cloned baselines with distinct semantic Ω₀ domain predicates and proving universal refutation plus counterfeit satisfiability across 8 rich semantic mutants without importing the canonical model file."
 -/
 
 namespace FormalSumma.Mutants.I_II_Q54_Q58_DeHabitibusEtVirtutibusMutants
@@ -14,208 +14,549 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.I_II_Q54_Q58_DeHabitibusEtVirtutibus
 open FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus
 
-/-- Independent local baseline state grounded in `petrusViator` and `paulusViator` so each
-counterfeit witness mutates only the targeted thesis or Disputatio entry. -/
-private def baselineState : I_II_Q54_Q58_DeHabitibusEtVirtutibusState where
-  q54_a1_multi_habitus_in_una_potentia               := petrusViator ≠ paulusViator
-  q54_a1_potentia_indeterminata_requiritur           := petrusViator ≠ paulusViator
-  q54_a2_distinction_per_se_tres_causae              := petrusViator ≠ paulusViator
-  q54_a2_ratio_formalis_non_solum_materialis         := petrusViator ≠ paulusViator
-  q54_a3_divisio_bonum_malum_secundum_naturam        := petrusViator ≠ paulusViator
-  q54_a3_bonus_malus_specie_distincti                := petrusViator ≠ paulusViator
-  q54_a4_habitus_operativus_qualitas_simplex         := petrusViator ≠ paulusViator
-  q54_a4_multiplicitas_obiectorum_secundum_quid      := petrusViator ≠ paulusViator
-  q55_a1_virtus_humana_est_habitus                   := petrusViator ≠ paulusViator
-  q55_a1_potentia_ad_unum_non_subiectum              := petrusViator ≠ paulusViator
-  q55_a1_potentia_vel_actus_secundum_quid            := petrusViator ≠ paulusViator
-  q55_a2_virtus_est_habitus_operativus               := petrusViator ≠ paulusViator
-  q55_a2_habitus_entitativus_secundum_quid           := petrusViator ≠ paulusViator
-  q55_a3_virtus_est_habitus_bonus                    := petrusViator ≠ paulusViator
-  q55_a3_habitus_ad_malum_est_vitium                 := petrusViator ≠ paulusViator
-  q55_a4_definitio_quattuor_causae_infusa            := petrusViator ≠ paulusViator
-  q55_a4_virtus_acquisita_sine_clause_sine_nobis     := petrusViator ≠ paulusViator
-  q56_a1_subiectum_virtutis_est_potentia_per_se      := petrusViator ≠ paulusViator
-  q56_a1_essentia_animae_radicaliter_secundum_quid   := petrusViator ≠ paulusViator
-  q56_a2_non_ex_aequo_in_pluribus_potentiis          := petrusViator ≠ paulusViator
-  q56_a2_secundum_ordinem_participative              := petrusViator ≠ paulusViator
-  q56_a3_intellectus_facultas_vs_usus                := petrusViator ≠ paulusViator
-  q56_a3_prudentia_in_intellectu_simpliciter         := petrusViator ≠ paulusViator
-  q56_a4_irascibilis_concupiscibilis_participatio    := petrusViator ≠ paulusViator
-  q56_a4_fortitudo_temperantia_medium_rationis       := petrusViator ≠ paulusViator
-  q56_a5_sensitiva_apprehensiva_non_simpliciter      := petrusViator ≠ paulusViator
-  q56_a5_interior_dispositiva_minister_rationis      := petrusViator ≠ paulusViator
-  q56_a6_voluntas_ad_alteritatem_vel_divinum         := petrusViator ≠ paulusViator
-  q56_a6_iustitia_medium_rei_et_caritas              := petrusViator ≠ paulusViator
-  q57_a1_speculativi_secundum_quid_facultas          := petrusViator ≠ paulusViator
-  q57_a1_speculativi_non_garantizant_bonus_usus      := petrusViator ≠ paulusViator
-  q57_a2_tres_speculativi_intellectus_scientia_sapientia := petrusViator ≠ paulusViator
-  q57_a2_ars_et_prudentia_non_speculativi            := petrusViator ≠ paulusViator
-  q57_a3_ars_recta_ratio_factibilium                 := petrusViator ≠ paulusViator
-  q57_a3_ars_secundum_quid_non_simpliciter           := petrusViator ≠ paulusViator
-  q57_a4_prudentia_recta_ratio_agibilium             := petrusViator ≠ paulusViator
-  q57_a4_prudentia_specie_distincta_ab_arte          := petrusViator ≠ paulusViator
-  q57_a5_prudentia_necessaria_ex_suppositione        := petrusViator ≠ paulusViator
-  q57_a5_electio_recta_requirit_prudentiam           := petrusViator ≠ paulusViator
-  q57_a6_eubulia_synesis_gnome_distinctae            := petrusViator ≠ paulusViator
-  q57_a6_subordinatae_imperio_prudentiae             := petrusViator ≠ paulusViator
-  q58_a1_non_omnis_virtus_est_moralis                := petrusViator ≠ paulusViator
-  q58_a1_moralis_ex_inclinatione_appetitus           := petrusViator ≠ paulusViator
-  q58_a2_principatus_politicus_et_regalis            := petrusViator ≠ paulusViator
-  q58_a2_distinctio_realis_moralis_intellectualis    := petrusViator ≠ paulusViator
-  q58_a2_refutatio_socratismi                        := petrusViator ≠ paulusViator
-  q58_a3_divisio_sufficienter_intellectualis_moralis := petrusViator ≠ paulusViator
-  q58_a3_theologicae_supra_naturam_humanam           := petrusViator ≠ paulusViator
-  q58_a4_moralis_sine_sapientia_scientia_arte        := petrusViator ≠ paulusViator
-  q58_a4_moralis_requirit_prudentiam_intellectum     := petrusViator ≠ paulusViator
-  q58_a5_aliae_intellectuales_sine_morali            := petrusViator ≠ paulusViator
-  q58_a5_prudentia_requirit_moralem_rectum_appetitum := petrusViator ≠ paulusViator
-  disputatio := defaultDisputatio
-  ip := defaultIP
+/-! ### Self-Contained Semantic `Ω₀` Counterfeit Baseline (Zero `*Model` Import, Zero Cloned Fields) -/
 
-/-- Mutant 1 (`ST I-II, q. 54, a. 1, obj. 1-3`): denies that multiple distinct habits can reside
-in a single passive power. -/
-def OBJ_q54_a1_single_habit_per_power (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  ¬ M.q54_a1_multi_habitus_in_una_potentia
+private inductive MutHabitus where
+  | sanitasEntitativa
+  | vitiumIniustitiae
+  | dispositioCogitativae
+  | habitusIntellectus
+  | habitusScientiae
+  | habitusSapientiae
+  | habitusArtis
+  | virtusPrudentiae
+  | virtusEubuliae
+  | virtusSynesis
+  | virtusGnomes
+  | virtusIustitiaeAcquisita
+  | virtusIustitiaeInfusa
+  | virtusFortitudinis
+  | virtusTemperantiae
+  | virtusCaritatis
+  deriving DecidableEq, Repr
 
-theorem OBJ_q54_a1_single_habit_per_power_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M →
-      ¬ OBJ_q54_a1_single_habit_per_power M :=
-  fun M hB hMut => hMut (thm_I_II_q54_a1 M hB).1
+private inductive MutPotentia where
+  | potEssentiaAnimae
+  | potIntellectusSpeculativus
+  | potIntellectusPracticus
+  | potVoluntas
+  | potIrascibilisHumana
+  | potConcupiscibilisHumana
+  | potIrascibilisBrutiSecundumSe
+  | potSensitivaInterior
+  | potSensitivaExterior
+  | potNaturalisAdUnum
+  deriving DecidableEq, Repr
 
-theorem OBJ_q54_a1_single_habit_per_power_counterfeit_sat :
-    ∃ M_counter, OBJ_q54_a1_single_habit_per_power M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M_counter :=
-  ⟨{ baselineState with q54_a1_multi_habitus_in_una_potentia := (petrusViator = paulusViator) },
-   omega0_non_trivial_agents,
-   fun hB => omega0_non_trivial_agents (thm_I_II_q54_a1 _ hB).1⟩
+private def mutRatioOf : MutHabitus → Ratio
+  | .sanitasEntitativa         => ⟨"proportio_entitativa"⟩
+  | .vitiumIniustitiae         => ⟨"inordinatio_iniusta"⟩
+  | .dispositioCogitativae     => ⟨"ministratio_sensitiva"⟩
+  | .habitusIntellectus        => ⟨"verum_per_se_notum"⟩
+  | .habitusScientiae          => ⟨"verum_in_genere"⟩
+  | .habitusSapientiae         => ⟨"verum_altissimum"⟩
+  | .habitusArtis              => ⟨"recta_ratio_factibilium"⟩
+  | .virtusPrudentiae          => ⟨"recta_ratio_agibilium"⟩
+  | .virtusEubuliae            => ⟨"rectum_consilium"⟩
+  | .virtusSynesis             => ⟨"rectum_iudicium_commune"⟩
+  | .virtusGnomes              => ⟨"rectum_iudicium_altius"⟩
+  | .virtusIustitiaeAcquisita  => ⟨"ius_acquisitum"⟩
+  | .virtusIustitiaeInfusa     => ⟨"ius_infusum"⟩
+  | .virtusFortitudinis        => ⟨"medium_ardui"⟩
+  | .virtusTemperantiae        => ⟨"medium_concupiscentiae"⟩
+  | .virtusCaritatis           => ⟨"caritas_divina"⟩
 
-/-- Mutant 2 (`ST I-II, q. 55, a. 3`): denies that human virtue is essentially a good habit
-ordered solely to good operation. -/
-def MUT_q55_a3_neutral_or_evil_virtue (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  ¬ M.q55_a3_virtus_est_habitus_bonus
+private def mutPowerOf : MutHabitus → MutPotentia
+  | .sanitasEntitativa         => .potNaturalisAdUnum
+  | .vitiumIniustitiae         => .potVoluntas
+  | .dispositioCogitativae     => .potSensitivaInterior
+  | .habitusIntellectus        => .potIntellectusSpeculativus
+  | .habitusScientiae          => .potIntellectusSpeculativus
+  | .habitusSapientiae         => .potIntellectusSpeculativus
+  | .habitusArtis              => .potIntellectusPracticus
+  | .virtusPrudentiae          => .potIntellectusPracticus
+  | .virtusEubuliae            => .potIntellectusPracticus
+  | .virtusSynesis             => .potIntellectusPracticus
+  | .virtusGnomes              => .potIntellectusPracticus
+  | .virtusIustitiaeAcquisita  => .potVoluntas
+  | .virtusIustitiaeInfusa     => .potVoluntas
+  | .virtusFortitudinis        => .potIrascibilisHumana
+  | .virtusTemperantiae        => .potConcupiscibilisHumana
+  | .virtusCaritatis           => .potVoluntas
 
-theorem MUT_q55_a3_neutral_or_evil_virtue_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M →
-      ¬ MUT_q55_a3_neutral_or_evil_virtue M :=
-  fun M hB hMut => hMut (thm_I_II_q55_a3 M hB).2.2.1
+private def mutVirtSimp : MutHabitus → Bool
+  | .virtusPrudentiae         => true
+  | .virtusEubuliae           => true
+  | .virtusSynesis            => true
+  | .virtusGnomes             => true
+  | .virtusIustitiaeAcquisita => true
+  | .virtusIustitiaeInfusa    => true
+  | .virtusFortitudinis       => true
+  | .virtusTemperantiae       => true
+  | .virtusCaritatis          => true
+  | _                         => false
 
-theorem MUT_q55_a3_neutral_or_evil_virtue_counterfeit_sat :
-    ∃ M_counter, MUT_q55_a3_neutral_or_evil_virtue M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M_counter :=
-  ⟨{ baselineState with q55_a3_virtus_est_habitus_bonus := (petrusViator = paulusViator) },
-   omega0_non_trivial_agents,
-   fun hB => omega0_non_trivial_agents (thm_I_II_q55_a3 _ hB).2.2.1⟩
+private def mutSpeciesPot : MutPotentia → SpeciesPotentiaeAnimae
+  | .potEssentiaAnimae             => .essentiaAnimae
+  | .potIntellectusSpeculativus    => .intellectusSpeculativus
+  | .potIntellectusPracticus       => .intellectusPracticus
+  | .potVoluntas                   => .voluntas
+  | .potIrascibilisHumana          => .irascibilis
+  | .potConcupiscibilisHumana      => .concupiscibilis
+  | .potIrascibilisBrutiSecundumSe => .irascibilis
+  | .potSensitivaInterior          => .apprehensivaSensitivaInterior
+  | .potSensitivaExterior          => .apprehensivaSensitivaExterior
+  | .potNaturalisAdUnum            => .potentiaNaturalisAdUnum
 
-/-- Mutant 3 (`ST I-II, q. 55, a. 4`, Pelagian collapse): denies the four-cause Augustinian-Lombard
-definition of infused virtue *sine nobis*. -/
-def OBJ_q55_a4_omits_sine_nobis_for_infused (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  ¬ M.q55_a4_definitio_quattuor_causae_infusa
+private def mutOrigo : MutHabitus → Option OrigoVirtutis
+  | .virtusIustitiaeInfusa    => some .infusaADeo
+  | .virtusCaritatis          => some .infusaADeo
+  | .habitusIntellectus       => some .acquisitaPerActus
+  | .habitusScientiae         => some .acquisitaPerActus
+  | .habitusSapientiae        => some .acquisitaPerActus
+  | .habitusArtis             => some .acquisitaPerActus
+  | .virtusPrudentiae         => some .acquisitaPerActus
+  | .virtusEubuliae           => some .acquisitaPerActus
+  | .virtusSynesis            => some .acquisitaPerActus
+  | .virtusGnomes             => some .acquisitaPerActus
+  | .virtusIustitiaeAcquisita => some .acquisitaPerActus
+  | .virtusFortitudinis       => some .acquisitaPerActus
+  | .virtusTemperantiae       => some .acquisitaPerActus
+  | _                         => none
+
+private def mutGenusVirt : MutHabitus → Option GenusVirtutis
+  | .habitusIntellectus       => some .intellectualis
+  | .habitusScientiae         => some .intellectualis
+  | .habitusSapientiae        => some .intellectualis
+  | .habitusArtis             => some .intellectualis
+  | .virtusPrudentiae         => some .intellectualis
+  | .virtusEubuliae           => some .intellectualis
+  | .virtusSynesis            => some .intellectualis
+  | .virtusGnomes             => some .intellectualis
+  | .virtusIustitiaeAcquisita => some .moralis
+  | .virtusIustitiaeInfusa    => some .moralis
+  | .virtusFortitudinis       => some .moralis
+  | .virtusTemperantiae       => some .moralis
+  | .virtusCaritatis          => some .theologica
+  | _                         => none
+
+private def mutBaselineState :
+    I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia where
+  ip                := defaultIP
+  ontologia         := omega0Ontologia
+  modalis           := omega0OrdoModalis
+  distinctioHabituum := {
+    idemRe           := fun h₁ h₂ => h₁ = h₂
+    differensRatione := fun h₁ h₂ => mutRatioOf h₁ ≠ mutRatioOf h₂
+  }
+  compositusExHabitibus := {
+    simpliciter  := fun h => h = .sanitasEntitativa ∧ h = .vitiumIniustitiae
+    secundumQuid := fun r h => r = .ordinatioAdPluraObiecta ∧ h = .habitusScientiae
+  }
+  estVirtusPred := {
+    simpliciter  := fun c =>
+      match c with
+      | .habitus h => mutVirtSimp h = true
+      | _          => Ω₀.agents.length = 0
+    secundumQuid := fun r c =>
+      match r, c with
+      | .denominatioPotentiaeVelActus, .potentia p => p = .potIntellectusPracticus
+      | .denominatioPotentiaeVelActus, .actus g    => g = .actusHumanus
+      | .habitusEntitativus, .habitus h            => h = .sanitasEntitativa
+      | .mediantePotentia, .habitus h              => mutVirtSimp h = true
+      | .secundumOrdinemAdPrincipalem, .habitus h  => h = .virtusIustitiaeAcquisita
+      | .ministerRationis, .habitus h              => h = .dispositioCogitativae
+      | .facultasBonaeOperationis, .habitus h      =>
+          h = .habitusIntellectus ∨ h = .habitusScientiae ∨
+          h = .habitusSapientiae ∨ h = .habitusArtis
+      | _, _ => Ω₀.agents.length = 0
+  }
+  definitioVirtutisPred := {
+    simpliciter  := fun h => mutOrigo h = some .infusaADeo
+    secundumQuid := fun r h => r = .virtusAcquisita ∧ mutOrigo h = some .acquisitaPerActus
+  }
+  ensHabitus := fun h =>
+    match h with
+    | .sanitasEntitativa => .albedoInhaerens
+    | _                  => .habitusQualitasInhaerens
+  modusHabitus := fun h =>
+    match h with
+    | .sanitasEntitativa => .entitativus
+    | _                  => .operativus
+  qualitasHabitus := fun h =>
+    match h with
+    | .vitiumIniustitiae => .malus
+    | _                  => .bonus
+  speciesPotentiae        := mutSpeciesPot
+  potentiaIndeterminata   := fun p =>
+    p = .potIntellectusSpeculativus ∨ p = .potIntellectusPracticus ∨
+    p = .potVoluntas ∨ p = .potIrascibilisHumana ∨ p = .potConcupiscibilisHumana
+  determinataAdUnum       := fun p =>
+    p = .potIrascibilisBrutiSecundumSe ∨ p = .potSensitivaExterior ∨ p = .potNaturalisAdUnum
+  inestIn                 := fun h p => mutPowerOf h = p
+  perfectioPotentiae      := fun h p => mutPowerOf h = p ∧ h ≠ .vitiumIniustitiae
+  causalitasSubiecti      := fun h p m =>
+    m = .perSe ∧ mutPowerOf h = p ∧ mutSpeciesPot p ≠ .essentiaAnimae
+  extenditurExAequo       := fun _ p₁ p₂ => p₁ = p₂
+  estPrincipalisSubiectum := fun p h => mutPowerOf h = p
+  participatInOrdine      := fun p h => p = .potIrascibilisHumana ∧ h = .virtusIustitiaeAcquisita
+  habetRatioFormalis      := fun h r => mutRatioOf h = r
+  habetObiectumMateriale  := fun h u =>
+    ((h = .habitusScientiae ∨ h = .habitusSapientiae) ∧ u = .corpusNaturaleLapideum) ∨
+    (h = .habitusScientiae ∧ u = .animalIrrationaleBrutum)
+  principiumActivumHabitus := fun h =>
+    match mutOrigo h with
+    | some .infusaADeo => ⟨"infusio_divina"⟩
+    | _                => ⟨"operatio_humana"⟩
+  causaSpeciei            := fun _ => .perSe
+  eiusdemSpeciei          := fun h₁ h₂ => mutRatioOf h₁ = mutRatioOf h₂ ∧ h₁ = h₂
+  naturaSubiecti          := fun _ => ⟨.homo petrusViator⟩
+  conveniensNaturae       := fun h u => h ≠ .vitiumIniustitiae ∧ u = .homo petrusViator
+  repugnansNaturae        := fun h u => h = .vitiumIniustitiae ∧ u = .homo petrusViator
+  qualitasSimplex         := fun h => h ≠ .sanitasEntitativa
+  ordinaturAdGenusActus   := fun h g => h ≠ .sanitasEntitativa ∧ g = .actusHumanus
+  esseSubiecti            := fun _ => ⟨.homo petrusViator⟩
+  ordinaturAdEsse         := fun h e => h = .sanitasEntitativa ∧ e = .homo petrusViator
+  estVitium               := fun h => h = .vitiumIniustitiae
+  origoVirtutis           := mutOrigo
+  satisfacitCausam        := fun h c =>
+    match mutOrigo h, c with
+    | some .infusaADeo, _ => petrusViator.personId = 1
+    | some .acquisitaPerActus, .efficiensDeusSineNobis => Ω₀.agents.length = 0
+    | some .acquisitaPerActus, _ => petrusViator.personId = 1
+    | none, _ => Ω₀.agents.length = 0
+  facultasBonaeOp := fun h => h ≠ .vitiumIniustitiae ∧ h ≠ .sanitasEntitativa
+  bonusUsus       := fun h => mutVirtSimp h = true
+  secundumSe      := fun p => p = .potIrascibilisBrutiSecundumSe
+  perParticipationemRationis := fun p =>
+    p = .potIrascibilisHumana ∨ p = .potConcupiscibilisHumana ∨ p = .potVoluntas
+  imperaturARatione := fun p =>
+    p = .potIrascibilisHumana ∨ p = .potConcupiscibilisHumana ∨ p = .potSensitivaInterior
+  estHabitusDispositivus := fun h => h = .dispositioCogitativae
+  genusVirtutis          := mutGenusVirt
+  genusMoralis           := fun h =>
+    match h with
+    | .virtusIustitiaeAcquisita => some .iustitia
+    | .virtusIustitiaeInfusa    => some .iustitia
+    | .virtusFortitudinis       => some .fortitudo
+    | .virtusTemperantiae       => some .temperantia
+    | _                         => none
+  mediumVirtutis         := fun h =>
+    match h with
+    | .virtusIustitiaeAcquisita => some .mediumRei
+    | .virtusIustitiaeInfusa    => some .mediumRei
+    | .virtusFortitudinis       => some .mediumRationis
+    | .virtusTemperantiae       => some .mediumRationis
+    | _                         => none
+  ordinaturAdBonum := fun h u =>
+    ((h = .virtusIustitiaeAcquisita ∨ h = .virtusIustitiaeInfusa) ∧ u = .homo paulusViator) ∨
+    (h = .virtusCaritatis ∧ u = .deusActusPurus)
+  estBonumAlteriusVelCommune := fun u => u = .homo paulusViator
+  estIus                     := fun u => u = .homo paulusViator
+  estBonumDivinum            := fun u => u = .deusActusPurus
+  speciesIntellectualis      := fun h =>
+    match h with
+    | .habitusIntellectus => some .intellectusPrincipiorum
+    | .habitusScientiae   => some .scientia
+    | .habitusSapientiae  => some .sapientia
+    | .habitusArtis       => some .ars
+    | .virtusPrudentiae   => some .prudentia
+    | _                   => none
+  modusSpeculativus := fun sp =>
+    match sp with
+    | .intellectusPrincipiorum => some .perSeNotumQuoadSeEtQuoadNos
+    | .scientia                => some .perAliudUltimaInGenere
+    | .sapientia               => some .perAliudUltimaSimpliciter
+    | .ars                     => none
+    | .prudentia               => none
+  estPerSeNotum := fun h =>
+    { quoadSe := h = .habitusIntellectus, quoadNos := h = .habitusIntellectus }
+  estCognitaPerAliud       := fun h => h = .habitusScientiae ∨ h = .habitusSapientiae
+  estVeritasUltimaInGenere := fun h => h = .habitusScientiae
+  estVeritasUltimaOmnium   := fun h => h = .habitusSapientiae
+  ordoOperationis          := fun h =>
+    match h with
+    | .habitusArtis     => some .factibileTransiens
+    | .virtusPrudentiae => some .agibileImmanens
+    | _                 => none
+  requiritRectitudinemAppetitus := fun h => mutVirtSimp h = true
+  parsPrudentiae := fun h =>
+    match h with
+    | .virtusEubuliae => some .eubulia
+    | .virtusSynesis  => some .synesis
+    | .virtusGnomes   => some .gnome
+    | _               => none
+  ordinaturAdActumPrudentiae := fun h act =>
+    (h = .virtusPrudentiae ∧ act = .imperium) ∨
+    (h = .virtusEubuliae ∧ act = .consilium) ∨
+    (h = .virtusSynesis ∧ act = .iudiciumSecundumLegesCommunes) ∨
+    (h = .virtusGnomes ∧ act = .iudiciumSecundumAltioraPrincipia)
+  exInclinationeMoris := fun h => mutGenusVirt h = some .moralis
+  ordoImperii         := fun p =>
+    match p with
+    | .potIrascibilisHumana    => some .politicusEtRegalis
+    | .potConcupiscibilisHumana => some .politicusEtRegalis
+    | _                        => none
+  modusParticipandi := fun p =>
+    match p with
+    | .potIntellectusSpeculativus => .essentialiter
+    | .potIntellectusPracticus    => .essentialiter
+    | .potVoluntas                => .perParticipationem
+    | .potIrascibilisHumana       => .perParticipationem
+    | .potConcupiscibilisHumana   => .perParticipationem
+    | .potSensitivaInterior       => .perParticipationem
+    | _                           => .nonParticipans
+  errorSocraticus    := fun h => h = .sanitasEntitativa ∧ h = .vitiumIniustitiae
+  estAgensRationalis := fun u => gradusOf u = .substantiaCompositaRationalis
+  statusViaeAgentis  := fun u =>
+    match u with
+    | .homo s => some s.statusViae
+    | _       => none
+  beneVivere              := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  estElectioRecta         := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  habetIntentioFinisRecta := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  habetRectaRatioMediorum := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  habetVirtutemMoralem    := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  habetVirtutemIntellectualem := fun u sp =>
+    ∃ s : RationalAgentState, u = .homo s ∧
+      ((s.graceAndHabits.acquiredJustice = true ∧
+        (sp = .prudentia ∨ sp = .intellectusPrincipiorum)) ∨
+       (s.graceAndHabits.acquiredJustice = false ∧ sp = .intellectusPrincipiorum))
+  habetAppetitumRectificatum := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  corruptioAestimationisFinis := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = false
+  disputatio     := defaultDisputatio
+  disputatioEdge := fun art e => e ∈ (defaultDisputatio art).nexus
+
+/-! ### 1. Mutant (`ST I-II, q. 54, a. 2`): Material Object Identity Collapses Habit Species -/
+
+def MUT_q54_a2_material_object_collapses_species {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  ∀ (h₁ h₂ : Habitus) (m : U),
+    M.modusHabitus h₁ = .operativus →
+    M.modusHabitus h₂ = .operativus →
+    M.habetObiectumMateriale h₁ m →
+    M.habetObiectumMateriale h₂ m →
+      M.eiusdemSpeciei h₁ h₂
+
+theorem MUT_q54_a2_material_object_collapses_species_refuted :
+    ∀ {U Habitus Potentia : Type}
+      (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia),
+      RespondeoBody M → ¬ MUT_q54_a2_material_object_collapses_species M := by
+  intro U Habitus Potentia M hB hMut
+  rcases (thm_I_II_q54_a2 M hB).1.2.2.2.2.1 with
+    ⟨h₁, h₂, m, _, _, hOp₁, hOp₂, hMat₁, hMat₂, _, _, _, hNotSpec⟩
+  exact hNotSpec (hMut h₁ h₂ m hOp₁ hOp₂ hMat₁ hMat₂)
+
+theorem MUT_q54_a2_material_object_collapses_species_counterfeit_sat :
+    ∃ M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia,
+      MUT_q54_a2_material_object_collapses_species M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia :=
+    { mutBaselineState with
+      eiusdemSpeciei := fun h₁ h₂ =>
+        mutBaselineState.modusHabitus h₁ = .operativus ∧
+        mutBaselineState.modusHabitus h₂ = .operativus }
+  have hMut : MUT_q54_a2_material_object_collapses_species M_counter :=
+    fun _ _ _ h₁ h₂ _ _ => ⟨h₁, h₂⟩
+  exact ⟨M_counter, hMut, fun hB =>
+    MUT_q54_a2_material_object_collapses_species_refuted M_counter hB hMut⟩
+
+/-! ### 2. Mutant (`ST I-II, q. 55, a. 1`): Virtue Simpliciter in Power Determinata Ad Unum -/
+
+def OBJ_q55_a1_virtue_in_determinata_ad_unum {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  ∃ (p : Potentia) (v : Habitus),
+    M.determinataAdUnum p ∧ M.inestIn v p ∧ M.estVirtusPred.simpliciter (.habitus v)
+
+theorem OBJ_q55_a1_virtue_in_determinata_ad_unum_refuted :
+    ∀ {U Habitus Potentia : Type}
+      (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia),
+      RespondeoBody M → ¬ OBJ_q55_a1_virtue_in_determinata_ad_unum M := by
+  rintro U Habitus Potentia M hB ⟨p, v, hDet, hIn, hSimp⟩
+  exact ((thm_I_II_q55_a1 M hB).2.2.2.2.1 p hDet).2 ⟨v, hIn, hSimp⟩
+
+theorem OBJ_q55_a1_virtue_in_determinata_ad_unum_counterfeit_sat :
+    ∃ M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia,
+      OBJ_q55_a1_virtue_in_determinata_ad_unum M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia :=
+    { mutBaselineState with
+      inestIn := fun h p => h = .virtusFortitudinis ∧ p = .potNaturalisAdUnum }
+  have hMut : OBJ_q55_a1_virtue_in_determinata_ad_unum M_counter :=
+    ⟨.potNaturalisAdUnum, .virtusFortitudinis, Or.inr (Or.inr rfl), ⟨rfl, rfl⟩, rfl⟩
+  exact ⟨M_counter, hMut, fun hB =>
+    OBJ_q55_a1_virtue_in_determinata_ad_unum_refuted M_counter hB hMut⟩
+
+/-! ### 3. Mutant (`ST I-II, q. 55, a. 2`): Entitative Habit Treated as Virtue Simpliciter -/
+
+def OBJ_q55_a2_entitative_virtue_simpliciter {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  ∃ h : Habitus, M.modusHabitus h = .entitativus ∧ M.estVirtusPred.simpliciter (.habitus h)
+
+theorem OBJ_q55_a2_entitative_virtue_simpliciter_refuted :
+    ∀ {U Habitus Potentia : Type}
+      (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia),
+      RespondeoBody M → ¬ OBJ_q55_a2_entitative_virtue_simpliciter M := by
+  rintro U Habitus Potentia M hB ⟨h, hEnt, hSimp⟩
+  exact ((thm_I_II_q55_a2 M hB).1.2.2.1 h hEnt).1 hSimp
+
+theorem OBJ_q55_a2_entitative_virtue_simpliciter_counterfeit_sat :
+    ∃ M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia,
+      OBJ_q55_a2_entitative_virtue_simpliciter M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia :=
+    { mutBaselineState with
+      estVirtusPred := {
+        mutBaselineState.estVirtusPred with
+        simpliciter := fun c => c = .habitus .sanitasEntitativa
+      } }
+  have hMut : OBJ_q55_a2_entitative_virtue_simpliciter M_counter :=
+    ⟨.sanitasEntitativa, rfl, rfl⟩
+  exact ⟨M_counter, hMut, fun hB =>
+    OBJ_q55_a2_entitative_virtue_simpliciter_refuted M_counter hB hMut⟩
+
+/-! ### 4. Mutant (`ST I-II, q. 55, a. 4`): Pelagian Denial of Sine Nobis Clause for Infused Virtue -/
+
+def OBJ_q55_a4_omits_sine_nobis_for_infused {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  ∃ v : Habitus,
+    M.origoVirtutis v = some .infusaADeo ∧ ¬ M.satisfacitCausam v .efficiensDeusSineNobis
 
 theorem OBJ_q55_a4_omits_sine_nobis_for_infused_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M →
-      ¬ OBJ_q55_a4_omits_sine_nobis_for_infused M :=
-  fun M hB hMut => hMut (thm_I_II_q55_a4 M hB).1
+    ∀ {U Habitus Potentia : Type}
+      (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia),
+      RespondeoBody M → ¬ OBJ_q55_a4_omits_sine_nobis_for_infused M := by
+  rintro U Habitus Potentia M hB ⟨v, hInf, hNotEff⟩
+  exact hNotEff ((thm_I_II_q55_a4 M hB).1.2.1 v hInf).2.2.2.2
 
 theorem OBJ_q55_a4_omits_sine_nobis_for_infused_counterfeit_sat :
-    ∃ M_counter, OBJ_q55_a4_omits_sine_nobis_for_infused M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M_counter :=
-  ⟨{ baselineState with q55_a4_definitio_quattuor_causae_infusa := (petrusViator = paulusViator) },
-   omega0_non_trivial_agents,
-   fun hB => omega0_non_trivial_agents (thm_I_II_q55_a4 _ hB).1⟩
+    ∃ M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia,
+      OBJ_q55_a4_omits_sine_nobis_for_infused M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia :=
+    { mutBaselineState with
+      satisfacitCausam := fun _ c => c ≠ .efficiensDeusSineNobis }
+  have hMut : OBJ_q55_a4_omits_sine_nobis_for_infused M_counter :=
+    ⟨.virtusCaritatis, rfl, fun h => h rfl⟩
+  exact ⟨M_counter, hMut, fun hB =>
+    OBJ_q55_a4_omits_sine_nobis_for_infused_refuted M_counter hB hMut⟩
 
-/-- Mutant 4 (`ST I-II, q. 56, a. 1, obj. 1-3`): denies that a power of the soul is the immediate
-subject of virtue *per se*. -/
-def OBJ_q56_a1_essence_as_immediate_subject (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  ¬ M.q56_a1_subiectum_virtutis_est_potentia_per_se
+/-! ### 5. Mutant (`ST I-II, q. 56, a. 4`): Brute Sensitive Appetite Secundum Se Housing Human Virtue -/
 
-theorem OBJ_q56_a1_essence_as_immediate_subject_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M →
-      ¬ OBJ_q56_a1_essence_as_immediate_subject M :=
-  fun M hB hMut => hMut (thm_I_II_q56_a1 M hB).1
+def OBJ_q56_a4_brute_appetite_secundum_se_virtue {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  ∃ (p : Potentia) (v : Habitus),
+    (M.speciesPotentiae p = .irascibilis ∨ M.speciesPotentiae p = .concupiscibilis) ∧
+    M.secundumSe p ∧ ¬ M.perParticipationemRationis p ∧
+    M.inestIn v p ∧ M.estVirtusPred.simpliciter (.habitus v)
 
-theorem OBJ_q56_a1_essence_as_immediate_subject_counterfeit_sat :
-    ∃ M_counter, OBJ_q56_a1_essence_as_immediate_subject M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M_counter :=
-  ⟨{ baselineState with q56_a1_subiectum_virtutis_est_potentia_per_se := (petrusViator = paulusViator) },
-   omega0_non_trivial_agents,
-   fun hB => omega0_non_trivial_agents (thm_I_II_q56_a1 _ hB).1⟩
+theorem OBJ_q56_a4_brute_appetite_secundum_se_virtue_refuted :
+    ∀ {U Habitus Potentia : Type}
+      (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia),
+      RespondeoBody M → ¬ OBJ_q56_a4_brute_appetite_secundum_se_virtue M := by
+  rintro U Habitus Potentia M hB ⟨p, v, hp, hSec, hNotPart, hIn, hSimp⟩
+  exact (((thm_I_II_q56_a4 M hB).1.2.1 p hp).1 ⟨hSec, hNotPart⟩) ⟨v, hIn, hSimp⟩
 
-/-- Mutant 5 (`ST I-II, q. 57, a. 4`): collapses prudence (*recta ratio agibilium*) into technical
-art (*recta ratio factibilium*) by denying their specific distinction. -/
-def MUT_q57_a4_collapses_prudence_into_art (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  ¬ M.q57_a4_prudentia_specie_distincta_ab_arte
+theorem OBJ_q56_a4_brute_appetite_secundum_se_virtue_counterfeit_sat :
+    ∃ M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia,
+      OBJ_q56_a4_brute_appetite_secundum_se_virtue M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia :=
+    { mutBaselineState with
+      inestIn := fun h p => h = .virtusFortitudinis ∧ p = .potIrascibilisBrutiSecundumSe }
+  have hMut : OBJ_q56_a4_brute_appetite_secundum_se_virtue M_counter :=
+    ⟨.potIrascibilisBrutiSecundumSe, .virtusFortitudinis, Or.inl rfl, rfl,
+     (by rintro (h | h | h) <;> cases h), ⟨rfl, rfl⟩, rfl⟩
+  exact ⟨M_counter, hMut, fun hB =>
+    OBJ_q56_a4_brute_appetite_secundum_se_virtue_refuted M_counter hB hMut⟩
+
+/-! ### 6. Mutant (`ST I-II, q. 57, a. 4`): Collapsing Prudence Into Art (Same Species) -/
+
+def MUT_q57_a4_collapses_prudence_into_art {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  ∃ vP vA : Habitus,
+    M.speciesIntellectualis vP = some .prudentia ∧
+    M.speciesIntellectualis vA = some .ars ∧
+    M.eiusdemSpeciei vP vA
 
 theorem MUT_q57_a4_collapses_prudence_into_art_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M →
-      ¬ MUT_q57_a4_collapses_prudence_into_art M :=
-  fun M hB hMut => hMut (thm_I_II_q57_a4 M hB).2.1
+    ∀ {U Habitus Potentia : Type}
+      (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia),
+      RespondeoBody M → ¬ MUT_q57_a4_collapses_prudence_into_art M := by
+  rintro U Habitus Potentia M hB ⟨vP, vA, hP, hA, hSame⟩
+  exact ((thm_I_II_q57_a4 M hB).2.1 vP vA hP hA).2.2.2.2.2.2.2 hSame
 
 theorem MUT_q57_a4_collapses_prudence_into_art_counterfeit_sat :
-    ∃ M_counter, MUT_q57_a4_collapses_prudence_into_art M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M_counter :=
-  ⟨{ baselineState with q57_a4_prudentia_specie_distincta_ab_arte := (petrusViator = paulusViator) },
-   omega0_non_trivial_agents,
-   fun hB => omega0_non_trivial_agents (thm_I_II_q57_a4 _ hB).2.1⟩
+    ∃ M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia,
+      MUT_q57_a4_collapses_prudence_into_art M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia :=
+    { mutBaselineState with
+      eiusdemSpeciei := fun h₁ h₂ => h₁ = .virtusPrudentiae ∧ h₂ = .habitusArtis }
+  have hMut : MUT_q57_a4_collapses_prudence_into_art M_counter :=
+    ⟨.virtusPrudentiae, .habitusArtis, rfl, rfl, ⟨rfl, rfl⟩⟩
+  exact ⟨M_counter, hMut, fun hB =>
+    MUT_q57_a4_collapses_prudence_into_art_refuted M_counter hB hMut⟩
 
-/-- Mutant 6 (`ST I-II, q. 58, a. 2`, Socratic intellectualism): reduces moral virtue to knowledge,
-denying both the real distinction between moral and intellectual virtues and the refutation of
-Socratism. -/
-def MUT_q58_a2_socratic_intellectualism (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  ¬ M.q58_a2_distinctio_realis_moralis_intellectualis ∧
-  ¬ M.q58_a2_refutatio_socratismi
+/-! ### 7. Mutant (`ST I-II, q. 58, a. 2`): Socratic Intellectualism & Despotic Rule -/
+
+def MUT_q58_a2_socratic_intellectualism {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  ∃ (vM vI : Habitus) (pM pI : Potentia),
+    M.genusVirtutis vM = some .moralis ∧
+    M.genusVirtutis vI = some .intellectualis ∧
+    M.inestIn vM pM ∧ M.inestIn vI pI ∧
+    (M.distinctioHabituum.idemRe vM vI ∨ M.errorSocraticus vM)
 
 theorem MUT_q58_a2_socratic_intellectualism_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M →
-      ¬ MUT_q58_a2_socratic_intellectualism M :=
-  fun M hB hMut => hMut.1 (thm_I_II_q58_a2 M hB).2.1
+    ∀ {U Habitus Potentia : Type}
+      (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia),
+      RespondeoBody M → ¬ MUT_q58_a2_socratic_intellectualism M := by
+  rintro U Habitus Potentia M hB ⟨vM, vI, pM, pI, hM, hI, hInM, hInI, hDisj⟩
+  have hRes := (thm_I_II_q58_a2 M hB).1.2.1 vM vI pM pI hM hI hInM hInI
+  rcases hDisj with hIdem | hSoc
+  · exact hRes.2.2.2.1 hIdem
+  · exact hRes.2.2.2.2.2 hSoc
 
 theorem MUT_q58_a2_socratic_intellectualism_counterfeit_sat :
-    ∃ M_counter, MUT_q58_a2_socratic_intellectualism M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M_counter :=
-  ⟨{ baselineState with
-     q58_a2_distinctio_realis_moralis_intellectualis := (petrusViator = paulusViator)
-     q58_a2_refutatio_socratismi := (petrusViator = paulusViator) },
-   ⟨omega0_non_trivial_agents, omega0_non_trivial_agents⟩,
-   fun hB => omega0_non_trivial_agents (thm_I_II_q58_a2 _ hB).2.1⟩
+    ∃ M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia,
+      MUT_q58_a2_socratic_intellectualism M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia :=
+    { mutBaselineState with
+      errorSocraticus := fun h => h = .virtusFortitudinis }
+  have hMut : MUT_q58_a2_socratic_intellectualism M_counter :=
+    ⟨.virtusFortitudinis, .virtusPrudentiae, .potIrascibilisHumana, .potIntellectusPracticus,
+     rfl, rfl, rfl, rfl, Or.inr rfl⟩
+  exact ⟨M_counter, hMut, fun hB =>
+    MUT_q58_a2_socratic_intellectualism_refuted M_counter hB hMut⟩
 
-/-- Mutant 7 (`ST I-II, q. 58, a. 5`): decouples prudence from moral virtue and rectified appetite. -/
-def OBJ_q58_a5_prudence_without_moral_virtue (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  ¬ M.q58_a5_prudentia_requirit_moralem_rectum_appetitum
+/-! ### 8. Mutant (`ST I-II, q. 58, a. 5` & `M-05`): Prudence With Corrupted Estimate of End & Spurious Disputatio Edge -/
 
-theorem OBJ_q58_a5_prudence_without_moral_virtue_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M →
-      ¬ OBJ_q58_a5_prudence_without_moral_virtue M :=
-  fun M hB hMut => hMut (thm_I_II_q58_a5 M hB).2.1
+def MUT_q58_a5_prudence_with_corrupted_end_and_spurious_edge {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ a : U, M.estAgensRationalis a ∧
+    M.habetVirtutemIntellectualem a .prudentia ∧ M.corruptioAestimationisFinis a) ∧
+  M.disputatioEdge ⟨"I-II.q58.a2"⟩
+    { res := some ⟨3⟩, obj := ⟨3⟩, modus := .refutedPremise }
 
-theorem OBJ_q58_a5_prudence_without_moral_virtue_counterfeit_sat :
-    ∃ M_counter, OBJ_q58_a5_prudence_without_moral_virtue M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M_counter :=
-  ⟨{ baselineState with q58_a5_prudentia_requirit_moralem_rectum_appetitum := (petrusViator = paulusViator) },
-   omega0_non_trivial_agents,
-   fun hB => omega0_non_trivial_agents (thm_I_II_q58_a5 _ hB).2.1⟩
+theorem MUT_q58_a5_prudence_with_corrupted_end_and_spurious_edge_refuted :
+    ∀ {U Habitus Potentia : Type}
+      (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia),
+      RespondeoBody M → ¬ MUT_q58_a5_prudence_with_corrupted_end_and_spurious_edge M := by
+  rintro U Habitus Potentia M hB ⟨⟨a, ha, hPrud, hCorr⟩, _⟩
+  exact ((thm_I_II_q58_a5 M hB).1.2.2.2.2.1 a ha hPrud).2.1 hCorr
 
-/-- Mutant 8 (`ST I-II, q. 58, a. 2` Disputatio flattening): replaces the non-bijective 4-OBJ / 3-RES
-Disputatio graph of `I-II.q58.a2` with the default bijective 3-to-3 template. -/
-def MUT_q58_a2_bijective_disputatio_flattening (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  M.disputatio (ArticulusId.mk "I-II.q58.a2") = disputatio_bijectiva_tres
-
-theorem MUT_q58_a2_bijective_disputatio_flattening_refuted :
-    ∀ M, FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M →
-      ¬ MUT_q58_a2_bijective_disputatio_flattening M := by
-  intro M hB hMut
-  have hObj4 : (M.disputatio (ArticulusId.mk "I-II.q58.a2")).numObj = 4 :=
-    (thm_I_II_q58_a2 M hB).2.2.2.2.2.1
-  have hObj3 : (M.disputatio (ArticulusId.mk "I-II.q58.a2")).numObj = 3 :=
-    congrArg StructuraDisputationis.numObj hMut
-  exact (by decide : (4 : Nat) ≠ 3) (hObj4.symm.trans hObj3)
-
-theorem MUT_q58_a2_bijective_disputatio_flattening_counterfeit_sat :
-    ∃ M_counter, MUT_q58_a2_bijective_disputatio_flattening M_counter ∧
-      ¬ FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody M_counter := by
-  refine ⟨{ baselineState with disputatio := fun _ => disputatio_bijectiva_tres }, rfl, ?_⟩
-  intro hB
-  have hObj4 : disputatio_bijectiva_tres.numObj = 4 :=
-    (thm_I_II_q58_a2 { baselineState with disputatio := fun _ => disputatio_bijectiva_tres } hB).2.2.2.2.2.1
-  exact (by decide : disputatio_bijectiva_tres.numObj ≠ 4) hObj4
+theorem MUT_q58_a5_prudence_with_corrupted_end_and_spurious_edge_counterfeit_sat :
+    ∃ M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia,
+      MUT_q58_a5_prudence_with_corrupted_end_and_spurious_edge M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi MutHabitus MutPotentia :=
+    { mutBaselineState with
+      corruptioAestimationisFinis := fun u => u = .homo petrusViator
+      disputatioEdge := fun _ e => e.obj.index = 3 }
+  have hMut : MUT_q58_a5_prudence_with_corrupted_end_and_spurious_edge M_counter :=
+    ⟨⟨.homo petrusViator, rfl, ⟨petrusViator, rfl, Or.inl ⟨rfl, Or.inl rfl⟩⟩, rfl⟩, rfl⟩
+  exact ⟨M_counter, hMut, fun hB =>
+    MUT_q58_a5_prudence_with_corrupted_end_and_spurious_edge_refuted M_counter hB hMut⟩
 
 end FormalSumma.Mutants.I_II_Q54_Q58_DeHabitibusEtVirtutibusMutants

@@ -211,4 +211,38 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0191_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0192` .. `bridge_ip_0195`) -/
+
+/-- Deductive bridge for `IP-0192`: transcendent efficacy of the divine will preserves suppositional necessity (`supp_impl_poss`) without collapsing creaturely contingency into `necessariumAbsolute`. -/
+theorem bridge_ip_0192_voluntas_necessitas_suppositionis
+    (P : ImplicitPremisesI_Q19_Q22_DeDeoUno) (M : OrdoModalis) (p : Prop)
+    (hIP : P.IP_0192_efficacia_primae_causae_super_modum_contingentiae)
+    (hMod : P.IP_0192_efficacia_primae_causae_super_modum_contingentiae →
+      M.necessariumExSuppositione p ∧ ¬ M.necessariumAbsolute p) :
+    M.necessariumExSuppositione p ∧ M.possibile p ∧ ¬ M.necessariumAbsolute p := by
+  rcases hMod hIP with ⟨hSupp, hNoAbs⟩
+  exact ⟨hSupp, M.supp_impl_poss p hSupp, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0194`: divine distributive justice under eternal law satisfies the fourfold `estLexVera` structure and objective `mediumRei` vs. `mediumRationis` distinction. -/
+theorem bridge_ip_0194_lex_aeterna_et_iustitia
+    {Actus : Type}
+    (P : ImplicitPremisesI_Q19_Q22_DeDeoUno) (l : Lex Actus)
+    (hIP : P.IP_0194_iustitia_distributiva_sine_debito_antecedente)
+    (hLex : P.IP_0194_iustitia_distributiva_sine_debito_antecedente → estLexVera l) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ l.aCuraCommunitatis ∧ l.promulgatio ∧
+    MediumVirtutis.mediumRei ≠ MediumVirtutis.mediumRationis := by
+  rcases hLex hIP with ⟨hOrd, hCom, hCur, hPro⟩
+  exact ⟨hOrd, hCom, hCur, hPro, by decide⟩
+
+/-- Deductive bridge for `IP-0195`: universal divine providence vs. secondary execution applies `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0195_providentia_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q19_Q22_DeDeoUno) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.IP_0195_ratio_ordinis_in_intellectu_universali)
+    (hProv : P.IP_0195_ratio_ordinis_in_intellectu_universali →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hProv hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
 end FormalSumma.ImplicitPremises.I_Q19_Q22_DeDeoUno

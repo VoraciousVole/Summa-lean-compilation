@@ -4,7 +4,7 @@ import FormalSumma.Adjudicated.PrimaSecundae.I_II_Q06_Q10_DeActibusHumanis
 /-!
 @provenance st_id="I-II.q6.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Esse", "Motus", "Voluntarium", "Ratio", "Imperium", "Simpliciter", "SecundumQuid", "Accidens", "Circumstantia", "Gratia", "Ens", "Natura", "Substantia", "Conveniens", "SecundumSe", "BonumCommune", "PerAccidens", "CorpusCaeleste", "MateriaPrima", "PerSe", "Beatitudo", "Contingens"]
-@english_summary "Canonical Ω₀ model and non-trivial witness proving satisfiability of RespondeoBody for I_II_Q06_Q10_DeActibusHumanis (ST I-II, qq. 6-10) over distinct rational agents (petrusViator, paulusViator) and omega0Ontologia, with full isolation of defaultIP (IP-0061..IP-0065) and physics-invariance for I-II.q9.a5."
+@english_summary "Canonical Ω₀ witness model proving joint satisfiability and non-triviality of the Wave-4 Tier-1 deepened RespondeoBody for I_II_Q06_Q10_DeActibusHumanis (ST I-II, qq. 6-10) over EntitasUniversi, RationalAgentState (petrusViator, paulusViator, christusComprehensorHumanitas), omega0Ontologia, and omega0OrdoModalis."
 -/
 
 namespace FormalSumma.Models.I_II_Q06_Q10_DeActibusHumanisModel
@@ -19,392 +19,493 @@ open FormalSumma.Adjudicated.I_II_Q06_Q10_DeActibusHumanis
 /-- Canonical Thomistic universe instantiating `I_II_Q06_Q10_DeActibusHumanis`. -/
 def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 
-/-- `witnessUniverse` coincides definitionally with `Ω₀`. -/
+/-- Exact `rfl` unification between `witnessUniverse` and `Ω₀`. -/
 theorem witnessUniverse_eq_omega0 : witnessUniverse = Ω₀ := rfl
-
-/-- Distinctness of the two canonical rational agents inhabiting `Ω₀` (`|D| > 1`). -/
-theorem witness_distinct_agents : petrusViator ≠ paulusViator :=
-  omega0_non_trivial_agents
 
 /--
 @non_trivial_witness
-`witnessUniverse` (`Ω₀`) contains at least two distinct rational agents (`petrusViator ≠ paulusViator`),
-separates rational composite substance from brute corporeal substance, inhering accidents from
-Eucharistic species *sine subiecto*, and `Actus Purus` from created angels.
+`witnessUniverse` (`Ω₀`) contains distinct rational agents (`petrusViator ≠ paulusViator`) and
+separates all six grades of `omega0Ontologia`.
 -/
 theorem witness_domain_non_trivial :
     petrusViator ∈ witnessUniverse.agents ∧
     paulusViator ∈ witnessUniverse.agents ∧
     petrusViator ≠ paulusViator ∧
     witnessUniverse.agents.length > 1 ∧
-    omega0Ontologia.gradus (.homo petrusViator) ≠ omega0Ontologia.gradus .panisSubstantia ∧
+    omega0Ontologia.gradus (.homo petrusViator) ≠ omega0Ontologia.gradus .animalIrrationaleBrutum ∧
     omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus .angelusMichael ∧
     EntitasUniversi.albedoInhaerens ≠ EntitasUniversi.speciesEucharisticaSineSubiecto := by
   refine ⟨by simp [witnessUniverse, Ω₀], by simp [witnessUniverse, Ω₀],
     omega0_non_trivial_agents, by decide, ?_, ?_, omega0_non_trivial_entitates.2⟩
-  · intro h
-    simp [omega0Ontologia, gradusOf] at h
-  · intro h
-    simp [omega0Ontologia, gradusOf] at h
+  · intro h; simp [omega0Ontologia, gradusOf] at h
+  · intro h; simp [omega0Ontologia, gradusOf] at h
 
-/-! ### Concrete Action, Voluntariness, and Qualification Predicates over `Ω₀` -/
+/-! ### Concrete Psychological & Moral Fibers Grounded in `Ω₀` -/
 
-/-- An intentional act performed by a rational agent in `Ω₀` with explicit flags for the distinctions of `ST I-II, q. 6`. -/
-structure ActusInOmega0 where
-  agentes          : RationalAgentState
-  intrinsecum      : Bool
-  ratioFinisPerf   : Bool
-  actusInterior    : Bool
-  potest           : Bool
-  debet            : Bool
-  coactioExterna   : Bool
-  actusElicitus    : Bool
-  metus            : Bool
-  concupiscentia   : Bool
-  ususRationis     : Bool
+/-- Will faculty indexed by a rational agent in `Ω₀`. -/
+structure VoluntasOmega0 where
+  possessor : RationalAgentState
   deriving DecidableEq, Repr
 
-/-- Deliberate human act of `petrusViator` (intrinsic principle, perfect knowledge of the end, interior act, reason active). -/
-def actusPetriDeliberatus : ActusInOmega0 :=
-  { agentes        := petrusViator
-    intrinsecum    := true
-    ratioFinisPerf := true
-    actusInterior  := true
-    potest         := true
-    debet          := true
-    coactioExterna := false
-    actusElicitus  := true
-    metus          := false
-    concupiscentia := false
-    ususRationis   := true }
+/-- Concrete objects of volition spanning universal beatitude, intermediate/particular goods, and apparent goods. -/
+inductive ObiectumOmega0 where
+  | beatitudoUniversalis
+  | medicinaSalutis
+  | delectatioApparensDeficiens
+  deriving DecidableEq, Repr
 
-/-- Act of `paulusViator` performed under fear (*metus*): voluntary *simpliciter* here and now, involuntary *secundum quid* abstractly. -/
-def actusPauliExMetu : ActusInOmega0 :=
-  { agentes        := paulusViator
-    intrinsecum    := true
-    ratioFinisPerf := true
-    actusInterior  := true
-    potest         := true
-    debet          := true
-    coactioExterna := false
-    actusElicitus  := true
-    metus          := true
-    concupiscentia := false
-    ususRationis   := true }
+/-- Concrete action instances covering every voluntary, involuntary, non-voluntary, brute, omitted, and passion-bound case of `ST I-II, qq. 6-10`. -/
+inductive ActusOmega0 where
+  | elicitusPetriInFinemEtMedium
+  | elicitusPetriInFinemSolum
+  | elicitusPauliSubBonumApparens
+  | imperatusExteriorCoercibilis
+  | motusBrutiSensitivus
+  | omissioCulposaPetri
+  | omissioImpossibilisPauli
+  | actusCoactusViolentus
+  | actusExMetuPauli
+  | actusExConcupiscentiaCumRatione
+  | actusExConcupiscentiaLigataRatione
+  | actusIgnorantiaConcomitans
+  | actusIgnorantiaConsequens
+  | actusIgnorantiaAntecedensCausalis
+  deriving DecidableEq, Repr
 
-/-- Qualified voluntariness predicate over `ActusInOmega0` indexed by `RespectusVoluntarii`. -/
-def voluntariumPred : QualifiedPred ActusInOmega0 RespectusVoluntarii where
-  simpliciter a :=
-    a.intrinsecum = true ∧ a.ratioFinisPerf = true ∧ a.coactioExterna = false
+/-- Circumstance instances inhabiting `Ω₀` via `albedoInhaerens` / `habitusQualitasInhaerens` (`accidensInhaerens`). -/
+structure CircumstantiaOmega0 where
+  species : CircumstantiaSpecies
+  deriving DecidableEq, Repr
+
+private def agensActusOmega0 : ActusOmega0 → EntitasUniversi
+  | .motusBrutiSensitivus              => .animalIrrationaleBrutum
+  | .elicitusPauliSubBonumApparens     => .homo paulusViator
+  | .omissioImpossibilisPauli          => .homo paulusViator
+  | .actusExMetuPauli                  => .homo paulusViator
+  | .actusExConcupiscentiaLigataRatione => .homo paulusViator
+  | _                                  => .homo petrusViator
+
+private def genusActusOmega0 : ActusOmega0 → GenusActus
+  | .motusBrutiSensitivus              => .actusHominis
+  | .actusCoactusViolentus             => .actusHominis
+  | .actusExConcupiscentiaLigataRatione => .actusHominis
+  | .omissioImpossibilisPauli          => .actusHominis
+  | _                                  => .actusHumanus
+
+private def principiumIntrinsecumOmega0 : ActusOmega0 → Bool
+  | .actusCoactusViolentus    => false
+  | .omissioImpossibilisPauli => false
+  | _                         => true
+
+private def cognitioFinisOmega0 : ActusOmega0 → GradusCognitionisFinis
+  | .motusBrutiSensitivus               => .imperfectaSensitiva
+  | .actusCoactusViolentus              => .nullaCognitio
+  | .actusExConcupiscentiaLigataRatione => .imperfectaSensitiva
+  | .actusIgnorantiaConcomitans         => .nullaCognitio
+  | .actusIgnorantiaAntecedensCausalis  => .nullaCognitio
+  | _                                   => .perfectaRatioFinis
+
+private def habetUsumRationisOmega0 : ActusOmega0 → Prop
+  | .motusBrutiSensitivus               => False
+  | .actusCoactusViolentus              => False
+  | .actusExConcupiscentiaLigataRatione => False
+  | _                                   => True
+
+private def estOmissioOmega0 : ActusOmega0 → Bool
+  | .omissioCulposaPetri      => true
+  | .omissioImpossibilisPauli => true
+  | _                         => false
+
+private def habetActumInterioremOmega0 (a : ActusOmega0) : Bool :=
+  match a with
+  | .omissioCulposaPetri | .omissioImpossibilisPauli | .actusCoactusViolentus | .motusBrutiSensitivus => false
+  | _ => true
+
+private def potestAgereOmega0 : ActusOmega0 → Bool
+  | .omissioImpossibilisPauli => false
+  | .actusCoactusViolentus    => false
+  | _                         => true
+
+private def debetAgereOmega0 : ActusOmega0 → Bool
+  | .omissioImpossibilisPauli => false
+  | _                         => true
+
+private def modusVoluntariiCausalitasOmega0 : ActusOmega0 → Option CausalitasModus
+  | .omissioCulposaPetri               => some .perAccidens
+  | .omissioImpossibilisPauli          => none
+  | .actusCoactusViolentus             => none
+  | .motusBrutiSensitivus              => none
+  | .actusExConcupiscentiaLigataRatione => none
+  | _                                  => some .perSe
+
+private def modusIgnorantiaeOmega0 : ActusOmega0 → Option ModusIgnorantiae
+  | .actusIgnorantiaConcomitans        => some .concomitans
+  | .actusIgnorantiaConsequens         => some .consequens
+  | .actusIgnorantiaAntecedensCausalis => some .antecedens
+  | _                                  => none
+
+private def voluntariumSimpliciterOmega0 : ActusOmega0 → Prop
+  | .elicitusPetriInFinemEtMedium   => True
+  | .elicitusPetriInFinemSolum      => True
+  | .elicitusPauliSubBonumApparens  => True
+  | .imperatusExteriorCoercibilis   => True
+  | .omissioCulposaPetri            => True
+  | .actusExMetuPauli               => True
+  | .actusExConcupiscentiaCumRatione => True
+  | .actusIgnorantiaConsequens      => True
+  | _                               => False
+
+private def voluntariumQualOmega0 : QualifiedPred ActusOmega0 RespectusVoluntarii where
+  simpliciter := voluntariumSimpliciterOmega0
   secundumQuid r a :=
-    match r with
-    | .cognitioImperfectaFinis      => a.intrinsecum = true ∧ a.ratioFinisPerf = false
-    | .abstracteExtraCircumstantias => a.metus = true ∧ a.intrinsecum = true
-    | .quoadActumIgnoratum          => a.actusInterior = true
-    | .exConcupiscentia             => a.concupiscentia = true ∧ a.ususRationis = true
+    match r, a with
+    | .cognitioImperfectaFinis, .motusBrutiSensitivus             => True
+    | .exConcupiscentia,        .actusExConcupiscentiaCumRatione  => True
+    | _,                        _                                 => False
 
-/-- Qualified involuntariness predicate over `EntitasUniversi` illustrating brute sensory apprehension (`ST I-II, q. 6, a. 2`). -/
-def voluntariumEntitatisPred : QualifiedPred EntitasUniversi RespectusVoluntarii where
-  simpliciter e := omega0Ontologia.gradus e = GradusEntis.substantiaCompositaRationalis
-  secundumQuid r e :=
-    match r with
-    | .cognitioImperfectaFinis => omega0Ontologia.gradus e = GradusEntis.substantiaCorporeaBruta
-    | _                        => False
+private def involuntariumQualOmega0 : QualifiedPred ActusOmega0 RespectusVoluntarii where
+  simpliciter a :=
+    match a with
+    | .actusCoactusViolentus             => True
+    | .actusIgnorantiaAntecedensCausalis => True
+    | _                                  => False
+  secundumQuid r a :=
+    match r, a with
+    | .abstracteSineCircumstantia, .actusExMetuPauli          => True
+    | .quoadActumIgnoratum,        .actusIgnorantiaConsequens => True
+    | _,                           _                          => False
 
-/-- Canonical `OrdoModalis` instance over `Ω₀` separating absolute necessity, suppositional necessity, and contingency. -/
-def omega0OrdoModalis : OrdoModalis where
-  necessariumAbsolute       := fun p => p ∧ False
-  necessariumExSuppositione := fun p => p
-  conveniens                := fun p => p
-  possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h.1
-  supp_impl_poss            := fun _ h => h
-  conv_impl_poss            := fun _ h => h
+private def naturaBoniOmega0 : ObiectumOmega0 → GradusBoniObiecti
+  | .beatitudoUniversalis        => .bonumUniversaleExOmniParte
+  | .medicinaSalutis             => .bonumParticulareDeficiens
+  | .delectatioApparensDeficiens => .malumApparensSubSpecieBoni
+
+private def movensObiectiOmega0 : ObiectumOmega0 → EntitasUniversi
+  | .beatitudoUniversalis        => .angelusMichael
+  | .medicinaSalutis             => .panisSubstantia
+  | .delectatioApparensDeficiens => .albedoInhaerens
+
+private def mappaOrdinariaOmega0 (art : ArticulusQ06Q10) (r o : Nat) : Option ModusResponsionis :=
+  if estArticulusBijectivus art && decide (r = o) then
+    some .refutedPremise
+  else
+    none
 
 /-! ### Grounded `witnessState` & Satisfiability Proof -/
 
 /--
 @non_trivial_witness
-Concrete `I_II_Q06_Q10_DeActibusHumanisState` instantiated strictly over `Ω₀`, `petrusViator`,
-`paulusViator`, `omega0Ontologia`, the Kernel distinctions, the explicit non-bijective Disputatio
-graphs (`I-II.q6.a8`, `I-II.q8.a1`, `I-II.q8.a3`), and `defaultIP` (`IP-0061`..`IP-0065`).
+Concrete `I_II_Q06_Q10_DeActibusHumanisState` instantiated strictly over `Ω₀`, `EntitasUniversi`,
+`RationalAgentState`, `omega0Ontologia`, `omega0OrdoModalis`, and `defaultIP`.
 -/
 def witnessState : I_II_Q06_Q10_DeActibusHumanisState where
-  -- Q. 6: De voluntario et involuntario
-  q6a1_human_act_intrinsic_and_ratio_finis :=
-    actusPetriDeliberatus.intrinsecum = true ∧
-    actusPetriDeliberatus.ratioFinisPerf = true ∧
-    actusPetriDeliberatus.agentes = petrusViator ∧
-    petrusViator ∈ witnessUniverse.agents
-  q6a1_voluntary_simpliciter_iff_intrinsic_and_ratio_finis :=
-    ∀ a : ActusInOmega0,
-      voluntariumPred.simpliciter a ↔
-        (a.intrinsecum = true ∧ a.ratioFinisPerf = true ∧ a.coactioExterna = false)
-  q6a1_human_act_is_genus_actusHumanus :=
-    omega0Ontologia.gradus (.homo petrusViator) = GradusEntis.substantiaCompositaRationalis ∧
-    GenusActus.actusHumanus ≠ GenusActus.actusHominis
-  q6a2_brute_lacks_perfect_ratio_finis_and_simpliciter :=
-    ¬ voluntariumEntitatisPred.simpliciter .panisSubstantia ∧
-    omega0Ontologia.gradus .panisSubstantia ≠ omega0Ontologia.gradus (.homo petrusViator)
-  q6a2_brute_imperfect_apprehension_voluntary_secundum_quid :=
-    voluntariumEntitatisPred.secundumQuid .cognitioImperfectaFinis .panisSubstantia
-  q6a3_direct_voluntary_requires_interior_act :=
-    ∀ a : ActusInOmega0,
-      (a = actusPetriDeliberatus ∨ a = actusPauliExMetu) → a.actusInterior = true
-  q6a3_omission_indirectly_voluntary_when_able_and_obliged :=
-    (actusPetriDeliberatus.potest = true ∧ actusPetriDeliberatus.debet = true) ∧
-    CausalitasModus.perAccidens ≠ CausalitasModus.perSe
-  q6a3_no_indirect_voluntary_without_power_and_duty :=
-    ∀ a : ActusInOmega0,
-      ¬ (a.potest = true ∧ a.debet = true) → (a.potest = false ∨ a.debet = false)
-  q6a4_elicited_act_immune_to_violence :=
-    actusPetriDeliberatus.actusElicitus = true ∧ actusPetriDeliberatus.coactioExterna = false
-  q6a4_elicited_act_impossible_to_coerce :=
-    actusPauliExMetu.actusElicitus = true ∧ actusPauliExMetu.coactioExterna = false
-  q6a4_commanded_exterior_act_coercible :=
-    petrusViator.statusViae = StatusViae.inVia ∧
-    (stepActus petrusViator true false).personId = petrusViator.personId
-  q6a5_violence_extrinsic_no_patient_contribution :=
-    ∀ a : ActusInOmega0, a.coactioExterna = true → ¬ voluntariumPred.simpliciter a
-  q6a5_violence_causes_involuntary_simpliciter_excludes_voluntary :=
-    ∀ a : ActusInOmega0, voluntariumPred.simpliciter a → a.coactioExterna = false
-  q6a6_fear_not_violence_voluntary_simpliciter_hic_et_nunc :=
-    voluntariumPred.simpliciter actusPauliExMetu ∧ actusPauliExMetu.metus = true
-  q6a6_fear_involuntary_secundum_quid_abstracte :=
-    voluntariumPred.secundumQuid .abstracteExtraCircumstantias actusPauliExMetu ∧
-    RespectusVoluntarii.abstracteExtraCircumstantias ≠ RespectusVoluntarii.cognitioImperfectaFinis
-  q6a7_concupiscence_with_reason_increases_voluntariness :=
-    actusPetriDeliberatus.ususRationis = true ∧
-    actusPauliExMetu.ususRationis = true ∧
-    RespectusVoluntarii.exConcupiscentia ≠ RespectusVoluntarii.abstracteExtraCircumstantias
-  q6a7_concupiscence_removing_reason_excludes_actusHumanus :=
-    GenusActus.actusHumanus ≠ GenusActus.actusHominis ∧
-    omega0Ontologia.gradus (.homo paulusViator) = GradusEntis.substantiaCompositaRationalis
-  q6a8_ignorantia_concomitans_non_voluntarium :=
-    directRespQ6A8 .obj1 = .concomitans ∧ ModusIgnorantiae.concomitans ≠ ModusIgnorantiae.antecedens
-  q6a8_ignorantia_consequens_voluntary_in_cause_secundum_quid :=
-    directRespQ6A8 .obj2 = .consequens ∧ ModusIgnorantiae.consequens ≠ ModusIgnorantiae.concomitans
-  q6a8_ignorantia_antecedens_involuntary_simpliciter :=
-    directRespQ6A8 .obj3 = .antecedens ∧ ModusIgnorantiae.antecedens ≠ ModusIgnorantiae.consequens
-  -- Q. 7: De circumstantiis humanorum actuum
-  q7a1_circumstance_extra_substantiam_attingit_actum :=
-    omega0Ontologia.gradus .albedoInhaerens = GradusEntis.accidensInhaerens ∧
-    omega0Ontologia.gradus .albedoInhaerens ≠ omega0Ontologia.gradus (.homo petrusViator)
-  q7a1_circumstance_accidens_inhaerens :=
-    omega0Ontologia.aptitudoAdSubiectum .albedoInhaerens ∧
-    omega0Ontologia.inhaerentiaActualis .albedoInhaerens
-  q7a2_theologus_attends_circumstances :=
-    petrusViator.statusViae = StatusViae.inVia ∧ paulusViator.statusViae = StatusViae.inVia
-  q7a2_three_reasons_beatitudo_bonitas_meritum :=
-    (stepActus petrusViator true false).graceAndHabits.acquiredJustice = true ∧
-    (stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true ∧
-    (stepGratia paulusViator).personId = paulusViator.personId
-  q7a3_aristotle_eight_circumstances_exhaustive :=
-    ∀ s : SpeciesCircumstantiae, s ≠ .quid → enumerataInEthicaIII s = true
-  q7a3_tully_seven_harmonization_sound :=
-    inIndiceTulliano .circaQuid = inIndiceTulliano .quid ∧
-    sedesCircumstantiae .cur = .causaFinalis ∧
-    sedesCircumstantiae .circaQuid = .causaMaterialisObiectum
-  q7a4_cur_principalissima_gives_moral_species_from_end :=
-    ∀ s : SpeciesCircumstantiae, s ≠ .cur → priorCircumstantia .cur s
-  q7a4_circa_quid_secunda_principalis_from_object :=
-    priorCircumstantia .cur .circaQuid ∧
-    ∀ s : SpeciesCircumstantiae, s ≠ .cur → s ≠ .circaQuid → priorCircumstantia .circaQuid s
-  -- Q. 8: De voluntate, quorum sit
-  q8a1_will_tends_to_true_or_apparent_good :=
-    AnalogiaEntis.analogiaAttributionis ≠ AnalogiaEntis.univocum ∧
-    petrusViator.graceAndHabits.synderesis = true ∧
-    paulusViator.graceAndHabits.synderesis = true
-  q8a1_will_excludes_evil_per_se :=
-    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
-    (stepActus petrusViator true false).characters = petrusViator.characters
-  q8a2_potentia_extends_to_end_and_means :=
-    sedesCircumstantiae .cur = .causaFinalis ∧
-    sedesCircumstantiae .quibusAuxiliis = .causaInstrumentalis
-  q8a2_actus_proprius_end_electio_means_largo_modo :=
-    SpeciesCircumstantiae.cur ≠ SpeciesCircumstantiae.quibusAuxiliis ∧
-    ModusMotionisVoluntatis.quoadExercitium ≠ ModusMotionisVoluntatis.quoadSpecificationem
-  q8a3_end_can_be_willed_without_means :=
-    rankCircumstantiae .cur = 0 ∧
-    (stepActus paulusViator false false).personId = paulusViator.personId
-  q8a3_means_qua_means_presupposes_end :=
-    priorCircumstantia .cur .quibusAuxiliis
-  q8a3_means_for_end_by_single_act :=
-    (stepActus petrusViator true false).personId = petrusViator.personId ∧
-    (stepActus petrusViator true false).graceAndHabits.charity = true
-  -- Q. 9: De motivo voluntatis
-  q9a1_intellect_moves_will_quoad_specificationem_only :=
-    ModusMotionisVoluntatis.quoadSpecificationem ≠ ModusMotionisVoluntatis.quoadExercitium
-  q9a1_will_moves_intellect_quoad_exercitium :=
-    ModusMotionisVoluntatis.quoadExercitium ≠ ModusMotionisVoluntatis.quoadSpecificationem
-  q9a2_sensitive_appetite_not_direct_or_per_se :=
-    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
-    omega0Ontologia.gradus .panisSubstantia = GradusEntis.substantiaCorporeaBruta
-  q9a2_sensitive_appetite_indirect_ex_obiecto_conveniens :=
-    omega0OrdoModalis.conveniens (petrusViator ∈ witnessUniverse.agents)
-  q9a3_no_self_motion_secundum_idem :=
-    ∀ x : EntitasUniversi,
-      omega0Ontologia.gradus x = GradusEntis.substantiaCompositaRationalis →
-      omega0Ontologia.habetPotentiamPass x
-  q9a3_self_motion_means_via_end_and_consilium :=
-    petrusViator.graceAndHabits.synderesis = true ∧
-    (stepActus petrusViator true false).personId = 1
-  q9a4_not_always_in_act_no_infinite_regress :=
-    omega0Ontologia.habetPotentiamPass (.homo petrusViator) ∧
-    omega0Ontologia.habetPotentiamPass (.homo paulusViator)
-  q9a4_first_motion_requires_exterior_principle_exercitium :=
-    omega0Ontologia.gradus .deusActusPurus = GradusEntis.actusPurusDeus ∧
-    ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus
-  q9a5_celestial_body_no_direct_or_necessitating_motion :=
-    omega0Ontologia.gradus .panisSubstantia ≠ omega0Ontologia.gradus .deusActusPurus ∧
-    (@PhysicalCosmology.corpusCaelesteIncorruptibile AristotelianPtolemaicCosmology ∧
-     ¬ @PhysicalCosmology.corpusCaelesteIncorruptibile ModernDetachedCosmology)
+  Entitas                     := EntitasUniversi
+  Agens                       := RationalAgentState
+  Voluntas                    := VoluntasOmega0
+  Actus                       := ActusOmega0
+  Obiectum                    := ObiectumOmega0
+  CircumstantiaInst           := CircumstantiaOmega0
+  ontologia                   := omega0Ontologia
+  ordoModalis                 := omega0OrdoModalis
+  ip                          := defaultIP
+  voluntariumQual             := voluntariumQualOmega0
+  involuntariumQual           := involuntariumQualOmega0
+  distinctioMotionisVoluntatis := {
+    idemRe := fun x y => x = y
+    differensRatione := fun x y => x ≠ y
+  }
+  agensEntitas                           := fun ag => .homo ag
+  statusViae                             := fun ag => ag.statusViae
+  voluntasAgentis                        := fun ag => ⟨ag⟩
+  intellectusAgentis                     := fun _ => .habitusQualitasInhaerens
+  appetitusSensitivusAgentis             := fun _ => .albedoInhaerens
+  agensActus                             := agensActusOmega0
+  genusActus                             := genusActusOmega0
+  principiumIntrinsecum                  := principiumIntrinsecumOmega0
+  cognitioFinis                          := cognitioFinisOmega0
+  habetActumInteriorem                   := habetActumInterioremOmega0
+  estOmissioAbsqueActu                   := estOmissioOmega0
+  potestAgere                            := potestAgereOmega0
+  debetAgere                             := debetAgereOmega0
+  modusVoluntariiCausalitas              := modusVoluntariiCausalitasOmega0
+  modusIgnorantiae                       := modusIgnorantiaeOmega0
+  ligatTotaliterRationem                 := fun a => a == .actusExConcupiscentiaLigataRatione
+  circumstantiaEntitas                   := fun _ => .albedoInhaerens
+  speciesCircumstantiae                  := fun c => c.species
+  attingitActumExtraSubstantiam          := fun _ a => genusActusOmega0 a == .actusHumanus
+  pertinetAdBeatitudinemBonitatemMeritum := fun _ => (true, true, true)
+  datSpeciemMoralemExFine                := fun c => c.species == .cur
+  estObiectumMateriaActus                := fun c => c.species == .circaQuid
+  movensObiecti                          := movensObiectiOmega0
+  naturaBoniObiecti                      := naturaBoniOmega0
+  ordinaturMediumAdFinem                 := fun m f =>
+    (m == .medicinaSalutis) && (f == .beatitudoUniversalis)
+  obiectumPotentiaeVoluntatis            := fun _ o =>
+    (o == .beatitudoUniversalis) || (o == .medicinaSalutis)
+  inclinatioNaturalisAdBonumInCommuni    := fun _ o => o == .beatitudoUniversalis
+  movetVoluntasPotentiamExercitio        := fun _ e => e == .habitusQualitasInhaerens
+  incipitVelleExPotentia                 := fun _ => true
+  principiumExteriusExercitii            := fun _ => .deusActusPurus
+  conservatNaturamVoluntatis             := fun e _ => e == .deusActusPurus
+  directRespQ6A8                         := canonicalDirectRespQ6A8
+  adReplyQ6A8                            := fun r => nomatch r
+  mappaDisputatioQ8A1                    := canonicalMappaQ8A1
+  mappaDisputatioQ8A3                    := canonicalMappaQ8A3
+  mappaDisputatioOrdinaria               := mappaOrdinariaOmega0
+  actusVoluntatisElicitus                := fun w a =>
+    (w.possessor = petrusViator ∧ a = .elicitusPetriInFinemEtMedium) ∨
+    (w.possessor = petrusViator ∧ a = .elicitusPetriInFinemSolum) ∨
+    (w.possessor = paulusViator ∧ a = .actusExMetuPauli)
+  actusVoluntatisImperatus               := fun w a =>
+    w.possessor = petrusViator ∧ a = .imperatusExteriorCoercibilis
+  patiturViolentiam                      := fun _ a =>
+    a = .imperatusExteriorCoercibilis ∨ a = .actusCoactusViolentus
+  exViolentia                            := fun a => a = .actusCoactusViolentus
+  exMetu                                 := fun a => a = .actusExMetuPauli
+  exConcupiscentia                       := fun a =>
+    a = .actusExConcupiscentiaCumRatione ∨ a = .actusExConcupiscentiaLigataRatione
+  habetUsumRationis                      := habetUsumRationisOmega0
+  augetVoluntarium                       := fun a => a = .actusExConcupiscentiaCumRatione
+  nonVoluntarium                         := fun a => a = .actusIgnorantiaConcomitans
+  voluntariaIgnorantia                   := fun a => a = .actusIgnorantiaConsequens
+  causaActusNonAliterFacturi             := fun a => a = .actusIgnorantiaAntecedensCausalis
+  vultObiectum                           := fun a o =>
+    (a = .elicitusPetriInFinemEtMedium ∧ (o = .beatitudoUniversalis ∨ o = .medicinaSalutis)) ∨
+    (a = .elicitusPetriInFinemSolum ∧ o = .beatitudoUniversalis) ∨
+    (a = .elicitusPauliSubBonumApparens ∧ o = .delectatioApparensDeficiens)
+  apprehenditurSubRationeBoni            := fun _ => True
+  bonumVerum                             := fun o =>
+    o = .beatitudoUniversalis ∨ o = .medicinaSalutis
+  bonumApparens                          := fun o => o = .delectatioApparensDeficiens
+  subRationeMaliPerSe                    := fun _ _ => False
+  vultFinemPropterQuem                   := fun o => o = .beatitudoUniversalis
+  vultMediumUtAdFinem                    := fun o => o = .medicinaSalutis
+  actusPropriusVoluntatisCircaFinem      := fun _ o => o = .beatitudoUniversalis
+  electioCircaMedia                      := fun _ m => m = .medicinaSalutis
+  tenditAdActu                           := fun a o =>
+    (a = .elicitusPetriInFinemEtMedium ∧ (o = .beatitudoUniversalis ∨ o = .medicinaSalutis)) ∨
+    (a = .elicitusPetriInFinemSolum ∧ o = .beatitudoUniversalis)
+  potentiaImmaterialis                   := fun _ => True
+  ensCorporeum                           := fun e =>
+    e = .corpusNaturaleLapideum ∨ e = .animalIrrationaleBrutum ∨ e = .panisSubstantia
+  corpusCaeleste                         := fun e => e = .corpusNaturaleLapideum
+  movetDirecte                           := fun e _ => e = .deusActusPurus
+  movetSecundumModum                     := fun e w m =>
+    match m with
+    | .quoadExercitium      => e = .deusActusPurus
+    | .quoadSpecificationem =>
+      e = .habitusQualitasInhaerens ∨
+      e = .albedoInhaerens ∨
+      (e = .angelusMichael ∧ w.possessor = christusComprehensorHumanitas)
+  movetPerModumCausalitatis              := fun e _ cm =>
+    match cm with
+    | .perSe       => e = .deusActusPurus ∨ e = .habitusQualitasInhaerens
+    | .perAccidens => e = .albedoInhaerens ∨ e = .corpusNaturaleLapideum
+  necessitatVoluntatem                   := fun _ _ => False
+  movetPerAccidensViaCorpusEtSensum      := fun e _ => e = .corpusNaturaleLapideum
+  movetSeipsamRespectu                   := fun _ f m =>
+    f = .beatitudoUniversalis ∧ m = .medicinaSalutis
+  movetInteriusVoluntatemExercitio       := fun e _ => e = .deusActusPurus
+  actualiterConsideratur                 := fun ag o =>
+    ag = christusComprehensorHumanitas ∧ o = .beatitudoUniversalis
+  movetEfficaciterContingenter           := fun e w a =>
+    e = .deusActusPurus ∧ w.possessor = petrusViator ∧ a = .elicitusPetriInFinemEtMedium
   q9a5_celestial_body_only_per_accidens_via_body_and_sense :=
     CausalitasModus.perAccidens ≠ CausalitasModus.perSe ∧
     omega0Ontologia.materiaPrima (.homo petrusViator)
-  q9a6_only_actus_purus_moves_interiorly_quoad_exercitium :=
-    omega0Ontologia.esseIdemCumEssentia .deusActusPurus ∧
-    ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus ∧
-    ¬ omega0Ontologia.materiaPrima .deusActusPurus
-  q9a6_no_creature_moves_will_interiorly_quoad_exercitium :=
-    omega0Ontologia.gradus .angelusMichael ≠ GradusEntis.actusPurusDeus ∧
-    omega0Ontologia.habetPotentiamPass .angelusMichael
-  -- Q. 10: De modo quo voluntas movetur
-  q10a1_will_moved_naturally_to_bonum_in_communi :=
-    omega0Ontologia.formaSubstantialis (.homo petrusViator) ∧
-    omega0Ontologia.formaSubstantialis (.homo paulusViator)
-  q10a1_natural_motion_excludes_violence :=
-    actusPetriDeliberatus.intrinsecum = true ∧ actusPetriDeliberatus.coactioExterna = false
-  q10a2_no_object_necessitates_exercitium_in_via :=
-    petrusViator.statusViae = StatusViae.inVia ∧
-    StatusViae.inVia ≠ StatusViae.comprehensorBeatus
-  q10a2_complete_good_suppositional_necessity_specification :=
-    ∀ p : Prop, omega0OrdoModalis.necessariumExSuppositione p → omega0OrdoModalis.possibile p
-  q10a2_particular_good_no_necessity_absolute_or_spec :=
-    omega0OrdoModalis.conveniens (paulusViator ∈ witnessUniverse.agents) ∧
-    ¬ omega0OrdoModalis.necessariumAbsolute (paulusViator ∈ witnessUniverse.agents)
-  q10a3_lower_appetite_no_necessity_with_reason :=
-    actusPetriDeliberatus.ususRationis = true ∧
-    actusPauliExMetu.ususRationis = true ∧
-    petrusViator ≠ paulusViator
-  q10a3_passion_binding_reason_drops_to_actusHominis :=
-    GenusActus.actusHumanus ≠ GenusActus.actusHominis ∧
-    paulusViator.statusViae = StatusViae.inVia
-  q10a4_god_preserves_nature_moves_without_violence :=
-    (stepGratia paulusViator).personId = paulusViator.personId ∧
-    (stepGratia paulusViator).statusViae = paulusViator.statusViae ∧
-    (stepGratia paulusViator).characters = paulusViator.characters
-  q10a4_efficacious_motion_preserves_contingency_not_absolute_nec :=
-    omega0OrdoModalis.conveniens ((stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true) ∧
-    ¬ omega0OrdoModalis.necessariumAbsolute ((stepGratia paulusViator).graceAndHabits.sanctifyingGrace = true)
-  -- Explicit non-bijective Disputatio soundness flags
-  disputatio_q6a8_sound :=
-    disputatio_I_II_q6_a8.numObj = 3 ∧
-    disputatio_I_II_q6_a8.numRes = 0 ∧
-    disputatio_I_II_q6_a8.directResp = [.obj 1, .obj 2, .obj 3]
-  disputatio_q8a1_sound :=
-    (2, [NodusDisputationis.obj 1, .obj 2, .obj 3], ModusResponsionis.refutedPremise) ∈
-      disputatio_I_II_q8_a1.resEdges
-  disputatio_q8a3_sound :=
-    disputatio_I_II_q8_a3.numRes = 4 ∧
-    (4, [NodusDisputationis.sc 1], ModusResponsionis.qualifiedSedContra) ∈
-      disputatio_I_II_q8_a3.resEdges
-  -- Isolated Scholastic bridge premises (IP-0061..IP-0065)
-  ip := defaultIP
 
-/-- Proof that the canonical `Ω₀` witness `witnessState` satisfies the full `RespondeoBody` of `I_II_Q06_Q10_DeActibusHumanis`. -/
+/-- Proof that the canonical `Ω₀` witness `witnessState` satisfies `RespondeoBody`. -/
 theorem witness_satisfies_body : RespondeoBody witnessState := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, defaultIP_conjunction⟩
   · -- RespondeoQ6
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨rfl, rfl, rfl, by simp [witnessUniverse, Ω₀]⟩
-    · intro _; exact Iff.rfl
-    · exact ⟨rfl, fun h => GenusActus.noConfusion h⟩
-    · refine ⟨?_, ?_⟩
-      · intro h; simp [voluntariumEntitatisPred, omega0Ontologia, gradusOf] at h
-      · intro h; simp [omega0Ontologia, gradusOf] at h
-    · rfl
-    · intro a ha
-      rcases ha with rfl | rfl <;> rfl
-    · exact ⟨⟨rfl, rfl⟩, fun h => CausalitasModus.noConfusion h⟩
-    · intro a ha
-      cases h1 : a.potest <;> cases h2 : a.debet
-      · exact Or.inl rfl
-      · exact Or.inl rfl
-      · exact Or.inr rfl
-      · exact absurd ⟨h1, h2⟩ ha
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨rfl, rfl⟩
-    · intro a hExt hVol
-      have hFalse := hVol.2.2
-      rw [hExt] at hFalse
-      exact Bool.noConfusion hFalse
-    · intro _ hVol
-      exact hVol.2.2
-    · exact ⟨⟨rfl, rfl, rfl⟩, rfl⟩
-    · exact ⟨⟨rfl, rfl⟩, fun h => RespectusVoluntarii.noConfusion h⟩
-    · exact ⟨rfl, rfl, fun h => RespectusVoluntarii.noConfusion h⟩
-    · exact ⟨fun h => GenusActus.noConfusion h, rfl⟩
-    · exact ⟨rfl, fun h => ModusIgnorantiae.noConfusion h⟩
-    · exact ⟨rfl, fun h => ModusIgnorantiae.noConfusion h⟩
-    · exact ⟨rfl, fun h => ModusIgnorantiae.noConfusion h⟩
-  · -- RespondeoQ7
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨rfl, by intro h; simp [omega0Ontologia, gradusOf] at h⟩
-    · exact ⟨trivial, rfl⟩
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨rfl, rfl, rfl⟩
-    · exact sedes_et_tullius_harmonia.2.2.2.2.2.2.2.2.2
-    · exact ⟨rfl, rfl, rfl⟩
-    · exact prioritas_cur_circaQuid.2.2.1
-    · exact ⟨prioritas_cur_circaQuid.2.1, prioritas_cur_circaQuid.2.2.2⟩
+    · -- q6.a1
+      refine ⟨?_, ?_, ⟨.elicitusPetriInFinemEtMedium, rfl, trivial, rfl, rfl⟩⟩
+      · intro a hNoOm hIntr hCog hRat hNoIgn
+        cases a <;> simp [witnessState, estOmissioOmega0, principiumIntrinsecumOmega0,
+          cognitioFinisOmega0, habetUsumRationisOmega0, modusIgnorantiaeOmega0,
+          voluntariumQualOmega0, voluntariumSimpliciterOmega0, genusActusOmega0] at hNoOm hIntr hCog hRat hNoIgn ⊢
+      · intro a hVol hNoOm
+        cases a <;> simp [witnessState, voluntariumQualOmega0, voluntariumSimpliciterOmega0,
+          estOmissioOmega0, principiumIntrinsecumOmega0, cognitioFinisOmega0] at hVol hNoOm ⊢
+    · -- q6.a2
+      refine ⟨?_, ?_, ⟨.motusBrutiSensitivus, rfl, rfl⟩⟩
+      · intro a hBr
+        cases a <;> simp [witnessState, omega0Ontologia, gradusOf, agensActusOmega0,
+          cognitioFinisOmega0, voluntariumQualOmega0, voluntariumSimpliciterOmega0] at hBr ⊢
+      · intro a hBr hImp
+        cases a <;> simp [witnessState, omega0Ontologia, gradusOf, agensActusOmega0,
+          cognitioFinisOmega0, voluntariumQualOmega0] at hBr hImp ⊢
+    · -- q6.a3
+      refine ⟨?_, ?_, ⟨.omissioCulposaPetri, rfl, rfl, rfl⟩, ⟨.omissioImpossibilisPauli, rfl, by decide⟩⟩
+      · intro a hPS
+        cases a <;> simp [witnessState, modusVoluntariiCausalitasOmega0, habetActumInterioremOmega0] at hPS ⊢
+      · intro a hOm
+        cases a <;> simp [witnessState, estOmissioOmega0, habetActumInterioremOmega0,
+          modusVoluntariiCausalitasOmega0, voluntariumQualOmega0, voluntariumSimpliciterOmega0,
+          potestAgereOmega0, debetAgereOmega0] at hOm ⊢
+    · -- q6.a4
+      refine ⟨?_, ?_, ⟨⟨petrusViator⟩, .elicitusPetriInFinemEtMedium, Or.inl ⟨rfl, rfl⟩⟩,
+              ⟨⟨petrusViator⟩, .imperatusExteriorCoercibilis, ⟨rfl, rfl⟩, Or.inl rfl⟩⟩
+      · intro w a hEl
+        rcases hEl with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;>
+          simp [witnessState, omega0OrdoModalis]
+      · intro w a ⟨hEl, ⟨_, hImp⟩⟩
+        rcases hEl with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> cases hImp
+    · -- q6.a5
+      refine ⟨?_, ⟨.actusCoactusViolentus, rfl⟩⟩
+      intro a rfl
+      exact ⟨rfl, trivial, id⟩
+    · -- q6.a6
+      refine ⟨?_, ⟨.actusExMetuPauli, rfl⟩⟩
+      intro a rfl
+      exact ⟨(fun h => by cases h), trivial, id, trivial⟩
+    · -- q6.a7
+      refine ⟨?_, ?_, ⟨.actusExConcupiscentiaCumRatione, Or.inl rfl, trivial⟩,
+              ⟨.actusExConcupiscentiaLigataRatione, Or.inr rfl, id⟩⟩
+      · intro a hC hR
+        rcases hC with rfl | rfl
+        · exact ⟨trivial, rfl, trivial, id, id⟩
+        · exact False.elim hR
+      · intro a hC hNR
+        rcases hC with rfl | rfl
+        · exact False.elim (hNR trivial)
+        · exact ⟨(fun h => by cases h), id, id⟩
+    · -- q6.a8
+      refine ⟨?_, ?_, ?_,
+              ⟨.actusIgnorantiaConcomitans, rfl⟩,
+              ⟨.actusIgnorantiaConsequens, rfl, rfl⟩,
+              ⟨.actusIgnorantiaAntecedensCausalis, rfl, (fun h => by cases h), rfl⟩⟩
+      · intro a hM
+        cases a <;> simp [witnessState, modusIgnorantiaeOmega0, involuntariumQualOmega0,
+          voluntariumQualOmega0, voluntariumSimpliciterOmega0] at hM ⊢
+      · intro a hM hV
+        cases a <;> simp [witnessState, modusIgnorantiaeOmega0, involuntariumQualOmega0,
+          voluntariumQualOmega0, voluntariumSimpliciterOmega0] at hM hV ⊢
+      · intro a hM ⟨hNV, hCaus⟩
+        cases a <;> simp [witnessState, modusIgnorantiaeOmega0, involuntariumQualOmega0,
+          voluntariumQualOmega0, voluntariumSimpliciterOmega0] at hM hNV hCaus ⊢
+  · -- RespondeoQ7
+    refine ⟨⟨fun _ => rfl, ⟨⟨.cur⟩, .elicitusPetriInFinemEtMedium, rfl, rfl⟩⟩,
+            ⟨⟨.cur⟩, rfl⟩,
+            ⟨fun s => ⟨⟨s⟩, rfl⟩, rfl⟩,
+            ⟨?_, ?_, ?_, ?_⟩⟩
+    · intro c; cases c with | mk s => cases s <;> decide
+    · intro c; cases c with | mk s => cases s <;> decide
+    · intro c₁ c₂ h1 h2
+      cases c₁ with | mk s₁ => cases c₂ with | mk s₂ =>
+        cases s₁ <;> cases s₂ <;> simp [witnessState] at h1 h2 <;> decide
+    · intro c₁ c₂ h1 h2 h3
+      cases c₁ with | mk s₁ => cases c₂ with | mk s₂ =>
+        cases s₁ <;> cases s₂ <;> simp [witnessState] at h1 h2 h3 <;> decide
   · -- RespondeoQ8
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨fun h => AnalogiaEntis.noConfusion h, rfl, rfl⟩
-    · exact ⟨fun h => CausalitasModus.noConfusion h, rfl⟩
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨fun h => SpeciesCircumstantiae.noConfusion h,
-        fun h => ModusMotionisVoluntatis.noConfusion h⟩
-    · exact ⟨rfl, rfl⟩
-    · dsimp [witnessState]; decide
-    · exact ⟨rfl, rfl⟩
+    refine ⟨?_, ?_, ?_⟩
+    · -- q8.a1
+      refine ⟨?_, ?_,
+              ⟨.elicitusPetriInFinemSolum, .beatitudoUniversalis, Or.inr (Or.inl ⟨rfl, rfl⟩), Or.inl rfl⟩,
+              ⟨.elicitusPauliSubBonumApparens, .delectatioApparensDeficiens,
+                Or.inr (Or.inr ⟨rfl, rfl⟩), rfl, (fun h => by rcases h with h | h <;> cases h)⟩⟩
+      · intro a o hV
+        rcases hV with ⟨_, rfl | rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩
+        · exact ⟨trivial, Or.inl (Or.inl rfl), id⟩
+        · exact ⟨trivial, Or.inl (Or.inr rfl), id⟩
+        · exact ⟨trivial, Or.inl (Or.inl rfl), id⟩
+        · exact ⟨trivial, Or.inr rfl, id⟩
+      · intro o
+        cases o <;> simp [witnessState]
+    · -- q8.a2
+      refine ⟨?_, fun _ _ h => h, fun _ _ h => h,
+              ⟨⟨petrusViator⟩, .beatitudoUniversalis, .medicinaSalutis, rfl, rfl, (fun h => by cases h)⟩⟩
+      intro _ o hOr
+      rcases hOr with rfl | rfl <;> rfl
+    · -- q8.a3
+      refine ⟨⟨.elicitusPetriInFinemSolum, .beatitudoUniversalis, rfl, Or.inr ⟨rfl, rfl⟩, ?_⟩,
+              ?_,
+              ⟨.beatitudoUniversalis, .medicinaSalutis, (fun h => by cases h), rfl, rfl, rfl,
+                ⟨.elicitusPetriInFinemEtMedium, Or.inl ⟨rfl, Or.inl rfl⟩, Or.inl ⟨rfl, Or.inr rfl⟩⟩⟩⟩
+      · intro m rfl hT
+        rcases hT with ⟨hA, _⟩ | ⟨_, hO⟩
+        · cases hA
+        · cases hO
+      · intro m rfl
+        exact ⟨.beatitudoUniversalis, rfl, rfl⟩
   · -- RespondeoQ9
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact fun h => ModusMotionisVoluntatis.noConfusion h
-    · exact fun h => ModusMotionisVoluntatis.noConfusion h
-    · exact ⟨fun h => CausalitasModus.noConfusion h, rfl⟩
-    · simp [witnessState, omega0OrdoModalis, witnessUniverse, Ω₀]
-    · intro x hx
-      cases x <;> simp [omega0Ontologia, gradusOf] at hx ⊢
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨by simp [omega0Ontologia], by simp [omega0Ontologia]⟩
-    · exact ⟨rfl, by simp [omega0Ontologia]⟩
-    · exact ⟨by intro h; simp [omega0Ontologia, gradusOf] at h, cosmologia_mutabilis⟩
-    · exact fun _ _ => ⟨fun h => CausalitasModus.noConfusion h, trivial⟩
-    · exact actusPurus_excludit_compositionem omega0Ontologia .deusActusPurus rfl
-    · exact ⟨by intro h; simp [omega0Ontologia, gradusOf] at h, by simp [omega0Ontologia]⟩
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    · -- q9.a1
+      exact ⟨fun _ => ⟨Or.inl rfl, (fun h => by cases h)⟩, fun _ => rfl⟩
+    · -- q9.a2
+      exact ⟨fun _ => ⟨(fun h => by cases h),
+                       (fun h => by rcases h with h | h <;> cases h),
+                       (fun h => by cases h)⟩,
+             ⟨petrusViator, Or.inl rfl, Or.inr (Or.inl rfl)⟩⟩
+    · -- q9.a3
+      refine ⟨?_, ?_, ⟨⟨petrusViator⟩, .beatitudoUniversalis, .medicinaSalutis, rfl, rfl⟩⟩
+      · intro _ x ⟨h1, h2⟩
+        exact absurd (h1.symm.trans h2) (by decide)
+      · intro _ f m ⟨hf, hm⟩
+        subst hf; subst hm
+        exact ⟨(fun h => by cases h), (fun h => by cases h), rfl, rfl, rfl⟩
+    · -- q9.a4
+      intro ag
+      exact ⟨(by simp [witnessState, omega0Ontologia]), rfl, (fun h => by cases h), rfl⟩
+    · -- q9.a5
+      refine ⟨fun _ => trivial, fun _ rfl => Or.inl rfl,
+              ⟨.corpusNaturaleLapideum, ⟨petrusViator⟩, rfl, Or.inl rfl, trivial⟩,
+              ?_, ?_⟩
+      · intro c _ hCorp _
+        rcases hCorp with rfl | rfl | rfl <;>
+          exact ⟨(fun h => by cases h),
+                 (fun h => by cases h),
+                 (fun h => by rcases h with h | h | ⟨h, _⟩ <;> cases h),
+                 id⟩
+      · intro _ _
+        exact ⟨⟨fun h => CausalitasModus.noConfusion h, trivial⟩,
+               ⟨.corpusNaturaleLapideum, ⟨petrusViator⟩, rfl, rfl⟩⟩
+    · -- q9.a6
+      exact ⟨⟨.deusActusPurus, rfl, fun _ => rfl⟩,
+             (fun e _ h => by subst h; rfl),
+             ⟨.angelusMichael, (fun h => by cases h), fun _ h => EntitasUniversi.noConfusion h⟩⟩
   · -- RespondeoQ10
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨trivial, trivial⟩
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨rfl, fun h => StatusViae.noConfusion h⟩
-    · intro p hp
-      exact hp
-    · exact ⟨by simp [omega0OrdoModalis, witnessUniverse, Ω₀], fun h => h.2⟩
-    · exact ⟨rfl, rfl, omega0_non_trivial_agents⟩
-    · exact ⟨fun h => GenusActus.noConfusion h, rfl⟩
-    · exact ⟨rfl, rfl, rfl⟩
-    · exact ⟨rfl, fun h => h.2⟩
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · -- q10.a1
+      refine ⟨fun _ => ⟨.beatitudoUniversalis, rfl, rfl⟩, ?_⟩
+      intro _ a hEl
+      rcases hEl with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> simp [witnessState]
+    · -- q10.a2
+      refine ⟨fun _ _ _ => ⟨id, id⟩, ?_, ?_,
+              ⟨christusComprehensorHumanitas, .beatitudoUniversalis, rfl, rfl, rfl⟩,
+              ⟨petrusViator, .medicinaSalutis, rfl, rfl⟩⟩
+      · intro ag o _ ⟨hag, ho⟩
+        subst hag; subst ho
+        exact Or.inr (Or.inr ⟨rfl, rfl⟩)
+      · intro _ o _ hPart
+        cases o <;> simp [witnessState, naturaBoniOmega0] at hPart
+        exact ⟨id, (fun h => by rcases h with h | h | ⟨h, _⟩ <;> cases h)⟩
+    · -- q10.a3
+      refine ⟨?_, ?_, ⟨.actusExConcupiscentiaLigataRatione, rfl⟩⟩
+      · intro _ a hR
+        cases a <;> simp [witnessState, habetUsumRationisOmega0, omega0OrdoModalis] at hR ⊢
+      · intro a hL
+        cases a <;> simp [witnessState] at hL
+        exact ⟨id, rfl⟩
+    · -- q10.a4
+      refine ⟨?_, ?_, ⟨.deusActusPurus, ⟨petrusViator⟩, .elicitusPetriInFinemEtMedium, rfl, rfl, rfl⟩⟩
+      · intro g _ hg
+        cases g <;> simp [witnessState, omega0Ontologia, gradusOf] at hg ⊢
+      · intro g _ a ⟨hg, hW, ha⟩
+        subst hg; subst ha
+        exact ⟨rfl, rfl, trivial, ⟨rfl, hW, rfl⟩, ⟨rfl, hW, rfl⟩, id⟩
   · -- DisputatioSoundness
-    exact ⟨⟨rfl, rfl, rfl⟩,
-      by dsimp [witnessState]; simp [disputatio_I_II_q8_a1],
-      ⟨rfl, q8a3_res4_targets_sed_contra.1⟩,
-      q6a8_non_bijective,
-      q8a1_non_bijective,
-      q8a3_non_bijective⟩
-  · -- ImplicitPremisesSoundness
-    exact defaultIP_conjunction
+    refine ⟨⟨rfl, rfl, rfl, (fun r => nomatch r), fun _ _ => rfl⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, fun _ _ => rfl⟩,
+            ⟨rfl, rfl, rfl, rfl, fun _ _ => rfl, fun _ _ => rfl⟩,
+            ?_⟩
+    intro art hBij
+    refine ⟨hBij, ?_, ?_⟩
+    · intro n _
+      simp [witnessState, mappaOrdinariaOmega0, hBij]
+    · intro r o hNe
+      simp [witnessState, mappaOrdinariaOmega0, hNe]
 
 /-- Confirming that `witnessState`'s isolated bridge premises (`defaultIP`) strictly differ from `suspendedIP`. -/
 theorem witness_ip_ne_suspended : witnessState.ip ≠ suspendedIP := by
@@ -417,13 +518,13 @@ theorem witness_ip_ne_suspended : witnessState.ip ≠ suspendedIP := by
 
 /-- Physics-invariance verification over `Ω₀` contrasting `historicalPhysIP` and `detachedPhysIP`. -/
 theorem witness_physics_invariant :
-    witnessState.q9a5_celestial_body_no_direct_or_necessitating_motion ∧
     @PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis.ip_phys_0061_corpora_caelestia_et_appetitus_sensitivus
       AristotelianPtolemaicCosmology historicalPhysIP ∧
     ¬ @PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis.ip_phys_0061_corpora_caelestia_et_appetitus_sensitivus
-      ModernDetachedCosmology detachedPhysIP := by
+      ModernDetachedCosmology detachedPhysIP ∧
+    witnessState.q9a5_celestial_body_only_per_accidens_via_body_and_sense := by
   have hInv := respondeoBody_physics_invariant witnessState witness_satisfies_body
     historicalPhysIP detachedPhysIP
-  exact ⟨hInv.1.2.2, hInv.2.1.1, hInv.2.2.1⟩
+  exact ⟨hInv.2.1.1, hInv.2.2.1, hInv.2.1.2⟩
 
 end FormalSumma.Models.I_II_Q06_Q10_DeActibusHumanisModel

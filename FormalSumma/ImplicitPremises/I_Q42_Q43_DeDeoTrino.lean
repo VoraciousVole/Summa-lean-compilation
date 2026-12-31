@@ -275,4 +275,47 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0421_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0421` .. `bridge_ip_0424`) -/
+
+/-- Deductive bridge for `IP-0421`: equality of virtual greatness among the three Persons flows from numerical identity of `EssentiaDivina` with distinct constitutive relations. -/
+theorem bridge_ip_0421_aequalitas_personarum
+    {Ess : Type}
+    (P : ImplicitPremisesI_Q42_Q43_DeDeoTrino) (T : SystemaTrinitarium Ess)
+    (hIP : P.ip_0421_quantitas_virtutis_et_aequalitas_essentiae)
+    (hTri : P.ip_0421_quantitas_virtutis_et_aequalitas_essentiae →
+      PersonaDivina.pater ≠ PersonaDivina.filius ∧
+      PersonaDivina.filius ≠ PersonaDivina.spiritusSanctus) :
+    T.essentiaPersonae .pater = T.essentiaPersonae .filius ∧
+    T.essentiaPersonae .filius = T.essentiaPersonae .spiritusSanctus ∧
+    T.relatioConstitutiva .pater ≠ T.relatioConstitutiva .filius ∧
+    T.relatioConstitutiva .filius ≠ T.relatioConstitutiva .spiritusSanctus := by
+  rcases hTri hIP with ⟨hPF, hFS⟩
+  exact ⟨(T.idemReCumEssentia .pater).trans (T.idemReCumEssentia .filius).symm,
+         (T.idemReCumEssentia .filius).trans (T.idemReCumEssentia .spiritusSanctus).symm,
+         T.distinctioOppositione .pater .filius hPF,
+         T.distinctioOppositione .filius .spiritusSanctus hFS⟩
+
+/-- Deductive bridge for `IP-0423`: Trinitarian *circumincessio* preserves symmetric, irreflexive opposition of origin (`relatioOppositionis`). -/
+theorem bridge_ip_0423_circumincessio_oppositio
+    (P : ImplicitPremisesI_Q42_Q43_DeDeoTrino) (r1 r2 : RelatioRealis)
+    (hIP : P.ip_0423_circumincessio_essentiae_et_relationum)
+    (hOpp : P.ip_0423_circumincessio_essentiae_et_relationum →
+      relatioOppositionis r1 r2 = true) :
+    relatioOppositionis r2 r1 = true ∧ r1 ≠ r2 := by
+  have hr := hOpp hIP
+  cases r1 <;> cases r2 <;> simp [relatioOppositionis] at hr ⊢
+
+/-- Deductive bridge for `IP-0424`: temporal divine mission preserves divine immutability (`actusPurus_excludit_compositionem`) and fitting possibility (`conv_impl_poss`). -/
+theorem bridge_ip_0424_missio_actus_purus_conveniens
+    {U : Type}
+    (P : ImplicitPremisesI_Q42_Q43_DeDeoTrino) (O : OntologiaPrima U) (M : OrdoModalis)
+    (g : U) (missio : Prop)
+    (hIP : P.ip_0424_missio_relatio_temporalis_sine_mutatione)
+    (hMis : P.ip_0424_missio_relatio_temporalis_sine_mutatione →
+      O.gradus g = GradusEntis.actusPurusDeus ∧ M.conveniens missio) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    M.possibile missio := by
+  rcases hMis hIP with ⟨hg, hConv⟩
+  exact ⟨actusPurus_excludit_compositionem O g hg, M.conv_impl_poss missio hConv⟩
+
 end FormalSumma.ImplicitPremises.I_Q42_Q43_DeDeoTrino

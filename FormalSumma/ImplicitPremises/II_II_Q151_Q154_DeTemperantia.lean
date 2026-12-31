@@ -189,4 +189,40 @@ theorem ip_phys_1511_cosmology_sensitive :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨⟨trivial, trivial⟩, ip_phys_1511_refuted_under_modern_cosmology detachedPhysIP⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_1511` .. `bridge_ip_1514`) -/
+
+/-- Deductive bridge for `IP-1511`: chastity moderates venereal pleasures according to `mediumRationis` (`≠ mediumRei`) in `substantiaCompositaRationalis` (`≠ substantiaCorporeaBruta`). -/
+theorem bridge_ip_1511_castitas_medium_rationis
+    (P : ImplicitPremisesII_II_Q151_Q154_DeTemperantia) (mv : MediumVirtutis) (ge : GradusEntis)
+    (hIP : P.ip_1511_faculty_psychology_touch_species_preservation)
+    (hCas : P.ip_1511_faculty_psychology_touch_species_preservation →
+      mv = MediumVirtutis.mediumRationis ∧ ge = GradusEntis.substantiaCompositaRationalis) :
+    mv ≠ MediumVirtutis.mediumRei ∧ ge ≠ GradusEntis.substantiaCorporeaBruta := by
+  rcases hCas hIP with ⟨hmv, hge⟩
+  rw [hmv, hge]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-1512`: primacy of consecrated virginity over marriage obeys `distinguo_simpliciter_secundumQuid` and evangelical counsel fittingness (`conv_impl_poss`). -/
+theorem bridge_ip_1512_virginitas_conveniens_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesII_II_Q151_Q154_DeTemperantia) (M : OrdoModalis)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus) (virg : Prop)
+    (hIP : P.ip_1512_spiritual_contemplative_primacy_collective_precept)
+    (hVirg : P.ip_1512_spiritual_contemplative_primacy_collective_precept →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x ∧ M.conveniens virg) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧ M.possibile virg := by
+  rcases hVirg hIP with ⟨hNS, hSec, hConv⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec, M.conv_impl_poss virg hConv⟩
+
+/-- Deductive bridge for `IP-1514`: nocturnal or involuntary bodily commotion (`actusHominis`) is separated from deliberate mortal consent (`actusHumanus`) and `perSe` (`≠ perAccidens`) imputation. -/
+theorem bridge_ip_1514_consensus_actus_humanus
+    (P : ImplicitPremisesII_II_Q151_Q154_DeTemperantia) (ga : GenusActus) (m : CausalitasModus)
+    (hIP : P.ip_1514_voluntary_consensus_and_appetite_interference)
+    (hCon : P.ip_1514_voluntary_consensus_and_appetite_interference →
+      ga = GenusActus.actusHumanus ∧ m = CausalitasModus.perSe) :
+    ga ≠ GenusActus.actusHominis ∧ m ≠ CausalitasModus.perAccidens := by
+  rcases hCon hIP with ⟨hga, hm⟩
+  rw [hga, hm]
+  exact ⟨by decide, by decide⟩
+
 end FormalSumma.ImplicitPremises.II_II_Q151_Q154_DeTemperantia

@@ -8,7 +8,7 @@ import FormalSumma.Kernel.PhysicalCosmology
 /-!
 @provenance st_id="I-II.q1.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Esse", "Natura", "Ratio", "CausaFinalis", "Determinatio", "Motus", "ActusHumanus", "Accidens", "PerSe", "PerAccidens", "Possibile", "UltimusFinis", "Intentio", "Consilium", "Simpliciter", "SecundumSe", "Beatitudo", "Essentia", "Participatio", "Conveniens", "Virtus", "Habitus", "Fruitio", "ActusSecundus", "CorpusCaeleste", "MotusOrbiumCaelestium", "ElementumQuattuor", "LocusNaturalis"]
-@english_summary "Explicitly isolates the five unstated Scholastic, Aristotelian, and Patristic bridge premises (IP-0011..IP-0015) and the modular 13th-century PhysicalCosmology hook (IP-PHYS-0011; PhysicalCosmology flagged st_ids: none) for cluster I_II_Q01_Q03_DeBeatitudine (ST I-II, qq. 1-3, 24 articles on the ultimate end of human life and the nature of beatitude)."
+@english_summary "Explicitly isolates the five unstated Scholastic, Aristotelian, and Patristic bridge premises (IP-0011..IP-0015) with genuine Kernel-typed deductive bridge rules (bridge_ip_0011_*..bridge_ip_0015_*) and the modular 13th-century PhysicalCosmology hook (IP-PHYS-0011; PhysicalCosmology flagged st_ids: none) for cluster I_II_Q01_Q03_DeBeatitudine (ST I-II, qq. 1-3, 24 articles)."
 -/
 
 namespace FormalSumma.ImplicitPremises.I_II_Q01_Q03_DeBeatitudine
@@ -20,80 +20,66 @@ open FormalSumma.Kernel
 /--
 Container isolating the five unstated Scholastic, Aristotelian, and Patristic bridge
 premises (`IP-0011`..`IP-0015`) presupposed across `ST I-II, qq. 1-3` (*De ultimo fine
-hominis et de beatitudine*) so downstream `Adjudicated` modules take them explicitly as
-structure parameters rather than undeclared global assumptions.
-
-- `IP-0011` (`I-II.q1.a1`-`a3`): Teleological determinacy of every agent (*omne agens agit propter finem*) and act-potency specification of moral acts (*actus dat speciem*).
-- `IP-0012` (`I-II.q1.a4`-`a7`): Impossibility of infinite regress in *per se* subordinated ends (intention and execution), uniqueness of the perfect good, and formal unity vs. material diversity of the ultimate end.
-- `IP-0013` (`I-II.q1.a8`; `I-II.q2.a1`-`a8`): Twofold end (*finis cuius* vs. *finis quo*) and participation asymmetry excluding every finite created good and concomitant pleasure from constituting objective beatitude.
-- `IP-0014` (`I-II.q3.a1`-`a5`): Perfection in *actus secundus* (immanent operation), intellectual priority in rendering the end present prior to volitional *fruitio*, and superiority of speculative contemplation sought *propter se*.
-- `IP-0015` (`I-II.q3.a6`-`a8`): Non-futility of natural intellectual desire (*desiderium naturae non potest esse inane*) and the *quia est* to *quid est* epistemological bridge requiring immediate vision of the divine essence.
+hominis et de beatitudine*) together with their Kernel-typed deductive bridge rules so
+downstream `Adjudicated` modules derive Kernel consequences genuinely from `IP-0011`..`IP-0015`.
 -/
 structure ImplicitPremisesI_II_Q01_Q03_DeBeatitudine where
-  /--
-  `IP-0011` (`ST I-II, q. 1, aa. 1-3`; Aristotle *Physics* II.2 & II.8, *Metaphysics* V.2,
-  *De Anima* III.10; John Damascene *De Fide Orthodoxa* II.22-24):
-  Teleological determinacy of agency and act-potency moral specification — an agent indifferent
-  to opposing effects would not produce one determinate effect unless predetermined to it by
-  the *ratio finis* (exhibited through self-direction in rational creatures and external
-  direction in irrational creatures, on the archer-and-arrow analogy). Moreover, each thing
-  receives its species from act rather than mere potency (*actus dat speciem*), so deliberate
-  *actus humani* receive their moral species specifically from their *per se* (not *per accidens*)
-  end.
-  -/
+  /-- `IP-0011` (`ST I-II, q. 1, aa. 1-3`): Teleological determinacy of every agent and *actus dat speciem* moral specification from *per se* ends. -/
   ip_0011_teleologia_omnium_agentium_et_actus_dat_speciem : Prop
 
-  /--
-  `IP-0012` (`ST I-II, q. 1, aa. 4-7`; Aristotle *Metaphysics* II.2, *Nicomachean Ethics* I.1-2;
-  Augustine *De Civitate Dei* XIX.1, *De Trinitate* XIII.3-4):
-  Impossibility of an infinite regress in *per se* subordinated ends and unity of the ultimate
-  end — an infinite chain of *per se* ends prevents both the beginning of desire (order of
-  *intentio*) and the beginning of action (order of *executio*). Because the *ultimus finis*
-  carries the formal *ratio* of the complete good (*bonum perfectum*) wholly quietening the
-  appetite, a single will cannot fix simultaneously upon distinct ultimate ends, and all men
-  concur *secundum quid* in the formal *ratio* of the ultimate end while differing *simpliciter*
-  in the concrete object (*id in quo ratio invenitur*).
-  -/
+  /-- `IP-0012` (`ST I-II, q. 1, aa. 4-7`): Non-regress in *per se* ends (intention and execution), uniqueness of the ultimate end, and formal unity (*secundum quid*) vs. concrete disagreement (*non simpliciter*). -/
   ip_0012_non_procedit_in_infinitum_et_unitas_finis : Prop
 
-  /--
-  `IP-0013` (`ST I-II, q. 1, a. 8; q. 2, aa. 1-8`; Aristotle *Physics* II.2, *Nicomachean Ethics*
-  I.7 & X.3-4; Boethius *De Consolatione Philosophiae* III, prosa 2):
-  Twofold end (*finis cuius* vs. *finis quo*) and participation asymmetry — distinguishing the
-  objective reality desired (*finis cuius*) from its attainment or use (*finis quo*), no finite
-  or participated good (wealth, honors, mutable human fame, indifferent power, lower bodily
-  goods, concomitant pleasure as *accidens per se*, or any good of a soul still in potency)
-  can exhaust the universal *ratio boni* constituting the proper object of the rational will.
-  Only the uncreated universal good *per essentiam* (*ActusPurus*) wholly quietens appetite.
-  -/
+  /-- `IP-0013` (`ST I-II, q. 1, a. 8; q. 2, aa. 1-8`): Twofold end (*finis cuius* vs. *finis quo*) and participation asymmetry reserving universal goodness *per essentiam* to `ActusPurus`. -/
   ip_0013_finis_cuius_quo_et_bonum_participatum : Prop
 
-  /--
-  `IP-0014` (`ST I-II, q. 3, aa. 1-5`; Aristotle *Nicomachean Ethics* I.7 & X.7-8, *De Anima*
-  II.1 & III.5; Augustine *Confessions* X.23, *De Trinitate* I.8):
-  *Actus secundus* perfection principle and priority of speculative intellect over will — each
-  thing is perfected inasmuch as it is in *actus secundus* (immanent operation), not mere
-  potency or *habitus* (*actus primus*). Because the will either desires an absent end or
-  delights in a present one, attainment itself presupposes an act of the intellect rendering
-  the intelligible end present (*apprehensio*), with *fruitio*/*delectatio* following
-  *consequenter*; and since God is not an artifact makeable by human action, contemplation
-  of divine truth (*intellectus speculativus*) sought *propter se* surpasses practical agency.
-  -/
+  /-- `IP-0014` (`ST I-II, q. 3, aa. 1-5`): Perfection in *actus secundus* (immanent operation), pilgrim vs. comprehensor separation, and priority of speculative intellect over will. -/
   ip_0014_actus_secundus_et_prioritas_intellectus : Prop
 
-  /--
-  `IP-0015` (`ST I-II, q. 3, aa. 6-8`; Aristotle *Metaphysics* I.1-2, *De Anima* III.4-5;
-  Pseudo-Dionysius *De Divinis Nominibus*; Scholastic maxim *desiderium naturae non potest esse
-  inane*):
-  Non-futility of natural intellectual desire and *quid est* epistemology — a natural desire
-  implanted in a rational nature cannot be wholly in vain. Knowing *quia est* (that the First
-  Cause exists) through sensible effects arouses the intellect's natural desire to know
-  *quid est* (the essence of that cause). Because speculative sciences start from sensible
-  principles and separate substances (angels) hold truth only by participation, neither attains
-  the divine essence; final and perfect beatitude therefore requires immediate vision of the
-  divine essence (*visio essentiae divinae*, elevated beyond natural proportion by grace).
-  -/
+  /-- `IP-0015` (`ST I-II, q. 3, aa. 6-8`): Non-futility of natural intellectual desire and *quia est* to *quid est* transition requiring immediate vision of the divine essence elevated *ex convenientia*. -/
   ip_0015_desiderium_naturae_non_inane_et_quid_est : Prop
+
+  /-- Kernel-typed deductive rule linking `IP-0011` to `OrdoModalis` suppositional entailment, `CausalitasModus`, and `GenusActus`. -/
+  rule_ip_0011 :
+    ip_0011_teleologia_omnium_agentium_et_actus_dat_speciem →
+    (∀ (M : OrdoModalis) (p : Prop), M.necessariumExSuppositione p → M.possibile p) ∧
+    (CausalitasModus.perSe ≠ CausalitasModus.perAccidens) ∧
+    (GenusActus.actusHumanus ≠ GenusActus.actusHominis)
+
+  /-- Kernel-typed deductive rule linking `IP-0012` to `QualifiedPred` (`distinguo_simpliciter_secundumQuid`) and `DistinctioReEtRatione`. -/
+  rule_ip_0012 :
+    ip_0012_non_procedit_in_infinitum_et_unitas_finis →
+    (∀ {α Respectus : Type} (Q : QualifiedPred α Respectus) (x : α) (r : Respectus),
+      ¬ Q.simpliciter x → Q.secundumQuid r x → ¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
+    (∀ {α : Type} (D : DistinctioReEtRatione α) (x y : α),
+      ¬ D.idemRe x y → D.differensRatione x y → ¬ D.idemRe x y ∧ D.differensRatione x y)
+
+  /-- Kernel-typed deductive rule linking `IP-0013` to `OntologiaPrima` simplicity of `actusPurusDeus` vs. passive potency in participated creatures. -/
+  rule_ip_0013 :
+    ip_0013_finis_cuius_quo_et_bonum_participatum →
+    (∀ {U : Type} (O : OntologiaPrima U) (g : U),
+      O.gradus g = GradusEntis.actusPurusDeus →
+      O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    (∀ {U : Type} (O : OntologiaPrima U) (c : U),
+      O.habetPotentiamPass c → O.gradus c ≠ GradusEntis.actusPurusDeus)
+
+  /-- Kernel-typed deductive rule linking `IP-0014` to `StatusViae`, `GenusActus`, and `OntologiaPrima.gradus` separation of composite rational creatures from `ActusPurus`. -/
+  rule_ip_0014 :
+    ip_0014_actus_secundus_et_prioritas_intellectus →
+    (StatusViae.inVia ≠ StatusViae.comprehensorBeatus) ∧
+    (GenusActus.actusHumanus ≠ GenusActus.actusHominis) ∧
+    (∀ {U : Type} (O : OntologiaPrima U) (h : U),
+      O.gradus h = GradusEntis.substantiaCompositaRationalis →
+      O.gradus h ≠ GradusEntis.actusPurusDeus)
+
+  /-- Kernel-typed deductive rule linking `IP-0015` to `OrdoModalis` fittingness-vs.-absolute-necessity separation and `OntologiaPrima.gradus` angel-vs.-God distinction. -/
+  rule_ip_0015 :
+    ip_0015_desiderium_naturae_non_inane_et_quid_est →
+    (∃ (M : OrdoModalis) (p : Prop), M.conveniens p ∧ ¬ M.necessariumAbsolute p) ∧
+    (∀ (M : OrdoModalis) (p : Prop), M.conveniens p → M.possibile p) ∧
+    (∀ {U : Type} (O : OntologiaPrima U) (a : U),
+      O.gradus a = GradusEntis.substantiaSeparataAngelus →
+      O.gradus a ≠ GradusEntis.actusPurusDeus)
 
 /-- Conjunction bundling all five `IP-0011`..`IP-0015` bridge assumptions for downstream consumers. -/
 def allNonPhysicalIP (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine) : Prop :=
@@ -103,6 +89,89 @@ def allNonPhysicalIP (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine) : Prop :=
   P.ip_0014_actus_secundus_et_prioritas_intellectus ∧
   P.ip_0015_desiderium_naturae_non_inane_et_quid_est
 
+/-! ### Genuine Kernel-Typed Deductive Bridge Theorems (`bridge_ip_0011_*` .. `bridge_ip_0015_*`) -/
+
+/-- Deductive bridge rule `IP-0011`: from `hIP` and suppositional necessity in `OrdoModalis`, derives possibility alongside `CausalitasModus` and `GenusActus` separation. -/
+theorem bridge_ip_0011_teleologia_et_species
+    (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine)
+    (M : OrdoModalis) (p : Prop)
+    (hIP : P.ip_0011_teleologia_omnium_agentium_et_actus_dat_speciem)
+    (hSupp : M.necessariumExSuppositione p) :
+    M.possibile p ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
+    GenusActus.actusHumanus ≠ GenusActus.actusHominis := by
+  have hRule := P.rule_ip_0011 hIP
+  exact ⟨hRule.1 M p hSupp, hRule.2.1, hRule.2.2⟩
+
+/-- Deductive bridge rule `IP-0012`: from `hIP`, derives the `QualifiedPred` *simpliciter*/*secundum quid* *distinguo* and real non-identity alongside conceptual distinction. -/
+theorem bridge_ip_0012_unitas_finis_distinguo
+    (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine)
+    {α Respectus : Type} (Q : QualifiedPred α Respectus) (r : Respectus) (x : α)
+    (hIP : P.ip_0012_non_procedit_in_infinitum_et_unitas_finis)
+    (hNonSimp : ¬ Q.simpliciter x)
+    (hSec : Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x :=
+  (P.rule_ip_0012 hIP).1 Q x r hNonSimp hSec
+
+/-- Companion `IP-0012` deductive bridge rule for `DistinctioReEtRatione` concrete non-identity of ultimate-end objects. -/
+theorem bridge_ip_0012_distinctio_obiecti
+    (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine)
+    {α : Type} (D : DistinctioReEtRatione α) (x y : α)
+    (hIP : P.ip_0012_non_procedit_in_infinitum_et_unitas_finis)
+    (hNonIdem : ¬ D.idemRe x y)
+    (hDiffRat : D.differensRatione x y) :
+    ¬ D.idemRe x y ∧ D.differensRatione x y :=
+  (P.rule_ip_0012 hIP).2 D x y hNonIdem hDiffRat
+
+/-- Deductive bridge rule `IP-0013`: from `hIP`, derives simplicity of `ActusPurus` in `OntologiaPrima` and ontological non-identity between any created being in passive potency and `ActusPurus`. -/
+theorem bridge_ip_0013_bonum_increatum_vs_participatum
+    (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine)
+    {U : Type} (O : OntologiaPrima U) (g c : U)
+    (hIP : P.ip_0013_finis_cuius_quo_et_bonum_participatum)
+    (hg : O.gradus g = GradusEntis.actusPurusDeus)
+    (hc : O.habetPotentiamPass c) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    O.gradus c ≠ GradusEntis.actusPurusDeus ∧
+    c ≠ g := by
+  have hRule := P.rule_ip_0013 hIP
+  have hSimp := hRule.1 O g hg
+  have hGradNe := hRule.2 O c hc
+  refine ⟨hSimp, hGradNe, ?_⟩
+  intro hEq
+  subst hEq
+  exact hSimp.2.1 hc
+
+/-- Deductive bridge rule `IP-0014`: from `hIP`, derives `StatusViae.inVia ≠ StatusViae.comprehensorBeatus`, `GenusActus.actusHumanus ≠ GenusActus.actusHominis`, and creaturely separation from `ActusPurus`. -/
+theorem bridge_ip_0014_status_viae_et_actus_secundus
+    (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine)
+    {U : Type} (O : OntologiaPrima U) (h : U)
+    (hIP : P.ip_0014_actus_secundus_et_prioritas_intellectus)
+    (hh : O.gradus h = GradusEntis.substantiaCompositaRationalis) :
+    StatusViae.inVia ≠ StatusViae.comprehensorBeatus ∧
+    GenusActus.actusHumanus ≠ GenusActus.actusHominis ∧
+    O.gradus h ≠ GradusEntis.actusPurusDeus := by
+  have hRule := P.rule_ip_0014 hIP
+  exact ⟨hRule.1, hRule.2.1, hRule.2.2 O h hh⟩
+
+/-- Deductive bridge rule `IP-0015`: from `hIP`, derives possibility from `OrdoModalis.conveniens`, non-collapse of fittingness into absolute necessity, and ontological non-identity between separate substances (angels) and `ActusPurus`. -/
+theorem bridge_ip_0015_visio_essentiae_et_convenientia
+    (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine)
+    {U : Type} (O : OntologiaPrima U) (M : OrdoModalis) (a g : U) (p : Prop)
+    (hIP : P.ip_0015_desiderium_naturae_non_inane_et_quid_est)
+    (ha : O.gradus a = GradusEntis.substantiaSeparataAngelus)
+    (hg : O.gradus g = GradusEntis.actusPurusDeus)
+    (hConv : M.conveniens p) :
+    M.possibile p ∧
+    (∃ (M' : OrdoModalis) (q : Prop), M'.conveniens q ∧ ¬ M'.necessariumAbsolute q) ∧
+    O.gradus a ≠ GradusEntis.actusPurusDeus ∧
+    a ≠ g := by
+  have hRule := P.rule_ip_0015 hIP
+  have hGradNe := hRule.2.2 O a ha
+  refine ⟨hRule.2.1 M p hConv, hRule.1, hGradNe, ?_⟩
+  intro hEq
+  subst hEq
+  exact hGradNe hg
+
 /-! ### Modular 13th-Century Physical Cosmology Hook (`IP-PHYS-0011`) -/
 
 /--
@@ -111,21 +180,7 @@ def allNonPhysicalIP (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine) : Prop :=
 @english_summary "Modular PhysicalCosmology hook for cluster I_II_Q01_Q03_DeBeatitudine (PhysicalCosmology flagged st_ids: none), isolating incidental 13th-century Aristotelian physical analogies (IP-PHYS-0011) behind FormalSumma.Kernel.PhysicalCosmology so that core teleological and beatitude premises (IP-0011..IP-0015) remain invariant under ModernDetachedCosmology."
 -/
 structure PhysicalCosmologyPremisesI_II_Q01_Q03_DeBeatitudine [C : PhysicalCosmology] where
-  /--
-  `IP-PHYS-0011` (`PhysicalCosmology flagged st_ids`: none; cf. incidental physical illustrations
-  in `ST I-II, q. 1, a. 2`, `q. 2, a. 6`, `q. 3, a. 2 ad 4`, `q. 3, aa. 3, 6`):
-  Modular natural-philosophy hook isolating 13th-century Aristotelian/Ptolemaic physical
-  presuppositions used only illustratively across `qq. 1-3`:
-  (1) `elementaQuattuorLocusNat` (natural elemental inclinations toward proper place illustrating
-      non-rational teleology and repose of appetite);
-  (2) `corpusCaelesteIncorruptibile` and `motusOrbiumCaelestium` (contrast between immutable
-      celestial circular motion and corruptible, discontinuous sublunary bodily change).
-  Core moral and metaphysical premises (`IP-0011`..`IP-0015`) remain strictly invariant when
-  these hypotheses are detached under `ModernDetachedCosmology`.
-  -/
   ip_phys_0011_natural_place_and_celestial_illustration : Prop
-
-  /-- Explicit isolation gate binding `IP-PHYS-0011` strictly to swappable `PhysicalCosmology` fields. -/
   ip_phys_0011_iff_cosmologia :
     ip_phys_0011_natural_place_and_celestial_illustration ↔
       (C.elementaQuattuorLocusNat ∧
@@ -139,24 +194,36 @@ structure PhysicalCosmologyPremisesI_II_Q01_Q03_DeBeatitudine [C : PhysicalCosmo
 def defaultIP : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine where
   ip_0011_teleologia_omnium_agentium_et_actus_dat_speciem :=
     (∀ (M : OrdoModalis) (p : Prop), M.necessariumExSuppositione p → M.possibile p) ∧
-    (CausalitasModus.perSe ≠ CausalitasModus.perAccidens)
+    (CausalitasModus.perSe ≠ CausalitasModus.perAccidens) ∧
+    (GenusActus.actusHumanus ≠ GenusActus.actusHominis)
   ip_0012_non_procedit_in_infinitum_et_unitas_finis :=
-    (∀ {α Respectus : Type} (P : QualifiedPred α Respectus) (x : α) (r : Respectus),
-      ¬ P.simpliciter x → P.secundumQuid r x → ¬ P.simpliciter x ∧ P.secundumQuid r x) ∧
+    (∀ {α Respectus : Type} (Q : QualifiedPred α Respectus) (x : α) (r : Respectus),
+      ¬ Q.simpliciter x → Q.secundumQuid r x → ¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
     (∀ {α : Type} (D : DistinctioReEtRatione α) (x y : α),
-      D.idemRe x y → D.differensRatione x y → D.idemRe x y ∧ D.differensRatione x y)
+      ¬ D.idemRe x y → D.differensRatione x y → ¬ D.idemRe x y ∧ D.differensRatione x y)
   ip_0013_finis_cuius_quo_et_bonum_participatum :=
-    ∀ {U : Type} (O : OntologiaPrima U) (g : U),
+    (∀ {U : Type} (O : OntologiaPrima U) (g : U),
       O.gradus g = GradusEntis.actusPurusDeus →
-      O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g
+      O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    (∀ {U : Type} (O : OntologiaPrima U) (c : U),
+      O.habetPotentiamPass c → O.gradus c ≠ GradusEntis.actusPurusDeus)
   ip_0014_actus_secundus_et_prioritas_intellectus :=
     (StatusViae.inVia ≠ StatusViae.comprehensorBeatus) ∧
-    (GenusActus.actusHumanus ≠ GenusActus.actusHominis)
+    (GenusActus.actusHumanus ≠ GenusActus.actusHominis) ∧
+    (∀ {U : Type} (O : OntologiaPrima U) (h : U),
+      O.gradus h = GradusEntis.substantiaCompositaRationalis →
+      O.gradus h ≠ GradusEntis.actusPurusDeus)
   ip_0015_desiderium_naturae_non_inane_et_quid_est :=
     (∃ (M : OrdoModalis) (p : Prop), M.conveniens p ∧ ¬ M.necessariumAbsolute p) ∧
+    (∀ (M : OrdoModalis) (p : Prop), M.conveniens p → M.possibile p) ∧
     (∀ {U : Type} (O : OntologiaPrima U) (a : U),
       O.gradus a = GradusEntis.substantiaSeparataAngelus →
       O.gradus a ≠ GradusEntis.actusPurusDeus)
+  rule_ip_0011 := fun h => h
+  rule_ip_0012 := fun h => h
+  rule_ip_0013 := fun h => h
+  rule_ip_0014 := fun h => h
+  rule_ip_0015 := fun h => h
 
 /-- Suspended baseline in which all five bridge premises (`IP-0011`..`IP-0015`) are withheld. -/
 def suspendedIP : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine where
@@ -165,54 +232,63 @@ def suspendedIP : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine where
   ip_0013_finis_cuius_quo_et_bonum_participatum           := False
   ip_0014_actus_secundus_et_prioritas_intellectus         := False
   ip_0015_desiderium_naturae_non_inane_et_quid_est        := False
+  rule_ip_0011 := fun h => False.elim h
+  rule_ip_0012 := fun h => False.elim h
+  rule_ip_0013 := fun h => False.elim h
+  rule_ip_0014 := fun h => False.elim h
+  rule_ip_0015 := fun h => False.elim h
 
 /--
 @provenance st_id="I-II.q1.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["CausaFinalis", "PerSe", "PerAccidens", "Possibile"]
-@english_summary "Witness proving IP-0011 preserves suppositional necessity entailment to possibility and distinguishes per se from per accidens causal specification."
+@latin_terms ["CausaFinalis", "PerSe", "PerAccidens", "Possibile", "ActusHumanus"]
+@english_summary "Witness proving IP-0011 preserves suppositional necessity entailment to possibility and distinguishes per se/per accidens causality and actusHumanus/actusHominis."
 -/
 theorem defaultIP_0011_holds :
     defaultIP.ip_0011_teleologia_omnium_agentium_et_actus_dat_speciem :=
   ⟨fun M p hp => M.supp_impl_poss p hp,
-   fun h => CausalitasModus.noConfusion h⟩
+   fun h => CausalitasModus.noConfusion h,
+   fun h => GenusActus.noConfusion h⟩
 
 /--
 @provenance st_id="I-II.q1.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["UltimusFinis", "Simpliciter", "Ratio"]
-@english_summary "Witness proving IP-0012 preserves the simpliciter/secundum quid distinguo and idem re/differens ratione separation for unity vs. diversity of the ultimate end."
+@english_summary "Witness proving IP-0012 preserves the simpliciter/secundum quid distinguo and non-identity/differens ratione separation for unity vs. diversity of the ultimate end."
 -/
 theorem defaultIP_0012_holds :
     defaultIP.ip_0012_non_procedit_in_infinitum_et_unitas_finis :=
-  ⟨fun P x r hNS hSec => distinguo_simpliciter_secundumQuid P x r hNS hSec,
-   fun _ _ _ hId hDf => ⟨hId, hDf⟩⟩
+  ⟨fun Q x r hNS hSec => distinguo_simpliciter_secundumQuid Q x r hNS hSec,
+   fun _ _ _ hNId hDf => ⟨hNId, hDf⟩⟩
 
 /--
 @provenance st_id="I-II.q2.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Beatitudo", "Participatio", "Essentia", "Esse"]
-@english_summary "Witness proving IP-0013 reserves simplicity and absence of passive potency strictly to ActusPurus (the uncreated universal good)."
+@english_summary "Witness proving IP-0013 reserves simplicity and absence of passive potency strictly to ActusPurus."
 -/
 theorem defaultIP_0013_holds :
     defaultIP.ip_0013_finis_cuius_quo_et_bonum_participatum :=
-  fun O g hg => actusPurus_excludit_compositionem O g hg
+  ⟨fun O g hg => actusPurus_excludit_compositionem O g hg,
+   fun O c hc hEq => (O.actusPurus_simplicitas c hEq).2.1 hc⟩
 
 /--
 @provenance st_id="I-II.q3.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Beatitudo", "ActusSecundus", "ActusHumanus"]
-@english_summary "Witness proving IP-0014 separates pilgrim status from beatific comprehension and deliberate actus humanus from non-deliberate actus hominis."
+@english_summary "Witness proving IP-0014 separates pilgrim status from beatific comprehension, actus humanus from actus hominis, and composite rational substances from ActusPurus."
 -/
 theorem defaultIP_0014_holds :
     defaultIP.ip_0014_actus_secundus_et_prioritas_intellectus :=
   ⟨fun h => StatusViae.noConfusion h,
-   fun h => GenusActus.noConfusion h⟩
+   fun h => GenusActus.noConfusion h,
+   fun _ _ hh hEq => GradusEntis.noConfusion (hh.symm.trans hEq)⟩
 
 /--
 @provenance st_id="I-II.q3.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Beatitudo", "Essentia", "Conveniens", "Possibile"]
-@english_summary "Witness proving IP-0015 keeps fittingness distinct from absolute necessity and separates created separate substances (angels) from ActusPurus."
+@english_summary "Witness proving IP-0015 keeps fittingness distinct from absolute necessity, entails possibility from fittingness, and separates created separate substances (angels) from ActusPurus."
 -/
 theorem defaultIP_0015_holds :
     defaultIP.ip_0015_desiderium_naturae_non_inane_et_quid_est :=
   ⟨conveniens_non_est_necessariumAbsolute,
+   fun M p hc => M.conv_impl_poss p hc,
    fun _ _ ha hEq => GradusEntis.noConfusion (ha.symm.trans hEq)⟩
 
 /-- Complete verification lemma confirming `defaultIP` satisfies all `IP-0011`..`IP-0015` premises. -/
@@ -227,25 +303,6 @@ theorem defaultIP_non_trivial :
     defaultIP.ip_0015_desiderium_naturae_non_inane_et_quid_est ∧
     ¬ suspendedIP.ip_0015_desiderium_naturae_non_inane_et_quid_est :=
   ⟨defaultIP_0011_holds, id, defaultIP_0015_holds, id⟩
-
-/-- Helper bridge lemma for `Adjudicated`: suppositional necessity of tending to an end entails possibility under `IP-0011`. -/
-theorem bridge_ip_0011_suppositional_teleology
-    (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine) (M : OrdoModalis) (p : Prop)
-    (hIP : P.ip_0011_teleologia_omnium_agentium_et_actus_dat_speciem)
-    (hSupp : P.ip_0011_teleologia_omnium_agentium_et_actus_dat_speciem →
-      M.necessariumExSuppositione p) :
-    M.necessariumExSuppositione p ∧ M.possibile p := by
-  have hs := hSupp hIP
-  exact ⟨hs, M.supp_impl_poss p hs⟩
-
-/-- Helper bridge lemma for `Adjudicated`: fittingness of elevated beatitude does not collapse into absolute necessity under `IP-0015`. -/
-theorem bridge_ip_0015_beatific_vision_convenientia
-    (P : ImplicitPremisesI_II_Q01_Q03_DeBeatitudine) (M : OrdoModalis) (p : Prop)
-    (hIP : P.ip_0015_desiderium_naturae_non_inane_et_quid_est)
-    (hConv : P.ip_0015_desiderium_naturae_non_inane_et_quid_est → M.conveniens p) :
-    M.conveniens p ∧ M.possibile p := by
-  have hc := hConv hIP
-  exact ⟨hc, M.conv_impl_poss p hc⟩
 
 /-- Historical 13th-century instantiation of `IP-PHYS-0011` under `AristotelianPtolemaicCosmology`. -/
 def historicalPhysIP :

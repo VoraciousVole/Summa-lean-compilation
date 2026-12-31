@@ -226,4 +226,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0791_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0791` .. `bridge_ip_0795`) -/
+
+/-- Deductive bridge for `IP-0791`: real distinction of soul's essence from its operative powers separates human `substantiaCompositaRationalis` and accidental powers (`accidensInhaerens`) from `actusPurusDeus`. -/
+theorem bridge_ip_0791_anima_non_actus_purus
+    {U : Type}
+    (P : ImplicitPremisesI_Q79_Q83_DeHomine) (O : OntologiaPrima U) (h pot g : U)
+    (hIP : P.ip_0791_essentia_distincta_a_potentia_et_passivitas_perfectiva)
+    (hGrad : P.ip_0791_essentia_distincta_a_potentia_et_passivitas_perfectiva →
+      O.gradus h = GradusEntis.substantiaCompositaRationalis ∧
+      O.gradus pot = GradusEntis.accidensInhaerens ∧
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    O.gradus h ≠ O.gradus g ∧
+    O.aptitudoAdSubiectum pot ∧ O.inhaerentiaActualis pot ∧
+    O.esseIdemCumEssentia g := by
+  rcases hGrad hIP with ⟨hh, hp, hg⟩
+  refine ⟨?_, O.accidens_aptitudo pot (Or.inl hp), O.inhaerens_actualis pot hp,
+          (actusPurus_excludit_compositionem O g hg).1⟩
+  rw [hh, hg]
+  decide
+
+/-- Deductive bridge for `IP-0794`: natural appetite of the will for the last end carries suppositional necessity (`supp_impl_poss`) while rejecting `necessariumAbsolute` coercion over particular goods. -/
+theorem bridge_ip_0794_voluntas_necessitas_suppositionis
+    (P : ImplicitPremisesI_Q79_Q83_DeHomine) (M : OrdoModalis) (pFinis pPart : Prop)
+    (hIP : P.ip_0794_inclinatio_sequitur_formam_et_necessitas_finis)
+    (hVol : P.ip_0794_inclinatio_sequitur_formam_et_necessitas_finis →
+      M.necessariumExSuppositione pFinis ∧ ¬ M.necessariumAbsolute pPart) :
+    M.possibile pFinis ∧ ¬ M.necessariumAbsolute pPart := by
+  rcases hVol hIP with ⟨hSupp, hNoAbs⟩
+  exact ⟨M.supp_impl_poss pFinis hSupp, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0795`: reciprocal intellect-will causality grounds deliberate `actusHumanus` distinct from `actusHominis`. -/
+theorem bridge_ip_0795_liberum_arbitrium_actus_humanus
+    (P : ImplicitPremisesI_Q79_Q83_DeHomine) (ga : GenusActus)
+    (hIP : P.ip_0795_causalitas_reciproca_et_radix_liberi_arbitrii)
+    (hAct : P.ip_0795_causalitas_reciproca_et_radix_liberi_arbitrii → ga = GenusActus.actusHumanus) :
+    ga ≠ GenusActus.actusHominis ∧ CausalitasModus.perSe ≠ CausalitasModus.perAccidens := by
+  rw [hAct hIP]
+  exact ⟨by decide, by decide⟩
+
 end FormalSumma.ImplicitPremises.I_Q79_Q83_DeHomine

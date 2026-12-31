@@ -249,4 +249,40 @@ theorem eucharistic_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0731_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0731` .. `bridge_ip_0733`) -/
+
+/-- Deductive bridge for `IP-0731`: substantial containment of Christ Himself in the Eucharist extracts real presence and remaining species from `estTranssubstantiatioVera`. -/
+theorem bridge_ip_0731_eucharistia_continet_christum
+    {S : Type}
+    (P : ImplicitPremisesIII_Q73_Q74_DeEucharistia) (sc : StatusConsecrationis S)
+    (hIP : P.ip_0731_perfection_unity_and_christic_containment)
+    (hTr : P.ip_0731_perfection_unity_and_christic_containment → estTranssubstantiatioVera sc) :
+    sc.corpusChristiVerumPost ∧ ¬ sc.substantiaPanisPost ∧ sc.accidentiaPanisRemanent := by
+  rcases hTr hIP with ⟨_, hNoPan, hCorp, _, hAcc, _, _⟩
+  exact ⟨hCorp, hNoPan, hAcc⟩
+
+/-- Deductive bridge for `IP-0732`: Eucharistic necessity for spiritual consummation is suppositional and fitting (`OrdoModalis`), entailing `possibile` without `necessariumAbsolute`. -/
+theorem bridge_ip_0732_eucharistia_necessitas_suppositionis
+    (P : ImplicitPremisesIII_Q73_Q74_DeEucharistia) (M : OrdoModalis) (euch : Prop)
+    (hIP : P.ip_0732_suppositional_necessity_and_fitting_institution)
+    (hMod : P.ip_0732_suppositional_necessity_and_fitting_institution →
+      M.necessariumExSuppositione euch ∧ M.conveniens euch ∧ ¬ M.necessariumAbsolute euch) :
+    M.possibile euch ∧ ¬ M.necessariumAbsolute euch := by
+  rcases hMod hIP with ⟨hSupp, _, hNoAbs⟩
+  exact ⟨M.supp_impl_poss euch hSupp, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0733`: tripartite Eucharistic signification (`TriplexSacramentum`) separates external species from ecclesial unity (`resTantum`) via `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0733_triplex_eucharistiae_significatio
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q73_Q74_DeEucharistia) (T : TriplexSacramentum α α α)
+    (Q : QualifiedPred α Respectus) (r : Respectus)
+    (hIP : P.ip_0733_tripartite_signification_and_typology)
+    (hTri : P.ip_0733_tripartite_signification_and_typology →
+      T.sacramentumTantum ≠ T.resEtSacramentum ∧
+      ¬ Q.simpliciter T.sacramentumTantum ∧ Q.secundumQuid r T.sacramentumTantum) :
+    T.sacramentumTantum ≠ T.resEtSacramentum ∧
+    ¬ Q.simpliciter T.sacramentumTantum ∧ Q.secundumQuid r T.sacramentumTantum := by
+  rcases hTri hIP with ⟨hNeq, hNS, hSec⟩
+  exact ⟨hNeq, distinguo_simpliciter_secundumQuid Q T.sacramentumTantum r hNS hSec⟩
+
 end FormalSumma.ImplicitPremises.III_Q73_Q74_DeEucharistia

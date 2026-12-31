@@ -234,4 +234,42 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0151_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0151` .. `bridge_ip_0154`) -/
+
+/-- Deductive bridge for `IP-0151`: plurality of divine ideas (`differensRatione`) coexists with pure divine simplicity (`actusPurus_excludit_compositionem`). -/
+theorem bridge_ip_0151_ideae_sine_compositione
+    {U : Type}
+    (P : ImplicitPremisesI_Q15_Q18_DeDeoUno) (O : OntologiaPrima U) (g : U)
+    (D : DistinctioReEtRatione Ratio) (r1 r2 : Ratio)
+    (hIP : P.ip_0151_exemplarismus_et_pluralitas_idearum)
+    (hId : P.ip_0151_exemplarismus_et_pluralitas_idearum →
+      O.gradus g = GradusEntis.actusPurusDeus ∧ D.idemRe r1 r2 ∧ D.differensRatione r1 r2) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    D.idemRe r1 r2 ∧ D.differensRatione r1 r2 := by
+  rcases hId hIP with ⟨hg, hRe, hRat⟩
+  exact ⟨actusPurus_excludit_compositionem O g hg, hRe, hRat⟩
+
+/-- Deductive bridge for `IP-0153`: analogical convertibility of truth (`analogiaAttributionis`) excludes univocity and equivocity. -/
+theorem bridge_ip_0153_analogia_veritatis
+    (P : ImplicitPremisesI_Q15_Q18_DeDeoUno) (a : AnalogiaEntis)
+    (hIP : P.ip_0153_convertibilitas_veri_et_analogia_primae_veritatis)
+    (hAna : P.ip_0153_convertibilitas_veri_et_analogia_primae_veritatis →
+      a = AnalogiaEntis.analogiaAttributionis) :
+    a ≠ AnalogiaEntis.univocum ∧ a ≠ AnalogiaEntis.aequivocum := by
+  rw [hAna hIP]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0154`: intellective infallibility `perSe` confines falsity to `perAccidens` composition and `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0154_falsitas_per_accidens
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q15_Q18_DeDeoUno) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (m : CausalitasModus)
+    (hIP : P.ip_0154_contrarietas_falsi_et_infallibilitas_per_se)
+    (hFals : P.ip_0154_contrarietas_falsi_et_infallibilitas_per_se →
+      m = CausalitasModus.perAccidens ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    m ≠ CausalitasModus.perSe ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hFals hIP with ⟨hm, hNS, hSec⟩
+  rw [hm]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
 end FormalSumma.ImplicitPremises.I_Q15_Q18_DeDeoUno

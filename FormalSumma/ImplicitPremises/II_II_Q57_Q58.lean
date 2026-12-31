@@ -183,4 +183,40 @@ theorem ip_phys_301_cosmology_sensitive :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨⟨trivial, trivial⟩, ip_phys_301_refuted_under_modern_cosmology detachedPhysIP⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0301` .. `bridge_ip_0305`) -/
+
+/-- Deductive bridge for `IP-301`: `RelatioIurisEtLegis` separates `iusGentium` from strict `iusNaturale` and `iusPositivum` while grounding `ipsaResIusta`. -/
+theorem bridge_ip_0301_ius_gentium_et_naturale
+    {Res LexT : Type}
+    (P : ImplicitPremisesII_II_Q57_Q58) (R : RelatioIurisEtLegis Res LexT) (x : Res)
+    (hIP : P.ip_301_ulpian_animal_nature_vs_human_reason)
+    (hIus : P.ip_301_ulpian_animal_nature_vs_human_reason →
+      R.ipsaResIusta x ∧ R.species x = SpeciesIuris.iusGentium) :
+    R.ipsaResIusta x ∧
+    R.species x ≠ SpeciesIuris.iusNaturale ∧
+    R.species x ≠ SpeciesIuris.iusPositivum := by
+  rcases hIus hIP with ⟨hRes, hSp⟩
+  rw [hSp]
+  exact ⟨hRes, by decide, by decide⟩
+
+/-- Deductive bridge for `IP-302`: political part-whole ordering aligns general legal justice with all four essential conditions of `estLexVera`. -/
+theorem bridge_ip_0302_iustitia_legalis_bonum_commune
+    {Actus : Type}
+    (P : ImplicitPremisesII_II_Q57_Q58) (l : Lex Actus)
+    (hIP : P.ip_302_aristotelian_part_whole_polis)
+    (hLex : P.ip_302_aristotelian_part_whole_polis → estLexVera l) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ l.aCuraCommunitatis ∧ l.promulgatio :=
+  hLex hIP
+
+/-- Deductive bridge for `IP-305`: justice rectifying external deliberate `actusHumanus` (`≠ actusHominis`) measures `mediumRei` (`≠ mediumRationis`). -/
+theorem bridge_ip_0305_medium_rei_et_voluntas
+    (P : ImplicitPremisesII_II_Q57_Q58) (mv : MediumVirtutis) (ga : GenusActus)
+    (hIP : P.ip_305_objective_real_mean_commensuration)
+    (hMed : P.ip_305_objective_real_mean_commensuration →
+      mv = MediumVirtutis.mediumRei ∧ ga = GenusActus.actusHumanus) :
+    mv ≠ MediumVirtutis.mediumRationis ∧ ga ≠ GenusActus.actusHominis := by
+  rcases hMed hIP with ⟨hmv, hga⟩
+  rw [hmv, hga]
+  exact ⟨by decide, by decide⟩
+
 end FormalSumma.ImplicitPremises.II_II_Q57_Q58

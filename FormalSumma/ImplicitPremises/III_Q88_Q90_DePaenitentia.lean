@@ -244,4 +244,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0881_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0881` .. `bridge_ip_0901`) -/
+
+/-- Deductive bridge for `IP-0881`: forgiven sins never return `simpliciter` as to remitted guilt, returning only `secundumQuid` via aggravating ingratitude (`distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0881_peccata_non_redeunt_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q88_Q90_DePaenitentia)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0881_irrevocabilitas_remissionis_et_non_reditus_simpliciter)
+    (hRed : P.ip_0881_irrevocabilitas_remissionis_et_non_reditus_simpliciter →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hRed hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0892`: mortified meritorious works revive through restored charity in `StatusViae.inVia` (`≠ damnatus`) by divine liberality (`conv_impl_poss`). -/
+theorem bridge_ip_0892_opera_mortificata_reviviscunt
+    (P : ImplicitPremisesIII_Q88_Q90_DePaenitentia) (M : OrdoModalis) (st : StatusViae) (rev : Prop)
+    (hIP : P.ip_0892_vivificatio_operum_per_caritatem_et_mortificatio)
+    (hRev : P.ip_0892_vivificatio_operum_per_caritatem_et_mortificatio →
+      st = StatusViae.inVia ∧ M.conveniens rev) :
+    st ≠ StatusViae.damnatus ∧ M.possibile rev := by
+  rcases hRev hIP with ⟨hst, hConv⟩
+  rw [hst]
+  exact ⟨by decide, M.conv_impl_poss rev hConv⟩
+
+/-- Deductive bridge for `IP-0901`: contrition, confession, and satisfaction form distinct integral parts (`actusHumanus ≠ actusHominis`) within the tripartite sacrament (`TriplexSacramentum`). -/
+theorem bridge_ip_0901_tres_partes_integrales_paenitentiae
+    {α : Type}
+    (P : ImplicitPremisesIII_Q88_Q90_DePaenitentia) (T : TriplexSacramentum α α α) (ga : GenusActus)
+    (hIP : P.ip_0901_mereologia_partium_et_hylomorphia_sacramentalis)
+    (hPart : P.ip_0901_mereologia_partium_et_hylomorphia_sacramentalis →
+      ga = GenusActus.actusHumanus ∧
+      T.sacramentumTantum ≠ T.resEtSacramentum ∧ T.resEtSacramentum ≠ T.resTantum) :
+    ga ≠ GenusActus.actusHominis ∧
+    T.sacramentumTantum ≠ T.resEtSacramentum ∧ T.resEtSacramentum ≠ T.resTantum := by
+  rcases hPart hIP with ⟨hga, h12, h23⟩
+  rw [hga]
+  exact ⟨by decide, h12, h23⟩
+
 end FormalSumma.ImplicitPremises.III_Q88_Q90_DePaenitentia

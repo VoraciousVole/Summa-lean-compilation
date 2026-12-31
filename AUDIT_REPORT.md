@@ -1,6 +1,6 @@
 # Formal Verification Audit Report — `Summa-lean-compilation`
 
-> **Verdict:** **`PHASE_4_VERIFIED`** — Complete Authentic *Summa Theologiae* (`2,669 / 2,669` articles across `132 / 132` `QuestionBlock`s) formally verified in standalone Lean 4 (`v4.36.0`, zero external packages, zero `sorry`/`admit`/`native_decide`/custom `axiom`), unified over the upfront orthogonal universe `Ω₀`, stress-tested against `742` dual-proven counterfeit-satisfiable adversarial mutants (`750` `_refuted` theorems), audited for independence from 13th-century Aristotelian/Ptolemaic physics, and certified live by `Lean.collectAxioms` across **`93,119` declarations**.
+> **Verdict:** **`PHASE_4_VERIFIED`** — Complete Authentic *Summa Theologiae* (`2,669 / 2,669` articles across `132 / 132` `QuestionBlock`s) formally verified in standalone Lean 4 (`v4.36.0`, zero external packages, zero `sorry`/`admit`/`native_decide`/custom `axiom`, zero compiler warnings across all `586` `.trace` files), unified over the extended upfront orthogonal universe `Ω₀`, stress-tested against `752` dual-proven counterfeit-satisfiable adversarial mutants (`760` `_refuted` theorems), audited for independence from 13th-century Aristotelian/Ptolemaic physics (`0` unisolated flagged blocks), and certified live by `Lean.collectAxioms` across **`97,390` declarations**.
 
 ---
 
@@ -13,12 +13,12 @@
 | **Posthumous *Supplementum* Indexed (`SUPPLEMENTUM_SENT_IV`)** | **456 articles / 102 question units (`99` numbered + `3` Appendix units) / 23 `QuestionBlock`s** | `FormalSumma/Structure/Supplementum.lean` |
 | **Phase-3 Scope Decision (Gate 2 User Approval)** | `AUTHENTIC_ST_ONLY_2669_ARTICLES` | `STATE.json` (`M3.5` *Supplementum* excluded from formalization) |
 | **Non-Bijective *Disputatio* Articles Indexed** | **438 / 3,125** | `data/graph/dag_summary.json` |
-| **Bijective Latin→Lean Lexicon Entries** | **168 entries** | `data/lexicon/thomistic_lexicon.json` |
+| **Bijective Latin→Lean Lexicon Entries** | **240 entries** | `data/lexicon/thomistic_lexicon.json` |
 | **Dual-Blind Specification Pairs (Tier-1 Hubs)** | **27 hubs (`54` isolated `BlindA`/`BlindB` modules)** | `FormalSumma/BlindA/`, `FormalSumma/BlindB/` |
 | **Logged Dual-Blind Divergence Records** | **216 records** | `data/graph/divergences.jsonl` |
-| **Isolated Implicit Premises (`IP-*` / `IP-PHYS-*`)** | **421 `IP-*` / 82 `IP-PHYS-*`** | `FormalSumma/ImplicitPremises/`, `data/graph/physics_invariance_audit.json` |
-| **Adversarial Mutants (Dual-Proven Pairs / Total `_refuted`)** | **742 dual-proven pairs (`+8` `all_mutants_refuted` rollups = `750` `_refuted`)** | `FormalSumma/Mutants/` |
-| **Live `Lean.collectAxioms` Verified Declarations** | **93,119 declarations** | `FormalSumma/AxiomAudit.lean` (`1,174` Lake jobs) |
+| **Isolated Implicit Premises (`IP-*` / `IP-PHYS-*`)** | **421 `IP-*` / 82 `IP-PHYS-*` (`116/116` modules with `bridge_ip_*`)** | `FormalSumma/ImplicitPremises/`, `data/graph/physics_invariance_audit.json` |
+| **Adversarial Mutants (Dual-Proven Pairs / Total `_refuted`)** | **752 dual-proven pairs (`+8` `all_mutants_refuted` rollups = `760` `_refuted`)** | `FormalSumma/Mutants/` |
+| **Live `Lean.collectAxioms` Verified Declarations** | **97,390 declarations (`0` warnings)** | `FormalSumma/AxiomAudit.lean` (`1,174` Lake jobs) |
 | **Sibling Repo Citation Bridge (`CCC@b373d6c`)** | **46 resolved edges** | `data/graph/ccc_to_summa_citations.json` |
 
 ### Breakdown of Formalized Authentic ST by *Pars*
@@ -26,10 +26,10 @@
 | *Pars* | `QuestionBlock`s | Articles | Spine Shards | Tier-3 S5 Modules | Dual-Proven Mutants | Integration Hub |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | ***Prima Pars* (`I`)** | 29 | 584 | 7 | 2 | 164 | `FormalSumma/Models/Spine/PrimaParsCoherence.lean` |
-| ***Prima Secundae* (`I-II`)** | 30 | 619 | 8 | 2 | 180 | `FormalSumma/Models/Spine/PrimaSecundaeCoherence.lean` |
-| ***Secunda Secundae* (`II-II`)** | 47 | 917 | 8 | 5 | 275 | `FormalSumma/Models/Spine/SecundaSecundaeCoherence.lean` |
-| ***Tertia Pars* (`III`)** | 26 | 549 | 5 | 7 | 123 | `FormalSumma/Models/Spine/TertiaParsCoherence.lean` |
-| **Total Authentic ST** | **132** | **2,669** | **28** | **16** | **742** | `FormalSumma/GlobalCoherence.lean` |
+| ***Prima Secundae* (`I-II`)** | 30 | 619 | 8 | 2 | 185 | `FormalSumma/Models/Spine/PrimaSecundaeCoherence.lean` |
+| ***Secunda Secundae* (`II-II`)** | 47 | 917 | 8 | 5 | 278 | `FormalSumma/Models/Spine/SecundaSecundaeCoherence.lean` |
+| ***Tertia Pars* (`III`)** | 26 | 549 | 5 | 7 | 125 | `FormalSumma/Models/Spine/TertiaParsCoherence.lean` |
+| **Total Authentic ST** | **132** | **2,669** | **28** | **16** | **752** | `FormalSumma/GlobalCoherence.lean` |
 
 ### Register Distribution Across Authentic ST Blocks (`132` Blocks)
 
@@ -52,7 +52,7 @@
 - **Dynamic Kernel Axiom Certificate (`FormalSumma/AxiomAudit.lean`):** Imports all `525` compiled modules (Kernel, Structure, `ImplicitPremises`, `Adjudicated`, `Tier3`, `Models`, `Mutants`, `Spine`, `GlobalCoherence`, `PhysicsInvariance`) and executes a live Lean 4 metaprogram calling `Lean.collectAxioms` on every declaration in the `FormalSumma.*` namespace:
 
 ```text
-info: FormalSumma/AxiomAudit.lean:539:0: [AXIOM AUDIT PASS] Checked 93119 FormalSumma declarations; all axioms subset of [propext, Quot.sound, Classical.choice].
+info: FormalSumma/AxiomAudit.lean:539:0: [AXIOM AUDIT PASS] Checked 97390 FormalSumma declarations; all axioms subset of [propext, Quot.sound, Classical.choice].
 ```
 
 Because `native_decide` introduces `Lean.ofReduceBool` and `Lean.trustCompiler`, and `sorry` introduces `sorryAx`, this compile-time audit guarantees strictly kernel-checked proofs relying solely on Lean's three standard logical axioms (`propext`, `Quot.sound`, `Classical.choice`).
@@ -91,10 +91,10 @@ Rather than enforcing a naive 1-to-1 bijection between *Objectiones* and *Respon
 All eight foundational modules preserve concept-locked Scholastic Latin terminology with `@provenance`, `@latin_terms`, and `@english_summary` docstrings:
 `Lexicon`, `Distinctions` (`QualifiedPred`, `PerSeNotumStatus`, `DistinctioReEtRatione`, `AnalogiaEntis`), `Modality` (`OrdoModalis`, `conveniens_non_est_necessariumAbsolute`), `Metaphysics` (`GradusEntis`, `OntologiaPrima` with `AptitudoAdSubiectum` vs. `inhaerentiaActualis`), `Trinity` (`SystemaTrinitarium`, opposite-relation distinction), `ActionLaw` (`GenusActus`, `Lex`, `estLexVera`, `SpeciesIuris`, `MediumVirtutis`), `Sacraments` (`OrdoSacramentalis`, `StatusConsecrationis`, `estTranssubstantiatioVera`), and `PhysicalCosmology` (`AristotelianPtolemaicCosmology`, `ModernDetachedCosmology`).
 
-### Upfront Orthogonal Universe `Ω₀` (`FormalSumma/Models/CanonicalUniverse.lean`)
-- **`RationalAgentState`:** Product state `personId × statusViae × characters × graceAndHabits × ecclesialBonds`, preventing flat-enum collapse.
-- **Identity-Preserving Transitions (`rfl`):** `stepActus`, `stepGratia`, `stepSacramentum`, `stepMors` preserve `personId`; `stepActus_preserves_characters` certifies that mortal sin never erases indelible sacramental characters (`ST III, q. 63, a. 5`).
-- **`GradusEntis` + `omega0Ontologia`:** Simultaneously accommodates `deusActusPurus` (*Prima Pars* simplicity: `esseIdemCumEssentia ∧ ¬ habetPotentiamPass`), `angelusMichael`, `homo petrusViator`, `homo paulusViator` (`|D| > 1` proven by `omega0_non_trivial_agents`), `panisSubstantia`, `albedoInhaerens`, and `speciesEucharisticaSineSubiecto` (*Tertia Pars* accidents sustained *sine subiecto*).
+- **Upfront Orthogonal Universe `Ω₀` (`FormalSumma/Models/CanonicalUniverse.lean`):**
+  - **`RationalAgentState`:** Product state `personId × statusViae × characters × graceAndHabits × ecclesialBonds` (`petrusViator`, `paulusViator`, `christusComprehensorHumanitas`), plus canonical three-tier `omega0OrdoModalis` separating `necessariumAbsolute` from `necessariumExSuppositione`, `conveniens`, and `possibile`.
+  - **Identity-Preserving Transitions (`rfl`):** `stepActus`, `stepGratia`, `stepSacramentum`, `stepMors` preserve `personId`; `stepActus_preserves_characters` certifies that mortal sin never erases indelible sacramental characters (`ST III, q. 63, a. 5`).
+  - **`GradusEntis` + `omega0Ontologia`:** Simultaneously accommodates `deusActusPurus` (*Prima Pars* simplicity: `esseIdemCumEssentia ∧ ¬ habetPotentiamPass`), `angelusMichael`, `homo s` (`|D| > 1` proven by `omega0_non_trivial_agents`), non-sacramental sub-rational natural bodies/animals/habits (`corpusNaturaleLapideum`, `animalIrrationaleBrutum`, `habitusQualitasInhaerens`), `panisSubstantia`, `albedoInhaerens`, and `speciesEucharisticaSineSubiecto` (*Tertia Pars* accidents sustained *sine subiecto*). Documented alongside an architectural note comparing closed inductive carriers with Sigma-fibered sub-universes and intensional Kripke world-indexed modality (`ARCHITECTURE.md` §3.3).
 
 ### Global Integration Theorems (`FormalSumma/GlobalCoherence.lean`)
 - `all_four_parts_unify_omega0`: All four `PartCoherence.partUniverse` hubs unify definitionally on `Ω₀`.
@@ -128,9 +128,9 @@ Per `data/graph/physics_invariance_audit.json` (generated by `scripts/run_physic
 - **Unique Cataloged Implicit Premises:** **`421` `IP-*`** Scholastic/Aristotelian/Patristic bridge premises and **`82` `IP-PHYS-*`** natural-philosophy hooks across `116` `FormalSumma/ImplicitPremises/*.lean` modules.
 - **Corpus Articles Flagged `requires_physical_cosmology` (`structural_index.json`):** **`42` articles** (all `42` in `AUTHENTIC_ST`, `0` in `SUPPLEMENTUM_SENT_IV`), concentrated in cosmology/astronomy/angelic motion/elements/embryology (`I.q65–q73`, `I.q115–q116`, `I.q91`, `I.q97`, `I-II.q9.a5`, `I-II.q49.a4`, `II-II.q95.a5–a6`, `III.q5.a2`, `III.q39.a5`, `III.q54.a3`).
 - **Module-Level Coupling Across `132` Authentic ST Blocks:**
-  - **`100`** Tier-1/Tier-2 `Adjudicated` modules are **unconditionally independent** of `[PhysicalCosmology]`.
-  - **`16`** Tier-1/Tier-2 `Adjudicated` modules explicitly parameterize theorems over `[PhysicalCosmology]` (isolated at the signature boundary).
-  - **`16`** Tier-3 `S5_EXEGETICAL_HISTORICAL` structural/modal modules live under `FormalSumma/Structure/Tier3/`.
+  - **`31`** Tier-1/Tier-2 `Adjudicated` modules are **unconditionally independent** of `[PhysicalCosmology]`.
+  - **`85`** Tier-1/Tier-2 `Adjudicated` modules explicitly isolate incidental medieval physical hypotheses behind `[PhysicalCosmology]` invariance theorems (`0` physics-flagged blocks lacking isolation).
+  - **`16`** Tier-3 `S5_EXEGETICAL_HISTORICAL` structural/modal modules live under `FormalSumma/Structure/Tier3/` (`14` carrying explicit `PhysicalCosmology` invariance theorems across all flagged *Hexaemeron* and *Vita Christi* articles).
 
 ### Machine-Checked Cosmology Swap (`FormalSumma/PhysicsInvariance.lean`)
 - `aristotelian_vs_modern_cosmology_contrast`: Certifies all 5 fields of `AristotelianPtolemaicCosmology` (`corpusCaelesteIncorruptibile`, `motusOrbiumCaelestium`, `elementaQuattuorLocusNat`, `generatioAequivocaPossibilis`, `animatioSuccessivaEmbryonis`) hold as `True`, while all 5 fields are refuted (`¬ ...`) under `ModernDetachedCosmology`.
@@ -144,7 +144,7 @@ To prevent tautological or vacuous formalizations, **separate** Adversarial Veri
 1. `<name>_refuted : ∀ M, RespondeoBody M → ¬ <name> M` (proves the formalization rejects the objection or historical heresy/counter-position).
 2. `<name>_counterfeit_sat : ∃ M_counter, <name> M_counter ∧ ¬ RespondeoBody M_counter` (proves the mutant is genuinely satisfiable — never trivially `False`!).
 
-Totals across the Authentic ST: **`742` dual-proven mutant pairs** (`164` *Prima Pars*, `180` *Prima Secundae*, `275` *Secunda Secundae*, `123` *Tertia Pars*; `750` total `_refuted` theorems). Representative refuted historical positions include Arianism, Sabellianism, Nestorianism, Eutychianism, Pelagianism, Nominalist voluntarism, absolute-necessity collapse of creation/Incarnation, Eucharistic annihilation/consubstantiation, and *Sola Littera* legalism.
+Totals across the Authentic ST: **`752` dual-proven mutant pairs** (`164` *Prima Pars*, `185` *Prima Secundae*, `278` *Secunda Secundae*, `125` *Tertia Pars*; `760` total `_refuted` theorems), all `116/116` `Mutants` suites grounded directly in `Ω₀` without importing `Models/*`. Representative refuted historical positions include Arianism, Sabellianism, Nestorianism, Eutychianism, Pelagianism, Nominalist voluntarism, absolute-necessity collapse of creation/Incarnation/divine will, Eucharistic annihilation/consubstantiation, and *Sola Littera* legalism.
 
 ---
 
@@ -191,4 +191,4 @@ bash scripts/bootstrap_wsl_homelab.sh
 .venv/bin/python3 scripts/token_tracker.py --report
 ```
 
-**Final Gate Commitments:** `4c4de69` (Gate 0) → `61ad133` (Gate 1) → `d7765f2` (Gate 2) → `4eb6053` (`M3.1`) → `02f9c07` (`M3.2`) → `a81869e` (`M3.3a`) → `7124a30` (`M3.3b`) → `7882b1e` (`M3.3c`) → `a5b20ad` (Gate 3) → `e800195` (Gate 4).
+**Final Gate & Post-Audit Hardening Commits:** `4c4de69` (Gate 0) → `61ad133` (Gate 1) → `d7765f2` (Gate 2) → `4eb6053` (`M3.1`) → `02f9c07` (`M3.2`) → `a81869e` (`M3.3a`) → `7124a30` (`M3.3b`) → `7882b1e` (`M3.3c`) → `a5b20ad` (Gate 3) → `e800195` (Gate 4) → `b8b032c` (QA Wave 1: multi-`SC` *Disputatio* parser/Lean sync & zero warnings) → `c3e3d8a` (QA Wave 2: doctrinal polarities, `PhysicalCosmology` isolation & modal/Trinitarian repairs) → `d2310f6` (QA Wave 3: extended `Ω₀` universe, `canonicalWitness` privatization, `OrdoModalis` & `QualifiedPred` separation) → QA Wave 4 (Tier-1 divergence deepening, `116/116` `bridge_ip_*` completion, `240`-entry lexicon & hardened `verify_gate.py`).

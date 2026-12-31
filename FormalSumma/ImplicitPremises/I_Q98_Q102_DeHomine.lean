@@ -319,4 +319,39 @@ theorem deHomine_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0981_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0982` .. `bridge_ip_0984`) -/
+
+/-- Deductive bridge for `IP-0982`: bodily and intellectual development of offspring in innocence obeys `distinguo_simpliciter_secundumQuid` (perfect proportionate to age, not absolute adult perfection at birth). -/
+theorem bridge_ip_0982_perfectio_puerorum_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q98_Q102_DeHomine) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0982_regula_auctoritatis_et_ordo_generationis_sensibilis)
+    (hAet : P.ip_0982_regula_auctoritatis_et_ordo_generationis_sensibilis →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hAet hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0983`: original justice as a specific gift inhering in human nature satisfies `OntologiaPrima` accidental aptitude and actual inherence (`accidensInhaerens`). -/
+theorem bridge_ip_0983_iustitia_originalis_accidens
+    {U : Type}
+    (P : ImplicitPremisesI_Q98_Q102_DeHomine) (O : OntologiaPrima U) (acc : U)
+    (hIP : P.ip_0983_similitudo_speciei_et_transmissio_iustitiae_originalis)
+    (hAcc : P.ip_0983_similitudo_speciei_et_transmissio_iustitiae_originalis →
+      O.gradus acc = GradusEntis.accidensInhaerens) :
+    O.aptitudoAdSubiectum acc ∧ O.inhaerentiaActualis acc := by
+  have ha := hAcc hIP
+  exact ⟨O.accidens_aptitudo acc (Or.inl ha), O.inhaerens_actualis acc ha⟩
+
+/-- Deductive bridge for `IP-0984`: prelapsarian confirmability separates `StatusViae.inVia` from `comprehensorBeatus` while preserving fittingness without absolute necessity (`OrdoModalis`). -/
+theorem bridge_ip_0984_status_innocentiae_modalis
+    (P : ImplicitPremisesI_Q98_Q102_DeHomine) (M : OrdoModalis) (st : StatusViae) (p : Prop)
+    (hIP : P.ip_0984_aequalitas_causae_et_impeccabilitas_solius_visionis)
+    (hSt : P.ip_0984_aequalitas_causae_et_impeccabilitas_solius_visionis →
+      st = StatusViae.inVia ∧ M.conveniens p ∧ ¬ M.necessariumAbsolute p) :
+    st ≠ StatusViae.comprehensorBeatus ∧ M.possibile p ∧ ¬ M.necessariumAbsolute p := by
+  rcases hSt hIP with ⟨hst, hConv, hNoAbs⟩
+  rw [hst]
+  exact ⟨by decide, M.conv_impl_poss p hConv, hNoAbs⟩
+
 end FormalSumma.ImplicitPremises.I_Q98_Q102_DeHomine

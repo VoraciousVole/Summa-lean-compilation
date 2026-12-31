@@ -308,4 +308,48 @@ theorem deHomine_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0931_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0931` .. `bridge_ip_0961`) -/
+
+/-- Deductive bridge for `IP-0931`: the Trinitarian *imago Dei* in rational creatures mirrors personal distinction in one divine essence (`SystemaTrinitarium`) and separates rational from brute gradus (`OntologiaPrima`). -/
+theorem bridge_ip_0931_imago_trinitatis_et_vestigium
+    {Ess U : Type}
+    (P : ImplicitPremisesI_Q93_Q97_DeHomine) (T : SystemaTrinitarium Ess)
+    (O : OntologiaPrima U) (h b : U)
+    (hIP : P.ip_0931_imago_mentis_et_repraesentatio_trinitatis)
+    (hIm : P.ip_0931_imago_mentis_et_repraesentatio_trinitatis →
+      O.gradus h = GradusEntis.substantiaCompositaRationalis ∧
+      O.gradus b = GradusEntis.substantiaCorporeaBruta) :
+    T.essentiaPersonae .pater = T.essentiaPersonae .filius ∧
+    T.relatioConstitutiva .pater ≠ T.relatioConstitutiva .filius ∧
+    O.gradus h ≠ O.gradus b := by
+  rcases hIm hIP with ⟨hh, hb⟩
+  refine ⟨(T.idemReCumEssentia .pater).trans (T.idemReCumEssentia .filius).symm,
+          T.distinctioOppositione .pater .filius (by decide), ?_⟩
+  rw [hh, hb]
+  decide
+
+/-- Deductive bridge for `IP-0951`: prelapsarian virtue and passional rectitude in `StatusViae.inVia` apply `distinguo_simpliciter_secundumQuid` while distinguishing `inVia` from `comprehensorBeatus`. -/
+theorem bridge_ip_0951_iustitia_originalis_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q93_Q97_DeHomine) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (st : StatusViae)
+    (hIP : P.ip_0951_rectitudo_gratiae_passiones_et_virtutes)
+    (hRect : P.ip_0951_rectitudo_gratiae_passiones_et_virtutes →
+      st = StatusViae.inVia ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    st ≠ StatusViae.comprehensorBeatus ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hRect hIP with ⟨hst, hNS, hSec⟩
+  rw [hst]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0961`: directive political governance in innocence orders free subjects to `adBonumCommune` (`estLexVera`) with fitting modal possibility (`conv_impl_poss`). -/
+theorem bridge_ip_0961_dominium_politicum_lex
+    {Actus : Type}
+    (P : ImplicitPremisesI_Q93_Q97_DeHomine) (M : OrdoModalis) (l : Lex Actus) (dom : Prop)
+    (hIP : P.ip_0961_ordo_dominii_naturalis_et_bonum_commune)
+    (hDom : P.ip_0961_ordo_dominii_naturalis_et_bonum_commune →
+      estLexVera l ∧ M.conveniens dom) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ M.possibile dom := by
+  rcases hDom hIP with ⟨hLex, hConv⟩
+  exact ⟨hLex.1, hLex.2.1, M.conv_impl_poss dom hConv⟩
+
 end FormalSumma.ImplicitPremises.I_Q93_Q97_DeHomine

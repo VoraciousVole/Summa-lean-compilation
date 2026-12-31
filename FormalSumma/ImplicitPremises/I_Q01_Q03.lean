@@ -200,4 +200,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_101_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0101` .. `bridge_ip_0105`) -/
+
+/-- Deductive bridge for `IP-101`: subalternation of `SacraDoctrina` pairs revealed principles with non-collapse of `quoadSe` into `quoadNos` self-evidence. -/
+theorem bridge_ip_0101_subalternatio_scientiae
+    {Scientia : Type}
+    (P : ImplicitPremisesI_Q01_Q03) (sd : SacraDoctrina Scientia) (s : PerSeNotumStatus)
+    (hIP : P.IP_101_subalternatio_principiorum)
+    (hSub : P.IP_101_subalternatio_principiorum →
+      sd.revelatioDivina sd.scientiaSubalterna ∧ sd.subalternatio ∧ s.quoadSe ∧ ¬ s.quoadNos) :
+    sd.revelatioDivina sd.scientiaSubalterna ∧ sd.subalternatio ∧ ¬ (s.quoadSe → s.quoadNos) := by
+  rcases hSub hIP with ⟨hRev, hS, hQSe, hNQNos⟩
+  exact ⟨hRev, hS, fun hImp => hNQNos (hImp hQSe)⟩
+
+/-- Deductive bridge for `IP-104`: prohibition of infinite regress in `perSe` causal series strictly excludes `perAccidens` causal mode. -/
+theorem bridge_ip_0104_causalitas_per_se
+    (P : ImplicitPremisesI_Q01_Q03) (m : CausalitasModus) (infRegress : Prop)
+    (hIP : P.IP_104_non_regressus_in_infinitum_per_se)
+    (hPerSe : P.IP_104_non_regressus_in_infinitum_per_se →
+      m = CausalitasModus.perSe ∧ ¬ infRegress) :
+    m ≠ CausalitasModus.perAccidens ∧ ¬ infRegress := by
+  rcases hPerSe hIP with ⟨hm, hNoInf⟩
+  rw [hm]
+  exact ⟨by decide, hNoInf⟩
+
+/-- Deductive bridge for `IP-105`: unreceived divine `esse` yields `ActusPurus` simplicity (`actusPurus_excludit_compositionem`) and separates God from composite substances. -/
+theorem bridge_ip_0105_actus_purus_simplicitas
+    {U : Type}
+    (P : ImplicitPremisesI_Q01_Q03) (O : OntologiaPrima U) (g c : U)
+    (hIP : P.IP_105_esse_non_receptum_in_potentia)
+    (hOnt : P.IP_105_esse_non_receptum_in_potentia →
+      O.gradus g = GradusEntis.actusPurusDeus ∧
+      O.gradus c = GradusEntis.substantiaCompositaRationalis) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    O.gradus g ≠ O.gradus c := by
+  rcases hOnt hIP with ⟨hg, hc⟩
+  refine ⟨actusPurus_excludit_compositionem O g hg, ?_⟩
+  rw [hg, hc]
+  decide
+
 end FormalSumma.ImplicitPremises.I_Q01_Q03

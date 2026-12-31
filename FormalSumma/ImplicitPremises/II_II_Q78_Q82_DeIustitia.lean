@@ -214,4 +214,41 @@ theorem ip_phys_0781_cosmology_sensitive :
   intro h
   exact h.1
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0781` .. `bridge_ip_0784`) -/
+
+/-- Deductive bridge for `IP-0781`: equality in consumptible loans and usury prohibition rests on `mediumRei` (`≠ mediumRationis`) and `iusNaturale` (`≠ iusPositivum`). -/
+theorem bridge_ip_0781_usura_medium_rei
+    (P : ImplicitPremisesII_II_Q78_Q82_DeIustitia) (mv : MediumVirtutis) (sp : SpeciesIuris)
+    (hIP : P.ip_0781_consumptibilium_usus_et_pecuniae_teleologia)
+    (hUs : P.ip_0781_consumptibilium_usus_et_pecuniae_teleologia →
+      mv = MediumVirtutis.mediumRei ∧ sp = SpeciesIuris.iusNaturale) :
+    mv ≠ MediumVirtutis.mediumRationis ∧ sp ≠ SpeciesIuris.iusPositivum := by
+  rcases hUs hIP with ⟨hmv, hsp⟩
+  rw [hmv, hsp]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0783`: potential parts annexed to justice fall short of strict `mediumRei` equality `simpliciter` while sharing justice `secundumQuid` (`distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0783_partes_potentiales_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesII_II_Q78_Q82_DeIustitia) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0783_partes_potentiales_defectus_aequalitatis_et_debiti)
+    (hPot : P.ip_0783_partes_potentiales_defectus_aequalitatis_et_debiti →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hPot hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0784`: religion and sanctity are `idemRe` while `differensRatione` (`DistinctioReEtRatione`) across deliberate `actusHumanus` (`≠ actusHominis`) of divine worship. -/
+theorem bridge_ip_0784_religio_et_sanctitas_ratione
+    {α : Type}
+    (P : ImplicitPremisesII_II_Q78_Q82_DeIustitia) (D : DistinctioReEtRatione α)
+    (rel sanc : α) (ga : GenusActus)
+    (hIP : P.ip_0784_religio_cultus_obiectum_et_sanctitas_ratione)
+    (hRel : P.ip_0784_religio_cultus_obiectum_et_sanctitas_ratione →
+      D.idemRe rel sanc ∧ D.differensRatione rel sanc ∧ ga = GenusActus.actusHumanus) :
+    D.idemRe rel sanc ∧ D.differensRatione rel sanc ∧ ga ≠ GenusActus.actusHominis := by
+  rcases hRel hIP with ⟨hRe, hRat, hga⟩
+  rw [hga]
+  exact ⟨hRe, hRat, by decide⟩
+
 end FormalSumma.ImplicitPremises.II_II_Q78_Q82_DeIustitia

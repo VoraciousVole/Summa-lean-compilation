@@ -2,9 +2,9 @@ import FormalSumma.Models.CanonicalUniverse
 import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q23_Q24_DeCaritate
 
 /-!
-@provenance st_id="II-II.q23.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@provenance st_id="II-II.q23.a1" locus="obiectio" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Caritas", "SpiritusSanctus", "Amicitia", "Univocum", "Infusio", "CapacitasNaturalis", "Intensio", "PeccatumMortale"]
-@english_summary "Adversarial objection and historical counter-position mutants for ST II-II, qq. 23-24 (De Caritate), each proven refuted by RespondeoBody and counterfeit-satisfiable by an explicit state record without importing the Model file."
+@english_summary "Adversarial objection and historical counter-position mutants for ST II-II, qq. 23-24 (De Caritate), grounded in Ω₀ (omega0Ontologia, omega0OrdoModalis) without importing the Model module, each dual-proven refuted by RespondeoBody and counterfeit-satisfiable."
 -/
 
 namespace FormalSumma.Mutants.II_II_Q23_Q24_DeCaritateMutants
@@ -14,312 +14,264 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.II_II_Q23_Q24_DeCaritate
 open FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate
 
-/-- Neutral baseline state grounded in `Ω₀` / `petrusViator` / `paulusViator` / `omega0Ontologia`
-    from which individual doctrinal fields are flipped to construct counterfeit-satisfiable mutants. -/
-def baseCounterState : II_II_Q23_Q24_DeCaritateState where
-  ip := defaultIP
-  caritasSpeciesAmoris := .amorAmicitiae
-  habetBenevolentiam := petrusViator.graceAndHabits.charity = true
-  habetRedamationem := petrusViator.graceAndHabits.sanctifyingGrace = true
-  fundaturInCommunicationeBeatitudinis := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  estAmicitiaSimpliciter := petrusViator.graceAndHabits.charity = true
-  estAmicitiaSecundumQuid := fun r => r = .communicatioBeatitudinisDivinae
-  analogiaAmicitiae := AnalogiaEntis.analogiaAttributionis
-  requiritAequalitatemNaturae := petrusViator = paulusViator
-  gradusSpiritusSancti := omega0Ontologia.gradus .deusActusPurus
-  gradusCaritatis := omega0Ontologia.gradus .albedoInhaerens
-  caritasEstAliquidCreatumInAnima := omega0Ontologia.habetPotentiamPass .albedoInhaerens
-  caritasDistinctaASpirituSancto :=
-    omega0Ontologia.gradus .albedoInhaerens ≠ omega0Ontologia.gradus .deusActusPurus
-  caritasHabitusInhaerens :=
-    omega0Ontologia.gradus .albedoInhaerens = GradusEntis.accidensInhaerens
-  caritasAptitudoAdSubiectum := omega0Ontologia.aptitudoAdSubiectum .albedoInhaerens
-  caritasInhaerentiaActualis := omega0Ontologia.inhaerentiaActualis .albedoInhaerens
-  actusEstVoluntarius := petrusViator.statusViae = StatusViae.inVia
-  actusEstMeritorius := petrusViator.graceAndHabits.sanctifyingGrace = true
-  motioSpiritusSanctiEffective := (stepGratia paulusViator).graceAndHabits.charity = true
-  principiumIntrinsecumActus := omega0Ontologia.inhaerentiaActualis .albedoInhaerens
-  estHabitusOperativusBonus := petrusViator.graceAndHabits.infusedVirtues = true
-  regulaturRegulaDebita := petrusViator.graceAndHabits.synderesis = true
-  regulaSupremaEstDeus := omega0Ontologia.gradus .deusActusPurus = GradusEntis.actusPurusDeus
-  attingitIpsumDeum := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  estVirtus := petrusViator.graceAndHabits.infusedVirtues = true
-  genusVirtutisCaritatis := .theologica
-  actusCaritatisGenus := GenusActus.actusHumanus
-  obiectumPropriumCaritatis := .bonumDivinumBeatificum
-  habetPropriamRationemBoni := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  estVirtusSpecialis := petrusViator.graceAndHabits.acquiredJustice = true
-  caritasDistinctaAFideEtSpe := GenusVirtutis.theologica ≠ GenusVirtutis.intellectualis
-  fidesEtSpesSuntTheologicae := petrusViator.graceAndHabits.infusedVirtues = true
-  estVirtusUna := petrusViator.graceAndHabits.charity = true
-  diligitDeumPropterSe := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  diligitProximumPropterDeum := petrusViator ≠ paulusViator
-  ratioFormalisProObiecto := fun _ => ⟨"bonumDivinumBeatificum"⟩
-  ratioFormalisCaritatis := ⟨"bonumDivinumBeatificum"⟩
-  idemReInRationeFormali := (⟨"bonumDivinumBeatificum"⟩ : Ratio) = ⟨"bonumDivinumBeatificum"⟩
-  differensRationeInObiectoMateriali :=
-    ObiectumMaterialeCaritatis.deusIpse ≠ ObiectumMaterialeCaritatis.proximus
-  attingitDeumSecundumSeEtSistat := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  caritasPermanetInPatria :=
-    (stepMors petrusViator .comprehensorBeatus).graceAndHabits.charity = true
-  fidesEtSpesUtAccipiendo := petrusViator.statusViae = StatusViae.inVia
-  fidesEtSpesPermanetInPatria :=
-    (stepMors petrusViator .comprehensorBeatus).statusViae = StatusViae.inVia
-  caritasExcellentiorFideEtSpe := petrusViator.graceAndHabits.charity = true
-  caritasExcellentiorAliisVirtutibus := petrusViator.graceAndHabits.acquiredJustice = true
-  veraVirtusSimpliciterRequiritCaritatem := paulusViator.graceAndHabits.charity = false
-  veraVirtusAdFinemUltimumRequiritCaritatem := paulusViator.graceAndHabits.sanctifyingGrace = false
-  veraVirtusSecundumQuidSineCaritate := paulusViator.graceAndHabits.synderesis = true
-  veraVirtusSecundumQuidBonumParticulare :=
-    (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true
-  ordinataAdFinemMalumExcluditVeramVirtutem :=
-    (stepActus petrusViator false true).graceAndHabits.charity = false
-  ordinatActusAdFinemUltimum := petrusViator.graceAndHabits.charity = true
-  estFormaVirtutumSimpliciter := petrusViator.graceAndHabits.infusedVirtues = true
-  estFormaVirtutumModus := fun m => m = .formaExtrinsecaImperans
-  estMaterEtRadixVirtutum := petrusViator.graceAndHabits.sanctifyingGrace = true
-  conservatSpeciemPropriamAliarum :=
-    (stepActus petrusViator true false).graceAndHabits.acquiredJustice = true
-  obiectumEstBonumDivinumIntelligibile := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  voluntasEstAppetitusIntellectivus := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  subiectumCaritatis := .voluntas
-  superatProportionemNaturae :=
-    omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus (.homo petrusViator)
-  causaHabitualisCaritatis := .infusioDivina
-  causaturExNaturalibus := paulusViator.graceAndHabits.charity = true
-  causaturPerActusAcquisita := (stepActus paulusViator true false).graceAndHabits.charity = true
-  mensuraInfusionisCaritatis := .voluntasSpiritusSancti
-  proportionalisCapacitatiSimpliciter := paulusViator.graceAndHabits.charity = true
-  proportionalisCapacitatiSecundumQuid := fun r => r = .dispositioMaterialisPerGratiamPraeparata
-  statusViatoris := petrusViator.statusViae
-  statusBeati := (stepMors petrusViator .comprehensorBeatus).statusViae
-  augeturInViaPossibile := petrusViator.statusViae = StatusViae.inVia
-  appropinquatSpiritualiterAdDeum := petrusViator.graceAndHabits.charity = true
-  augeturInViaNecessariumAbsolute := petrusViator = paulusViator
-  augeturInPatriaPossibile :=
-    (stepMors petrusViator .comprehensorBeatus).statusViae = StatusViae.inVia
-  modusAugmentiCaritatis := .intensioRadicationis
-  augeturPerAdditionemSimpliciter := omega0Ontologia.materiaPrima .albedoInhaerens
-  augeturPerAdditionemSecundumQuid := fun r => r = .secundumIntensionemEtRadicationem
-  omnisActusDisponitAdAugmentum :=
-    (stepActus petrusViator true false).graceAndHabits.charity = true
-  omnisActusMereturAugmentumDeCondigno :=
-    (stepActus petrusViator true false).graceAndHabits.sanctifyingGrace = true
-  actusFervidusVelAequalisAugetActualiter :=
-    (stepActus petrusViator true false).graceAndHabits.acquiredJustice = true
-  actusRemissusAugetStatim := (stepActus paulusViator false false).graceAndHabits.charity = true
-  fervorExcluditRemissionem :=
-    petrusViator.graceAndHabits.charity ≠ paulusViator.graceAndHabits.charity
-  habetTerminumAugmenti := fun _ => petrusViator = paulusViator
-  potestEsseActuInfinitaInCreatura := omega0Ontologia.esseIdemCumEssentia (.homo petrusViator)
-  admittitGradumSuperioremFinitumInVia := fun n => ∃ m : Nat, n < m
-  omnisGradusInViaEstFinitus := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  perfectioPossibilisInCreatura := fun m => m ≠ .quantumDiligibilis
-  perfectioPossibilisInVia := fun m =>
-    m = .exclusioContrarii ∨ m = .exclusioImpedimenti
-  comprehensorHabetSemperActu :=
-    (stepMors petrusViator .comprehensorBeatus).statusViae = StatusViae.comprehensorBeatus
-  divisioTresGradusConveniens := Ω₀.agents.length > 1
-  divisioTresGradusNecessariaAbsolute := petrusViator.personId = paulusViator.personId
-  studiumDefinitumProGradu := fun g => studiumProGradu g = studiumProGradu g
-  omnisViatorCumCaritateInAliquoGradu :=
-    ∀ a ∈ Ω₀.agents, a.graceAndHabits.charity = true → a.statusViae = StatusViae.inVia
-  minuiturModusPossibilis := fun c => c = CausalitasModus.perAccidens
-  minuiturPerSeSimpliciter := omega0Ontologia.materiaPrima .albedoInhaerens
-  minuiturSecundumQuid := fun r => r = .dispositivePerVenialeVelCessationem
-  venialeMinuitHabitualiter := (stepActus petrusViator false false).graceAndHabits.charity = false
-  venialeRelatioAdLegem := .praeterLegem
-  cessatioVelVenialeDisponitInVia := petrusViator.statusViae = StatusViae.inVia
-  amittiturExParteSpiritusSancti := omega0Ontologia.habetPotentiamPass .deusActusPurus
-  deusSubtrahitSineCulpa := (stepActus petrusViator false false).graceAndHabits.charity = false
-  amittiturExParteNaturaeCaritatis := omega0Ontologia.esseIdemCumEssentia .albedoInhaerens
-  comprehensorVidetEssentiamDivinam :=
-    (stepMors petrusViator .comprehensorBeatus).statusViae = StatusViae.comprehensorBeatus
-  amittiturInPatriaPossibile :=
-    (stepMors petrusViator .comprehensorBeatus).statusViae = StatusViae.inVia
-  viatorHabetLiberumArbitriumMutabile :=
-    (stepActus petrusViator false true).graceAndHabits.charity = false
-  viatorVidetEssentiamDivinam := petrusViator.statusViae = StatusViae.comprehensorBeatus
-  amittiturInViaPossibile :=
-    (stepActus petrusViator false true).graceAndHabits.charity = false
-  peccatumMortaleRelatioAdLegem := .contraLegem
-  peccatumMortaleContrariumCaritati :=
-    (stepActus petrusViator false true).graceAndHabits.charity ≠ petrusViator.graceAndHabits.charity
-  peccatumMortaleDistinctumAVeniali := RelatioAdLegem.contraLegem ≠ RelatioAdLegem.praeterLegem
-  unumPeccatumMortaleTollitCaritatemTotaliter :=
-    (stepActus petrusViator false true).graceAndHabits.charity = false
-  requiritPluraPeccataMortalia :=
-    (stepActus petrusViator false true).graceAndHabits.charity = true
-  peccatumVenialeContrariumCaritati :=
-    (stepActus petrusViator false false).graceAndHabits.charity ≠ petrusViator.graceAndHabits.charity
-  peccatumVenialeTollitCaritatem :=
-    (stepActus petrusViator false false).graceAndHabits.charity = false
-  habitusAcquisitusResistitUniContrario :=
-    (stepActus petrusViator false true).graceAndHabits.acquiredJustice = true
-  q24a12SedContra := Ω₀.eucharistia = true
+/-- Neutral baseline state over `EntitasUniversi` grounded in `Ω₀`, `omega0Ontologia`,
+    and `omega0OrdoModalis` without importing `II_II_Q23_Q24_DeCaritateModel`. -/
+private def baseCounterState : II_II_Q23_Q24_DeCaritateState EntitasUniversi where
+  ip          := defaultIP
+  ontologia   := omega0Ontologia
+  ordoModalis := omega0OrdoModalis
+
+  numObjections   := canonNumObjections
+  numSedContra    := canonNumSedContra
+  directRespondeo := canonDirectRespondeo
+  disputatioEdge  := canonDisputatioEdge
   q24a12Articulus := ⟨"II-II.q24.a12"⟩
-  q24a12Regestum := RegestumLogicum.S3_ACTION_LAW_VIRTUE
-  q24a12Ledger := disputatioMapQ24A12
+  q24a12Regestum  := RegestumLogicum.S3_ACTION_LAW_VIRTUE
+  q24a12Ledger    := disputatioMapQ24A12
+
+  estCaritas        := fun c => c = .habitusQualitasInhaerens
+  speciesAmoris     := fun _ => .amorAmicitiae
+  habetNotamAmoris  := fun _ n => n ≠ .aequalitasNaturaeUnivoca
+  estAmicitia := {
+    simpliciter  := fun c => c = .habitusQualitasInhaerens
+    secundumQuid := fun r c => c = .habitusQualitasInhaerens ∧ r = .communicatioBeatitudinisDivinae
+  }
+  analogiaAmicitiae := .analogiaAttributionis
+
+  spiritusSanctus              := .deusActusPurus
+  habetCaritatem               := fun x c => x = .homo petrusViator ∧ c = .habitusQualitasInhaerens
+  estCreatumInAnima            := fun c => omega0Ontologia.habetPotentiamPass c
+  inhaeretInAnima              := fun x c => x = .homo petrusViator ∧ c = .habitusQualitasInhaerens
+  estHabitus                   := fun c => omega0Ontologia.inhaerentiaActualis c
+  principiumIntrinsecumActus   := fun c => omega0Ontologia.inhaerentiaActualis c
+  actusEstVoluntarius          := fun x c => x = .homo petrusViator ∧ c = .habitusQualitasInhaerens
+  actusEstMeritorius           := fun x c => x = .homo petrusViator ∧ c = .habitusQualitasInhaerens
+  motioSpiritusSanctiEffective := fun x c => x = .homo petrusViator ∧ c = .habitusQualitasInhaerens
+
+  estVirtus                 := fun c => omega0Ontologia.inhaerentiaActualis c
+  estHabitusOperativusBonus := fun c => omega0Ontologia.inhaerentiaActualis c
+  regulaturRegulaSupremaDeo := fun c => c = .habitusQualitasInhaerens
+  genusVirtutis             := fun _ => .theologica
+  genusActusVirtutis        := fun _ => .actusHumanus
+  obiectumProprium          := fun _ => .bonumDivinumBeatificum
+  estVirtusSpecialis        := fun c => omega0Ontologia.inhaerentiaActualis c
+
+  bonumDivinum               := ⟨"bonumDivinumBeatificum"⟩
+  ratioFormalisAmandi        := fun _ => ⟨"bonumDivinumBeatificum"⟩
+  ratioFormalisObiecti       := fun _ => ⟨"bonumDivinumBeatificum"⟩
+  diligitDeumPropterSe       := fun c => c = .habitusQualitasInhaerens
+  diligitProximumPropterDeum := fun c => c = .habitusQualitasInhaerens
+  diligitObiectumPropterSe   := fun m => m = .deusIpse
+  distinctioMaterialis := {
+    idemRe           := fun _ _ => petrusViator.graceAndHabits.charity = true
+    differensRatione := fun m1 m2 => m1 ≠ m2
+  }
+
+  fides                      := .albedoInhaerens
+  spes                       := .panisSubstantia
+  attingitDeumUtInIpsoSistat := fun c => c = .habitusQualitasInhaerens
+  attigitDeumUtAccipiendo    := fun v => v = .albedoInhaerens
+  permanetInPatria           := fun c => c = .habitusQualitasInhaerens
+  excellentior               := fun c v => c = .habitusQualitasInhaerens ∧ v ≠ .habitusQualitasInhaerens
+
+  possidetHabitum            := fun x c => x = .homo petrusViator ∧ c = .habitusQualitasInhaerens
+  estVeraVirtus := {
+    simpliciter  := fun c => c = .habitusQualitasInhaerens
+    secundumQuid := fun _ c => c = .habitusQualitasInhaerens
+  }
+  ordinataAdBonumParticulare := fun v => v = .albedoInhaerens
+  ordinataAdFinemMalum       := fun v => v = .panisSubstantia
+
+  ordinatAdFinemUltimum    := fun c _ => c = .habitusQualitasInhaerens
+  formaVirtutum := {
+    simpliciter  := fun c => c = .habitusQualitasInhaerens
+    secundumQuid := fun m c => c = .habitusQualitasInhaerens ∧ m = .formaExtrinsecaImperans
+  }
+  estMaterEtRadixVirtutum  := fun c => c = .habitusQualitasInhaerens
+  conservatSpeciemPropriam := fun c _ => c = .habitusQualitasInhaerens
+
+  subiectumPotentiae                  := fun _ => .voluntas
+  estAppetitusIntellectivusBoniDivini := fun p => p = .voluntas
+  causaHabitualis                     := fun _ => .infusioDivina
+  superatProportionemNaturae          := fun c => c = .habitusQualitasInhaerens
+  mensuraInfusionis                   := fun _ => .voluntasSpiritusSancti
+  proportionalisCapacitati := {
+    simpliciter  := fun _ => paulusViator.graceAndHabits.charity = true
+    secundumQuid := fun r c =>
+      c = .habitusQualitasInhaerens ∧ r = .dispositioMaterialisPerGratiamPraeparata
+  }
+
+  statusSubiecti               := fun _ => .inVia
+  augeturSecundumStatum        := fun st => st = .inVia
+  appropinquatSpiritualiterDeo := fun x => x = .homo petrusViator
+  modusAugmenti                := fun _ => .intensioRadicationis
+  augeturPerAdditionem := {
+    simpliciter  := fun c => omega0Ontologia.materiaPrima c
+    secundumQuid := fun r c =>
+      c = .habitusQualitasInhaerens ∧ r = .secundumIntensionemEtRadicationem
+  }
+
+  estActusCaritatis           := fun a => a = .habitusQualitasInhaerens ∨ a = .albedoInhaerens
+  estActusFervidusVelAequalis := fun a => a = .habitusQualitasInhaerens
+  estActusRemissus            := fun a => a = .albedoInhaerens
+  augetActualiterStatim       := fun a => a = .habitusQualitasInhaerens
+  disponitAdAugmentum         := fun a => a = .habitusQualitasInhaerens ∨ a = .albedoInhaerens
+  mereturAugmentumDeCondigno  := fun a => a = .habitusQualitasInhaerens ∨ a = .albedoInhaerens
+
+  habetTerminumAugmenti     := fun _ => omega0Ontologia.habetPotentiamPass .deusActusPurus
+  estActuInfinitaInCreatura := fun c => omega0Ontologia.esseIdemCumEssentia c
+  estGradusFinitusInVia     := fun g => g = .albedoInhaerens
+  intensior                 := fun g2 g1 => g2 = .habitusQualitasInhaerens ∧ g1 = .albedoInhaerens
+
+  perfectioPossibilis := fun st m =>
+    st = .inVia ∧ (m = .exclusioContrarii ∨ m = .exclusioImpedimenti)
+  gradusViatoris := fun _ => some .proficientes
+  studiumGradus  := studiumProGradu
+
+  minuiturPerCausam := fun _ m => m = .perAccidens
+  minuiturQualificata := {
+    simpliciter  := fun c => omega0Ontologia.materiaPrima c
+    secundumQuid := fun r _ => r = .dispositivePerVenialeVelCessationem
+  }
+  venialeMinuitHabitualiter := fun _ => paulusViator.graceAndHabits.charity = true
+  amittiturExCausaExclusa   := fun _ => omega0Ontologia.habetPotentiamPass .deusActusPurus
+  videtEssentiamDivinam     := fun x => x = .homo christusComprehensorHumanitas
+  liberumArbitriumMutabile  := fun x => x = .homo petrusViator
+  potestAmittiInStatu       := fun st => st = .inVia
+
+  estHabitusAcquisitus           := fun h => h = .albedoInhaerens
+  habitusAcquisitusResistitUni   := fun h => h = .albedoInhaerens
+  relatioPeccatiAdLegem          := fun p => match p with | .mortale => .contraLegem | .veniale => .praeterLegem
+  contrariumCaritati             := fun p => p = .mortale
+  unusActusTollitTotaliter       := fun p => p = .mortale
+  requiritPluresActusAdTollendum := fun _ => paulusViator.graceAndHabits.charity = true
 
 /-! ### Mutant 1: Peter Lombard's Uncreated Charity (`ST II-II, q. 23, a. 2`) -/
 
 /-- Historical counter-position (Peter Lombard, *Sent.* I, d. 17) identifying charity
-    solely with the uncreated Holy Spirit (`actusPurusDeus`) rather than a created
-    inherent accidental habit. -/
-def MUT_LOMBARD_UNCREATED_CHARITY (M : II_II_Q23_Q24_DeCaritateState) : Prop :=
-  M.gradusCaritatis = GradusEntis.actusPurusDeus ∧
-  ¬ M.caritasEstAliquidCreatumInAnima ∧
-  ¬ M.caritasDistinctaASpirituSancto
+    with the uncreated Holy Spirit (`c = spiritusSanctus`, `gradus = actusPurusDeus`). -/
+def MUT_LOMBARD_UNCREATED_CHARITY {U : Type} (M : II_II_Q23_Q24_DeCaritateState U) : Prop :=
+  ∃ x c, M.habetCaritatem x c ∧ c = M.spiritusSanctus ∧ M.ontologia.gradus c = .actusPurusDeus
 
-theorem MUT_LOMBARD_UNCREATED_CHARITY_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M →
-      ¬ MUT_LOMBARD_UNCREATED_CHARITY M := by
-  intro M hB hM
-  exact hM.2.1 hB.2.2.1.2.2.1
+theorem MUT_LOMBARD_UNCREATED_CHARITY_refuted {U : Type} :
+    ∀ (M : II_II_Q23_Q24_DeCaritateState U), RespondeoBody M → ¬ MUT_LOMBARD_UNCREATED_CHARITY M := by
+  intro M hB ⟨x, c, hxc, hEq, _⟩
+  exact ((thm_II_II_q23_a2 M hB).2.2.1 x c hxc).1 hEq
 
 theorem MUT_LOMBARD_UNCREATED_CHARITY_counterfeit_sat :
-    ∃ M_counter, MUT_LOMBARD_UNCREATED_CHARITY M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-      gradusCaritatis := GradusEntis.actusPurusDeus
-      caritasEstAliquidCreatumInAnima :=
-        omega0Ontologia.habetPotentiamPass .deusActusPurus
-      caritasDistinctaASpirituSancto :=
-        omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus .deusActusPurus }, ?_, ?_⟩
-  · exact ⟨rfl, by simp [omega0Ontologia], by simp⟩
-  · intro hB
-    exact (by simp [omega0Ontologia] : ¬ omega0Ontologia.habetPotentiamPass .deusActusPurus)
-      hB.2.2.1.2.2.1
+    ∃ (M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi),
+      MUT_LOMBARD_UNCREATED_CHARITY M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi :=
+    { baseCounterState with
+      habetCaritatem := fun x c => x = .homo petrusViator ∧ c = .deusActusPurus }
+  have hM : MUT_LOMBARD_UNCREATED_CHARITY M_counter :=
+    ⟨.homo petrusViator, .deusActusPurus, ⟨rfl, rfl⟩, rfl, rfl⟩
+  exact ⟨M_counter, hM, fun hB => MUT_LOMBARD_UNCREATED_CHARITY_refuted M_counter hB hM⟩
 
 /-! ### Mutant 2: Univocal Friendship Requiring Equality of Nature (`ST II-II, q. 23, a. 1, obj. 1`) -/
 
-/-- Objection mutant asserting that friendship requires univocal predication and
-    equality of nature between man and God. -/
-def OBJ_Q23A1_UNIVOCAL_FRIENDSHIP (M : II_II_Q23_Q24_DeCaritateState) : Prop :=
-  M.analogiaAmicitiae = AnalogiaEntis.univocum ∧
-  M.requiritAequalitatemNaturae
+def OBJ_Q23A1_UNIVOCAL_FRIENDSHIP {U : Type} (M : II_II_Q23_Q24_DeCaritateState U) : Prop :=
+  M.analogiaAmicitiae = .univocum ∧
+  ∃ c, M.estCaritas c ∧ M.habetNotamAmoris c .aequalitasNaturaeUnivoca
 
-theorem OBJ_Q23A1_UNIVOCAL_FRIENDSHIP_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M →
-      ¬ OBJ_Q23A1_UNIVOCAL_FRIENDSHIP M := by
-  intro M hB hM
-  exact hB.2.1.2.2.2.2.2.2.2.2.2 hM.2
+theorem OBJ_Q23A1_UNIVOCAL_FRIENDSHIP_refuted {U : Type} :
+    ∀ (M : II_II_Q23_Q24_DeCaritateState U), RespondeoBody M → ¬ OBJ_Q23A1_UNIVOCAL_FRIENDSHIP M := by
+  intro M hB ⟨hUniv, _⟩
+  exact (thm_II_II_q23_a1 M hB).2.1 hUniv
 
 theorem OBJ_Q23A1_UNIVOCAL_FRIENDSHIP_counterfeit_sat :
-    ∃ M_counter, OBJ_Q23A1_UNIVOCAL_FRIENDSHIP M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-      analogiaAmicitiae := AnalogiaEntis.univocum
-      requiritAequalitatemNaturae := petrusViator.personId = petrusViator.personId }, ?_, ?_⟩
-  · exact ⟨rfl, rfl⟩
-  · intro hB
-    exact hB.2.1.2.2.2.2.2.2.2.2.2 rfl
+    ∃ (M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi),
+      OBJ_Q23A1_UNIVOCAL_FRIENDSHIP M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi :=
+    { baseCounterState with
+      analogiaAmicitiae := .univocum
+      habetNotamAmoris := fun _ _ => petrusViator.graceAndHabits.charity = true }
+  have hM : OBJ_Q23A1_UNIVOCAL_FRIENDSHIP M_counter :=
+    ⟨rfl, .habitusQualitasInhaerens, rfl, rfl⟩
+  exact ⟨M_counter, hM, fun hB => OBJ_Q23A1_UNIVOCAL_FRIENDSHIP_refuted M_counter hB hM⟩
 
 /-! ### Mutant 3: Pelagian Acquired Charity (`ST II-II, q. 24, a. 2`) -/
 
-/-- Historical counter-position claiming charity is acquired through repeated human acts
-    and natural principles rather than infused solely by God. -/
-def MUT_PELAGIAN_ACQUIRED_CHARITY (M : II_II_Q23_Q24_DeCaritateState) : Prop :=
-  M.causaHabitualisCaritatis = .acquisitioPerActus ∧
-  M.causaturExNaturalibus ∧
-  M.causaturPerActusAcquisita
+def MUT_PELAGIAN_ACQUIRED_CHARITY {U : Type} (M : II_II_Q23_Q24_DeCaritateState U) : Prop :=
+  (∃ c, M.estCaritas c) ∧ ∀ c, M.estCaritas c → M.causaHabitualis c = .acquisitioPerActus
 
-theorem MUT_PELAGIAN_ACQUIRED_CHARITY_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M →
-      ¬ MUT_PELAGIAN_ACQUIRED_CHARITY M := by
-  intro M hB hM
-  exact hB.2.2.2.2.2.2.2.2.2.2.1.2.2.1 hM.2.1
+theorem MUT_PELAGIAN_ACQUIRED_CHARITY_refuted {U : Type} :
+    ∀ (M : II_II_Q23_Q24_DeCaritateState U), RespondeoBody M → ¬ MUT_PELAGIAN_ACQUIRED_CHARITY M := by
+  intro M hB ⟨⟨c, hc⟩, hAcq⟩
+  exact ((thm_II_II_q24_a2 M hB).1 c hc).2.2.1 (hAcq c hc)
 
 theorem MUT_PELAGIAN_ACQUIRED_CHARITY_counterfeit_sat :
-    ∃ M_counter, MUT_PELAGIAN_ACQUIRED_CHARITY M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-      causaHabitualisCaritatis := .acquisitioPerActus
-      causaturExNaturalibus := petrusViator.graceAndHabits.acquiredJustice = true
-      causaturPerActusAcquisita :=
-        (stepActus petrusViator true false).graceAndHabits.acquiredJustice = true }, ?_, ?_⟩
-  · exact ⟨rfl, rfl, rfl⟩
-  · intro hB
-    exact hB.2.2.2.2.2.2.2.2.2.2.1.2.2.1 rfl
+    ∃ (M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi),
+      MUT_PELAGIAN_ACQUIRED_CHARITY M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi :=
+    { baseCounterState with causaHabitualis := fun _ => .acquisitioPerActus }
+  have hM : MUT_PELAGIAN_ACQUIRED_CHARITY M_counter :=
+    ⟨⟨.habitusQualitasInhaerens, rfl⟩, fun _ _ => rfl⟩
+  exact ⟨M_counter, hM, fun hB => MUT_PELAGIAN_ACQUIRED_CHARITY_refuted M_counter hB hM⟩
 
-/-! ### Mutant 4: Natural Capacity as Causal Measure of Infusion (`ST II-II, q. 24, a. 3, obj. 3`) -/
+/-! ### Mutant 4: Remiss Act Immediately Increases Charity (`ST II-II, q. 24, a. 6, obj. 1`) -/
 
-/-- Objection mutant asserting that infused charity is measured simpliciter by natural
-    capacity as its causal measure. -/
-def OBJ_Q24A3_NATURAL_CAPACITY_MEASURE (M : II_II_Q23_Q24_DeCaritateState) : Prop :=
-  M.mensuraInfusionisCaritatis = .capacitasNaturalis ∧
-  M.proportionalisCapacitatiSimpliciter ∧
-  M.proportionalisCapacitatiSecundumQuid .mensuraCausalisSimpliciter
+def OBJ_Q24A6_REMISS_ACT_INCREASES_STATIM {U : Type} (M : II_II_Q23_Q24_DeCaritateState U) : Prop :=
+  ∀ a, M.estActusCaritatis a → M.estActusRemissus a → M.augetActualiterStatim a
 
-theorem OBJ_Q24A3_NATURAL_CAPACITY_MEASURE_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M →
-      ¬ OBJ_Q24A3_NATURAL_CAPACITY_MEASURE M := by
+theorem OBJ_Q24A6_REMISS_ACT_INCREASES_STATIM_refuted {U : Type} :
+    ∀ (M : II_II_Q23_Q24_DeCaritateState U), RespondeoBody M → ¬ OBJ_Q24A6_REMISS_ACT_INCREASES_STATIM M := by
   intro M hB hM
-  exact hB.2.2.2.2.2.2.2.2.2.2.2.1.2.1 hM.2.1
+  rcases (thm_II_II_q24_a6 M hB).2.1 with ⟨ar, hAr, hRem, hNotAug⟩
+  exact hNotAug (hM ar hAr hRem)
 
-theorem OBJ_Q24A3_NATURAL_CAPACITY_MEASURE_counterfeit_sat :
-    ∃ M_counter, OBJ_Q24A3_NATURAL_CAPACITY_MEASURE M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-      mensuraInfusionisCaritatis := .capacitasNaturalis
-      proportionalisCapacitatiSimpliciter := petrusViator.graceAndHabits.synderesis = true
-      proportionalisCapacitatiSecundumQuid := fun r => r = .mensuraCausalisSimpliciter }, ?_, ?_⟩
-  · exact ⟨rfl, rfl, rfl⟩
-  · intro hB
-    exact hB.2.2.2.2.2.2.2.2.2.2.2.1.2.1 rfl
+theorem OBJ_Q24A6_REMISS_ACT_INCREASES_STATIM_counterfeit_sat :
+    ∃ (M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi),
+      OBJ_Q24A6_REMISS_ACT_INCREASES_STATIM M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi :=
+    { baseCounterState with
+      augetActualiterStatim := fun a => a = .habitusQualitasInhaerens ∨ a = .albedoInhaerens }
+  have hM : OBJ_Q24A6_REMISS_ACT_INCREASES_STATIM M_counter :=
+    fun _ _ hRem => Or.inr hRem
+  exact ⟨M_counter, hM, fun hB => OBJ_Q24A6_REMISS_ACT_INCREASES_STATIM_refuted M_counter hB hM⟩
 
-/-! ### Mutant 5: Extensive Part-to-Part Addition (`ST II-II, q. 24, a. 5, obj. 1`) -/
+/-! ### Mutant 5: Terminal Wayfarer Ceiling on Charity (`ST II-II, q. 24, a. 7, obj. 1-3`) -/
 
-/-- Objection mutant claiming charity increases simpliciter by extensive addition of parts
-    rather than qualitative intension and radication. -/
-def OBJ_Q24A5_EXTENSIVE_ADDITION (M : II_II_Q23_Q24_DeCaritateState) : Prop :=
-  M.modusAugmentiCaritatis = .additioExtensivaPartium ∧
-  M.augeturPerAdditionemSimpliciter ∧
-  M.augeturPerAdditionemSecundumQuid .additioPropriaPartium
+def OBJ_Q24A7_FIXED_TERMINUS_SUBIECTI {U : Type} (M : II_II_Q23_Q24_DeCaritateState U) : Prop :=
+  M.habetTerminumAugmenti .exParteSubiecti
 
-theorem OBJ_Q24A5_EXTENSIVE_ADDITION_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M →
-      ¬ OBJ_Q24A5_EXTENSIVE_ADDITION M := by
+theorem OBJ_Q24A7_FIXED_TERMINUS_SUBIECTI_refuted {U : Type} :
+    ∀ (M : II_II_Q23_Q24_DeCaritateState U), RespondeoBody M → ¬ OBJ_Q24A7_FIXED_TERMINUS_SUBIECTI M := by
   intro M hB hM
-  exact hB.2.2.2.2.2.2.2.2.2.2.2.2.2.1.2.1 hM.2.1
+  exact (thm_II_II_q24_a7 M hB).2.2.1 hM
 
-theorem OBJ_Q24A5_EXTENSIVE_ADDITION_counterfeit_sat :
-    ∃ M_counter, OBJ_Q24A5_EXTENSIVE_ADDITION M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-      modusAugmentiCaritatis := .additioExtensivaPartium
-      augeturPerAdditionemSimpliciter := omega0Ontologia.materiaPrima (.homo petrusViator)
-      augeturPerAdditionemSecundumQuid := fun r => r = .additioPropriaPartium }, ?_, ?_⟩
-  · exact ⟨rfl, by simp [omega0Ontologia], rfl⟩
-  · intro hB
-    exact hB.2.2.2.2.2.2.2.2.2.2.2.2.2.1.2.1 (by simp [omega0Ontologia])
+theorem OBJ_Q24A7_FIXED_TERMINUS_SUBIECTI_counterfeit_sat :
+    ∃ (M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi),
+      OBJ_Q24A7_FIXED_TERMINUS_SUBIECTI M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi :=
+    { baseCounterState with habetTerminumAugmenti := fun t => t = .exParteSubiecti }
+  have hM : OBJ_Q24A7_FIXED_TERMINUS_SUBIECTI M_counter := rfl
+  exact ⟨M_counter, hM, fun hB => OBJ_Q24A7_FIXED_TERMINUS_SUBIECTI_refuted M_counter hB hM⟩
 
-/-! ### Mutant 6: Multiple Mortal Sins Required to Lose Charity (`ST II-II, q. 24, a. 12, obj. 2 & 4`) -/
+/-! ### Mutant 6: Multiple Mortal Sins Required & Spurious Bijective `q24.a12` Reply (`ST II-II, q. 24, a. 12`) -/
 
-/-- Objection mutant claiming one mortal sin leaves charity intact and that multiple
-    mortal acts are required to expel it, assimilating infused charity to acquired habits. -/
-def OBJ_Q24A12_MULTIPLE_MORTAL_SINS (M : II_II_Q23_Q24_DeCaritateState) : Prop :=
-  ¬ M.unumPeccatumMortaleTollitCaritatemTotaliter ∧
-  M.requiritPluraPeccataMortalia
+def OBJ_Q24A12_MULTIPLE_MORTAL_SINS_AND_BIJECTIVE {U : Type} (M : II_II_Q23_Q24_DeCaritateState U) : Prop :=
+  ¬ M.unusActusTollitTotaliter .mortale ∧
+  M.requiritPluresActusAdTollendum .mortale ∧
+  M.disputatioEdge .q24_a12 3 3 = some .refutedPremise
 
-theorem OBJ_Q24A12_MULTIPLE_MORTAL_SINS_refuted :
-    ∀ M, FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M →
-      ¬ OBJ_Q24A12_MULTIPLE_MORTAL_SINS M := by
+theorem OBJ_Q24A12_MULTIPLE_MORTAL_SINS_AND_BIJECTIVE_refuted {U : Type} :
+    ∀ (M : II_II_Q23_Q24_DeCaritateState U), RespondeoBody M →
+      ¬ OBJ_Q24A12_MULTIPLE_MORTAL_SINS_AND_BIJECTIVE M := by
   intro M hB hM
-  exact hM.1 hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  exact hM.1 (thm_II_II_q24_a12 M hB).2.2.2.2.1
 
-theorem OBJ_Q24A12_MULTIPLE_MORTAL_SINS_counterfeit_sat :
-    ∃ M_counter, OBJ_Q24A12_MULTIPLE_MORTAL_SINS M_counter ∧
-      ¬ FormalSumma.Adjudicated.II_II_Q23_Q24_DeCaritate.RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-      unumPeccatumMortaleTollitCaritatemTotaliter :=
-        (stepActus petrusViator false true).graceAndHabits.charity = true
-      requiritPluraPeccataMortalia :=
-        (stepActus petrusViator false true).graceAndHabits.acquiredJustice = true }, ?_, ?_⟩
-  · exact ⟨by simp [stepActus, petrusViator], rfl⟩
-  · intro hB
-    exact (by simp [stepActus, petrusViator] :
-        (stepActus petrusViator false true).graceAndHabits.charity ≠ true)
-      hB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem OBJ_Q24A12_MULTIPLE_MORTAL_SINS_AND_BIJECTIVE_counterfeit_sat :
+    ∃ (M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi),
+      OBJ_Q24A12_MULTIPLE_MORTAL_SINS_AND_BIJECTIVE M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q23_Q24_DeCaritateState EntitasUniversi :=
+    { baseCounterState with
+      unusActusTollitTotaliter := fun _ => (stepActus petrusViator false true).graceAndHabits.charity = true
+      requiritPluresActusAdTollendum := fun p => p = .mortale
+      disputatioEdge := fun a r o =>
+        if a == .q24_a12 && r == 3 && o == 3 then some .refutedPremise else canonDisputatioEdge a r o }
+  have hM : OBJ_Q24A12_MULTIPLE_MORTAL_SINS_AND_BIJECTIVE M_counter :=
+    ⟨fun h => Bool.noConfusion h, rfl, rfl⟩
+  exact ⟨M_counter, hM, fun hB => OBJ_Q24A12_MULTIPLE_MORTAL_SINS_AND_BIJECTIVE_refuted M_counter hB hM⟩
 
 end FormalSumma.Mutants.II_II_Q23_Q24_DeCaritateMutants

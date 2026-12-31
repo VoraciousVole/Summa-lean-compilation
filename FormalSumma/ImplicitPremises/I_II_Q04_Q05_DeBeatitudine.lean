@@ -231,4 +231,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0041_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0042` .. `bridge_ip_0045`) -/
+
+/-- Deductive bridge for `IP-0042`: antecedent rectitude of will is necessary `ex suppositione` (`supp_impl_poss`) for attaining beatitude across `StatusViae.inVia ≠ comprehensorBeatus`. -/
+theorem bridge_ip_0042_rectitudo_necessitas_suppositionis
+    (P : ImplicitPremisesI_II_Q04_Q05_DeBeatitudine) (M : OrdoModalis) (st : StatusViae) (rect : Prop)
+    (hIP : P.IP_0042_rectitudo_voluntatis_antecedens_et_concomitans)
+    (hRect : P.IP_0042_rectitudo_voluntatis_antecedens_et_concomitans →
+      st = StatusViae.inVia ∧ M.necessariumExSuppositione rect) :
+    st ≠ StatusViae.comprehensorBeatus ∧ M.possibile rect := by
+  rcases hRect hIP with ⟨hst, hSupp⟩
+  rw [hst]
+  exact ⟨by decide, M.supp_impl_poss rect hSupp⟩
+
+/-- Deductive bridge for `IP-0043`: perfect vs. imperfect participatory beatitude obeys `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0043_beatitudo_duplex_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_II_Q04_Q05_DeBeatitudine) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.IP_0043_duplex_beatitudo_imperfecta_et_perfecta)
+    (hBeat : P.IP_0043_duplex_beatitudo_imperfecta_et_perfecta →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hBeat hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0045`: disproportion of every created nature to natural attainment of the beatific vision follows from separating creaturely grades from `ActusPurus` (`actusPurus_excludit_compositionem`). -/
+theorem bridge_ip_0045_natura_creata_non_actus_purus
+    {U : Type}
+    (P : ImplicitPremisesI_II_Q04_Q05_DeBeatitudine) (O : OntologiaPrima U) (c g : U)
+    (hIP : P.IP_0045_disproportio_naturae_creatae_ad_visionem)
+    (hGrad : P.IP_0045_disproportio_naturae_creatae_ad_visionem →
+      O.gradus c = GradusEntis.substantiaCompositaRationalis ∧
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    O.gradus c ≠ O.gradus g ∧ O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g := by
+  rcases hGrad hIP with ⟨hc, hg⟩
+  have hSimp := actusPurus_excludit_compositionem O g hg
+  refine ⟨?_, hSimp.1, hSimp.2.1⟩
+  rw [hc, hg]
+  decide
+
 end FormalSumma.ImplicitPremises.I_II_Q04_Q05_DeBeatitudine

@@ -224,4 +224,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0221_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0221` .. `bridge_ip_0225`) -/
+
+/-- Deductive bridge for `IP-0221`: passivity in the soul holds by `analogiaAttributionis` (excluding univocal/equivocal predication) and `distinguo_simpliciter_secundumQuid` (`per accidens` via the composite). -/
+theorem bridge_ip_0221_passio_analogia_et_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_II_Q22_Q26_DePassionibus) (a : AnalogiaEntis)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0221_passivitas_analogica_et_transmutatio_corporalis)
+    (hPas : P.ip_0221_passivitas_analogica_et_transmutatio_corporalis →
+      a = AnalogiaEntis.analogiaAttributionis ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    a ≠ AnalogiaEntis.univocum ∧ a ≠ AnalogiaEntis.aequivocum ∧
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hPas hIP with ⟨ha, hNS, hSec⟩
+  rw [ha]
+  exact ⟨by decide, by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0223`: sensitive passions commanded by reason enter `actusHumanus` (`≠ actusHominis`) and admit moral rectification by `mediumRationis` (`≠ mediumRei`). -/
+theorem bridge_ip_0223_passio_imperata_actus_humanus
+    (P : ImplicitPremisesI_II_Q22_Q26_DePassionibus) (ga : GenusActus) (mv : MediumVirtutis)
+    (hIP : P.ip_0223_psychologia_peripatetica_et_imperium_rationis)
+    (hImp : P.ip_0223_psychologia_peripatetica_et_imperium_rationis →
+      ga = GenusActus.actusHumanus ∧ mv = MediumVirtutis.mediumRationis) :
+    ga ≠ GenusActus.actusHominis ∧ mv ≠ MediumVirtutis.mediumRei := by
+  rcases hImp hIP with ⟨hga, hmv⟩
+  rw [hga, hmv]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0225`: *amor amicitiae* (`simpliciter`) vs. *amor concupiscentiae* (`secundumQuid`) obeys `distinguo_simpliciter_secundumQuid` with connatural `conveniens → possibile`. -/
+theorem bridge_ip_0225_amor_amicitiae_vs_concupiscentiae
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_II_Q22_Q26_DePassionibus) (M : OrdoModalis)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus) (coapt : Prop)
+    (hIP : P.ip_0225_coaptatio_naturalis_electio_et_duplicitas_amoris)
+    (hAm : P.ip_0225_coaptatio_naturalis_electio_et_duplicitas_amoris →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x ∧ M.conveniens coapt) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧ M.possibile coapt := by
+  rcases hAm hIP with ⟨hNS, hSec, hConv⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec, M.conv_impl_poss coapt hConv⟩
+
 end FormalSumma.ImplicitPremises.I_II_Q22_Q26_DePassionibus

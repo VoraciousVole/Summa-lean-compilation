@@ -7,34 +7,9 @@ import FormalSumma.Kernel.PhysicalCosmology
 import FormalSumma.ImplicitPremises.I_II_Q54_Q58_DeHabitibusEtVirtutibus
 
 /-!
-Adjudicated formalization of `ST I-II, qq. 54-58` (*De habitibus et virtutibus*; 25 articles,
-Tier 1, `AUTHENTIC_ST`, `S3_ACTION_LAW_VIRTUE`).
-
-Reconciles the two independent pure-specification blind drafts into a single open state record
-(`I_II_Q54_Q58_DeHabitibusEtVirtutibusState`), restrictive `RespondeoBody`, explicit non-bijective
-Disputatio topologies (`I-II.q56.a5`, `I-II.q57.a2`, `I-II.q58.a2`, `I-II.q58.a4`), explicit
-implicit-premise coupling (`IP-0541`..`IP-0545`), and modular isolation of `IP-PHYS-0541`
-behind `FormalSumma.Kernel.PhysicalCosmology`.
-
-Key reconciliations across the two blind specifications:
-- `I-II.q54.a1`: core habit-multiplicity thesis kept independent of `PhysicalCosmology`
-  (`IP-PHYS-0541` remains isolated in `PhysicalCosmologyPremisesI_II_Q54_Q58_DeHabitibusEtVirtutibus`).
-- `I-II.q54.a2`: preserves both the three *per se* species principles and the formal-vs.-material
-  object distinction.
-- `I-II.q55.a1`-`a2`: preserves rational indeterminacy, exclusion of powers determined *ad unum*,
-  `actusHumanus` ordering, and *secundum quid* status of entitative habits and powers/acts.
-- `I-II.q55.a4`: preserves all four Augustinian-Lombard causes for infused virtue *simpliciter*
-  and omits *sine nobis* for acquired natural virtue *secundum quid*.
-- `I-II.q56.a4`-`a6`: preserves *secundum se* vs. rational-participation appetitive subjects,
-  `mediumRationis` (fortitude/temperance) vs. `mediumRei` (justice, plus charity for divine good),
-  and interior dispositive *secundum quid* vs. exterior sensitive apprehensive powers.
-- `I-II.q57.a2`, `a5`, `a6`: preserves `quoadSe`/`quoadNos` specification for *intellectus*,
-  `inVia` + `electio` breakdown under `necessariumExSuppositione` for prudence, and *imperium*
-  architectonic subordination of *eubulia*, *synesis*, and *gnome*.
-- `I-II.q58.a2`-`a5`: preserves *politicus et regalis* vs. *despoticus* rule, `essentialiter` vs.
-  *per participationem*, real non-identity (`¬ idemRe`) refuting Socratic intellectualism,
-  mutual exclusivity of natural moral/intellectual virtues (excluding theological virtues), and
-  biconditional inseparability of prudence and moral virtue.
+@provenance st_id="I-II.q54.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["Habitus", "Virtus", "PotentiaPassiva", "Natura", "Ratio", "Conveniens", "Simpliciter", "SecundumQuid", "PerSe", "PerSeNotum", "QuoadNos", "Iustitia", "Electio", "Consilium", "Imperium", "Ius", "Intentio", "Esse"]
+@english_summary "Deepened adjudicated formalization of ST I-II, qq. 54-58 (De habitibus et virtutibus; 25 articles), replacing the flat Prop bag with 100% rich typed relational/functional fields over (U Habitus Potentia : Type), removing the banned (p \\/ not p) tautology in thm_I_II_q54_a1 while isolating IP-PHYS-0541 cleanly, restoring all 11 divergence commitments, and enforcing complete negatively-guarded Disputatio edges across all 25 articles."
 -/
 
 namespace FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus
@@ -80,7 +55,7 @@ inductive OrigoVirtutis where
   | acquisitaPerActus
   deriving DecidableEq, Repr
 
-/-- Powers and interior principles considered as candidate subjects of virtue (`ST I-II, q. 56`). -/
+/-- Powers and interior principles considered as candidate subjects of habits and virtues (`ST I-II, qq. 55-56`). -/
 inductive SpeciesPotentiaeAnimae where
   | essentiaAnimae
   | intellectusSpeculativus
@@ -90,6 +65,14 @@ inductive SpeciesPotentiaeAnimae where
   | concupiscibilis
   | apprehensivaSensitivaInterior
   | apprehensivaSensitivaExterior
+  | potentiaNaturalisAdUnum
+  deriving DecidableEq, Repr
+
+/-- Candidate subjects to which *virtus* may be attributed *simpliciter* (habits) or denominatively *secundum quid* (powers and acts, `ST I-II, q. 55, a. 1`). Distinct from `RespectusHabitus`! -/
+inductive CandidatusVirtutis (Habitus Potentia : Type) where
+  | habitus  (h : Habitus)
+  | potentia (p : Potentia)
+  | actus    (g : GenusActus)
   deriving DecidableEq, Repr
 
 /-- The five intellectual habits treated in `ST I-II, q. 57`: three speculative and two practical. -/
@@ -108,7 +91,7 @@ inductive ModusCognoscendiVerum where
   | perAliudUltimaSimpliciter
   deriving DecidableEq, Repr
 
-/-- Immanent moral doing (*agibile*) versus transitive making (*factibile*). -/
+/-- Immanent moral doing (*agibile*) versus transitive making (*factibile*) (`ST I-II, q. 57, aa. 3-4`). -/
 inductive OrdoOperationis where
   | agibileImmanens
   | factibileTransiens
@@ -121,7 +104,7 @@ inductive PartesPotentialesPrudentiae where
   | gnome
   deriving DecidableEq, Repr
 
-/-- Ordered acts of practical reason governed by prudence and its annexed virtues. -/
+/-- Ordered acts of practical reason governed by prudence and its annexed virtues (`ST I-II, q. 57, a. 6`). -/
 inductive ActusPrudentiae where
   | consilium
   | iudiciumSecundumLegesCommunes
@@ -129,14 +112,14 @@ inductive ActusPrudentiae where
   | imperium
   deriving DecidableEq, Repr
 
-/-- Broad division of virtues (`ST I-II, q. 58, a. 1-3`). -/
+/-- Broad division of virtues (`ST I-II, q. 58, aa. 1-3`). -/
 inductive GenusVirtutis where
   | intellectualis
   | moralis
   | theologica
   deriving DecidableEq, Repr
 
-/-- Key moral virtues situated in appetitive powers (`ST I-II, q. 56, a. 4, 6`). -/
+/-- Key moral virtues situated in appetitive powers (`ST I-II, q. 56, aa. 4, 6`). -/
 inductive GenusVirtutisMoralis where
   | iustitia
   | fortitudo
@@ -168,7 +151,7 @@ inductive RespectusHabitus where
   | facultasBonaeOperationis
   deriving DecidableEq, Repr
 
-/-! ### Explicit Many-to-Many Disputatio Topology -/
+/-! ### Complete Negatively-Guarded Disputatio Topologies Across All 25 Articles (`M-05`) -/
 
 /-- Dialectical mode by which a reply or *respondeo* addresses an objection. -/
 inductive ModusResponsionis where
@@ -189,7 +172,7 @@ structure NexusDisputationis where
   modus : ModusResponsionis
   deriving DecidableEq, Repr
 
-/-- Explicit Disputatio topology capturing non-bijective reply-to-objection maps. -/
+/-- Explicit Disputatio topology capturing all 25 articles of `ST I-II, qq. 54-58`. -/
 structure StructuraDisputationis where
   numObj   : Nat
   numSc    : Nat
@@ -210,7 +193,7 @@ def isJointTripleReply (d : StructuraDisputationis) (resIdx o₁ o₂ o₃ : Nat
   { res := some { index := resIdx }, obj := { index := o₂ }, modus := ModusResponsionis.refutedPremise } ∈ d.nexus ∧
   { res := some { index := resIdx }, obj := { index := o₃ }, modus := ModusResponsionis.refutedPremise } ∈ d.nexus
 
-/-- Predicate certifying non-bijective Disputatio topology (count mismatch, direct reply, or multi-target reply). -/
+/-- Predicate certifying non-bijective Disputatio topology. -/
 def nonBijectiveTopology (d : StructuraDisputationis) : Prop :=
   d.numObj ≠ d.numRes ∨
   d.directos ≠ [] ∨
@@ -218,80 +201,121 @@ def nonBijectiveTopology (d : StructuraDisputationis) : Prop :=
     (∃ m₁, { res := some r, obj := o₁, modus := m₁ } ∈ d.nexus) ∧
     (∃ m₂, { res := some r, obj := o₂, modus := m₂ } ∈ d.nexus))
 
-/-- Standard bijective 3-objection / 1-sed-contra / 3-reply default topology. -/
+private def mkBij3 (m1 m2 m3 : ModusResponsionis) : StructuraDisputationis :=
+  { numObj := 3, numSc := 1, numRes := 3,
+    nexus :=
+      [ { res := some ⟨1⟩, obj := ⟨1⟩, modus := m1 }
+      , { res := some ⟨2⟩, obj := ⟨2⟩, modus := m2 }
+      , { res := some ⟨3⟩, obj := ⟨3⟩, modus := m3 } ],
+    directos := [] }
+
+/-- Standard bijective 3-objection / 1-sed-contra / 3-reply topology. -/
 def disputatio_bijectiva_tres : StructuraDisputationis :=
-  { numObj   := 3
-    numSc    := 1
-    numRes   := 3
-    nexus    :=
-      [ { res := some { index := 1 }, obj := { index := 1 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 2 }, obj := { index := 2 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 3 }, obj := { index := 3 }, modus := ModusResponsionis.refutedPremise }
-      ]
+  mkBij3 .refutedPremise .refutedPremise .refutedPremise
+
+def disputatio_I_II_q55_a1 : StructuraDisputationis :=
+  { numObj := 5, numSc := 1, numRes := 5,
+    nexus :=
+      [ { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise }
+      , { res := some ⟨2⟩, obj := ⟨2⟩, modus := .refutedPremise }
+      , { res := some ⟨3⟩, obj := ⟨3⟩, modus := .distinguishedSecundumQuid }
+      , { res := some ⟨4⟩, obj := ⟨4⟩, modus := .refutedPremise }
+      , { res := some ⟨5⟩, obj := ⟨5⟩, modus := .refutedPremise } ],
+    directos := [] }
+
+def disputatio_I_II_q55_a4 : StructuraDisputationis :=
+  { numObj := 6, numSc := 1, numRes := 6,
+    nexus :=
+      [ { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise }
+      , { res := some ⟨2⟩, obj := ⟨2⟩, modus := .refutedPremise }
+      , { res := some ⟨3⟩, obj := ⟨3⟩, modus := .refutedPremise }
+      , { res := some ⟨4⟩, obj := ⟨4⟩, modus := .refutedPremise }
+      , { res := some ⟨5⟩, obj := ⟨5⟩, modus := .refutedPremise }
+      , { res := some ⟨6⟩, obj := ⟨6⟩, modus := .refutedPremise } ],
+    directos := [] }
+
+def disputatio_I_II_q56_a4 : StructuraDisputationis :=
+  { numObj := 4, numSc := 1, numRes := 4,
+    nexus :=
+      [ { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise }
+      , { res := some ⟨2⟩, obj := ⟨2⟩, modus := .refutedPremise }
+      , { res := some ⟨3⟩, obj := ⟨3⟩, modus := .refutedPremise }
+      , { res := some ⟨4⟩, obj := ⟨4⟩, modus := .refutedPremise } ],
     directos := [] }
 
 /-- Non-bijective Disputatio for `I-II.q56.a5`: 3 OBJ, 1 SC, 2 RES; `OBJ_2` resolved directly in *respondeo*. -/
 def disputatio_I_II_q56_a5 : StructuraDisputationis :=
-  { numObj   := 3
-    numSc    := 1
-    numRes   := 2
-    nexus    :=
-      [ { res := some { index := 1 }, obj := { index := 1 }, modus := ModusResponsionis.refutedPremise }
-      , { res := none,                obj := { index := 2 }, modus := ModusResponsionis.directRespondeo }
-      , { res := some { index := 2 }, obj := { index := 3 }, modus := ModusResponsionis.distinguishedSecundumQuid }
-      ]
-    directos := [ { index := 2 } ] }
+  { numObj := 3, numSc := 1, numRes := 2,
+    nexus :=
+      [ { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise }
+      , { res := none,     obj := ⟨2⟩, modus := .directRespondeo }
+      , { res := some ⟨2⟩, obj := ⟨3⟩, modus := .distinguishedSecundumQuid } ],
+    directos := [⟨2⟩] }
 
 /-- Non-bijective Disputatio for `I-II.q57.a2`: 3 OBJ, 1 SC, 3 RES; `RES_1` jointly answers `OBJ_1`, `OBJ_2`, `OBJ_3`. -/
 def disputatio_I_II_q57_a2 : StructuraDisputationis :=
-  { numObj   := 3
-    numSc    := 1
-    numRes   := 3
-    nexus    :=
-      [ { res := some { index := 1 }, obj := { index := 1 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 1 }, obj := { index := 2 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 1 }, obj := { index := 3 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 2 }, obj := { index := 2 }, modus := ModusResponsionis.distinguishedSecundumQuid }
-      , { res := some { index := 3 }, obj := { index := 3 }, modus := ModusResponsionis.refutedPremise }
-      ]
+  { numObj := 3, numSc := 1, numRes := 3,
+    nexus :=
+      [ { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise }
+      , { res := some ⟨1⟩, obj := ⟨2⟩, modus := .refutedPremise }
+      , { res := some ⟨1⟩, obj := ⟨3⟩, modus := .refutedPremise }
+      , { res := some ⟨2⟩, obj := ⟨2⟩, modus := .distinguishedSecundumQuid }
+      , { res := some ⟨3⟩, obj := ⟨3⟩, modus := .refutedPremise } ],
     directos := [] }
+
+def disputatio_I_II_q57_a6 : StructuraDisputationis :=
+  disputatio_I_II_q56_a4
 
 /-- Non-bijective Disputatio for `I-II.q58.a2`: 4 OBJ, 1 SC, 3 RES; `OBJ_3` resolved directly in *respondeo*. -/
 def disputatio_I_II_q58_a2 : StructuraDisputationis :=
-  { numObj   := 4
-    numSc    := 1
-    numRes   := 3
-    nexus    :=
-      [ { res := some { index := 1 }, obj := { index := 1 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 2 }, obj := { index := 2 }, modus := ModusResponsionis.refutedPremise }
-      , { res := none,                obj := { index := 3 }, modus := ModusResponsionis.directRespondeo }
-      , { res := some { index := 3 }, obj := { index := 4 }, modus := ModusResponsionis.refutedPremise }
-      ]
-    directos := [ { index := 3 } ] }
+  { numObj := 4, numSc := 1, numRes := 3,
+    nexus :=
+      [ { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise }
+      , { res := some ⟨2⟩, obj := ⟨2⟩, modus := .refutedPremise }
+      , { res := none,     obj := ⟨3⟩, modus := .directRespondeo }
+      , { res := some ⟨3⟩, obj := ⟨4⟩, modus := .refutedPremise } ],
+    directos := [⟨3⟩] }
 
 /-- Non-bijective Disputatio for `I-II.q58.a4`: 3 OBJ, 1 SC, 3 RES; `RES_2` jointly answers `OBJ_1`, `OBJ_2`, `OBJ_3`. -/
 def disputatio_I_II_q58_a4 : StructuraDisputationis :=
-  { numObj   := 3
-    numSc    := 1
-    numRes   := 3
-    nexus    :=
-      [ { res := some { index := 1 }, obj := { index := 1 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 2 }, obj := { index := 1 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 2 }, obj := { index := 2 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 2 }, obj := { index := 3 }, modus := ModusResponsionis.refutedPremise }
-      , { res := some { index := 3 }, obj := { index := 3 }, modus := ModusResponsionis.refutedPremise }
-      ]
+  { numObj := 3, numSc := 1, numRes := 3,
+    nexus :=
+      [ { res := some ⟨1⟩, obj := ⟨1⟩, modus := .refutedPremise }
+      , { res := some ⟨2⟩, obj := ⟨1⟩, modus := .refutedPremise }
+      , { res := some ⟨2⟩, obj := ⟨2⟩, modus := .refutedPremise }
+      , { res := some ⟨2⟩, obj := ⟨3⟩, modus := .refutedPremise }
+      , { res := some ⟨3⟩, obj := ⟨3⟩, modus := .refutedPremise } ],
     directos := [] }
 
-/-- Default Disputatio lookup supplying exact non-bijective graphs for the four flagged articles. -/
+/-- Exact corpus-verified Disputatio lookup across all 25 articles (`I-II.q54.a1`..`I-II.q58.a5`). -/
 def defaultDisputatio : ArticulusId → StructuraDisputationis
+  | ⟨"I-II.q54.a1"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q54.a2"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q54.a3"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q54.a4"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q55.a1"⟩ => disputatio_I_II_q55_a1
+  | ⟨"I-II.q55.a2"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q55.a3"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q55.a4"⟩ => disputatio_I_II_q55_a4
+  | ⟨"I-II.q56.a1"⟩ => mkBij3 .distinguishedSecundumQuid .refutedPremise .distinguishedSecundumQuid
+  | ⟨"I-II.q56.a2"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q56.a3"⟩ => mkBij3 .distinguishedSecundumQuid .refutedPremise .distinguishedSecundumQuid
+  | ⟨"I-II.q56.a4"⟩ => disputatio_I_II_q56_a4
   | ⟨"I-II.q56.a5"⟩ => disputatio_I_II_q56_a5
+  | ⟨"I-II.q56.a6"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q57.a1"⟩ => mkBij3 .refutedPremise .distinguishedSecundumQuid .refutedPremise
   | ⟨"I-II.q57.a2"⟩ => disputatio_I_II_q57_a2
+  | ⟨"I-II.q57.a3"⟩ => mkBij3 .refutedPremise .refutedPremise .distinguishedSecundumQuid
+  | ⟨"I-II.q57.a4"⟩ => mkBij3 .refutedPremise .refutedPremise .distinguishedSecundumQuid
+  | ⟨"I-II.q57.a5"⟩ => disputatio_bijectiva_tres
+  | ⟨"I-II.q57.a6"⟩ => disputatio_I_II_q57_a6
+  | ⟨"I-II.q58.a1"⟩ => disputatio_bijectiva_tres
   | ⟨"I-II.q58.a2"⟩ => disputatio_I_II_q58_a2
+  | ⟨"I-II.q58.a3"⟩ => disputatio_bijectiva_tres
   | ⟨"I-II.q58.a4"⟩ => disputatio_I_II_q58_a4
+  | ⟨"I-II.q58.a5"⟩ => disputatio_bijectiva_tres
   | _               => disputatio_bijectiva_tres
 
-/-- Structural proof that `disputatio_I_II_q56_a5` is non-bijective (`3 OBJ ≠ 2 RES`, direct reply to `OBJ_2`). -/
 theorem disputatio_I_II_q56_a5_non_bijective :
     disputatio_I_II_q56_a5.numObj = 3 ∧
     disputatio_I_II_q56_a5.numSc = 1 ∧
@@ -302,7 +326,6 @@ theorem disputatio_I_II_q56_a5_non_bijective :
    ⟨List.Mem.head _, List.Mem.tail _ (List.Mem.head _)⟩,
    Or.inl (by decide)⟩
 
-/-- Structural proof that `disputatio_I_II_q57_a2` is non-bijective (`RES_1` jointly answers `OBJ_1`, `OBJ_2`, `OBJ_3`). -/
 theorem disputatio_I_II_q57_a2_non_bijective :
     disputatio_I_II_q57_a2.numObj = 3 ∧
     disputatio_I_II_q57_a2.numSc = 1 ∧
@@ -319,7 +342,6 @@ theorem disputatio_I_II_q57_a2_non_bijective :
       ⟨ModusResponsionis.refutedPremise, List.Mem.head _⟩,
       ⟨ModusResponsionis.refutedPremise, List.Mem.tail _ (List.Mem.head _)⟩⟩)⟩
 
-/-- Structural proof that `disputatio_I_II_q58_a2` is non-bijective (`4 OBJ ≠ 3 RES`, direct reply to `OBJ_3`). -/
 theorem disputatio_I_II_q58_a2_non_bijective :
     disputatio_I_II_q58_a2.numObj = 4 ∧
     disputatio_I_II_q58_a2.numSc = 1 ∧
@@ -330,7 +352,6 @@ theorem disputatio_I_II_q58_a2_non_bijective :
    ⟨List.Mem.head _, List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))⟩,
    Or.inl (by decide)⟩
 
-/-- Structural proof that `disputatio_I_II_q58_a4` is non-bijective (`RES_2` jointly answers `OBJ_1`, `OBJ_2`, `OBJ_3`). -/
 theorem disputatio_I_II_q58_a4_non_bijective :
     disputatio_I_II_q58_a4.numObj = 3 ∧
     disputatio_I_II_q58_a4.numSc = 1 ∧
@@ -347,174 +368,584 @@ theorem disputatio_I_II_q58_a4_non_bijective :
       ⟨ModusResponsionis.refutedPremise, List.Mem.tail _ (List.Mem.head _)⟩,
       ⟨ModusResponsionis.refutedPremise, List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))⟩⟩)⟩
 
-/-! ### Open State Record (`I_II_Q54_Q58_DeHabitibusEtVirtutibusState`) -/
+/-! ### Deepened Typed Relational State Record (`ST I-II, qq. 54-58`) -/
 
-/-- Open, flat state record capturing the reconciled Aquinas theses for `ST I-II, qq. 54-58`
-as individual `Prop` fields (plus the Disputatio map and isolated `ImplicitPremises` record) so an
-independent Verifier can instantiate `Ω₀` and flip individual fields for counterfeit-satisfiable
-mutants. -/
-structure I_II_Q54_Q58_DeHabitibusEtVirtutibusState where
-  -- Q. 54: Distinction of habits
-  q54_a1_multi_habitus_in_una_potentia          : Prop
-  q54_a1_potentia_indeterminata_requiritur      : Prop
-  q54_a2_distinction_per_se_tres_causae         : Prop
-  q54_a2_ratio_formalis_non_solum_materialis    : Prop
-  q54_a3_divisio_bonum_malum_secundum_naturam   : Prop
-  q54_a3_bonus_malus_specie_distincti           : Prop
-  q54_a4_habitus_operativus_qualitas_simplex    : Prop
-  q54_a4_multiplicitas_obiectorum_secundum_quid : Prop
+/--
+Typed relational and functional state record for `I_II_Q54_Q58_DeHabitibusEtVirtutibus` over
+`(U Habitus Potentia : Type)` (`73/73 = 100%` rich typed non-`Prop` fields, zero unused fields,
+zero `QualifiedPred α α` conflations).
+-/
+structure I_II_Q54_Q58_DeHabitibusEtVirtutibusState (U Habitus Potentia : Type) where
+  ip                             : ImplicitPremisesI_II_Q54_Q58_DeHabitibusEtVirtutibus
+  ontologia                      : OntologiaPrima U
+  modalis                        : OrdoModalis
+  distinctioHabituum             : DistinctioReEtRatione Habitus
+  compositusExHabitibus          : QualifiedPred Habitus RespectusHabitus
+  estVirtusPred                  : QualifiedPred (CandidatusVirtutis Habitus Potentia) RespectusHabitus
+  definitioVirtutisPred          : QualifiedPred Habitus RespectusHabitus
 
-  -- Q. 55: Essence and definition of virtue
-  q55_a1_virtus_humana_est_habitus              : Prop
-  q55_a1_potentia_ad_unum_non_subiectum         : Prop
-  q55_a1_potentia_vel_actus_secundum_quid       : Prop
-  q55_a2_virtus_est_habitus_operativus          : Prop
-  q55_a2_habitus_entitativus_secundum_quid      : Prop
-  q55_a3_virtus_est_habitus_bonus               : Prop
-  q55_a3_habitus_ad_malum_est_vitium            : Prop
-  q55_a4_definitio_quattuor_causae_infusa       : Prop
-  q55_a4_virtus_acquisita_sine_clause_sine_nobis : Prop
+  -- Q. 54: Ontology, multiplicity, formal-object specification, good/bad division, simplicity
+  ensHabitus                     : Habitus → U
+  modusHabitus                   : Habitus → ModusHabitus
+  qualitasHabitus                : Habitus → QualitasMoralisHabitus
+  speciesPotentiae               : Potentia → SpeciesPotentiaeAnimae
+  potentiaIndeterminata          : Potentia → Prop
+  determinataAdUnum              : Potentia → Prop
+  inestIn                        : Habitus → Potentia → Prop
+  perfectioPotentiae             : Habitus → Potentia → Prop
+  causalitasSubiecti             : Habitus → Potentia → CausalitasModus → Prop
+  extenditurExAequo              : Habitus → Potentia → Potentia → Prop
+  estPrincipalisSubiectum        : Potentia → Habitus → Prop
+  participatInOrdine             : Potentia → Habitus → Prop
+  habetRatioFormalis             : Habitus → Ratio → Prop
+  habetObiectumMateriale         : Habitus → U → Prop
+  principiumActivumHabitus       : Habitus → Ratio
+  causaSpeciei                   : RatioSpecieiHabitus → CausalitasModus
+  eiusdemSpeciei                 : Habitus → Habitus → Prop
+  naturaSubiecti                 : Habitus → Natura U
+  conveniensNaturae              : Habitus → U → Prop
+  repugnansNaturae               : Habitus → U → Prop
+  qualitasSimplex                : Habitus → Prop
 
-  -- Q. 56: Subjects of virtue
-  q56_a1_subiectum_virtutis_est_potentia_per_se : Prop
-  q56_a1_essentia_animae_radicaliter_secundum_quid : Prop
-  q56_a2_non_ex_aequo_in_pluribus_potentiis     : Prop
-  q56_a2_secundum_ordinem_participative         : Prop
-  q56_a3_intellectus_facultas_vs_usus           : Prop
-  q56_a3_prudentia_in_intellectu_simpliciter    : Prop
-  q56_a4_irascibilis_concupiscibilis_participatio : Prop
-  q56_a4_fortitudo_temperantia_medium_rationis  : Prop
-  q56_a5_sensitiva_apprehensiva_non_simpliciter : Prop
-  q56_a5_interior_dispositiva_minister_rationis : Prop
-  q56_a6_voluntas_ad_alteritatem_vel_divinum    : Prop
-  q56_a6_iustitia_medium_rei_et_caritas         : Prop
+  -- Q. 55: Essence, operative vs. entitative ordering, goodness, 4-cause Augustinian definition
+  ordinaturAdGenusActus          : Habitus → GenusActus → Prop
+  esseSubiecti                   : Habitus → Esse U
+  ordinaturAdEsse                : Habitus → U → Prop
+  estVitium                      : Habitus → Prop
+  origoVirtutis                  : Habitus → Option OrigoVirtutis
+  satisfacitCausam               : Habitus → CausaVirtutis → Prop
 
-  -- Q. 57: Intellectual virtues and prudence
-  q57_a1_speculativi_secundum_quid_facultas     : Prop
-  q57_a1_speculativi_non_garantizant_bonus_usus : Prop
-  q57_a2_tres_speculativi_intellectus_scientia_sapientia : Prop
-  q57_a2_ars_et_prudentia_non_speculativi       : Prop
-  q57_a3_ars_recta_ratio_factibilium            : Prop
-  q57_a3_ars_secundum_quid_non_simpliciter      : Prop
-  q57_a4_prudentia_recta_ratio_agibilium        : Prop
-  q57_a4_prudentia_specie_distincta_ab_arte     : Prop
-  q57_a5_prudentia_necessaria_ex_suppositione   : Prop
-  q57_a5_electio_recta_requirit_prudentiam      : Prop
-  q57_a6_eubulia_synesis_gnome_distinctae       : Prop
-  q57_a6_subordinatae_imperio_prudentiae        : Prop
+  -- Q. 56: Faculty subjects, rational participation, mediumRationis vs. mediumRei
+  facultasBonaeOp                : Habitus → Prop
+  bonusUsus                      : Habitus → Prop
+  secundumSe                     : Potentia → Prop
+  perParticipationemRationis     : Potentia → Prop
+  imperaturARatione              : Potentia → Prop
+  estHabitusDispositivus         : Habitus → Prop
+  genusVirtutis                  : Habitus → Option GenusVirtutis
+  genusMoralis                   : Habitus → Option GenusVirtutisMoralis
+  mediumVirtutis                 : Habitus → Option MediumVirtutis
+  ordinaturAdBonum               : Habitus → U → Prop
+  estBonumAlteriusVelCommune     : U → Prop
+  estIus                         : U → Prop
+  estBonumDivinum                : U → Prop
 
-  -- Q. 58: Distinction and interdependence of moral and intellectual virtues
-  q58_a1_non_omnis_virtus_est_moralis           : Prop
-  q58_a1_moralis_ex_inclinatione_appetitus      : Prop
-  q58_a2_principatus_politicus_et_regalis       : Prop
-  q58_a2_distinctio_realis_moralis_intellectualis : Prop
-  q58_a2_refutatio_socratismi                   : Prop
-  q58_a3_divisio_sufficienter_intellectualis_moralis : Prop
-  q58_a3_theologicae_supra_naturam_humanam      : Prop
-  q58_a4_moralis_sine_sapientia_scientia_arte   : Prop
-  q58_a4_moralis_requirit_prudentiam_intellectum : Prop
-  q58_a5_aliae_intellectuales_sine_morali       : Prop
-  q58_a5_prudentia_requirit_moralem_rectum_appetitum : Prop
+  -- Q. 57: Speculative virtues, PerSeNotumStatus, art vs. prudence, annexed parts
+  speciesIntellectualis          : Habitus → Option SpeciesHabitusIntellectualis
+  modusSpeculativus              : SpeciesHabitusIntellectualis → Option ModusCognoscendiVerum
+  estPerSeNotum                  : Habitus → PerSeNotumStatus
+  estCognitaPerAliud             : Habitus → Prop
+  estVeritasUltimaInGenere       : Habitus → Prop
+  estVeritasUltimaOmnium         : Habitus → Prop
+  ordoOperationis                : Habitus → Option OrdoOperationis
+  requiritRectitudinemAppetitus  : Habitus → Prop
+  parsPrudentiae                 : Habitus → Option PartesPotentialesPrudentiae
+  ordinaturAdActumPrudentiae     : Habitus → ActusPrudentiae → Prop
 
-  -- Disputatio topology map (captures the 4 non-bijective articles)
-  disputatio : ArticulusId → StructuraDisputationis
+  -- Q. 58: Politic rule, anti-Socratism, choice decomposition, 4 independent non-prudential witnesses
+  exInclinationeMoris            : Habitus → Prop
+  ordoImperii                    : Potentia → Option OrdoImperiiRationis
+  modusParticipandi              : Potentia → ModusParticipandiRationem
+  errorSocraticus                : Habitus → Prop
+  estAgensRationalis             : U → Prop
+  statusViaeAgentis              : U → Option StatusViae
+  beneVivere                     : U → Prop
+  estElectioRecta                : U → Prop
+  habetIntentioFinisRecta        : U → Prop
+  habetRectaRatioMediorum        : U → Prop
+  habetVirtutemMoralem           : U → Prop
+  habetVirtutemIntellectualem    : U → SpeciesHabitusIntellectualis → Prop
+  habetAppetitumRectificatum     : U → Prop
+  corruptioAestimationisFinis    : U → Prop
 
-  -- Explicit Scholastic/Aristotelian/Patristic bridge premises (IP-0541..IP-0545)
-  ip : ImplicitPremisesI_II_Q54_Q58_DeHabitibusEtVirtutibus
+  -- Complete 25-article Disputatio topology map + negatively-guarded edge relation
+  disputatio                     : ArticulusId → StructuraDisputationis
+  disputatioEdge                 : ArticulusId → NexusDisputationis → Prop
+
+/-- Complete negatively-guarded Disputatio verification for article `stId` (`M-05`). -/
+def disputatioVerified {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (stId : String) : Prop :=
+  M.disputatio ⟨stId⟩ = defaultDisputatio ⟨stId⟩ ∧
+  (∀ e : NexusDisputationis,
+    M.disputatioEdge ⟨stId⟩ e ↔ e ∈ (defaultDisputatio ⟨stId⟩).nexus) ∧
+  (∀ e : NexusDisputationis,
+    e ∉ (defaultDisputatio ⟨stId⟩).nexus → ¬ M.disputatioEdge ⟨stId⟩ e)
+
+/-! ### Reconciled Article Theses (`ST I-II, qq. 54-58`, 25 Articles) -/
+
+def thesis_I_II_q54_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ h : Habitus,
+    M.ontologia.gradus (M.ensHabitus h) = .accidensInhaerens ∧
+    M.ontologia.aptitudoAdSubiectum (M.ensHabitus h) ∧
+    M.ontologia.inhaerentiaActualis (M.ensHabitus h)) ∧
+  (∃ (p : Potentia) (h₁ h₂ : Habitus) (r₁ r₂ : Ratio),
+    h₁ ≠ h₂ ∧ r₁ ≠ r₂ ∧
+    M.potentiaIndeterminata p ∧
+    M.inestIn h₁ p ∧ M.inestIn h₂ p ∧
+    M.habetRatioFormalis h₁ r₁ ∧ M.habetRatioFormalis h₂ r₂ ∧
+    ¬ M.eiusdemSpeciei h₁ h₂) ∧
+  (∀ p : Potentia,
+    (∃ h₁ h₂ : Habitus, h₁ ≠ h₂ ∧ M.inestIn h₁ p ∧ M.inestIn h₂ p) →
+      M.potentiaIndeterminata p) ∧
+  (∀ (h₁ h₂ : Habitus) (p : Potentia) (r₁ r₂ : Ratio),
+    M.modusHabitus h₁ = .operativus →
+    M.modusHabitus h₂ = .operativus →
+    M.inestIn h₁ p → M.inestIn h₂ p →
+    M.habetRatioFormalis h₁ r₁ → M.habetRatioFormalis h₂ r₂ →
+    r₁ ≠ r₂ → ¬ M.eiusdemSpeciei h₁ h₂) ∧
+  disputatioVerified M "I-II.q54.a1"
+
+def thesis_I_II_q54_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  M.causaSpeciei .principiumActivum = .perSe ∧
+  M.causaSpeciei .naturaConveniensVelNon = .perSe ∧
+  M.causaSpeciei .ratioFormalisObiecti = .perSe ∧
+  (∀ (h₁ h₂ : Habitus) (r₁ r₂ : Ratio),
+    M.modusHabitus h₁ = .operativus →
+    M.modusHabitus h₂ = .operativus →
+    M.habetRatioFormalis h₁ r₁ →
+    M.habetRatioFormalis h₂ r₂ →
+    (r₁ ≠ r₂ ∨
+     M.principiumActivumHabitus h₁ ≠ M.principiumActivumHabitus h₂ ∨
+     M.qualitasHabitus h₁ ≠ M.qualitasHabitus h₂) →
+      ¬ M.eiusdemSpeciei h₁ h₂) ∧
+  (∃ (h₁ h₂ : Habitus) (m : U) (r₁ r₂ : Ratio),
+    M.modusHabitus h₁ = .operativus ∧
+    M.modusHabitus h₂ = .operativus ∧
+    M.habetObiectumMateriale h₁ m ∧
+    M.habetObiectumMateriale h₂ m ∧
+    M.habetRatioFormalis h₁ r₁ ∧
+    M.habetRatioFormalis h₂ r₂ ∧
+    r₁ ≠ r₂ ∧
+    ¬ M.eiusdemSpeciei h₁ h₂) ∧
+  disputatioVerified M "I-II.q54.a2"
+
+def thesis_I_II_q54_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ h : Habitus,
+    (M.qualitasHabitus h = .bonus ↔
+      M.conveniensNaturae h (M.naturaSubiecti h).principium ∧
+      ¬ M.repugnansNaturae h (M.naturaSubiecti h).principium) ∧
+    (M.qualitasHabitus h = .malus ↔
+      M.repugnansNaturae h (M.naturaSubiecti h).principium ∧
+      ¬ M.conveniensNaturae h (M.naturaSubiecti h).principium)) ∧
+  (∀ h₁ h₂ : Habitus,
+    M.qualitasHabitus h₁ = .bonus →
+    M.qualitasHabitus h₂ = .malus →
+    ¬ M.eiusdemSpeciei h₁ h₂) ∧
+  (∃ hGood hBad : Habitus,
+    M.qualitasHabitus hGood = .bonus ∧
+    M.qualitasHabitus hBad = .malus ∧
+    ¬ M.eiusdemSpeciei hGood hBad) ∧
+  disputatioVerified M "I-II.q54.a3"
+
+def thesis_I_II_q54_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ h : Habitus, M.modusHabitus h = .operativus →
+    M.qualitasSimplex h ∧ ¬ M.compositusExHabitibus.simpliciter h) ∧
+  (∃ (h : Habitus) (o₁ o₂ : U) (r : Ratio),
+    M.modusHabitus h = .operativus ∧
+    o₁ ≠ o₂ ∧
+    M.habetObiectumMateriale h o₁ ∧
+    M.habetObiectumMateriale h o₂ ∧
+    M.habetRatioFormalis h r ∧
+    ¬ M.compositusExHabitibus.simpliciter h ∧
+    M.compositusExHabitibus.secundumQuid .ordinatioAdPluraObiecta h) ∧
+  disputatioVerified M "I-II.q54.a4"
+
+def thesis_I_II_q55_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ x : CandidatusVirtutis Habitus Potentia,
+    M.estVirtusPred.simpliciter x →
+      ∃ (v : Habitus) (p : Potentia),
+        x = .habitus v ∧
+        M.inestIn v p ∧
+        M.potentiaIndeterminata p ∧
+        ¬ M.determinataAdUnum p ∧
+        M.perfectioPotentiae v p) ∧
+  (∀ x : CandidatusVirtutis Habitus Potentia,
+    M.estVirtusPred.secundumQuid .denominatioPotentiaeVelActus x →
+      ¬ M.estVirtusPred.simpliciter x) ∧
+  (∃ pInd : Potentia,
+    M.potentiaIndeterminata pInd ∧
+    M.estVirtusPred.secundumQuid .denominatioPotentiaeVelActus (.potentia pInd) ∧
+    M.estVirtusPred.secundumQuid .denominatioPotentiaeVelActus (.actus .actusHumanus)) ∧
+  (∃ pDet : Potentia, M.determinataAdUnum pDet) ∧
+  (∀ p : Potentia, M.determinataAdUnum p →
+    ¬ M.potentiaIndeterminata p ∧
+    ¬ ∃ v : Habitus, M.inestIn v p ∧ M.estVirtusPred.simpliciter (.habitus v)) ∧
+  disputatioVerified M "I-II.q55.a1"
+
+def thesis_I_II_q55_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ v : Habitus, M.estVirtusPred.simpliciter (.habitus v) →
+    M.modusHabitus v = .operativus ∧
+    M.ordinaturAdGenusActus v .actusHumanus ∧
+    ¬ M.ordinaturAdGenusActus v .actusHominis) ∧
+  (∃ hEnt : Habitus,
+    M.modusHabitus hEnt = .entitativus ∧
+    M.conveniensNaturae hEnt (M.naturaSubiecti hEnt).principium) ∧
+  (∀ h : Habitus, M.modusHabitus h = .entitativus →
+    ¬ M.estVirtusPred.simpliciter (.habitus h) ∧
+    (∃ e : U, M.ordinaturAdEsse h e ∧ (M.esseSubiecti h).actus = e) ∧
+    (M.conveniensNaturae h (M.naturaSubiecti h).principium →
+      M.estVirtusPred.secundumQuid .habitusEntitativus (.habitus h))) ∧
+  disputatioVerified M "I-II.q55.a2"
+
+def thesis_I_II_q55_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ v : Habitus, M.estVirtusPred.simpliciter (.habitus v) →
+    M.qualitasHabitus v = .bonus ∧
+    M.bonusUsus v ∧
+    ¬ M.estVitium v) ∧
+  (∀ h : Habitus, M.qualitasHabitus h = .malus →
+    M.estVitium h ∧ ¬ M.estVirtusPred.simpliciter (.habitus h)) ∧
+  disputatioVerified M "I-II.q55.a3"
+
+def thesis_I_II_q55_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ vInf vAcq : Habitus,
+    M.origoVirtutis vInf = some .infusaADeo ∧
+    M.origoVirtutis vAcq = some .acquisitaPerActus) ∧
+  (∀ v : Habitus, M.origoVirtutis v = some .infusaADeo →
+    M.definitioVirtutisPred.simpliciter v ∧
+    M.satisfacitCausam v .formalisBonaQualitas ∧
+    M.satisfacitCausam v .materialisMens ∧
+    M.satisfacitCausam v .finalisRecteVivere ∧
+    M.satisfacitCausam v .efficiensDeusSineNobis) ∧
+  (∀ v : Habitus, M.origoVirtutis v = some .acquisitaPerActus →
+    ¬ M.definitioVirtutisPred.simpliciter v ∧
+    M.definitioVirtutisPred.secundumQuid .virtusAcquisita v ∧
+    M.satisfacitCausam v .formalisBonaQualitas ∧
+    M.satisfacitCausam v .materialisMens ∧
+    M.satisfacitCausam v .finalisRecteVivere ∧
+    ¬ M.satisfacitCausam v .efficiensDeusSineNobis) ∧
+  disputatioVerified M "I-II.q55.a4"
+
+def thesis_I_II_q56_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ pEss : Potentia, M.speciesPotentiae pEss = .essentiaAnimae) ∧
+  (∀ v : Habitus, M.estVirtusPred.simpliciter (.habitus v) →
+    (∃ p : Potentia,
+      M.speciesPotentiae p ≠ .essentiaAnimae ∧
+      M.inestIn v p ∧
+      M.perfectioPotentiae v p ∧
+      M.causalitasSubiecti v p .perSe) ∧
+    (∀ e : Potentia, M.speciesPotentiae e = .essentiaAnimae →
+      ¬ M.causalitasSubiecti v e .perSe ∧
+      M.estVirtusPred.secundumQuid .mediantePotentia (.habitus v))) ∧
+  disputatioVerified M "I-II.q56.a1"
+
+def thesis_I_II_q56_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ (v : Habitus) (p₁ p₂ : Potentia),
+    p₁ ≠ p₂ → ¬ M.extenditurExAequo v p₁ p₂) ∧
+  (∃ (v : Habitus) (p₁ p₂ : Potentia),
+    p₁ ≠ p₂ ∧
+    M.estVirtusPred.simpliciter (.habitus v) ∧
+    M.estPrincipalisSubiectum p₁ v ∧
+    M.participatInOrdine p₂ v ∧
+    M.estVirtusPred.secundumQuid .secundumOrdinemAdPrincipalem (.habitus v)) ∧
+  disputatioVerified M "I-II.q56.a2"
+
+def thesis_I_II_q56_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ (pSpec : Potentia) (vSpec : Habitus),
+    M.speciesPotentiae pSpec = .intellectusSpeculativus ∧
+    M.inestIn vSpec pSpec ∧
+    M.facultasBonaeOp vSpec ∧
+    ¬ M.bonusUsus vSpec ∧
+    M.estVirtusPred.secundumQuid .facultasBonaeOperationis (.habitus vSpec) ∧
+    ¬ M.estVirtusPred.simpliciter (.habitus vSpec)) ∧
+  (∃ (pPrac : Potentia) (vPrud : Habitus),
+    M.speciesPotentiae pPrac = .intellectusPracticus ∧
+    M.speciesIntellectualis vPrud = some .prudentia ∧
+    M.inestIn vPrud pPrac ∧
+    M.facultasBonaeOp vPrud ∧
+    M.bonusUsus vPrud ∧
+    M.estVirtusPred.simpliciter (.habitus vPrud)) ∧
+  disputatioVerified M "I-II.q56.a3"
+
+def thesis_I_II_q56_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ pBrut : Potentia,
+    (M.speciesPotentiae pBrut = .irascibilis ∨ M.speciesPotentiae pBrut = .concupiscibilis) ∧
+    M.secundumSe pBrut ∧ ¬ M.perParticipationemRationis pBrut) ∧
+  (∀ p : Potentia,
+    (M.speciesPotentiae p = .irascibilis ∨ M.speciesPotentiae p = .concupiscibilis) →
+    (M.secundumSe p ∧ ¬ M.perParticipationemRationis p →
+      ¬ ∃ v : Habitus, M.inestIn v p ∧ M.estVirtusPred.simpliciter (.habitus v)) ∧
+    (M.perParticipationemRationis p ∧ M.imperaturARatione p →
+      ∃ v : Habitus, M.inestIn v p ∧
+        M.estVirtusPred.simpliciter (.habitus v) ∧
+        M.mediumVirtutis v = some .mediumRationis)) ∧
+  (∃ (pI pC : Potentia) (vF vT : Habitus),
+    M.speciesPotentiae pI = .irascibilis ∧
+    M.perParticipationemRationis pI ∧ M.imperaturARatione pI ∧
+    M.inestIn vF pI ∧
+    M.estVirtusPred.simpliciter (.habitus vF) ∧
+    M.genusMoralis vF = some .fortitudo ∧
+    M.mediumVirtutis vF = some .mediumRationis ∧
+    M.speciesPotentiae pC = .concupiscibilis ∧
+    M.perParticipationemRationis pC ∧ M.imperaturARatione pC ∧
+    M.inestIn vT pC ∧
+    M.estVirtusPred.simpliciter (.habitus vT) ∧
+    M.genusMoralis vT = some .temperantia ∧
+    M.mediumVirtutis vT = some .mediumRationis) ∧
+  disputatioVerified M "I-II.q56.a4"
+
+def thesis_I_II_q56_a5 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ (p : Potentia) (v : Habitus),
+    (M.speciesPotentiae p = .apprehensivaSensitivaInterior ∨
+     M.speciesPotentiae p = .apprehensivaSensitivaExterior) →
+    M.inestIn v p → ¬ M.estVirtusPred.simpliciter (.habitus v)) ∧
+  (∃ (pInt pExt : Potentia) (hDisp : Habitus),
+    M.speciesPotentiae pInt = .apprehensivaSensitivaInterior ∧
+    M.speciesPotentiae pExt = .apprehensivaSensitivaExterior ∧
+    M.imperaturARatione pInt ∧
+    M.estHabitusDispositivus hDisp ∧
+    M.inestIn hDisp pInt ∧
+    M.estVirtusPred.secundumQuid .ministerRationis (.habitus hDisp)) ∧
+  disputatioVerified M "I-II.q56.a5"
+
+def thesis_I_II_q56_a6 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ (w : Potentia) (vJ vC : Habitus) (bAlt bDiv : U),
+    M.speciesPotentiae w = .voluntas ∧
+    M.inestIn vJ w ∧
+    M.estVirtusPred.simpliciter (.habitus vJ) ∧
+    M.genusMoralis vJ = some .iustitia ∧
+    M.mediumVirtutis vJ = some .mediumRei ∧
+    M.estBonumAlteriusVelCommune bAlt ∧
+    M.estIus bAlt ∧
+    M.ordinaturAdBonum vJ bAlt ∧
+    M.inestIn vC w ∧
+    M.estVirtusPred.simpliciter (.habitus vC) ∧
+    M.genusVirtutis vC = some .theologica ∧
+    M.estBonumDivinum bDiv ∧
+    M.ontologia.gradus bDiv = .actusPurusDeus ∧
+    M.ordinaturAdBonum vC bDiv) ∧
+  disputatioVerified M "I-II.q56.a6"
+
+def thesis_I_II_q57_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ (v : Habitus) (sp : SpeciesHabitusIntellectualis),
+    M.speciesIntellectualis v = some sp →
+    (sp = .intellectusPrincipiorum ∨ sp = .scientia ∨ sp = .sapientia) →
+      M.facultasBonaeOp v ∧
+      ¬ M.bonusUsus v ∧
+      M.estVirtusPred.secundumQuid .facultasBonaeOperationis (.habitus v) ∧
+      ¬ M.estVirtusPred.simpliciter (.habitus v)) ∧
+  disputatioVerified M "I-II.q57.a1"
+
+def thesis_I_II_q57_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  M.modusSpeculativus .intellectusPrincipiorum = some .perSeNotumQuoadSeEtQuoadNos ∧
+  M.modusSpeculativus .scientia = some .perAliudUltimaInGenere ∧
+  M.modusSpeculativus .sapientia = some .perAliudUltimaSimpliciter ∧
+  M.modusSpeculativus .ars = none ∧
+  M.modusSpeculativus .prudentia = none ∧
+  (∀ v : Habitus,
+    (M.speciesIntellectualis v = some .intellectusPrincipiorum ∨
+     M.speciesIntellectualis v = some .scientia ∨
+     M.speciesIntellectualis v = some .sapientia) →
+      (M.speciesIntellectualis v = some .intellectusPrincipiorum ↔
+        (M.estPerSeNotum v).quoadSe ∧ (M.estPerSeNotum v).quoadNos) ∧
+      (M.speciesIntellectualis v = some .scientia ↔
+        M.estCognitaPerAliud v ∧ M.estVeritasUltimaInGenere v ∧ ¬ M.estVeritasUltimaOmnium v) ∧
+      (M.speciesIntellectualis v = some .sapientia ↔
+        M.estCognitaPerAliud v ∧ M.estVeritasUltimaOmnium v)) ∧
+  (∃ vI vSc vSa : Habitus,
+    vI ≠ vSc ∧ vSc ≠ vSa ∧ vI ≠ vSa ∧
+    M.speciesIntellectualis vI = some .intellectusPrincipiorum ∧
+    M.speciesIntellectualis vSc = some .scientia ∧
+    M.speciesIntellectualis vSa = some .sapientia) ∧
+  disputatioVerified M "I-II.q57.a2"
+
+def thesis_I_II_q57_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ vA : Habitus, M.speciesIntellectualis vA = some .ars) ∧
+  (∀ vA : Habitus, M.speciesIntellectualis vA = some .ars →
+    M.ordoOperationis vA = some .factibileTransiens ∧
+    M.facultasBonaeOp vA ∧
+    ¬ M.bonusUsus vA ∧
+    ¬ M.requiritRectitudinemAppetitus vA ∧
+    M.estVirtusPred.secundumQuid .facultasBonaeOperationis (.habitus vA) ∧
+    ¬ M.estVirtusPred.simpliciter (.habitus vA)) ∧
+  disputatioVerified M "I-II.q57.a3"
+
+def thesis_I_II_q57_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ vP vA : Habitus,
+    M.speciesIntellectualis vP = some .prudentia ∧
+    M.speciesIntellectualis vA = some .ars) ∧
+  (∀ vP vA : Habitus,
+    M.speciesIntellectualis vP = some .prudentia →
+    M.speciesIntellectualis vA = some .ars →
+      M.ordoOperationis vP = some .agibileImmanens ∧
+      M.ordoOperationis vA = some .factibileTransiens ∧
+      M.requiritRectitudinemAppetitus vP ∧
+      ¬ M.requiritRectitudinemAppetitus vA ∧
+      M.bonusUsus vP ∧
+      M.estVirtusPred.simpliciter (.habitus vP) ∧
+      ¬ M.estVirtusPred.simpliciter (.habitus vA) ∧
+      ¬ M.eiusdemSpeciei vP vA) ∧
+  disputatioVerified M "I-II.q57.a4"
+
+def thesis_I_II_q57_a5 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ a : U, M.estAgensRationalis a ∧ M.statusViaeAgentis a = some .inVia ∧ M.beneVivere a) ∧
+  (∀ a : U, M.estAgensRationalis a → M.statusViaeAgentis a = some .inVia →
+    M.modalis.necessariumExSuppositione
+      (M.beneVivere a →
+        M.estElectioRecta a ∧ M.habetVirtutemIntellectualem a .prudentia) ∧
+    ¬ M.modalis.necessariumAbsolute (M.beneVivere a) ∧
+    (M.beneVivere a →
+      M.estElectioRecta a ∧ M.habetVirtutemIntellectualem a .prudentia)) ∧
+  disputatioVerified M "I-II.q57.a5"
+
+def thesis_I_II_q57_a6 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ vP vEu vSy vGn : Habitus,
+    vEu ≠ vSy ∧ vSy ≠ vGn ∧ vEu ≠ vGn ∧
+    vP ≠ vEu ∧ vP ≠ vSy ∧ vP ≠ vGn ∧
+    M.speciesIntellectualis vP = some .prudentia ∧
+    M.ordinaturAdActumPrudentiae vP .imperium ∧
+    M.parsPrudentiae vEu = some .eubulia ∧
+    M.ordinaturAdActumPrudentiae vEu .consilium ∧
+    ¬ M.ordinaturAdActumPrudentiae vEu .imperium ∧
+    M.parsPrudentiae vSy = some .synesis ∧
+    M.ordinaturAdActumPrudentiae vSy .iudiciumSecundumLegesCommunes ∧
+    ¬ M.ordinaturAdActumPrudentiae vSy .imperium ∧
+    M.parsPrudentiae vGn = some .gnome ∧
+    M.ordinaturAdActumPrudentiae vGn .iudiciumSecundumAltioraPrincipia ∧
+    ¬ M.ordinaturAdActumPrudentiae vGn .imperium) ∧
+  disputatioVerified M "I-II.q57.a6"
+
+def thesis_I_II_q58_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ v : Habitus, M.genusVirtutis v = some .moralis →
+    M.exInclinationeMoris v ∧
+    ∃ p : Potentia, M.inestIn v p ∧
+      (M.speciesPotentiae p = .voluntas ∨
+       M.speciesPotentiae p = .irascibilis ∨
+       M.speciesPotentiae p = .concupiscibilis)) ∧
+  (∃ (vI : Habitus) (pI : Potentia),
+    M.genusVirtutis vI = some .intellectualis ∧
+    M.inestIn vI pI ∧
+    (M.speciesPotentiae pI = .intellectusSpeculativus ∨
+     M.speciesPotentiae pI = .intellectusPracticus)) ∧
+  disputatioVerified M "I-II.q58.a1"
+
+def thesis_I_II_q58_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ p : Potentia,
+    (M.speciesPotentiae p = .irascibilis ∨ M.speciesPotentiae p = .concupiscibilis) →
+    M.perParticipationemRationis p →
+      M.ordoImperii p = some .politicusEtRegalis ∧
+      M.ordoImperii p ≠ some .despoticus) ∧
+  (∀ (vM vI : Habitus) (pM pI : Potentia),
+    M.genusVirtutis vM = some .moralis →
+    M.genusVirtutis vI = some .intellectualis →
+    M.inestIn vM pM →
+    M.inestIn vI pI →
+      M.modusParticipandi pI = .essentialiter ∧
+      M.modusParticipandi pM = .perParticipationem ∧
+      ¬ M.eiusdemSpeciei vM vI ∧
+      ¬ M.distinctioHabituum.idemRe vM vI ∧
+      M.distinctioHabituum.differensRatione vM vI ∧
+      ¬ M.errorSocraticus vM) ∧
+  disputatioVerified M "I-II.q58.a2"
+
+def thesis_I_II_q58_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ v : Habitus, M.origoVirtutis v = some .acquisitaPerActus →
+    M.genusVirtutis v = some .intellectualis ∨ M.genusVirtutis v = some .moralis) ∧
+  (∀ v : Habitus, M.genusVirtutis v = some .theologica →
+    M.origoVirtutis v = some .infusaADeo ∧
+    M.genusVirtutis v ≠ some .intellectualis ∧
+    M.genusVirtutis v ≠ some .moralis) ∧
+  disputatioVerified M "I-II.q58.a3"
+
+def thesis_I_II_q58_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∀ a : U, M.estAgensRationalis a →
+    (M.estElectioRecta a ↔ M.habetIntentioFinisRecta a ∧ M.habetRectaRatioMediorum a)) ∧
+  (∀ a : U, M.estAgensRationalis a → M.habetVirtutemMoralem a →
+    M.estElectioRecta a ∧
+    M.habetIntentioFinisRecta a ∧
+    M.habetRectaRatioMediorum a ∧
+    M.habetVirtutemIntellectualem a .prudentia ∧
+    M.habetVirtutemIntellectualem a .intellectusPrincipiorum) ∧
+  (∃ a : U,
+    M.estAgensRationalis a ∧
+    M.habetVirtutemMoralem a ∧
+    ¬ M.habetVirtutemIntellectualem a .sapientia ∧
+    ¬ M.habetVirtutemIntellectualem a .scientia ∧
+    ¬ M.habetVirtutemIntellectualem a .ars) ∧
+  disputatioVerified M "I-II.q58.a4"
+
+def thesis_I_II_q58_a5 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  (∃ aSa : U, M.estAgensRationalis aSa ∧
+    ¬ M.habetVirtutemMoralem aSa ∧ M.habetVirtutemIntellectualem aSa .sapientia) ∧
+  (∃ aSc : U, M.estAgensRationalis aSc ∧
+    ¬ M.habetVirtutemMoralem aSc ∧ M.habetVirtutemIntellectualem aSc .scientia) ∧
+  (∃ aIn : U, M.estAgensRationalis aIn ∧
+    ¬ M.habetVirtutemMoralem aIn ∧ M.habetVirtutemIntellectualem aIn .intellectusPrincipiorum) ∧
+  (∃ aAr : U, M.estAgensRationalis aAr ∧
+    ¬ M.habetVirtutemMoralem aAr ∧ M.habetVirtutemIntellectualem aAr .ars) ∧
+  (∀ a : U, M.estAgensRationalis a →
+    M.habetVirtutemIntellectualem a .prudentia →
+      M.habetAppetitumRectificatum a ∧
+      ¬ M.corruptioAestimationisFinis a ∧
+      M.habetVirtutemMoralem a) ∧
+  disputatioVerified M "I-II.q58.a5"
 
 /-! ### Modular Restrictive `RespondeoBody` Components -/
 
-/-- Doctrinal premises for `ST I-II, q. 54` (Distinction of habits). -/
-def RespondeoQ54 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  M.q54_a1_multi_habitus_in_una_potentia ∧
-  M.q54_a1_potentia_indeterminata_requiritur ∧
-  M.q54_a2_distinction_per_se_tres_causae ∧
-  M.q54_a2_ratio_formalis_non_solum_materialis ∧
-  M.q54_a3_divisio_bonum_malum_secundum_naturam ∧
-  M.q54_a3_bonus_malus_specie_distincti ∧
-  M.q54_a4_habitus_operativus_qualitas_simplex ∧
-  M.q54_a4_multiplicitas_obiectorum_secundum_quid
+def RespondeoQ54 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  thesis_I_II_q54_a1 M ∧ thesis_I_II_q54_a2 M ∧ thesis_I_II_q54_a3 M ∧ thesis_I_II_q54_a4 M
 
-/-- Doctrinal premises for `ST I-II, q. 55` (Essence and definition of virtue). -/
-def RespondeoQ55 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  M.q55_a1_virtus_humana_est_habitus ∧
-  M.q55_a1_potentia_ad_unum_non_subiectum ∧
-  M.q55_a1_potentia_vel_actus_secundum_quid ∧
-  M.q55_a2_virtus_est_habitus_operativus ∧
-  M.q55_a2_habitus_entitativus_secundum_quid ∧
-  M.q55_a3_virtus_est_habitus_bonus ∧
-  M.q55_a3_habitus_ad_malum_est_vitium ∧
-  M.q55_a4_definitio_quattuor_causae_infusa ∧
-  M.q55_a4_virtus_acquisita_sine_clause_sine_nobis
+def RespondeoQ55 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  thesis_I_II_q55_a1 M ∧ thesis_I_II_q55_a2 M ∧ thesis_I_II_q55_a3 M ∧ thesis_I_II_q55_a4 M
 
-/-- Doctrinal premises for `ST I-II, q. 56` (Subjects of virtue). -/
-def RespondeoQ56 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  M.q56_a1_subiectum_virtutis_est_potentia_per_se ∧
-  M.q56_a1_essentia_animae_radicaliter_secundum_quid ∧
-  M.q56_a2_non_ex_aequo_in_pluribus_potentiis ∧
-  M.q56_a2_secundum_ordinem_participative ∧
-  M.q56_a3_intellectus_facultas_vs_usus ∧
-  M.q56_a3_prudentia_in_intellectu_simpliciter ∧
-  M.q56_a4_irascibilis_concupiscibilis_participatio ∧
-  M.q56_a4_fortitudo_temperantia_medium_rationis ∧
-  M.q56_a5_sensitiva_apprehensiva_non_simpliciter ∧
-  M.q56_a5_interior_dispositiva_minister_rationis ∧
-  M.q56_a6_voluntas_ad_alteritatem_vel_divinum ∧
-  M.q56_a6_iustitia_medium_rei_et_caritas
+def RespondeoQ56 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  thesis_I_II_q56_a1 M ∧ thesis_I_II_q56_a2 M ∧ thesis_I_II_q56_a3 M ∧
+  thesis_I_II_q56_a4 M ∧ thesis_I_II_q56_a5 M ∧ thesis_I_II_q56_a6 M
 
-/-- Doctrinal premises for `ST I-II, q. 57` (Intellectual virtues and prudence). -/
-def RespondeoQ57 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  M.q57_a1_speculativi_secundum_quid_facultas ∧
-  M.q57_a1_speculativi_non_garantizant_bonus_usus ∧
-  M.q57_a2_tres_speculativi_intellectus_scientia_sapientia ∧
-  M.q57_a2_ars_et_prudentia_non_speculativi ∧
-  M.q57_a3_ars_recta_ratio_factibilium ∧
-  M.q57_a3_ars_secundum_quid_non_simpliciter ∧
-  M.q57_a4_prudentia_recta_ratio_agibilium ∧
-  M.q57_a4_prudentia_specie_distincta_ab_arte ∧
-  M.q57_a5_prudentia_necessaria_ex_suppositione ∧
-  M.q57_a5_electio_recta_requirit_prudentiam ∧
-  M.q57_a6_eubulia_synesis_gnome_distinctae ∧
-  M.q57_a6_subordinatae_imperio_prudentiae
+def RespondeoQ57 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  thesis_I_II_q57_a1 M ∧ thesis_I_II_q57_a2 M ∧ thesis_I_II_q57_a3 M ∧
+  thesis_I_II_q57_a4 M ∧ thesis_I_II_q57_a5 M ∧ thesis_I_II_q57_a6 M
 
-/-- Doctrinal premises for `ST I-II, q. 58` (Distinction and interdependence of moral and intellectual virtues). -/
-def RespondeoQ58 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  M.q58_a1_non_omnis_virtus_est_moralis ∧
-  M.q58_a1_moralis_ex_inclinatione_appetitus ∧
-  M.q58_a2_principatus_politicus_et_regalis ∧
-  M.q58_a2_distinctio_realis_moralis_intellectualis ∧
-  M.q58_a2_refutatio_socratismi ∧
-  M.q58_a3_divisio_sufficienter_intellectualis_moralis ∧
-  M.q58_a3_theologicae_supra_naturam_humanam ∧
-  M.q58_a4_moralis_sine_sapientia_scientia_arte ∧
-  M.q58_a4_moralis_requirit_prudentiam_intellectum ∧
-  M.q58_a5_aliae_intellectuales_sine_morali ∧
-  M.q58_a5_prudentia_requirit_moralem_rectum_appetitum
+def RespondeoQ58 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
+  thesis_I_II_q58_a1 M ∧ thesis_I_II_q58_a2 M ∧ thesis_I_II_q58_a3 M ∧
+  thesis_I_II_q58_a4 M ∧ thesis_I_II_q58_a5 M
 
-/-- Explicit non-bijective Disputatio soundness across all four flagged articles. -/
-def DisputatioSoundness (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
-  M.disputatio (ArticulusId.mk "I-II.q56.a5") = disputatio_I_II_q56_a5 ∧
-  M.disputatio (ArticulusId.mk "I-II.q57.a2") = disputatio_I_II_q57_a2 ∧
-  M.disputatio (ArticulusId.mk "I-II.q58.a2") = disputatio_I_II_q58_a2 ∧
-  M.disputatio (ArticulusId.mk "I-II.q58.a4") = disputatio_I_II_q58_a4
-
-/-- Explicit conjunction of the five Scholastic/Aristotelian/Patristic bridge premises (`IP-0541`..`IP-0545`). -/
-def ImplicitPremisesHold (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
+def ImplicitPremisesHold {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
   M.ip.ip_0541_quality_ontology_object_spec_and_habit_simplicity ∧
   M.ip.ip_0542_perfection_teleology_and_four_cause_virtue_definition ∧
   M.ip.ip_0543_faculty_mediation_non_equal_inherence_and_participation ∧
   M.ip.ip_0544_facultas_usus_agibile_factibile_and_prudential_parts ∧
   M.ip.ip_0545_politic_rule_anti_socratism_and_virtue_interdependence
 
-/-- Restrictive `RespondeoBody` conjoining all 25 articles' doctrinal propositions,
-non-bijective Disputatio soundness, and `IP-0541`..`IP-0545`. -/
-def RespondeoBody (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
+/-- External Spine Contract: restrictive `RespondeoBody` conjoining all 25 typed article theses
+(each carrying its negatively-guarded Disputatio verification) and `IP-0541`..`IP-0545`. -/
+def RespondeoBody {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) : Prop :=
   RespondeoQ54 M ∧
   RespondeoQ55 M ∧
   RespondeoQ56 M ∧
   RespondeoQ57 M ∧
   RespondeoQ58 M ∧
-  DisputatioSoundness M ∧
   ImplicitPremisesHold M
 
 /-! ### The 25 Adjudicated Article Theorems (`ST I-II, qq. 54-58`) -/
@@ -522,197 +953,156 @@ def RespondeoBody (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) : Prop :=
 /--
 @provenance st_id="I-II.q54.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Habitus", "PotentiaPassiva", "AccidensInhaerens", "AptitudoAdSubiectum", "Natura"]
-@english_summary "Many distinct habits can reside in one passive power insofar as that power is indeterminate and extends to diverse formal object ratios; as accidental qualities they retain aptitude and actual inherence, and the thesis holds independently of 13th-century PhysicalCosmology."
+@english_summary "Many distinct habits can reside in one indeterminate passive power extending to diverse formal object ratios (r1 != r2 -> not eiusdemSpeciei h1 h2); as accidental qualities they retain aptitude and actual inherence, with elementaQuattuorLocusNat isolated purely in IP-PHYS-0541."
 -/
-theorem thm_I_II_q54_a1 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q54_a1_multi_habitus_in_una_potentia ∧
-    M.q54_a1_potentia_indeterminata_requiritur ∧
-    (∀ {U : Type} (O : OntologiaPrima U) (h : U),
-      O.gradus h = GradusEntis.accidensInhaerens →
-      O.aptitudoAdSubiectum h ∧ O.inhaerentiaActualis h) ∧
-    (∀ c : PhysicalCosmology,
-      (c.elementaQuattuorLocusNat ∨ ¬ c.elementaQuattuorLocusNat) →
-      M.q54_a1_multi_habitus_in_una_potentia) := by
-  have hQ54 := hB.1
-  have hIp := hB.2.2.2.2.2.2.1
-  exact ⟨hQ54.1, hQ54.2.1, (M.ip.bridge_ip_0541_quality_and_simplicity hIp).1, fun _ _ => hQ54.1⟩
+theorem thm_I_II_q54_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q54_a1 M ∧
+    (∀ h : Habitus,
+      M.ontologia.aptitudoAdSubiectum (M.ensHabitus h) ∧
+      M.ontologia.inhaerentiaActualis (M.ensHabitus h)) := by
+  have hT := hB.1.1
+  have hIp1 := hB.2.2.2.2.2.1
+  exact ⟨hT, fun h => (M.ip.bridge_ip_0541_quality_and_simplicity hIp1).1 M.ontologia (M.ensHabitus h) (hT.1 h).1⟩
 
 /--
 @provenance st_id="I-II.q54.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Habitus", "Obiectum", "Ratio", "Natura", "PerSe", "Conveniens"]
-@english_summary "Habits are specifically distinguished per se by three principles—active principle, conformity to nature, and formal object ratio—not merely by material object."
+@english_summary "Habits are specifically distinguished per se by active principle, conformity to nature, and formal object ratio, with operative habits able to share a single material object while differing in species."
 -/
-theorem thm_I_II_q54_a2 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q54_a2_distinction_per_se_tres_causae ∧
-    M.q54_a2_ratio_formalis_non_solum_materialis ∧
-    CausalitasModus.perSe ≠ CausalitasModus.perAccidens := by
-  have hQ54 := hB.1
-  have hIp3 := hB.2.2.2.2.2.2.2.2.1
-  exact ⟨hQ54.2.2.1, hQ54.2.2.2.1, (M.ip.bridge_ip_0543_subject_and_medium hIp3).2.1⟩
+theorem thm_I_II_q54_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q54_a2 M ∧ CausalitasModus.perSe ≠ CausalitasModus.perAccidens :=
+  ⟨hB.1.2.1, (M.ip.bridge_ip_0543_subject_and_medium hB.2.2.2.2.2.2.2.1).2.1⟩
 
 /--
 @provenance st_id="I-II.q54.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Habitus", "Bonum", "Malum", "Conveniens", "Natura", "Virtus", "Vitium"]
-@english_summary "Habits are specifically divided into good and bad according to whether they dispose to acts suitable (conveniens) or repugnant to the agent's nature, yielding distinct habit species."
+@english_summary "Habits are specifically divided into good and bad according to conformity or repugnance to the agent's nature, yielding distinct habit species."
 -/
-theorem thm_I_II_q54_a3 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q54_a3_divisio_bonum_malum_secundum_naturam ∧
-    M.q54_a3_bonus_malus_specie_distincti ∧
-    M.q54_a2_distinction_per_se_tres_causae := by
-  have hQ54 := hB.1
-  exact ⟨hQ54.2.2.2.2.1, hQ54.2.2.2.2.2.1, hQ54.2.2.1⟩
+theorem thm_I_II_q54_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q54_a3 M :=
+  hB.1.2.2.1
 
 /--
 @provenance st_id="I-II.q54.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Habitus", "Simpliciter", "SecundumQuid", "QualitasSimplex", "Ratio"]
 @english_summary "An operative habit is a simple quality uncompounded of many habits simpliciter, exhibiting multiplicity only secundum quid insofar as it extends to diverse objects under one formal ratio."
 -/
-theorem thm_I_II_q54_a4 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q54_a4_habitus_operativus_qualitas_simplex ∧
-    M.q54_a4_multiplicitas_obiectorum_secundum_quid ∧
-    (∀ {α Respectus : Type} (P : QualifiedPred α Respectus) (x : α) (r : Respectus),
-      ¬ P.simpliciter x → P.secundumQuid r x → ¬ P.simpliciter x ∧ P.secundumQuid r x) := by
-  have hQ54 := hB.1
-  have hIp1 := hB.2.2.2.2.2.2.1
-  exact ⟨hQ54.2.2.2.2.2.2.1, hQ54.2.2.2.2.2.2.2,
-    (M.ip.bridge_ip_0541_quality_and_simplicity hIp1).2⟩
+theorem thm_I_II_q54_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q54_a4 M ∧
+    (∃ h : Habitus,
+      ¬ M.compositusExHabitibus.simpliciter h ∧
+      M.compositusExHabitibus.secundumQuid .ordinatioAdPluraObiecta h) := by
+  have hT := hB.1.2.2.2
+  rcases hT.2.1 with ⟨h, _, _, _, _, _, _, _, _, hNS, hSec⟩
+  have hDist := (M.ip.bridge_ip_0541_quality_and_simplicity hB.2.2.2.2.2.1).2
+    M.compositusExHabitibus h .ordinatioAdPluraObiecta hNS hSec
+  exact ⟨hT, ⟨h, hDist⟩⟩
 
 /--
 @provenance st_id="I-II.q55.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "PotentiaPassiva", "Simpliciter", "SecundumQuid"]
-@english_summary "Human virtue is a habit perfecting rational powers open to opposites (unlike powers determined ad unum by nature); virtue is predicated of power or act only secundum quid."
+@english_summary "Human virtue simpliciter is a habit perfecting indeterminate rational powers (excluded from powers determinataAdUnum), while powers and acts are called virtue only secundum quid."
 -/
-theorem thm_I_II_q55_a1 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q55_a1_virtus_humana_est_habitus ∧
-    M.q55_a1_potentia_ad_unum_non_subiectum ∧
-    M.q55_a1_potentia_vel_actus_secundum_quid ∧
-    (∀ {α Respectus : Type} (P : QualifiedPred α Respectus) (x : α) (r : Respectus),
-      ¬ P.simpliciter x → P.secundumQuid r x → ¬ P.simpliciter x ∧ P.secundumQuid r x) := by
-  have hQ55 := hB.2.1
-  have hIp2 := hB.2.2.2.2.2.2.2.1
-  exact ⟨hQ55.1, hQ55.2.1, hQ55.2.2.1,
-    (M.ip.bridge_ip_0542_perfection_and_definition hIp2).2.2⟩
+theorem thm_I_II_q55_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q55_a1 M :=
+  hB.2.1.1
 
 /--
 @provenance st_id="I-II.q55.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "Esse", "ActusHumanus", "SecundumQuid", "Simpliciter"]
-@english_summary "Human virtue simpliciter is an operative habit ordered to deliberate operation (actusHumanus, distinct from actusHominis); entitative habits ordered merely to esse are virtue only secundum quid."
+@english_summary "Human virtue simpliciter is an operative habit ordered to deliberate operation (actusHumanus); entitative habits ordered to esse are never virtue simpliciter, but only secundum quid when conveniensNaturae."
 -/
-theorem thm_I_II_q55_a2 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q55_a2_virtus_est_habitus_operativus ∧
-    M.q55_a2_habitus_entitativus_secundum_quid ∧
-    GenusActus.actusHumanus ≠ GenusActus.actusHominis := by
-  have hQ55 := hB.2.1
-  have hIp2 := hB.2.2.2.2.2.2.2.1
-  exact ⟨hQ55.2.2.2.1, hQ55.2.2.2.2.1,
-    (M.ip.bridge_ip_0542_perfection_and_definition hIp2).1⟩
+theorem thm_I_II_q55_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q55_a2 M ∧ GenusActus.actusHumanus ≠ GenusActus.actusHominis :=
+  ⟨hB.2.1.2.1, (M.ip.bridge_ip_0542_perfection_and_definition hB.2.2.2.2.2.2.1).1⟩
 
 /--
 @provenance st_id="I-II.q55.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "Bonum", "Malum", "Natura", "Conveniens"]
-@english_summary "Human virtue is essentially a good operative habit ordered solely to good operation, because virtue denotes the perfection of a power; habits ordered to evil are vices and exclude virtue."
+@english_summary "Human virtue simpliciter is essentially a good operative habit ordered to good use; habits ordered to evil are vices and exclude virtue."
 -/
-theorem thm_I_II_q55_a3 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q55_a1_virtus_humana_est_habitus ∧
-    M.q55_a2_virtus_est_habitus_operativus ∧
-    M.q55_a3_virtus_est_habitus_bonus ∧
-    M.q55_a3_habitus_ad_malum_est_vitium ∧
-    M.q54_a3_divisio_bonum_malum_secundum_naturam := by
-  have hQ54 := hB.1
-  have hQ55 := hB.2.1
-  exact ⟨hQ55.1, hQ55.2.2.2.1, hQ55.2.2.2.2.2.1, hQ55.2.2.2.2.2.2.1, hQ54.2.2.2.2.1⟩
+theorem thm_I_II_q55_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q55_a3 M :=
+  hB.2.1.2.2.1
 
 /--
 @provenance st_id="I-II.q55.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "Simpliciter", "SecundumQuid", "AccidensInhaerens"]
-@english_summary "The Augustinian-Lombard definition comprises all four causes of infused virtue simpliciter (bona qualitas, mentis, qua recte vivitur et nullus male utitur, quam Deus in nobis sine nobis operatur), while omitting sine nobis yields acquired natural virtue secundum quid; created virtue remains an accidental quality distinct from actusPurusDeus."
+@english_summary "The Augustinian-Lombard 4-cause definition applies simpliciter to infused virtue (including efficiensDeusSineNobis) and secundum quid (omitting sine nobis) to acquired natural virtue."
 -/
-theorem thm_I_II_q55_a4 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q55_a4_definitio_quattuor_causae_infusa ∧
-    M.q55_a4_virtus_acquisita_sine_clause_sine_nobis ∧
-    (∀ {U : Type} (O : OntologiaPrima U) (v : U),
-      O.gradus v = GradusEntis.accidensInhaerens →
-      O.aptitudoAdSubiectum v ∧ O.gradus v ≠ GradusEntis.actusPurusDeus) ∧
-    (∀ {α Respectus : Type} (P : QualifiedPred α Respectus) (x : α) (r : Respectus),
-      ¬ P.simpliciter x → P.secundumQuid r x → ¬ P.simpliciter x ∧ P.secundumQuid r x) := by
-  have hQ55 := hB.2.1
-  have hIp2 := hB.2.2.2.2.2.2.2.1
-  have hBr2 := M.ip.bridge_ip_0542_perfection_and_definition hIp2
-  exact ⟨hQ55.2.2.2.2.2.2.2.1, hQ55.2.2.2.2.2.2.2.2, hBr2.2.1, hBr2.2.2⟩
+theorem thm_I_II_q55_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q55_a4 M ∧
+    (∀ v : Habitus, M.ontologia.gradus (M.ensHabitus v) ≠ .actusPurusDeus) := by
+  have hT := hB.2.1.2.2.2
+  exact ⟨hT, fun v =>
+    ((M.ip.bridge_ip_0542_perfection_and_definition hB.2.2.2.2.2.2.1).2.1
+      M.ontologia (M.ensHabitus v) (hB.1.1.1 v).1).2⟩
 
 /--
 @provenance st_id="I-II.q56.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "PotentiaPassiva", "PerSe", "Simpliciter", "SecundumQuid"]
-@english_summary "The immediate subject of human virtue per se is a power of the soul, while the essence of the soul serves as its radical subject only secundum quid through the mediation of its powers."
+@english_summary "The immediate subject of human virtue per se is a power of the soul, while the essence of the soul serves as its radical subject only secundum quid via powers."
 -/
-theorem thm_I_II_q56_a1 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q56_a1_subiectum_virtutis_est_potentia_per_se ∧
-    M.q56_a1_essentia_animae_radicaliter_secundum_quid ∧
-    CausalitasModus.perSe ≠ CausalitasModus.perAccidens := by
-  have hQ56 := hB.2.2.1
-  have hIp3 := hB.2.2.2.2.2.2.2.2.1
-  exact ⟨hQ56.1, hQ56.2.1, (M.ip.bridge_ip_0543_subject_and_medium hIp3).2.1⟩
+theorem thm_I_II_q56_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q56_a1 M :=
+  hB.2.2.1.1
 
 /--
 @provenance st_id="I-II.q56.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "PotentiaPassiva", "Ratio", "SecundumSe", "SecundumQuid"]
-@english_summary "One virtue cannot reside equally (ex aequo) in several really distinct powers, but belongs principally to one power and extends secundum quid by order and participation to subordinate powers."
+@english_summary "One virtue cannot reside ex aequo in several distinct powers, but belongs principally to one power and extends secundum quid by order and participation to another."
 -/
-theorem thm_I_II_q56_a2 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q56_a2_non_ex_aequo_in_pluribus_potentiis ∧
-    M.q56_a2_secundum_ordinem_participative ∧
-    (∀ {α : Type} (D : DistinctioReEtRatione α) (p₁ p₂ : α),
-      ¬ D.idemRe p₁ p₂ → D.differensRatione p₁ p₂ → ¬ D.idemRe p₁ p₂ ∧ D.differensRatione p₁ p₂) := by
-  have hQ56 := hB.2.2.1
-  have hIp3 := hB.2.2.2.2.2.2.2.2.1
-  exact ⟨hQ56.2.2.1, hQ56.2.2.2.1, (M.ip.bridge_ip_0543_subject_and_medium hIp3).2.2⟩
+theorem thm_I_II_q56_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q56_a2 M :=
+  hB.2.2.1.2.1
 
 /--
 @provenance st_id="I-II.q56.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "Simpliciter", "SecundumQuid", "Ratio"]
-@english_summary "The intellect can be the subject of virtue: secundum quid when a habit confers only aptitude (facultas) without guaranteeing right use, and simpliciter when paired with rectified appetite as in prudence."
+@english_summary "The intellect is a subject of virtue secundum quid when conferring mere facultas without bonusUsus, and simpliciter in prudence when paired with rectified appetite."
 -/
-theorem thm_I_II_q56_a3 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q56_a3_intellectus_facultas_vs_usus ∧
-    M.q56_a3_prudentia_in_intellectu_simpliciter ∧
-    (∀ {α Respectus : Type} (P : QualifiedPred α Respectus) (x : α) (r : Respectus),
-      ¬ P.simpliciter x → P.secundumQuid r x → ¬ P.simpliciter x ∧ P.secundumQuid r x) := by
-  have hQ56 := hB.2.2.1
-  have hIp4 := hB.2.2.2.2.2.2.2.2.2.1
-  exact ⟨hQ56.2.2.2.2.1, hQ56.2.2.2.2.2.1, (M.ip.bridge_ip_0544_intellect_and_modality hIp4).2.2.2⟩
+theorem thm_I_II_q56_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q56_a3 M :=
+  hB.2.2.1.2.2.1
 
 /--
 @provenance st_id="I-II.q56.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Imperium", "Ratio", "SecundumSe", "MediumRationis"]
-@english_summary "The irascible and concupiscible powers are subjects of fortitude and temperance not secundum se as merely animal, but insofar as they participate in reason under a medium rationis distinct from medium rei."
+@english_summary "Considered secundum se apart from reason, sensitive appetite excludes human virtue; participating in reason, irascible and concupiscible powers house fortitude and temperance under mediumRationis."
 -/
-theorem thm_I_II_q56_a4 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q56_a4_irascibilis_concupiscibilis_participatio ∧
-    M.q56_a4_fortitudo_temperantia_medium_rationis ∧
-    MediumVirtutis.mediumRei ≠ MediumVirtutis.mediumRationis := by
-  have hQ56 := hB.2.2.1
-  have hIp3 := hB.2.2.2.2.2.2.2.2.1
-  exact ⟨hQ56.2.2.2.2.2.2.1, hQ56.2.2.2.2.2.2.2.1, (M.ip.bridge_ip_0543_subject_and_medium hIp3).1⟩
+theorem thm_I_II_q56_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q56_a4 M ∧ MediumVirtutis.mediumRei ≠ MediumVirtutis.mediumRationis :=
+  ⟨hB.2.2.1.2.2.2.1, (M.ip.bridge_ip_0543_subject_and_medium hB.2.2.2.2.2.2.2.1).1⟩
 
 /--
 @provenance st_id="I-II.q56.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "Ratio", "Simpliciter", "SecundumQuid", "Imperium"]
-@english_summary "Sensitive apprehensive powers are not subjects of virtue simpliciter; interior sensitive powers hold only dispositive habits secundum quid as ministers of reason. Non-bijective Disputatio: 3 OBJ, 1 SC, 2 RES with OBJ_2 answered directly in respondeo."
+@english_summary "Sensitive apprehensive powers are never subjects of virtue simpliciter; interior sensitive apprehension holds dispositive habits secundum quid as minister of reason. Non-bijective Disputatio: 3 OBJ, 1 SC, 2 RES, DirectResp OBJ_2."
 -/
-theorem thm_I_II_q56_a5 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q56_a5_sensitiva_apprehensiva_non_simpliciter ∧
-    M.q56_a5_interior_dispositiva_minister_rationis ∧
-    (M.disputatio (ArticulusId.mk "I-II.q56.a5")).numObj = 3 ∧
-    (M.disputatio (ArticulusId.mk "I-II.q56.a5")).numSc = 1 ∧
-    (M.disputatio (ArticulusId.mk "I-II.q56.a5")).numRes = 2 ∧
-    isDirectRespondeo (M.disputatio (ArticulusId.mk "I-II.q56.a5")) 2 ∧
-    nonBijectiveTopology (M.disputatio (ArticulusId.mk "I-II.q56.a5")) := by
-  have hQ56 := hB.2.2.1
-  have hD := hB.2.2.2.2.2.1.1
+theorem thm_I_II_q56_a5 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q56_a5 M ∧
+    (M.disputatio ⟨"I-II.q56.a5"⟩).numObj = 3 ∧
+    (M.disputatio ⟨"I-II.q56.a5"⟩).numRes = 2 ∧
+    isDirectRespondeo (M.disputatio ⟨"I-II.q56.a5"⟩) 2 ∧
+    nonBijectiveTopology (M.disputatio ⟨"I-II.q56.a5"⟩) := by
+  have hT := hB.2.2.1.2.2.2.2.1
+  have hD := hT.2.2.1
   have hNB := disputatio_I_II_q56_a5_non_bijective
-  refine ⟨hQ56.2.2.2.2.2.2.2.2.1, hQ56.2.2.2.2.2.2.2.2.2.1, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨hT, ?_, ?_, ?_, ?_⟩
   · rw [hD]; exact hNB.1
-  · rw [hD]; exact hNB.2.1
   · rw [hD]; exact hNB.2.2.1
   · rw [hD]; exact hNB.2.2.2.1
   · rw [hD]; exact hNB.2.2.2.2
@@ -720,152 +1110,115 @@ theorem thm_I_II_q56_a5 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : Re
 /--
 @provenance st_id="I-II.q56.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Iustitia", "Ius", "MediumRei", "Intentio", "Conveniens"]
-@english_summary "The will is a proper subject of virtue when inclined toward goods exceeding the individual agent's natural proportion, namely another's or the common good (justice with medium rei) and the divine good (charity)."
+@english_summary "The will is the subject of virtues ordering man to goods exceeding individual self-proportion: justice (with mediumRei, ordered to ius / common good) and charity (ordered to the divine good)."
 -/
-theorem thm_I_II_q56_a6 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q56_a6_voluntas_ad_alteritatem_vel_divinum ∧
-    M.q56_a6_iustitia_medium_rei_et_caritas ∧
-    MediumVirtutis.mediumRei ≠ MediumVirtutis.mediumRationis := by
-  have hQ56 := hB.2.2.1
-  have hIp3 := hB.2.2.2.2.2.2.2.2.1
-  exact ⟨hQ56.2.2.2.2.2.2.2.2.2.2.1, hQ56.2.2.2.2.2.2.2.2.2.2.2,
-    (M.ip.bridge_ip_0543_subject_and_medium hIp3).1⟩
+theorem thm_I_II_q56_a6 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q56_a6 M ∧ MediumVirtutis.mediumRei ≠ MediumVirtutis.mediumRationis :=
+  ⟨hB.2.2.1.2.2.2.2.2, (M.ip.bridge_ip_0543_subject_and_medium hB.2.2.2.2.2.2.2.1).1⟩
 
 /--
 @provenance st_id="I-II.q57.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "Simpliciter", "SecundumQuid", "Ratio"]
-@english_summary "Speculative intellectual habits are virtues secundum quid because they confer aptness (facultas) for contemplating truth, not simpliciter because they do not guarantee right use through rectified appetite."
+@english_summary "Speculative intellectual habits are virtues secundum quid conferring facultas for contemplating truth, not simpliciter because they do not guarantee right use."
 -/
-theorem thm_I_II_q57_a1 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q57_a1_speculativi_secundum_quid_facultas ∧
-    M.q57_a1_speculativi_non_garantizant_bonus_usus ∧
-    (∀ {α Respectus : Type} (P : QualifiedPred α Respectus) (x : α) (r : Respectus),
-      ¬ P.simpliciter x → P.secundumQuid r x → ¬ P.simpliciter x ∧ P.secundumQuid r x) := by
-  have hQ57 := hB.2.2.2.1
-  have hIp4 := hB.2.2.2.2.2.2.2.2.2.1
-  exact ⟨hQ57.1, hQ57.2.1, (M.ip.bridge_ip_0544_intellect_and_modality hIp4).2.2.2⟩
+theorem thm_I_II_q57_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q57_a1 M :=
+  hB.2.2.2.1.1
 
 /--
 @provenance st_id="I-II.q57.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "PerSeNotum", "QuoadNos", "Ratio", "Habitus"]
-@english_summary "There are precisely three speculative intellectual virtues—intellectus (per se notum quoad se et quoad nos), scientia (ultimate in a genus), and sapientia (highest causes simpliciter)—excluding art and prudence. Non-bijective Disputatio: 3 OBJ, 1 SC, 3 RES with RES_1 jointly answering OBJ_1, OBJ_2, and OBJ_3."
+@english_summary "Precisely three speculative intellectual virtues exist—intellectus (PerSeNotumStatus quoadSe /\\ quoadNos), scientia (ultimate in a genus), and sapientia (ultimate simpliciter)—excluding art and prudence. Non-bijective Disputatio: RES_1 -> OBJ_1, OBJ_2, OBJ_3."
 -/
-theorem thm_I_II_q57_a2 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q57_a2_tres_speculativi_intellectus_scientia_sapientia ∧
-    M.q57_a2_ars_et_prudentia_non_speculativi ∧
+theorem thm_I_II_q57_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q57_a2 M ∧
     (∃ s : PerSeNotumStatus, s.quoadSe ∧ ¬ s.quoadNos) ∧
-    (M.disputatio (ArticulusId.mk "I-II.q57.a2")).numObj = 3 ∧
-    (M.disputatio (ArticulusId.mk "I-II.q57.a2")).numSc = 1 ∧
-    (M.disputatio (ArticulusId.mk "I-II.q57.a2")).numRes = 3 ∧
-    isJointTripleReply (M.disputatio (ArticulusId.mk "I-II.q57.a2")) 1 1 2 3 ∧
-    nonBijectiveTopology (M.disputatio (ArticulusId.mk "I-II.q57.a2")) := by
-  have hQ57 := hB.2.2.2.1
-  have hD := hB.2.2.2.2.2.1.2.1
-  have hIp4 := hB.2.2.2.2.2.2.2.2.2.1
+    isJointTripleReply (M.disputatio ⟨"I-II.q57.a2"⟩) 1 1 2 3 ∧
+    nonBijectiveTopology (M.disputatio ⟨"I-II.q57.a2"⟩) := by
+  have hT := hB.2.2.2.1.2.1
+  have hD := hT.2.2.2.2.2.2.2.1
+  have hIp4 := (M.ip.bridge_ip_0544_intellect_and_modality hB.2.2.2.2.2.2.2.2.1).1
   have hNB := disputatio_I_II_q57_a2_non_bijective
-  refine ⟨hQ57.2.2.1, hQ57.2.2.2.1,
-    (M.ip.bridge_ip_0544_intellect_and_modality hIp4).1, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [hD]; exact hNB.1
-  · rw [hD]; exact hNB.2.1
-  · rw [hD]; exact hNB.2.2.1
+  refine ⟨hT, hIp4, ?_, ?_⟩
   · rw [hD]; exact hNB.2.2.2.1
   · rw [hD]; exact hNB.2.2.2.2
 
 /--
 @provenance st_id="I-II.q57.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "Ratio", "Simpliciter", "SecundumQuid"]
-@english_summary "Art (recta ratio factibilium, governing external making) is a virtue secundum quid conferring capacity for good workmanship, not simpliciter because it does not guarantee right moral use."
+@english_summary "Art (factibileTransiens) is a virtue secundum quid conferring workmanship capacity without requiring rectified appetite or guaranteeing right moral use."
 -/
-theorem thm_I_II_q57_a3 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q57_a3_ars_recta_ratio_factibilium ∧
-    M.q57_a3_ars_secundum_quid_non_simpliciter ∧
-    (∀ {α Respectus : Type} (P : QualifiedPred α Respectus) (x : α) (r : Respectus),
-      ¬ P.simpliciter x → P.secundumQuid r x → ¬ P.simpliciter x ∧ P.secundumQuid r x) := by
-  have hQ57 := hB.2.2.2.1
-  have hIp4 := hB.2.2.2.2.2.2.2.2.2.1
-  exact ⟨hQ57.2.2.2.2.1, hQ57.2.2.2.2.2.1,
-    (M.ip.bridge_ip_0544_intellect_and_modality hIp4).2.2.2⟩
+theorem thm_I_II_q57_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q57_a3 M :=
+  hB.2.2.2.1.2.2.1
 
 /--
 @provenance st_id="I-II.q57.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Ratio", "Intentio", "Simpliciter", "SecundumQuid"]
-@english_summary "Prudence (recta ratio agibilium, immanent moral doing perfecting the agent and ensuring right use via rectified appetite) is a virtue simpliciter specifically distinct from art (recta ratio factibilium)."
+@english_summary "Prudence (agibileImmanens, requiring rectitude of appetite and virtue simpliciter) is specifically distinct (not eiusdemSpeciei) from art (factibileTransiens)."
 -/
-theorem thm_I_II_q57_a4 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q57_a4_prudentia_recta_ratio_agibilium ∧
-    M.q57_a4_prudentia_specie_distincta_ab_arte ∧
-    M.q57_a3_ars_recta_ratio_factibilium ∧
-    M.q57_a3_ars_secundum_quid_non_simpliciter := by
-  have hQ57 := hB.2.2.2.1
-  exact ⟨hQ57.2.2.2.2.2.2.1, hQ57.2.2.2.2.2.2.2.1,
-    hQ57.2.2.2.2.1, hQ57.2.2.2.2.2.1⟩
+theorem thm_I_II_q57_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q57_a4 M :=
+  hB.2.2.2.1.2.2.2.1
 
 /--
 @provenance st_id="I-II.q57.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Electio", "Intentio", "Ratio", "Conveniens"]
-@english_summary "Prudence is suppositionally necessary (necessariumExSuppositione, not absolute necessity) for living well in via, because right action requires right choice (electio) of means ordered to the right end."
+@english_summary "Prudence is suppositionally necessary (necessariumExSuppositione, not absolute necessity) for beneVivere in via because right action requires right choice (electio)."
 -/
-theorem thm_I_II_q57_a5 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q57_a5_prudentia_necessaria_ex_suppositione ∧
-    M.q57_a5_electio_recta_requirit_prudentiam ∧
-    (∃ (O : OrdoModalis) (p : Prop), O.conveniens p ∧ ¬ O.necessariumAbsolute p) ∧
-    (∀ (O : OrdoModalis) (p : Prop), O.necessariumExSuppositione p → O.possibile p) := by
-  have hQ57 := hB.2.2.2.1
-  have hIp4 := hB.2.2.2.2.2.2.2.2.2.1
-  have hBr4 := M.ip.bridge_ip_0544_intellect_and_modality hIp4
-  exact ⟨hQ57.2.2.2.2.2.2.2.2.1, hQ57.2.2.2.2.2.2.2.2.2.1, hBr4.2.1, hBr4.2.2.1⟩
+theorem thm_I_II_q57_a5 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q57_a5 M ∧
+    (∃ a : U, M.modalis.possibile
+      (M.beneVivere a → M.estElectioRecta a ∧ M.habetVirtutemIntellectualem a .prudentia)) := by
+  have hT := hB.2.2.2.1.2.2.2.2.1
+  rcases hT.1 with ⟨a, ha, hVia, _⟩
+  have hSupp := (hT.2.1 a ha hVia).1
+  have hPoss := (M.ip.bridge_ip_0544_intellect_and_modality hB.2.2.2.2.2.2.2.2.1).2.2.1 M.modalis _ hSupp
+  exact ⟨hT, ⟨a, hPoss⟩⟩
 
 /--
 @provenance st_id="I-II.q57.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Consilium", "Imperium", "Ratio"]
-@english_summary "Eubulia (good counsel), synesis (judgment by common rules), and gnome (judgment by higher principles in exceptional cases) are three distinct virtues annexed to prudence, subordinate to its principal act of command (imperium)."
+@english_summary "Eubulia (consilium), synesis (common-rule judgment), and gnome (higher-principle judgment) are distinct virtues annexed to prudence and subordinate to prudence's principal act of imperium."
 -/
-theorem thm_I_II_q57_a6 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q57_a6_eubulia_synesis_gnome_distinctae ∧
-    M.q57_a6_subordinatae_imperio_prudentiae ∧
-    M.q57_a4_prudentia_recta_ratio_agibilium := by
-  have hQ57 := hB.2.2.2.1
-  exact ⟨hQ57.2.2.2.2.2.2.2.2.2.2.1, hQ57.2.2.2.2.2.2.2.2.2.2.2,
-    hQ57.2.2.2.2.2.2.1⟩
+theorem thm_I_II_q57_a6 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q57_a6 M :=
+  hB.2.2.2.1.2.2.2.2.2
 
 /--
 @provenance st_id="I-II.q58.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Habitus", "Natura", "Ratio"]
-@english_summary "Not every virtue is a moral virtue: moral virtue derives from mos (inclination to act) belonging properly to appetitive powers, whereas intellectual virtues reside in intellect and perfect knowing."
+@english_summary "Not every virtue is moral: moral virtue derives from mos in appetitive powers, whereas intellectual virtues reside in intellective powers."
 -/
-theorem thm_I_II_q58_a1 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q58_a1_non_omnis_virtus_est_moralis ∧
-    M.q58_a1_moralis_ex_inclinatione_appetitus ∧
-    M.q57_a1_speculativi_secundum_quid_facultas := by
-  have hQ57 := hB.2.2.2.1
-  have hQ58 := hB.2.2.2.2.1
-  exact ⟨hQ58.1, hQ58.2.1, hQ57.1⟩
+theorem thm_I_II_q58_a1 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q58_a1 M :=
+  hB.2.2.2.2.1.1
 
 /--
 @provenance st_id="I-II.q58.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Ratio", "Imperium", "Simpliciter", "SecundumSe"]
-@english_summary "Moral virtue differs really from intellectual virtue because reason governs sensitive appetite by politic and royal (not despotic) rule, refuting Socratic intellectualism. Non-bijective Disputatio: 4 OBJ, 1 SC, 3 RES with OBJ_3 answered directly in respondeo."
+@english_summary "Moral virtue differs really (not idemRe) and specifically from intellectual virtue because reason governs sensitive appetite by politic-and-royal (non-despotic) rule and powers participate in reason essentialiter vs. perParticipationem, refuting errorSocraticus. Non-bijective Disputatio: 4 OBJ, 1 SC, 3 RES, DirectResp OBJ_3."
 -/
-theorem thm_I_II_q58_a2 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q58_a2_principatus_politicus_et_regalis ∧
-    M.q58_a2_distinctio_realis_moralis_intellectualis ∧
-    M.q58_a2_refutatio_socratismi ∧
-    (∀ {α : Type} (D : DistinctioReEtRatione α) (vm vi : α),
-      ¬ D.idemRe vm vi → D.differensRatione vm vi → ¬ D.idemRe vm vi ∧ D.differensRatione vm vi) ∧
-    (∀ {Actus : Type} (l : Lex Actus), estLexVera l → l.estOrdinatioRationis ∧ l.adBonumCommune) ∧
-    (M.disputatio (ArticulusId.mk "I-II.q58.a2")).numObj = 4 ∧
-    (M.disputatio (ArticulusId.mk "I-II.q58.a2")).numSc = 1 ∧
-    (M.disputatio (ArticulusId.mk "I-II.q58.a2")).numRes = 3 ∧
-    isDirectRespondeo (M.disputatio (ArticulusId.mk "I-II.q58.a2")) 3 ∧
-    nonBijectiveTopology (M.disputatio (ArticulusId.mk "I-II.q58.a2")) := by
-  have hQ58 := hB.2.2.2.2.1
-  have hD := hB.2.2.2.2.2.1.2.2.1
-  have hIp5 := hB.2.2.2.2.2.2.2.2.2.2
-  have hBr5 := M.ip.bridge_ip_0545_anti_socratism_and_interdependence hIp5
+theorem thm_I_II_q58_a2 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q58_a2 M ∧
+    (M.disputatio ⟨"I-II.q58.a2"⟩).numObj = 4 ∧
+    (M.disputatio ⟨"I-II.q58.a2"⟩).numRes = 3 ∧
+    isDirectRespondeo (M.disputatio ⟨"I-II.q58.a2"⟩) 3 ∧
+    nonBijectiveTopology (M.disputatio ⟨"I-II.q58.a2"⟩) := by
+  have hT := hB.2.2.2.2.1.2.1
+  have hD := hT.2.2.1
   have hNB := disputatio_I_II_q58_a2_non_bijective
-  refine ⟨hQ58.2.2.1, hQ58.2.2.2.1, hQ58.2.2.2.2.1, hBr5.1, hBr5.2.1, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨hT, ?_, ?_, ?_, ?_⟩
   · rw [hD]; exact hNB.1
-  · rw [hD]; exact hNB.2.1
   · rw [hD]; exact hNB.2.2.1
   · rw [hD]; exact hNB.2.2.2.1
   · rw [hD]; exact hNB.2.2.2.2
@@ -873,68 +1226,59 @@ theorem thm_I_II_q58_a2 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : Re
 /--
 @provenance st_id="I-II.q58.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Ratio", "Natura", "Simpliciter"]
-@english_summary "Natural human virtue is adequately and exhaustively divided into intellectual (perfecting intellect) and moral (perfecting appetite), mutually exclusive and distinct from supernatural theological virtues."
+@english_summary "Acquired human virtue is exhaustively divided into intellectual and moral virtue, distinct from supernatural infused theological virtues."
 -/
-theorem thm_I_II_q58_a3 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q58_a3_divisio_sufficienter_intellectualis_moralis ∧
-    M.q58_a3_theologicae_supra_naturam_humanam ∧
-    M.q58_a1_non_omnis_virtus_est_moralis ∧
-    M.q58_a2_distinctio_realis_moralis_intellectualis := by
-  have hQ58 := hB.2.2.2.2.1
-  exact ⟨hQ58.2.2.2.2.2.1, hQ58.2.2.2.2.2.2.1, hQ58.1, hQ58.2.2.2.1⟩
+theorem thm_I_II_q58_a3 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q58_a3 M :=
+  hB.2.2.2.2.1.2.2.1
 
 /--
 @provenance st_id="I-II.q58.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Electio", "Intentio", "Consilium", "Imperium", "Ratio"]
-@english_summary "Moral virtue can exist without wisdom, science, and art, but cannot exist without prudence and understanding of first practical principles, because right choice (electio) requires both. Non-bijective Disputatio: 3 OBJ, 1 SC, 3 RES with RES_2 jointly answering OBJ_1, OBJ_2, and OBJ_3."
+@english_summary "Moral virtue can exist without wisdom, science, and art, but requires prudence and intellectus because right choice (estElectioRecta) decomposes into rectified end-intention and right means-reason. Non-bijective Disputatio: RES_2 -> OBJ_1, OBJ_2, OBJ_3."
 -/
-theorem thm_I_II_q58_a4 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q58_a4_moralis_sine_sapientia_scientia_arte ∧
-    M.q58_a4_moralis_requirit_prudentiam_intellectum ∧
-    M.q57_a5_electio_recta_requirit_prudentiam ∧
-    (M.disputatio (ArticulusId.mk "I-II.q58.a4")).numObj = 3 ∧
-    (M.disputatio (ArticulusId.mk "I-II.q58.a4")).numSc = 1 ∧
-    (M.disputatio (ArticulusId.mk "I-II.q58.a4")).numRes = 3 ∧
-    isJointTripleReply (M.disputatio (ArticulusId.mk "I-II.q58.a4")) 2 1 2 3 ∧
-    nonBijectiveTopology (M.disputatio (ArticulusId.mk "I-II.q58.a4")) := by
-  have hQ57 := hB.2.2.2.1
-  have hQ58 := hB.2.2.2.2.1
-  have hD := hB.2.2.2.2.2.1.2.2.2
+theorem thm_I_II_q58_a4 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q58_a4 M ∧
+    isJointTripleReply (M.disputatio ⟨"I-II.q58.a4"⟩) 2 1 2 3 ∧
+    nonBijectiveTopology (M.disputatio ⟨"I-II.q58.a4"⟩) := by
+  have hT := hB.2.2.2.2.1.2.2.2.1
+  have hD := hT.2.2.2.1
   have hNB := disputatio_I_II_q58_a4_non_bijective
-  refine ⟨hQ58.2.2.2.2.2.2.2.1, hQ58.2.2.2.2.2.2.2.2.1,
-    hQ57.2.2.2.2.2.2.2.2.2.1, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [hD]; exact hNB.1
-  · rw [hD]; exact hNB.2.1
-  · rw [hD]; exact hNB.2.2.1
+  refine ⟨hT, ?_, ?_⟩
   · rw [hD]; exact hNB.2.2.2.1
   · rw [hD]; exact hNB.2.2.2.2
 
 /--
 @provenance st_id="I-II.q58.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Virtus", "Intentio", "Electio", "Ratio"]
-@english_summary "Wisdom, science, understanding, and art can each exist without moral virtue, whereas prudence cannot exist without moral virtue because right estimate of human ends requires rectified appetite, establishing the biconditional inseparability of prudence and moral virtue."
+@english_summary "Wisdom, science, understanding, and art each admit independent rational-agent witnesses lacking moral virtue, whereas prudence entails rectified appetite, non-corruption of the estimate of the end, and moral virtue (establishing biconditional inseparability)."
 -/
-theorem thm_I_II_q58_a5 (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q58_a5_aliae_intellectuales_sine_morali ∧
-    M.q58_a5_prudentia_requirit_moralem_rectum_appetitum ∧
-    M.q58_a4_moralis_requirit_prudentiam_intellectum ∧
-    (∀ (pMoral pPrud : Prop), (pMoral → pPrud) → (pPrud → pMoral) → (pMoral ↔ pPrud)) := by
-  have hQ58 := hB.2.2.2.2.1
-  have hIp5 := hB.2.2.2.2.2.2.2.2.2.2
-  exact ⟨hQ58.2.2.2.2.2.2.2.2.2.1, hQ58.2.2.2.2.2.2.2.2.2.2,
-    hQ58.2.2.2.2.2.2.2.2.1,
-    (M.ip.bridge_ip_0545_anti_socratism_and_interdependence hIp5).2.2⟩
+theorem thm_I_II_q58_a5 {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q58_a5 M ∧
+    (∀ a : U, M.estAgensRationalis a →
+      (M.habetVirtutemMoralem a ↔ M.habetVirtutemIntellectualem a .prudentia)) := by
+  have hT5 := hB.2.2.2.2.1.2.2.2.2
+  have hT4 := hB.2.2.2.2.1.2.2.2.1
+  have hIffRule := (M.ip.bridge_ip_0545_anti_socratism_and_interdependence hB.2.2.2.2.2.2.2.2.2).2.2
+  refine ⟨hT5, ?_⟩
+  intro a ha
+  exact hIffRule _ _
+    (fun hM => (hT4.2.1 a ha hM).2.2.2.1)
+    (fun hP => (hT5.2.2.2.2.1 a ha hP).2.2)
 
-/-! ### Physics-Invariance Certificate -/
+/-! ### Physics-Invariance Certificate (`IP-PHYS-0541` Clean Isolation) -/
 
 /-- Certifies that all core habit-and-virtue theses under `RespondeoBody M` remain intact while
-`IP-PHYS-0541` fails under `ModernDetachedCosmology`. -/
-theorem respondeo_independent_of_phys_cosmology
-    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState) (hB : RespondeoBody M) :
-    M.q54_a1_multi_habitus_in_una_potentia ∧
-    M.q58_a5_prudentia_requirit_moralem_rectum_appetitum ∧
+`IP-PHYS-0541` (`elementaQuattuorLocusNat`) fails under `ModernDetachedCosmology`. -/
+theorem respondeo_independent_of_phys_cosmology {U Habitus Potentia : Type}
+    (M : I_II_Q54_Q58_DeHabitibusEtVirtutibusState U Habitus Potentia) (hB : RespondeoBody M) :
+    thesis_I_II_q54_a1 M ∧
+    thesis_I_II_q58_a5 M ∧
     ¬ @PhysicalCosmologyPremisesI_II_Q54_Q58_DeHabitibusEtVirtutibus.ip_phys_0541_elemental_bodily_disposition_analogy
       ModernDetachedCosmology detachedPhysIP :=
-  ⟨hB.1.1, hB.2.2.2.2.1.2.2.2.2.2.2.2.2.2.2, ip_phys_0541_cosmology_sensitive.2⟩
+  ⟨hB.1.1, hB.2.2.2.2.1.2.2.2.2, ip_phys_0541_cosmology_sensitive.2⟩
 
 end FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus

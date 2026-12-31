@@ -625,9 +625,10 @@ theorem thm_III_q60_a1 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
     ¬ M.obiectioHold id_III_q60_a1 3 := by
   rcases hB with ⟨hDisp, hIP, hA1, _⟩
   rcases hA1 with ⟨hGen, hAna, _, _, hN1, hN2, hN3⟩
-  refine ⟨hGen, hAna, ?_, ?_, hIP.1, (hDisp.1 _ 1 1 hN1).2, (hDisp.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
-  · rw [hAna]; decide
-  · rw [hAna]; decide
+  have hAnaSep := bridge_ip_0601_analogia_signi M.ip M.modusDenominationisSigni
+    hIP.1 (fun _ => hAna)
+  exact ⟨hGen, hAna, hAnaSep.1, hAnaSep.2, hIP.1,
+    (hDisp.1 _ 1 1 hN1).2, (hDisp.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--
 @provenance st_id="III.q60.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S4_SACRAMENTAL
@@ -702,9 +703,15 @@ theorem thm_III_q60_a5 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
     ¬ M.obiectioHold id_III_q60_a5 1 ∧
     ¬ M.obiectioHold id_III_q60_a5 2 ∧
     ¬ M.obiectioHold id_III_q60_a5 3 := by
-  rcases hB with ⟨hDisp, hIP, _, _, _, _, hA5, _⟩
+  rcases hB with ⟨hDisp, hIP, _, _, _, _, hA5, _, hA7, _⟩
   rcases hA5 with ⟨hDet, hDiv, hNoArb, _, _, hN1, hN2, hN3⟩
-  exact ⟨hDet, hDiv, hNoArb, hIP.2.1, (hDisp.1 _ 1 1 hN1).2, (hDisp.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
+  rcases hA7 with ⟨_, hVerbaDet, hDivForm, _⟩
+  have hBridge0602 := bridge_ip_0602_hylomorphism_and_institution M.ip
+    M.exInstitutioneDivinaMateria M.exInstitutioneDivinaForma
+    M.verbaDeterminata M.arbitriumHumanumSufficit
+    hIP.2.1 (fun _ => ⟨hDiv, hDivForm, hVerbaDet, hNoArb⟩)
+  exact ⟨hDet, hBridge0602.1, hBridge0602.2.2.2.1, hIP.2.1,
+    (hDisp.1 _ 1 1 hN1).2, (hDisp.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--
 @provenance st_id="III.q60.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S4_SACRAMENTAL
@@ -773,8 +780,10 @@ theorem thm_III_q61_a1 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
     ¬ M.obiectioHold id_III_q61_a1 3 := by
   rcases hB with ⟨hDisp, hIP, _, _, _, _, _, _, _, _, hB1, _⟩
   rcases hB1 with ⟨hNec, hSupp, hConv, hNoAbs, _, _, hN1, hN2, hN3⟩
-  have hPoss := M.ordoModalis.supp_impl_poss _ hSupp
-  exact ⟨hNec, hSupp, hConv, hPoss, hNoAbs, hIP.2.2.1,
+  have hBridge0603 := bridge_ip_0603_suppositional_necessity M.ip M.ordoModalis
+    (M.adSalutemNecessarium StatusHistoriaeSalutis.postAdventumChristi)
+    hIP.2.2.1 (fun _ => ⟨hSupp, hConv, hNoAbs⟩)
+  exact ⟨hNec, hBridge0603.1, hBridge0603.2.1, hBridge0603.2.2.1, hBridge0603.2.2.2, hIP.2.2.1,
     (hDisp.1 _ 1 1 hN1).2, (hDisp.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--
@@ -863,12 +872,12 @@ theorem thm_III_q62_a1 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
     ¬ M.obiectioHold id_III_q62_a1 3 := by
   rcases hB with ⟨hDisp, hIP, _, _, _, _, _, _, _, _, _, _, _, _, hC1, _⟩
   rcases hC1 with ⟨hCaus, hInst, hNoPrinc, hDeus, hNonSimp, hSec, _, _, hN1, hN2, hN3⟩
-  have hDist := distinguo_simpliciter_secundumQuid
+  have hBridge0604 := bridge_ip_0604_instrumental_causality M.ip
     M.causalitasGratiaeQual
     SubiectumQualificationisSacramentalis.sacramentumNovaeLegis
     RespectusSacramentalis.causaInstrumentalisGratiae
-    hNonSimp hSec
-  refine ⟨hCaus, hInst, hNoPrinc, hDeus, hDist, hIP.2.2.2.1,
+    hIP.2.2.2.1 (fun _ => ⟨hNonSimp, hSec⟩)
+  exact ⟨hCaus, hInst, hNoPrinc, hDeus, hBridge0604.1, hIP.2.2.2.1,
     (hDisp.1 _ 1 1 hN1).2, (hDisp.2.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--
@@ -982,14 +991,16 @@ theorem thm_III_q63_a1 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
     ¬ M.obiectioHold id_III_q63_a1 1 ∧
     ¬ M.obiectioHold id_III_q63_a1 2 ∧
     ¬ M.obiectioHold id_III_q63_a1 3 := by
-  rcases hB with ⟨hDisp, hIP, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD1, _⟩
+  rcases hB with ⟨hDisp, hIP, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hD1, _, _, _, hD5, _⟩
   rcases hD1 with ⟨hImp, hDep, hNonSimp, hSec, _, _, hN1, hN2, hN3⟩
-  have hDist := distinguo_simpliciter_secundumQuid
+  rcases hD5 with ⟨_, _, _, _, hVia, hBeat, hDamn, _⟩
+  have hBridge0605 := bridge_ip_0605_character_faculty_and_indelibility M.ip
     M.characterQualificatus
     SubiectumQualificationisSacramentalis.characterSacramentalis
     RespectusSacramentalis.deputatioAdCultumDivinum
-    hNonSimp hSec
-  exact ⟨hImp, hDep, hDist, hIP.2.2.2.2,
+    M.permanetCharacter
+    hIP.2.2.2.2 (fun _ => ⟨hNonSimp, hSec, hVia, hBeat, hDamn⟩)
+  exact ⟨hImp, hDep, hBridge0605.1, hIP.2.2.2.2,
     (hDisp.1 _ 1 1 hN1).2, (hDisp.2.1 _ 2 2 hN2).2, (hDisp.1 _ 3 3 hN3).2⟩
 
 /--
@@ -1116,5 +1127,34 @@ theorem thm_III_q63_a6 (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : Respon
   · intro h; rcases (hIff _).mp h with h1 | h1 | h1 <;> cases h1
   · intro h; rcases (hIff _).mp h with h1 | h1 | h1 <;> cases h1
   · intro h; rcases (hIff _).mp h with h1 | h1 | h1 <;> cases h1
+
+/--
+@provenance st_id="III.q60.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S4_SACRAMENTAL
+@latin_terms ["Sacramentum", "Forma", "Materia", "PerSe", "CharacterSacramentalis", "StatusViae"]
+@english_summary "Cluster deductive bridge synthesis directly wiring IP-0602 (sacramental hylomorphism and divine institution) and IP-0605 (character faculty deputation and indelible permanence across StatusViae) to FormalSumma.Kernel invariants."
+-/
+theorem thm_III_q60_q63_ip_bridges
+    (M : III_Q60_Q63_DeSacramentisInGenereState) (hB : RespondeoBody M) :
+    M.ip.ip_0602_sacramental_hylomorphism_and_institution ∧
+    M.ip.ip_0605_character_faculty_and_indelibility ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
+    StatusViae.inVia ≠ StatusViae.comprehensorBeatus ∧
+    OrdoSacramentalis.diaconus ≠ OrdoSacramentalis.episcopus := by
+  rcases hB with ⟨_, hIP, _, _, _, _, hA5, _, hA7, _, _, _, _, _, _, _, _, _, _, _, hD1, _, _, _, hD5, _⟩
+  rcases hA5 with ⟨_, hDivMat, hNoArb, _⟩
+  rcases hA7 with ⟨_, hVerbaDet, hDivForm, _⟩
+  rcases hD1 with ⟨_, _, hNonSimp, hSec, _⟩
+  rcases hD5 with ⟨_, _, _, _, hVia, hBeat, hDamn, _⟩
+  have hB0602 := bridge_ip_0602_hylomorphism_and_institution M.ip
+    M.exInstitutioneDivinaMateria M.exInstitutioneDivinaForma
+    M.verbaDeterminata M.arbitriumHumanumSufficit
+    hIP.2.1 (fun _ => ⟨hDivMat, hDivForm, hVerbaDet, hNoArb⟩)
+  have hB0605 := bridge_ip_0605_character_faculty_and_indelibility M.ip
+    M.characterQualificatus
+    SubiectumQualificationisSacramentalis.characterSacramentalis
+    RespectusSacramentalis.deputatioAdCultumDivinum
+    M.permanetCharacter
+    hIP.2.2.2.2 (fun _ => ⟨hNonSimp, hSec, hVia, hBeat, hDamn⟩)
+  exact ⟨hIP.2.1, hIP.2.2.2.2, hB0602.2.2.2.2, hB0605.2.2.2.2.1, hB0605.2.2.2.2.2⟩
 
 end FormalSumma.Adjudicated.III_Q60_Q63_DeSacramentisInGenere

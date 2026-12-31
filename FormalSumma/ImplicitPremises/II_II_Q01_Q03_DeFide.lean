@@ -1,4 +1,7 @@
 import FormalSumma.Kernel.Lexicon
+import FormalSumma.Kernel.Distinctions
+import FormalSumma.Kernel.Modality
+import FormalSumma.Kernel.ActionLaw
 import FormalSumma.Kernel.PhysicalCosmology
 
 /-!
@@ -104,5 +107,41 @@ theorem ip_phys_0011_invaria_inter_cosmologias {P : Prop} (hP : P) :
       ModernDetachedCosmology
       (@PhysicalCosmologyPremisesII_II_Q01_Q03_DeFide.mk ModernDetachedCosmology P) :=
   ⟨hP, hP⟩
+
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0011` .. `bridge_ip_0014`) -/
+
+/-- Deductive bridge for `IP-0011`: *cognitum in cognoscente per modum cognoscentis* mediates the simple divine object through propositional articles (`CognitioMedium` + `distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0011_enuntiabile_et_res_distinguo
+    {Obiectum Species Respectus : Type}
+    (P : ImplicitPremisesII_II_Q01_Q03_DeFide) (cm : CognitioMedium Obiectum Species)
+    (Q : QualifiedPred Obiectum Respectus) (r : Respectus)
+    (hIP : P.ip_0011_cognitumPerModumCognoscentis)
+    (hCog : P.ip_0011_cognitumPerModumCognoscentis →
+      ¬ Q.simpliciter cm.quodIntelligitur ∧ Q.secundumQuid r cm.quodIntelligitur) :
+    ¬ Q.simpliciter cm.quodIntelligitur ∧ Q.secundumQuid r cm.quodIntelligitur := by
+  rcases hCog hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q cm.quodIntelligitur r hNS hSec
+
+/-- Deductive bridge for `IP-0012`: specification by the formal ratio of *Veritas Prima* anchors faith as a deliberate `actusHumanus` (`≠ actusHominis`) excluding falsity `perSe` (`≠ perAccidens`). -/
+theorem bridge_ip_0012_veritas_prima_excludit_falsum_per_se
+    (P : ImplicitPremisesII_II_Q01_Q03_DeFide) (m : CausalitasModus) (ga : GenusActus)
+    (hIP : P.ip_0012_habitusPerRationemFormalem)
+    (hRat : P.ip_0012_habitusPerRationemFormalem →
+      m = CausalitasModus.perSe ∧ ga = GenusActus.actusHumanus) :
+    m ≠ CausalitasModus.perAccidens ∧ ga ≠ GenusActus.actusHominis := by
+  rcases hRat hIP with ⟨hm, hga⟩
+  rw [hm, hga]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0014`: subordination of human nature to supernatural beatitude makes faith necessary `ex suppositione` (`supp_impl_poss`) for `StatusViae.inVia` (`≠ comprehensorBeatus`). -/
+theorem bridge_ip_0014_fides_necessitas_suppositionis
+    (P : ImplicitPremisesII_II_Q01_Q03_DeFide) (M : OrdoModalis) (st : StatusViae) (fidesNec : Prop)
+    (hIP : P.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori)
+    (hSub : P.ip_0014_naturaSubordinataIndigetPerfectioneSuperiori →
+      st = StatusViae.inVia ∧ M.necessariumExSuppositione fidesNec) :
+    st ≠ StatusViae.comprehensorBeatus ∧ M.possibile fidesNec := by
+  rcases hSub hIP with ⟨hst, hSupp⟩
+  rw [hst]
+  exact ⟨by decide, M.supp_impl_poss fidesNec hSupp⟩
 
 end FormalSumma.ImplicitPremises.II_II_Q01_Q03_DeFide

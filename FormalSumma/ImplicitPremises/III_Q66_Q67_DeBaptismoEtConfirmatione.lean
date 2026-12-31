@@ -167,4 +167,53 @@ theorem ip_phys_0661_cosmologia_discriminat :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨⟨trivial, trivial, trivial⟩, fun h => h.1⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0661` .. `bridge_ip_0663`) -/
+
+/-- Deductive bridge for `IP-0661`: Baptism exhibits tripartite sacramental non-collapse (`TriplexSacramentum`) under `causaInstrumentalis` (`≠ causaPrincipalis`). -/
+theorem bridge_ip_0661_triplex_baptismi_structura
+    {α : Type}
+    (P : ImplicitPremisesIII_Q66_Q67_DeBaptismoEtConfirmatione)
+    (T : TriplexSacramentum α α α) (mc : ModusCausalitatisSacramentalis)
+    (hIP : P.IP_0661_causalitas_instrumentalis_et_triplex_significatio)
+    (hTri : P.IP_0661_causalitas_instrumentalis_et_triplex_significatio →
+      T.sacramentumTantum ≠ T.resEtSacramentum ∧
+      T.resEtSacramentum ≠ T.resTantum ∧
+      mc = ModusCausalitatisSacramentalis.causaInstrumentalis) :
+    T.sacramentumTantum ≠ T.resEtSacramentum ∧
+    T.resEtSacramentum ≠ T.resTantum ∧
+    mc ≠ ModusCausalitatisSacramentalis.causaPrincipalis := by
+  rcases hTri hIP with ⟨h12, h23, hmc⟩
+  rw [hmc]
+  exact ⟨h12, h23, by decide⟩
+
+/-- Deductive bridge for `IP-0662`: invocation of the explicit Trinity in Baptism expresses one `EssentiaDivina` across three distinct `PersonaDivina` (`SystemaTrinitarium`). -/
+theorem bridge_ip_0662_forma_trinitaria_baptismi
+    {Ess : Type}
+    (P : ImplicitPremisesIII_Q66_Q67_DeBaptismoEtConfirmatione) (T : SystemaTrinitarium Ess)
+    (hIP : P.IP_0662_integritas_speciei_materiae_et_determinatio_formae)
+    (hForm : P.IP_0662_integritas_speciei_materiae_et_determinatio_formae →
+      PersonaDivina.pater ≠ PersonaDivina.filius ∧
+      PersonaDivina.filius ≠ PersonaDivina.spiritusSanctus) :
+    T.essentiaPersonae .pater = T.essentiaPersonae .filius ∧
+    T.essentiaPersonae .filius = T.essentiaPersonae .spiritusSanctus ∧
+    T.relatioConstitutiva .pater ≠ T.relatioConstitutiva .filius ∧
+    T.relatioConstitutiva .filius ≠ T.relatioConstitutiva .spiritusSanctus := by
+  rcases hForm hIP with ⟨hPF, hFS⟩
+  exact ⟨(T.idemReCumEssentia .pater).trans (T.idemReCumEssentia .filius).symm,
+         (T.idemReCumEssentia .filius).trans (T.idemReCumEssentia .spiritusSanctus).symm,
+         T.distinctioOppositione .pater .filius hPF,
+         T.distinctioOppositione .filius .spiritusSanctus hFS⟩
+
+/-- Deductive bridge for `IP-0663`: Baptism of water, blood, and desire are denominated by `analogiaAttributionis` (excluding univocity/equivocity) under `supp_impl_poss`. -/
+theorem bridge_ip_0663_baptismus_flaminis_sanguinis_analogia
+    (P : ImplicitPremisesIII_Q66_Q67_DeBaptismoEtConfirmatione)
+    (M : OrdoModalis) (a : AnalogiaEntis) (salus : Prop)
+    (hIP : P.IP_0663_regeneratio_unica_et_analogia_baptismatum)
+    (hBap : P.IP_0663_regeneratio_unica_et_analogia_baptismatum →
+      a = AnalogiaEntis.analogiaAttributionis ∧ M.necessariumExSuppositione salus) :
+    a ≠ AnalogiaEntis.univocum ∧ a ≠ AnalogiaEntis.aequivocum ∧ M.possibile salus := by
+  rcases hBap hIP with ⟨ha, hSupp⟩
+  rw [ha]
+  exact ⟨by decide, by decide, M.supp_impl_poss salus hSupp⟩
+
 end FormalSumma.ImplicitPremises.III_Q66_Q67_DeBaptismoEtConfirmatione

@@ -236,4 +236,37 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0131_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0131` .. `bridge_ip_0142`) -/
+
+/-- Deductive bridge for `IP-0131`: naming God from creatures yields `idemRe` divine attributes that remain `differensRatione` without synonymy collapse. -/
+theorem bridge_ip_0131_nomina_idem_re_differens_ratione
+    {Conceptus : Type}
+    (P : ImplicitPremisesI_Q13_Q14_DeDeoUno) (D : DistinctioReEtRatione Conceptus) (c1 c2 : Conceptus)
+    (hIP : P.IP_0131_sicut_cognoscimus_ita_nominamus)
+    (hDist : P.IP_0131_sicut_cognoscimus_ita_nominamus →
+      D.idemRe c1 c2 ∧ D.differensRatione c1 c2) :
+    D.idemRe c1 c2 ∧ D.differensRatione c1 c2 ∧ ¬ (D.idemRe c1 c2 → ¬ D.differensRatione c1 c2) := by
+  rcases hDist hIP with ⟨hRe, hRat⟩
+  exact ⟨hRe, hRat, fun hImp => hImp hRe hRat⟩
+
+/-- Deductive bridge for `IP-0132`: divine names predicated by `analogiaAttributionis` exclude both univocal and equivocal predication. -/
+theorem bridge_ip_0132_analogia_nominum_divinorum
+    (P : ImplicitPremisesI_Q13_Q14_DeDeoUno) (a : AnalogiaEntis)
+    (hIP : P.IP_0132_omne_agens_agit_sibi_simile_et_analogia)
+    (hAna : P.IP_0132_omne_agens_agit_sibi_simile_et_analogia →
+      a = AnalogiaEntis.analogiaAttributionis) :
+    a ≠ AnalogiaEntis.univocum ∧ a ≠ AnalogiaEntis.aequivocum := by
+  rw [hAna hIP]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0142`: eternal divine knowledge imposes `necessariumExSuppositione` (entailing `possibile`) without collapsing contingency into `necessariumAbsolute`. -/
+theorem bridge_ip_0142_scientia_necessitas_suppositionis
+    (P : ImplicitPremisesI_Q13_Q14_DeDeoUno) (M : OrdoModalis) (p : Prop)
+    (hIP : P.IP_0142_aeternitas_tota_simul_et_necessitas_suppositionis)
+    (hMod : P.IP_0142_aeternitas_tota_simul_et_necessitas_suppositionis →
+      M.necessariumExSuppositione p ∧ ¬ M.necessariumAbsolute p) :
+    M.possibile p ∧ ¬ M.necessariumAbsolute p := by
+  rcases hMod hIP with ⟨hSupp, hNoAbs⟩
+  exact ⟨M.supp_impl_poss p hSupp, hNoAbs⟩
+
 end FormalSumma.ImplicitPremises.I_Q13_Q14_DeDeoUno

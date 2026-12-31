@@ -284,4 +284,43 @@ theorem creation_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0441_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0441` .. `bridge_ip_0445`) -/
+
+/-- Deductive bridge for `IP-0441`: universal *per se* causation of participated being grounds `ActusPurus` simplicity and separates creator from composite creatures. -/
+theorem bridge_ip_0441_creatio_ex_actu_puro
+    {U : Type}
+    (P : ImplicitPremisesI_Q44_Q48_DeCreatio) (O : OntologiaPrima U) (g c : U)
+    (hIP : P.ip_0441_participation_implies_per_se_causation)
+    (hCr : P.ip_0441_participation_implies_per_se_causation →
+      O.gradus g = GradusEntis.actusPurusDeus ∧
+      O.gradus c = GradusEntis.substantiaCompositaRationalis) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    O.gradus g ≠ O.gradus c ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens := by
+  rcases hCr hIP with ⟨hg, hc⟩
+  refine ⟨actusPurus_excludit_compositionem O g hg, ?_, by decide⟩
+  rw [hg, hc]
+  decide
+
+/-- Deductive bridge for `IP-0444`: temporal beginning of the world holds by divine `conveniens` (`conv_impl_poss`) without collapsing into `necessariumAbsolute`. -/
+theorem bridge_ip_0444_novitas_mundi_modalis
+    (P : ImplicitPremisesI_Q44_Q48_DeCreatio) (M : OrdoModalis) (novitas : Prop)
+    (hIP : P.ip_0444_temporal_limit_and_unity_of_order)
+    (hNov : P.ip_0444_temporal_limit_and_unity_of_order →
+      M.conveniens novitas ∧ ¬ M.necessariumAbsolute novitas) :
+    M.possibile novitas ∧ ¬ M.necessariumAbsolute novitas := by
+  rcases hNov hIP with ⟨hConv, hNoAbs⟩
+  exact ⟨M.conv_impl_poss novitas hConv, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0445`: privative division of *malum culpae* vs. *malum poenae* applies `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0445_malum_poena_culpa_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q44_Q48_DeCreatio) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0445_privative_evil_and_subject_persistence)
+    (hMal : P.ip_0445_privative_evil_and_subject_persistence →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hMal hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
 end FormalSumma.ImplicitPremises.I_Q44_Q48_DeCreatio

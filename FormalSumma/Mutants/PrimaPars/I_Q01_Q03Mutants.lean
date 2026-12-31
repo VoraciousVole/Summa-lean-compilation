@@ -10,6 +10,7 @@ import FormalSumma.Models.CanonicalUniverse
 namespace FormalSumma.Mutants.I_Q01_Q03Mutants
 
 open FormalSumma.Kernel
+open FormalSumma.Models
 open FormalSumma.Adjudicated.I_Q01_Q03
 
 /-! ## Objection Mutants (`OBJ_*`) -/
@@ -30,8 +31,8 @@ theorem OBJ_PhilosophySufficesWithoutRevelation_refuted :
 theorem OBJ_PhilosophySufficesWithoutRevelation_counterfeit_sat :
     ∃ M_counter, OBJ_PhilosophySufficesWithoutRevelation M_counter ∧ ¬ RespondeoBody M_counter := by
   obtain ⟨M₀, _⟩ := respondeoBody_consistent
-  let M_counter : I_Q01_Q03State := { M₀ with praeterPhilosophiamNecessaria := False }
-  exact ⟨M_counter, id, fun hB => (thm_I_q1_a1 M_counter hB).1⟩
+  let M_counter : I_Q01_Q03State := { M₀ with praeterPhilosophiamNecessaria := petrusViator = paulusViator }
+  exact ⟨M_counter, omega0_non_trivial_agents, fun hB => omega0_non_trivial_agents (thm_I_q1_a1 M_counter hB).1⟩
 
 /--
 @provenance st_id="I.q2.a1" locus="obj1" authorship=OBJECTION_REPORTED register=S1_METAPHYSICS
@@ -49,8 +50,9 @@ theorem OBJ_DeumEssePerSeNotumQuoadNos_refuted :
 theorem OBJ_DeumEssePerSeNotumQuoadNos_counterfeit_sat :
     ∃ M_counter, OBJ_DeumEssePerSeNotumQuoadNos M_counter ∧ ¬ RespondeoBody M_counter := by
   obtain ⟨M₀, _⟩ := respondeoBody_consistent
-  let M_counter : I_Q01_Q03State := { M₀ with deumEssePerSeNotum := ⟨True, True⟩ }
-  exact ⟨M_counter, trivial, fun hB => (thm_I_q2_a1 M_counter hB).2.1 trivial⟩
+  let M_counter : I_Q01_Q03State :=
+    { M₀ with deumEssePerSeNotum := ⟨omega0Ontologia.esseIdemCumEssentia .deusActusPurus, petrusViator ≠ paulusViator⟩ }
+  exact ⟨M_counter, omega0_non_trivial_agents, fun hB => (thm_I_q2_a1 M_counter hB).2.1 omega0_non_trivial_agents⟩
 
 /--
 @provenance st_id="I.q3.a4" locus="obj1" authorship=OBJECTION_REPORTED register=S1_METAPHYSICS
@@ -88,8 +90,8 @@ theorem OBJ_DeusNonDemonstrabilisQuia_refuted :
 theorem OBJ_DeusNonDemonstrabilisQuia_counterfeit_sat :
     ∃ M_counter, OBJ_DeusNonDemonstrabilisQuia M_counter ∧ ¬ RespondeoBody M_counter := by
   obtain ⟨M₀, _⟩ := respondeoBody_consistent
-  let M_counter : I_Q01_Q03State := { M₀ with demonstratioDeumEsse := fun _ => False }
-  exact ⟨M_counter, id, fun hB => (thm_I_q2_a2 M_counter hB).2.1⟩
+  let M_counter : I_Q01_Q03State := { M₀ with demonstratioDeumEsse := fun _ => petrusViator = paulusViator }
+  exact ⟨M_counter, omega0_non_trivial_agents, fun hB => omega0_non_trivial_agents (thm_I_q2_a2 M_counter hB).2.1⟩
 
 /--
 @provenance st_id="I.q3.a1" locus="obj1" authorship=OBJECTION_REPORTED register=S1_METAPHYSICS
@@ -107,8 +109,8 @@ theorem OBJ_DeusEstCorpus_refuted :
 theorem OBJ_DeusEstCorpus_counterfeit_sat :
     ∃ M_counter, OBJ_DeusEstCorpus M_counter ∧ ¬ RespondeoBody M_counter := by
   obtain ⟨M₀, _⟩ := respondeoBody_consistent
-  let M_counter : I_Q01_Q03State := { M₀ with estCorpus := fun _ => True }
-  exact ⟨M_counter, trivial, fun hB => (thm_I_q3_a1 M_counter hB).1 trivial⟩
+  let M_counter : I_Q01_Q03State := { M₀ with estCorpus := fun _ => petrusViator ≠ paulusViator }
+  exact ⟨M_counter, omega0_non_trivial_agents, fun hB => (thm_I_q3_a1 M_counter hB).1 omega0_non_trivial_agents⟩
 
 /-! ## Historical Counter-Position Mutants (`MUT_*`) -/
 
@@ -130,9 +132,10 @@ theorem MUT_Ontologism_counterfeit_sat :
   obtain ⟨M₀, _⟩ := respondeoBody_consistent
   let M_counter : I_Q01_Q03State :=
     { M₀ with
-      essentiaDeiNotaQuoadNos := True
-      deumEssePerSeNotum      := ⟨True, True⟩ }
-  exact ⟨M_counter, ⟨trivial, trivial⟩, fun hB => (thm_I_q2_a1 M_counter hB).2.2.1 trivial⟩
+      essentiaDeiNotaQuoadNos := petrusViator ≠ paulusViator
+      deumEssePerSeNotum      := ⟨omega0Ontologia.esseIdemCumEssentia .deusActusPurus, petrusViator ≠ paulusViator⟩ }
+  exact ⟨M_counter, ⟨omega0_non_trivial_agents, omega0_non_trivial_agents⟩,
+    fun hB => (thm_I_q2_a1 M_counter hB).2.2.1 omega0_non_trivial_agents⟩
 
 /--
 @provenance st_id="I.q3.a8" locus="respondeo" authorship=OBJECTION_REPORTED register=S1_METAPHYSICS
@@ -152,9 +155,10 @@ theorem MUT_PantheisticComposition_counterfeit_sat :
   obtain ⟨M₀, _⟩ := respondeoBody_consistent
   let M_counter : I_Q01_Q03State :=
     { M₀ with
-      intratCompositionemAliorum := fun _ => True
+      intratCompositionemAliorum := fun _ => petrusViator ≠ paulusViator
       compositioIn               := fun _ m => m = .cumAliis }
-  exact ⟨M_counter, ⟨trivial, rfl⟩, fun hB => (thm_I_q3_a8 M_counter hB).1 trivial⟩
+  exact ⟨M_counter, ⟨omega0_non_trivial_agents, rfl⟩,
+    fun hB => (thm_I_q3_a8 M_counter hB).1 omega0_non_trivial_agents⟩
 
 /--
 @provenance st_id="I.q3.a5" locus="respondeo" authorship=OBJECTION_REPORTED register=S1_METAPHYSICS

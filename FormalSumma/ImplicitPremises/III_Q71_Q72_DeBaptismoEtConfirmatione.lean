@@ -257,4 +257,41 @@ theorem sacramental_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0711_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0712` .. `bridge_ip_0715`) -/
+
+/-- Deductive bridge for `IP-0712`: pre-baptismal catechesis and exorcism pertain to sacramental solemnity and fittingness (`conveniens → possibile`) rather than `necessariumAbsolute` essence. -/
+theorem bridge_ip_0712_catechismus_exorcismus_conveniens
+    (P : ImplicitPremisesIII_Q71_Q72_DeBaptismoEtConfirmatione) (M : OrdoModalis) (sol : Prop)
+    (hIP : P.ip_0712_remotio_prohibentis_et_sacramentalia)
+    (hSol : P.ip_0712_remotio_prohibentis_et_sacramentalia →
+      M.conveniens sol ∧ ¬ M.necessariumAbsolute sol) :
+    M.possibile sol ∧ ¬ M.necessariumAbsolute sol := by
+  rcases hSol hIP with ⟨hConv, hNoAbs⟩
+  exact ⟨M.conv_impl_poss sol hConv, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0714`: consecrated chrism and form operate as `causaInstrumentalis` (`≠ causaPrincipalis`) within the tripartite Confirmation structure (`TriplexSacramentum`). -/
+theorem bridge_ip_0714_chrisma_causa_instrumentalis
+    {α : Type}
+    (P : ImplicitPremisesIII_Q71_Q72_DeBaptismoEtConfirmatione)
+    (T : TriplexSacramentum α α α) (mc : ModusCausalitatisSacramentalis)
+    (hIP : P.ip_0714_hylomorphismus_chrismatis_et_missio_spiritus)
+    (hChr : P.ip_0714_hylomorphismus_chrismatis_et_missio_spiritus →
+      mc = ModusCausalitatisSacramentalis.causaInstrumentalis ∧
+      T.sacramentumTantum ≠ T.resEtSacramentum ∧ T.resEtSacramentum ≠ T.resTantum) :
+    mc ≠ ModusCausalitatisSacramentalis.causaPrincipalis ∧
+    T.sacramentumTantum ≠ T.resEtSacramentum ∧ T.resEtSacramentum ≠ T.resTantum := by
+  rcases hChr hIP with ⟨hmc, h12, h23⟩
+  rw [hmc]
+  exact ⟨by decide, h12, h23⟩
+
+/-- Deductive bridge for `IP-0715`: ordinary consummation of Confirmation belongs properly to `OrdoSacramentalis.episcopus` (distinct from `presbyter` and `diaconus`). -/
+theorem bridge_ip_0715_episcopus_minister_confirmationis
+    (P : ImplicitPremisesIII_Q71_Q72_DeBaptismoEtConfirmatione) (ord : OrdoSacramentalis)
+    (hIP : P.ip_0715_hierarchia_consummativa_et_signum_frontis)
+    (hOrd : P.ip_0715_hierarchia_consummativa_et_signum_frontis →
+      ord = OrdoSacramentalis.episcopus) :
+    ord ≠ OrdoSacramentalis.presbyter ∧ ord ≠ OrdoSacramentalis.diaconus := by
+  rw [hOrd hIP]
+  exact ⟨by decide, by decide⟩
+
 end FormalSumma.ImplicitPremises.III_Q71_Q72_DeBaptismoEtConfirmatione

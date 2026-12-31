@@ -294,4 +294,42 @@ theorem paenitentia_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0841_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0841` .. `bridge_ip_0843`) -/
+
+/-- Deductive bridge for `IP-0841`: the penitent's human acts (`actusHumanus ≠ actusHominis`) serve as proximate quasi-matter perfected by priestly absolution (`causaInstrumentalis ≠ causaPrincipalis`). -/
+theorem bridge_ip_0841_actus_paenitentis_quasi_materia
+    (P : ImplicitPremisesIII_Q84_Q87_DePaenitentia)
+    (ga : GenusActus) (mc : ModusCausalitatisSacramentalis)
+    (hIP : P.ip_0841_hylomorphic_penance_and_absolutory_form)
+    (hHyl : P.ip_0841_hylomorphic_penance_and_absolutory_form →
+      ga = GenusActus.actusHumanus ∧ mc = ModusCausalitatisSacramentalis.causaInstrumentalis) :
+    ga ≠ GenusActus.actusHominis ∧ mc ≠ ModusCausalitatisSacramentalis.causaPrincipalis := by
+  rcases hHyl hIP with ⟨hga, hmc⟩
+  rw [hga, hmc]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0842`: Penance is repeatable and necessary `ex suppositione` (`supp_impl_poss`, `¬ necessariumAbsolute`) for post-baptismal mortal sin in `StatusViae.inVia` (`≠ damnatus`). -/
+theorem bridge_ip_0842_paenitentia_necessitas_suppositionis
+    (P : ImplicitPremisesIII_Q84_Q87_DePaenitentia) (M : OrdoModalis) (st : StatusViae) (paen : Prop)
+    (hIP : P.ip_0842_suppositional_necessity_and_iterability)
+    (hNec : P.ip_0842_suppositional_necessity_and_iterability →
+      st = StatusViae.inVia ∧ M.necessariumExSuppositione paen ∧ ¬ M.necessariumAbsolute paen) :
+    st ≠ StatusViae.damnatus ∧ M.possibile paen ∧ ¬ M.necessariumAbsolute paen := by
+  rcases hNec hIP with ⟨hst, hSupp, hNoAbs⟩
+  rw [hst]
+  exact ⟨by decide, M.supp_impl_poss paen hSupp, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0843`: penance as a special virtue annexed to justice observes `distinguo_simpliciter_secundumQuid` regarding strict `mediumRei` (`≠ mediumRationis`) equality with God. -/
+theorem bridge_ip_0843_paenitentia_species_iustitiae_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q84_Q87_DePaenitentia)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus) (mv : MediumVirtutis)
+    (hIP : P.ip_0843_penance_virtue_justice_and_will_subject)
+    (hVirt : P.ip_0843_penance_virtue_justice_and_will_subject →
+      mv = MediumVirtutis.mediumRei ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    mv ≠ MediumVirtutis.mediumRationis ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hVirt hIP with ⟨hmv, hNS, hSec⟩
+  rw [hmv]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
 end FormalSumma.ImplicitPremises.III_Q84_Q87_DePaenitentia

@@ -2,173 +2,1685 @@
   "schema_version": "1.0.0",
   "description": "Bijective Thomistic Latin-to-Lean 4 technical lexicon locking FormalSumma/Kernel/ identifiers to Scholastic concepts with English glosses.",
   "entries": [
-    { "latin_lemma": "ens", "lean_identifier": "Ens", "primary_register": "S1_METAPHYSICS", "english_gloss": "Being; that which is (either actually or in potency)", "canonical_st_locus": "I.q5.a1" },
-    { "latin_lemma": "esse", "lean_identifier": "Esse", "primary_register": "S1_METAPHYSICS", "english_gloss": "Act of being; existential act distinct from essence in creatures", "canonical_st_locus": "I.q3.a4" },
-    { "latin_lemma": "essentia", "lean_identifier": "Essentia", "primary_register": "S1_METAPHYSICS", "english_gloss": "Essence; that through which and in which a being has esse", "canonical_st_locus": "I.q3.a3" },
-    { "latin_lemma": "quidditas", "lean_identifier": "Quidditas", "primary_register": "S1_METAPHYSICS", "english_gloss": "Whatness; essence as signified by definition", "canonical_st_locus": "I.q3.a3" },
-    { "latin_lemma": "natura", "lean_identifier": "Natura", "primary_register": "S1_METAPHYSICS", "english_gloss": "Nature; essence as intrinsic principle of operation and motion", "canonical_st_locus": "I.q29.a1" },
-    { "latin_lemma": "suppositum", "lean_identifier": "Suppositum", "primary_register": "S1_METAPHYSICS", "english_gloss": "Individual subsisting subject of a complete nature", "canonical_st_locus": "I.q3.a3" },
-    { "latin_lemma": "hypostasis", "lean_identifier": "Hypostasis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Individual substance subsisting in itself (distinct from mere nature)", "canonical_st_locus": "I.q29.a2" },
-    { "latin_lemma": "persona", "lean_identifier": "Persona", "primary_register": "S1_METAPHYSICS", "english_gloss": "Individual substance of a rational nature (Boethius)", "canonical_st_locus": "I.q29.a1" },
-    { "latin_lemma": "ratio", "lean_identifier": "Ratio", "primary_register": "S1_METAPHYSICS", "english_gloss": "Formal notion, intelligible aspect, or faculty of discursive reason", "canonical_st_locus": "I.q13.a4" },
-    { "latin_lemma": "actus purus", "lean_identifier": "ActusPurus", "primary_register": "S1_METAPHYSICS", "english_gloss": "Pure actuality with zero admixture of passive potency (God alone)", "canonical_st_locus": "I.q3.a1" },
-    { "latin_lemma": "actus primus", "lean_identifier": "ActusPrimus", "primary_register": "S1_METAPHYSICS", "english_gloss": "First act; substantial form or constitutive perfection of being", "canonical_st_locus": "I.q48.a5" },
-    { "latin_lemma": "actus secundus", "lean_identifier": "ActusSecundus", "primary_register": "S1_METAPHYSICS", "english_gloss": "Second act; operation proceeding from first act", "canonical_st_locus": "I.q48.a5" },
-    { "latin_lemma": "potentia activa", "lean_identifier": "PotentiaActiva", "primary_register": "S1_METAPHYSICS", "english_gloss": "Active power to act upon or produce change in another", "canonical_st_locus": "I.q25.a1" },
-    { "latin_lemma": "potentia passiva", "lean_identifier": "PotentiaPassiva", "primary_register": "S1_METAPHYSICS", "english_gloss": "Passive potency or receptivity to be actualized by an agent", "canonical_st_locus": "I.q25.a1" },
-    { "latin_lemma": "materia prima", "lean_identifier": "MateriaPrima", "primary_register": "S1_METAPHYSICS", "english_gloss": "Prime matter; pure potency underlying substantial change", "canonical_st_locus": "I.q66.a1" },
-    { "latin_lemma": "materia signata", "lean_identifier": "MateriaSignata", "primary_register": "S1_METAPHYSICS", "english_gloss": "Signate/designated matter under determinate dimensions (principle of individuation)", "canonical_st_locus": "I.q3.a3" },
-    { "latin_lemma": "forma substantialis", "lean_identifier": "FormaSubstantialis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Substantial form; first act conferring species and unqualified being", "canonical_st_locus": "I.q76.a4" },
-    { "latin_lemma": "forma accidentalis", "lean_identifier": "FormaAccidentalis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Accidental form; secondary act modifying an already constituted substance", "canonical_st_locus": "I.q77.a6" },
-    { "latin_lemma": "substantia", "lean_identifier": "Substantia", "primary_register": "S1_METAPHYSICS", "english_gloss": "Substance; being whose essence is apt to exist per se (not in a subject)", "canonical_st_locus": "I.q3.a5" },
-    { "latin_lemma": "accidens", "lean_identifier": "Accidens", "primary_register": "S1_METAPHYSICS", "english_gloss": "Accident; being whose essence is apt to exist in another as in a subject", "canonical_st_locus": "III.q77.a1" },
-    { "latin_lemma": "aptitudo ad subiectum", "lean_identifier": "AptitudoAdSubiectum", "primary_register": "S1_METAPHYSICS", "english_gloss": "Intrinsic aptitude of an accident to inhere in a subject (compatible with sine subiecto)", "canonical_st_locus": "III.q77.a1" },
-    { "latin_lemma": "inhaerentia actualis", "lean_identifier": "InhaerentiaActualis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Actual inherence of an accident in a substantial subject", "canonical_st_locus": "III.q77.a1" },
-    { "latin_lemma": "simpliciter", "lean_identifier": "Simpliciter", "primary_register": "S1_METAPHYSICS", "english_gloss": "Unqualifiedly, absolutely, without restriction", "canonical_st_locus": "I.q5.a1" },
-    { "latin_lemma": "secundum quid", "lean_identifier": "SecundumQuid", "primary_register": "S1_METAPHYSICS", "english_gloss": "In a certain respect; qualifiedly", "canonical_st_locus": "I.q5.a1" },
-    { "latin_lemma": "quoad se", "lean_identifier": "QuoadSe", "primary_register": "S1_METAPHYSICS", "english_gloss": "In itself, ontologically prior", "canonical_st_locus": "I.q2.a1" },
-    { "latin_lemma": "quoad nos", "lean_identifier": "QuoadNos", "primary_register": "S1_METAPHYSICS", "english_gloss": "Relative to us, epistemically prior in human inquiry", "canonical_st_locus": "I.q2.a1" },
-    { "latin_lemma": "secundum se", "lean_identifier": "SecundumSe", "primary_register": "S1_METAPHYSICS", "english_gloss": "Considered in itself apart from human apprehension", "canonical_st_locus": "I.q2.a1" },
-    { "latin_lemma": "per se", "lean_identifier": "PerSe", "primary_register": "S1_METAPHYSICS", "english_gloss": "By itself, essentially, non-accidentally", "canonical_st_locus": "I.q2.a1" },
-    { "latin_lemma": "per accidens", "lean_identifier": "PerAccidens", "primary_register": "S1_METAPHYSICS", "english_gloss": "Incidentally, accidentally, outside the essential order", "canonical_st_locus": "I.q19.a8" },
-    { "latin_lemma": "per se notum", "lean_identifier": "PerSeNotum", "primary_register": "S1_METAPHYSICS", "english_gloss": "Self-evident proposition whose predicate is included in the notion of its subject", "canonical_st_locus": "I.q2.a1" },
-    { "latin_lemma": "idem re", "lean_identifier": "IdemRe", "primary_register": "S1_METAPHYSICS", "english_gloss": "Really identical; same extra-mental reality", "canonical_st_locus": "I.q13.a4" },
-    { "latin_lemma": "differens ratione", "lean_identifier": "DifferensRatione", "primary_register": "S1_METAPHYSICS", "english_gloss": "Conceptually distinct; differing in formal notion or definition", "canonical_st_locus": "I.q13.a4" },
-    { "latin_lemma": "quod intelligitur", "lean_identifier": "QuodIntelligitur", "primary_register": "S1_METAPHYSICS", "english_gloss": "That which is understood (direct object of intellection)", "canonical_st_locus": "I.q85.a2" },
-    { "latin_lemma": "quo intelligitur", "lean_identifier": "QuoIntelligitur", "primary_register": "S1_METAPHYSICS", "english_gloss": "That by which something is understood (intelligible species)", "canonical_st_locus": "I.q85.a2" },
-    { "latin_lemma": "analogia entis", "lean_identifier": "AnalogiaEntis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Analogy of being; predication partly same and partly diverse by proportion", "canonical_st_locus": "I.q13.a5" },
-    { "latin_lemma": "univocum", "lean_identifier": "Univocum", "primary_register": "S1_METAPHYSICS", "english_gloss": "Univocal predication under an identical formal definition", "canonical_st_locus": "I.q13.a5" },
-    { "latin_lemma": "aequivocum", "lean_identifier": "Aequivocum", "primary_register": "S1_METAPHYSICS", "english_gloss": "Equivocal predication sharing only the name with wholly unrelated definitions", "canonical_st_locus": "I.q13.a5" },
-    { "latin_lemma": "participatio", "lean_identifier": "Participatio", "primary_register": "S1_METAPHYSICS", "english_gloss": "Participation; receiving in a limited way what belongs essentially to another", "canonical_st_locus": "I.q44.a1" },
-    { "latin_lemma": "causa efficiens", "lean_identifier": "CausaEfficiens", "primary_register": "S1_METAPHYSICS", "english_gloss": "Efficient cause; extrinsic principle of change or being", "canonical_st_locus": "I.q2.a3" },
-    { "latin_lemma": "causa finalis", "lean_identifier": "CausaFinalis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Final cause; that for the sake of which an agent acts", "canonical_st_locus": "I.q2.a3" },
-    { "latin_lemma": "causa formalis", "lean_identifier": "CausaFormalis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Formal cause; intrinsic determining principle of essence", "canonical_st_locus": "I.q3.a2" },
-    { "latin_lemma": "causa materialis", "lean_identifier": "CausaMaterialis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Material cause; intrinsic potential substrate", "canonical_st_locus": "I.q3.a2" },
-    { "latin_lemma": "causa exemplaris", "lean_identifier": "CausaExemplaris", "primary_register": "S1_METAPHYSICS", "english_gloss": "Exemplar cause; divine idea guiding creation", "canonical_st_locus": "I.q44.a3" },
-    { "latin_lemma": "gradus entis", "lean_identifier": "GradusEntis", "primary_register": "S1_METAPHYSICS", "english_gloss": "Ontological grade of being distinguishing God, angels, rational creatures, bodies, and accidents", "canonical_st_locus": "I.q2.a3" },
-    { "latin_lemma": "sacra doctrina", "lean_identifier": "SacraDoctrina", "primary_register": "S1_METAPHYSICS", "english_gloss": "Sacred doctrine; science proceeding from principles revealed by God", "canonical_st_locus": "I.q1.a1" },
-    { "latin_lemma": "subalternatio", "lean_identifier": "Subalternatio", "primary_register": "S1_METAPHYSICS", "english_gloss": "Subalternation of a science taking its first principles from a higher science", "canonical_st_locus": "I.q1.a2" },
-    { "latin_lemma": "revelatio divina", "lean_identifier": "RevelatioDivina", "primary_register": "S1_METAPHYSICS", "english_gloss": "Divine revelation disclosing truths exceeding or confirming natural reason", "canonical_st_locus": "I.q1.a1" },
-    { "latin_lemma": "articulus fidei", "lean_identifier": "ArticulusFidei", "primary_register": "S1_METAPHYSICS", "english_gloss": "Article of faith functioning as a first principle of sacra doctrina", "canonical_st_locus": "I.q1.a7" },
-    { "latin_lemma": "praeambula fidei", "lean_identifier": "PraeambulaFidei", "primary_register": "S1_METAPHYSICS", "english_gloss": "Preambles to faith demonstrable by natural reason", "canonical_st_locus": "I.q2.a2" },
-    { "latin_lemma": "sensus litteralis", "lean_identifier": "SensusLitteralis", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Literal sense of Scripture; foundation of all theological argumentation", "canonical_st_locus": "I.q1.a10" },
-    { "latin_lemma": "sensus spiritualis", "lean_identifier": "SensusSpiritualis", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Spiritual senses of Scripture (allegorical, moral, anagogical) grounded in the literal", "canonical_st_locus": "I.q1.a10" },
-    { "latin_lemma": "motus", "lean_identifier": "Motus", "primary_register": "S1_METAPHYSICS", "english_gloss": "Motion; reduction of something from potency to act", "canonical_st_locus": "I.q2.a3" },
-    { "latin_lemma": "motor immotus", "lean_identifier": "MotorImmotus", "primary_register": "S1_METAPHYSICS", "english_gloss": "Unmoved mover; first cause of motion not itself moved by another", "canonical_st_locus": "I.q2.a3" },
-    { "latin_lemma": "contingens", "lean_identifier": "Contingens", "primary_register": "S1_METAPHYSICS", "english_gloss": "Contingent being capable of existing or not existing", "canonical_st_locus": "I.q2.a3" },
-    { "latin_lemma": "gubernatio divina", "lean_identifier": "GubernatioDivina", "primary_register": "S1_METAPHYSICS", "english_gloss": "Divine governance directing all creatures to their proper end", "canonical_st_locus": "I.q2.a3" },
-    { "latin_lemma": "demonstratio propter quid", "lean_identifier": "DemonstratioPropterQuid", "primary_register": "S1_METAPHYSICS", "english_gloss": "A priori demonstration from cause to effect", "canonical_st_locus": "I.q2.a2" },
-    { "latin_lemma": "demonstratio quia", "lean_identifier": "DemonstratioQuia", "primary_register": "S1_METAPHYSICS", "english_gloss": "A posteriori demonstration from effect to cause", "canonical_st_locus": "I.q2.a2" },
-    { "latin_lemma": "simplicitas divina", "lean_identifier": "SimplicitasDivina", "primary_register": "S1_METAPHYSICS", "english_gloss": "Absolute divine simplicity excluding all composition (matter, essence/esse, genus, accident)", "canonical_st_locus": "I.q3.a7" },
-    { "latin_lemma": "ipsum esse subsistens", "lean_identifier": "IpsumEsseSubsistens", "primary_register": "S1_METAPHYSICS", "english_gloss": "Subsistent Act of Being itself, identical with the divine essence", "canonical_st_locus": "I.q3.a4" },
-    { "latin_lemma": "necessarium absolute", "lean_identifier": "NecessariumAbsolute", "primary_register": "S1_METAPHYSICS", "english_gloss": "Absolute metaphysical necessity whose opposite implies contradiction", "canonical_st_locus": "I.q19.a3" },
-    { "latin_lemma": "necessarium ex suppositione", "lean_identifier": "NecessariumExSuppositione", "primary_register": "S1_METAPHYSICS", "english_gloss": "Conditional/suppositional necessity given a prior divine decree or end", "canonical_st_locus": "I.q19.a3" },
-    { "latin_lemma": "conveniens", "lean_identifier": "Conveniens", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Fittingness; non-necessitating rational suitability (ex convenientia)", "canonical_st_locus": "III.q1.a2" },
-    { "latin_lemma": "possibile", "lean_identifier": "Possibile", "primary_register": "S1_METAPHYSICS", "english_gloss": "Possibility compatible with logical and metaphysical consistency", "canonical_st_locus": "I.q25.a3" },
-    { "latin_lemma": "processio divina", "lean_identifier": "ProcessioDivina", "primary_register": "S2_TRINITARIAN", "english_gloss": "Immanent divine procession within the Trinity", "canonical_st_locus": "I.q27.a1" },
-    { "latin_lemma": "generatio divina", "lean_identifier": "GeneratioDivina", "primary_register": "S2_TRINITARIAN", "english_gloss": "Eternal generation of the Son by way of intellect", "canonical_st_locus": "I.q27.a2" },
-    { "latin_lemma": "spiratio", "lean_identifier": "Spiratio", "primary_register": "S2_TRINITARIAN", "english_gloss": "Eternal spiration of the Holy Spirit by way of love/will", "canonical_st_locus": "I.q27.a4" },
-    { "latin_lemma": "spiratio communis", "lean_identifier": "SpiratioCommunis", "primary_register": "S2_TRINITARIAN", "english_gloss": "Common spiration of Father and Son as one principle of the Spirit", "canonical_st_locus": "I.q36.a4" },
-    { "latin_lemma": "relatio realis", "lean_identifier": "RelatioRealis", "primary_register": "S2_TRINITARIAN", "english_gloss": "Real relation founded on immanent divine origin", "canonical_st_locus": "I.q28.a1" },
-    { "latin_lemma": "relatio subsistens", "lean_identifier": "RelatioSubsistens", "primary_register": "S2_TRINITARIAN", "english_gloss": "Subsistent divine relation constituting a Trinity Person", "canonical_st_locus": "I.q29.a4" },
-    { "latin_lemma": "relatio oppositionis", "lean_identifier": "RelatioOppositionis", "primary_register": "S2_TRINITARIAN", "english_gloss": "Relative opposition of origin distinguishing the Divine Persons", "canonical_st_locus": "I.q28.a3" },
-    { "latin_lemma": "essentia divina", "lean_identifier": "EssentiaDivina", "primary_register": "S2_TRINITARIAN", "english_gloss": "The single numerically identical divine essence", "canonical_st_locus": "I.q28.a2" },
-    { "latin_lemma": "paternitas", "lean_identifier": "Paternitas", "primary_register": "S2_TRINITARIAN", "english_gloss": "Relation of Fatherhood in the Trinity", "canonical_st_locus": "I.q28.a4" },
-    { "latin_lemma": "filiatio", "lean_identifier": "Filiatio", "primary_register": "S2_TRINITARIAN", "english_gloss": "Relation of Sonship in the Trinity", "canonical_st_locus": "I.q28.a4" },
-    { "latin_lemma": "processio spiritus", "lean_identifier": "ProcessioSpiritus", "primary_register": "S2_TRINITARIAN", "english_gloss": "Passive spiration constituting the Person of the Holy Spirit", "canonical_st_locus": "I.q28.a4" },
-    { "latin_lemma": "missio divina", "lean_identifier": "MissioDivina", "primary_register": "S2_TRINITARIAN", "english_gloss": "Temporal mission of a Divine Person adding a created terminus to eternal origin", "canonical_st_locus": "I.q43.a1" },
-    { "latin_lemma": "persona divina", "lean_identifier": "PersonaDivina", "primary_register": "S2_TRINITARIAN", "english_gloss": "Divine Person signified as a subsistent relation", "canonical_st_locus": "I.q29.a4" },
-    { "latin_lemma": "beatitudo", "lean_identifier": "Beatitudo", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Beatitude/happiness; ultimate perfection of rational nature in the vision of God", "canonical_st_locus": "I-II.q3.a8" },
-    { "latin_lemma": "ultimus finis", "lean_identifier": "UltimusFinis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Ultimate end ordering all human actions", "canonical_st_locus": "I-II.q1.a4" },
-    { "latin_lemma": "visio beatifica", "lean_identifier": "VisioBeatifica", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Direct vision of the divine essence constituting perfect beatitude", "canonical_st_locus": "I-II.q3.a8" },
-    { "latin_lemma": "voluntarium", "lean_identifier": "Voluntarium", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Voluntary act proceeding from an intrinsic principle with knowledge of the end", "canonical_st_locus": "I-II.q6.a1" },
-    { "latin_lemma": "actus humanus", "lean_identifier": "ActusHumanus", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Human act proceeding from deliberate will and reason", "canonical_st_locus": "I-II.q1.a1" },
-    { "latin_lemma": "actus hominis", "lean_identifier": "ActusHominis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Non-deliberate act of a human being (not proper object of morality)", "canonical_st_locus": "I-II.q1.a1" },
-    { "latin_lemma": "obiectum morale", "lean_identifier": "ObiectumMorale", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Moral object giving an external human act its primary species", "canonical_st_locus": "I-II.q18.a2" },
-    { "latin_lemma": "finis operantis", "lean_identifier": "FinisOperantis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "End intended by the agent specifying the interior act of will", "canonical_st_locus": "I-II.q18.a6" },
-    { "latin_lemma": "circumstantia", "lean_identifier": "Circumstantia", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Moral circumstance adding accidental goodness or malice to a human act", "canonical_st_locus": "I-II.q18.a3" },
-    { "latin_lemma": "intentio", "lean_identifier": "Intentio", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Will act tending to an end through means", "canonical_st_locus": "I-II.q12.a1" },
-    { "latin_lemma": "consilium", "lean_identifier": "Consilium", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Counsel; rational inquiry concerning means to an end", "canonical_st_locus": "I-II.q14.a1" },
-    { "latin_lemma": "consensus", "lean_identifier": "Consensus", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Consent; approval of the appetite to suitable means", "canonical_st_locus": "I-II.q15.a1" },
-    { "latin_lemma": "electio", "lean_identifier": "Electio", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Choice; selection of one means over others", "canonical_st_locus": "I-II.q13.a1" },
-    { "latin_lemma": "imperium", "lean_identifier": "Imperium", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Command; act of reason directing the will and subordinate powers to execute", "canonical_st_locus": "I-II.q17.a1" },
-    { "latin_lemma": "usus activus", "lean_identifier": "UsusActivus", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Active use applying powers to execution", "canonical_st_locus": "I-II.q16.a1" },
-    { "latin_lemma": "fruitio", "lean_identifier": "Fruitio", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Fruition; restful delight of the will in an attained end", "canonical_st_locus": "I-II.q11.a1" },
-    { "latin_lemma": "passio animae", "lean_identifier": "PassioAnimae", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Passion/emotion of the sensitive appetite with bodily alteration", "canonical_st_locus": "I-II.q22.a1" },
-    { "latin_lemma": "habitus", "lean_identifier": "Habitus", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Habit; stable disposition disposing a power well or ill toward act", "canonical_st_locus": "I-II.q49.a1" },
-    { "latin_lemma": "virtus", "lean_identifier": "Virtus", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Virtue; operative habit perfecting a power for good action", "canonical_st_locus": "I-II.q55.a1" },
-    { "latin_lemma": "virtus acquisita", "lean_identifier": "VirtusAcquisita", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Acquired virtue formed through repeated human acts", "canonical_st_locus": "I-II.q63.a2" },
-    { "latin_lemma": "virtus infusa", "lean_identifier": "VirtusInfusa", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Infused virtue conferred by God for the supernatural end", "canonical_st_locus": "I-II.q63.a3" },
-    { "latin_lemma": "virtus theologica", "lean_identifier": "VirtusTheologica", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Theological virtue (faith, hope, charity) whose direct object is God", "canonical_st_locus": "I-II.q62.a1" },
-    { "latin_lemma": "virtus cardinalis", "lean_identifier": "VirtusCardinalis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Cardinal moral virtue (prudence, justice, fortitude, temperance)", "canonical_st_locus": "I-II.q61.a2" },
-    { "latin_lemma": "vitium", "lean_identifier": "Vitium", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Vice; habit contrary to reason and virtue", "canonical_st_locus": "I-II.q71.a1" },
-    { "latin_lemma": "peccatum mortale", "lean_identifier": "PeccatumMortale", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Mortal sin turning away from the ultimate end and severing sanctifying grace", "canonical_st_locus": "I-II.q72.a5" },
-    { "latin_lemma": "peccatum veniale", "lean_identifier": "PeccatumVeniale", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Venial sin involving disorder in means without turning away from the ultimate end", "canonical_st_locus": "I-II.q72.a5" },
-    { "latin_lemma": "synderesis", "lean_identifier": "Synderesis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Innate habit of the first practical principles of natural law", "canonical_st_locus": "I-II.q94.a1" },
-    { "latin_lemma": "conscientia", "lean_identifier": "Conscientia", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Conscience; act applying practical knowledge to a particular deed", "canonical_st_locus": "I.q79.a13" },
-    { "latin_lemma": "lex", "lean_identifier": "Lex", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Law; ordinance of reason for the common good promulgated by one having care of the community", "canonical_st_locus": "I-II.q90.a4" },
-    { "latin_lemma": "lex aeterna", "lean_identifier": "LexAeterna", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Eternal law; exemplar of divine wisdom governing all movements and acts", "canonical_st_locus": "I-II.q91.a1" },
-    { "latin_lemma": "lex naturalis", "lean_identifier": "LexNaturalis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Natural law; rational creature's participation in the eternal law", "canonical_st_locus": "I-II.q91.a2" },
-    { "latin_lemma": "lex humana", "lean_identifier": "LexHumana", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Human positive law derived from natural law by conclusion or determination", "canonical_st_locus": "I-II.q91.a3" },
-    { "latin_lemma": "lex divina", "lean_identifier": "LexDivina", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Revealed divine law ordering man to his supernatural end", "canonical_st_locus": "I-II.q91.a4" },
-    { "latin_lemma": "lex vetus", "lean_identifier": "LexVetus", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Old Law (moral, ceremonial, judicial precepts)", "canonical_st_locus": "I-II.q91.a5" },
-    { "latin_lemma": "lex nova", "lean_identifier": "LexNova", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "New Law; principally the grace of the Holy Spirit", "canonical_st_locus": "I-II.q91.a5" },
-    { "latin_lemma": "promulgatio", "lean_identifier": "Promulgatio", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Promulgation making a law known to those subject to it", "canonical_st_locus": "I-II.q90.a4" },
-    { "latin_lemma": "bonum commune", "lean_identifier": "BonumCommune", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Common good toward which every genuine law is ordered", "canonical_st_locus": "I-II.q90.a2" },
-    { "latin_lemma": "ordinatio rationis", "lean_identifier": "OrdinatioRationis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Ordinance/dictate of practical reason (essence of law against voluntarism)", "canonical_st_locus": "I-II.q90.a1" },
-    { "latin_lemma": "determinatio", "lean_identifier": "Determinatio", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Specification of general natural-law principles into concrete human statutes", "canonical_st_locus": "I-II.q95.a2" },
-    { "latin_lemma": "conclusio ex principiis", "lean_identifier": "ConclusioExPrincipiis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Deductive conclusion derived strictly from natural-law principles", "canonical_st_locus": "I-II.q95.a2" },
-    { "latin_lemma": "habitualiter", "lean_identifier": "Habitualiter", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Possessed habitually (as in conceded sense of natural law held in synderesis)", "canonical_st_locus": "I-II.q94.a1" },
-    { "latin_lemma": "ius", "lean_identifier": "Ius", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Right (ipsa res iusta); the just thing owed, distinct from lex (ratio iuris)", "canonical_st_locus": "II-II.q57.a1" },
-    { "latin_lemma": "ipsa res iusta", "lean_identifier": "IpsaResIusta", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "The very just thing or objective equality constituting the object of justice", "canonical_st_locus": "II-II.q57.a1" },
-    { "latin_lemma": "ius naturale", "lean_identifier": "IusNaturale", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Natural right arising from the very nature of things", "canonical_st_locus": "II-II.q57.a2" },
-    { "latin_lemma": "ius positivum", "lean_identifier": "IusPositivum", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Positive right fixed by agreement or public enactment", "canonical_st_locus": "II-II.q57.a2" },
-    { "latin_lemma": "ius gentium", "lean_identifier": "IusGentium", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Law of nations; right derived from natural reason considering consequences", "canonical_st_locus": "II-II.q57.a3" },
-    { "latin_lemma": "ius paternum", "lean_identifier": "IusPaternum", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Paternal right within the family (distinguished from political right)", "canonical_st_locus": "II-II.q57.a4" },
-    { "latin_lemma": "ius dominativum", "lean_identifier": "IusDominativum", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Domestic mastership right (distinct from political ius)", "canonical_st_locus": "II-II.q57.a4" },
-    { "latin_lemma": "iustitia", "lean_identifier": "Iustitia", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Justice; constant and perpetual will rendering to each his own right", "canonical_st_locus": "II-II.q58.a1" },
-    { "latin_lemma": "iustitia generalis", "lean_identifier": "IustitiaGeneralis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "General/legal justice ordering acts of all virtues to the common good", "canonical_st_locus": "II-II.q58.a5" },
-    { "latin_lemma": "iustitia legalis", "lean_identifier": "IustitiaLegalis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Legal justice directing the citizen toward the common good", "canonical_st_locus": "II-II.q58.a5" },
-    { "latin_lemma": "iustitia particularis", "lean_identifier": "IustitiaParticularis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Particular justice ordering a person immediately to another individual", "canonical_st_locus": "II-II.q58.a7" },
-    { "latin_lemma": "iustitia commutativa", "lean_identifier": "IustitiaCommutativa", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Commutative justice governing arithmetic equality between individuals", "canonical_st_locus": "II-II.q61.a1" },
-    { "latin_lemma": "iustitia distributiva", "lean_identifier": "IustitiaDistributiva", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Distributive justice governing proportional distribution of common goods", "canonical_st_locus": "II-II.q61.a1" },
-    { "latin_lemma": "medium rei", "lean_identifier": "MediumRei", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Objective real mean proper to justice (distinct from purely rational mean)", "canonical_st_locus": "II-II.q58.a10" },
-    { "latin_lemma": "medium rationis", "lean_identifier": "MediumRationis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Mean of reason relative to the agent's passions in moral virtues", "canonical_st_locus": "II-II.q58.a10" },
-    { "latin_lemma": "aequalitas proportionalis", "lean_identifier": "AequalitasProportionalis", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Proportional equality governing distributive justice", "canonical_st_locus": "II-II.q61.a2" },
-    { "latin_lemma": "gratia", "lean_identifier": "Gratia", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Grace; gratuitous divine gift elevating rational nature", "canonical_st_locus": "I-II.q110.a1" },
-    { "latin_lemma": "gratia sanctificans", "lean_identifier": "GratiaSanctificans", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Sanctifying/habitual grace inhering in the essence of the soul", "canonical_st_locus": "I-II.q110.a2" },
-    { "latin_lemma": "gratia operans", "lean_identifier": "GratiaOperans", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Operating grace wherein God moves the will without prior cooperation", "canonical_st_locus": "I-II.q111.a2" },
-    { "latin_lemma": "gratia cooperans", "lean_identifier": "GratiaCooperans", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Cooperating grace assisting the moved will in external/secondary acts", "canonical_st_locus": "I-II.q111.a2" },
-    { "latin_lemma": "meritum de condigno", "lean_identifier": "MeritumDeCondigno", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Condign merit proportioned by the grace of the Holy Spirit", "canonical_st_locus": "I-II.q114.a3" },
-    { "latin_lemma": "meritum de congruo", "lean_identifier": "MeritumDeCongruo", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Congruous merit grounded in fittingness and divine liberality", "canonical_st_locus": "I-II.q114.a3" },
-    { "latin_lemma": "unio hypostatica", "lean_identifier": "UnioHypostatica", "primary_register": "S1_METAPHYSICS", "english_gloss": "Hypostatic union of divine and human natures in the one Person of the Word", "canonical_st_locus": "III.q2.a6" },
-    { "latin_lemma": "communicatio idiomatum", "lean_identifier": "CommunicatioIdiomatum", "primary_register": "S1_METAPHYSICS", "english_gloss": "Communication of idioms predicated of the single Person across both natures", "canonical_st_locus": "III.q16.a4" },
-    { "latin_lemma": "causa principalis", "lean_identifier": "CausaPrincipalis", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Principal efficient cause acting by its own proper power (God)", "canonical_st_locus": "III.q62.a1" },
-    { "latin_lemma": "causa instrumentalis", "lean_identifier": "CausaInstrumentalis", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Instrumental cause acting only as moved by the principal cause", "canonical_st_locus": "III.q62.a1" },
-    { "latin_lemma": "sacramentum", "lean_identifier": "Sacramentum", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Sacrament; efficacious sign of a sacred thing sanctifying humanity", "canonical_st_locus": "III.q60.a2" },
-    { "latin_lemma": "sacramentum tantum", "lean_identifier": "SacramentumTantum", "primary_register": "S4_SACRAMENTAL", "english_gloss": "The outward sacramental sign alone (signifying without being signified)", "canonical_st_locus": "III.q66.a1" },
-    { "latin_lemma": "res et sacramentum", "lean_identifier": "ResEtSacramentum", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Intermediate reality signified by outward rite and signifying grace (e.g., character, Real Presence)", "canonical_st_locus": "III.q66.a1" },
-    { "latin_lemma": "res tantum", "lean_identifier": "ResTantum", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Ultimate signified sacramental grace/effect (reality alone)", "canonical_st_locus": "III.q66.a1" },
-    { "latin_lemma": "character sacramentalis", "lean_identifier": "CharacterSacramentalis", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Indelible spiritual seal imprinted by Baptism, Confirmation, and Orders", "canonical_st_locus": "III.q63.a5" },
-    { "latin_lemma": "transsubstantiatio", "lean_identifier": "Transsubstantiatio", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Conversion of the whole substance of bread and wine into Christ's Body and Blood", "canonical_st_locus": "III.q75.a4" },
-    { "latin_lemma": "conversio totalis substantiae", "lean_identifier": "ConversioTotalisSubstantiae", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Total substantial conversion leaving neither matter nor form of bread/wine", "canonical_st_locus": "III.q75.a4" },
-    { "latin_lemma": "corpus Christi verum", "lean_identifier": "CorpusChristiVerum", "primary_register": "S4_SACRAMENTAL", "english_gloss": "True Body of Christ present in the Eucharist per modum substantiae", "canonical_st_locus": "III.q75.a1" },
-    { "latin_lemma": "sanguis Christi", "lean_identifier": "SanguisChristi", "primary_register": "S4_SACRAMENTAL", "english_gloss": "True Blood of Christ present sacramentally/concomitantly", "canonical_st_locus": "III.q75.a1" },
-    { "latin_lemma": "concomitantia", "lean_identifier": "Concomitantia", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Real concomitance by which whole Christ is present under either species", "canonical_st_locus": "III.q76.a1" },
-    { "latin_lemma": "species sacramentalis", "lean_identifier": "SpeciesSacramentalis", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Remaining Eucharistic accidents (bread/wine appearances) sustained without substrate", "canonical_st_locus": "III.q77.a1" },
-    { "latin_lemma": "sine subiecto", "lean_identifier": "SineSubiecto", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Sustained by divine power without an underlying substantial subject", "canonical_st_locus": "III.q77.a1" },
-    { "latin_lemma": "dimensio quantitativa", "lean_identifier": "DimensioQuantitativa", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Dimensive quantity serving as proximate subject for other Eucharistic accidents", "canonical_st_locus": "III.q77.a2" },
-    { "latin_lemma": "subiectum proximum", "lean_identifier": "SubiectumProximum", "primary_register": "S4_SACRAMENTAL", "english_gloss": "Proximate subject supporting qualitative accidents in the Eucharist", "canonical_st_locus": "III.q77.a2" },
-    { "latin_lemma": "status viae", "lean_identifier": "StatusViae", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Condition of a rational creature (pilgrim, blessed comprehensor, damned, separated soul)", "canonical_st_locus": "I-II.q5.a4" },
-    { "latin_lemma": "viator", "lean_identifier": "Viator", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Wayfarer/pilgrim on earth capable of merit and change in grace", "canonical_st_locus": "I-II.q5.a4" },
-    { "latin_lemma": "comprehensor beatus", "lean_identifier": "ComprehensorBeatus", "primary_register": "S3_ACTION_LAW_VIRTUE", "english_gloss": "Blessed possessor of the beatific vision confirmed in good", "canonical_st_locus": "I-II.q5.a4" },
-    { "latin_lemma": "anima separata", "lean_identifier": "AnimaSeparata", "primary_register": "S1_METAPHYSICS", "english_gloss": "Human soul separated from the body between death and resurrection", "canonical_st_locus": "I.q89.a1" },
-    { "latin_lemma": "corpus caeleste", "lean_identifier": "CorpusCaeleste", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "13th-century Aristotelian celestial body hypothesis (isolated in PhysicalCosmology)", "canonical_st_locus": "I.q66.a2" },
-    { "latin_lemma": "incorruptibilitas caelestis", "lean_identifier": "IncorruptibilitasCaelestis", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Supposed incorruptibility of heavenly spheres (IP-PHYS-*)", "canonical_st_locus": "I.q66.a2" },
-    { "latin_lemma": "motus orbium caelestium", "lean_identifier": "MotusOrbiumCaelestium", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Circular motion of Ptolemaic/Aristotelian celestial spheres (IP-PHYS-*)", "canonical_st_locus": "I.q70.a1" },
-    { "latin_lemma": "elementum quattuor", "lean_identifier": "ElementumQuattuor", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Four-element physics (earth, water, air, fire) isolated in PhysicalCosmology", "canonical_st_locus": "I.q66.a2" },
-    { "latin_lemma": "locus naturalis", "lean_identifier": "LocusNaturalis", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Aristotelian doctrine of natural place for heavy/light elements (IP-PHYS-*)", "canonical_st_locus": "I.q66.a2" },
-    { "latin_lemma": "generatio aequivoca", "lean_identifier": "GeneratioAequivoca", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Spontaneous/equivocal generation hypothesis (IP-PHYS-*)", "canonical_st_locus": "I.q71.a1" },
-    { "latin_lemma": "animatio successiva", "lean_identifier": "AnimatioSuccessiva", "primary_register": "S5_EXEGETICAL_HISTORICAL", "english_gloss": "Delayed hominization / successive ensoulment hypothesis (IP-PHYS-*)", "canonical_st_locus": "I.q118.a2" }
+    {
+      "latin_lemma": "ens",
+      "lean_identifier": "Ens",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Being; that which is (either actually or in potency)",
+      "canonical_st_locus": "I.q5.a1"
+    },
+    {
+      "latin_lemma": "esse",
+      "lean_identifier": "Esse",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Act of being; existential act distinct from essence in creatures",
+      "canonical_st_locus": "I.q3.a4"
+    },
+    {
+      "latin_lemma": "essentia",
+      "lean_identifier": "Essentia",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Essence; that through which and in which a being has esse",
+      "canonical_st_locus": "I.q3.a3"
+    },
+    {
+      "latin_lemma": "quidditas",
+      "lean_identifier": "Quidditas",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Whatness; essence as signified by definition",
+      "canonical_st_locus": "I.q3.a3"
+    },
+    {
+      "latin_lemma": "natura",
+      "lean_identifier": "Natura",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Nature; essence as intrinsic principle of operation and motion",
+      "canonical_st_locus": "I.q29.a1"
+    },
+    {
+      "latin_lemma": "suppositum",
+      "lean_identifier": "Suppositum",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Individual subsisting subject of a complete nature",
+      "canonical_st_locus": "I.q3.a3"
+    },
+    {
+      "latin_lemma": "hypostasis",
+      "lean_identifier": "Hypostasis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Individual substance subsisting in itself (distinct from mere nature)",
+      "canonical_st_locus": "I.q29.a2"
+    },
+    {
+      "latin_lemma": "persona",
+      "lean_identifier": "Persona",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Individual substance of a rational nature (Boethius)",
+      "canonical_st_locus": "I.q29.a1"
+    },
+    {
+      "latin_lemma": "ratio",
+      "lean_identifier": "Ratio",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Formal notion, intelligible aspect, or faculty of discursive reason",
+      "canonical_st_locus": "I.q13.a4"
+    },
+    {
+      "latin_lemma": "actus purus",
+      "lean_identifier": "ActusPurus",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Pure actuality with zero admixture of passive potency (God alone)",
+      "canonical_st_locus": "I.q3.a1"
+    },
+    {
+      "latin_lemma": "actus primus",
+      "lean_identifier": "ActusPrimus",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "First act; substantial form or constitutive perfection of being",
+      "canonical_st_locus": "I.q48.a5"
+    },
+    {
+      "latin_lemma": "actus secundus",
+      "lean_identifier": "ActusSecundus",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Second act; operation proceeding from first act",
+      "canonical_st_locus": "I.q48.a5"
+    },
+    {
+      "latin_lemma": "potentia activa",
+      "lean_identifier": "PotentiaActiva",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Active power to act upon or produce change in another",
+      "canonical_st_locus": "I.q25.a1"
+    },
+    {
+      "latin_lemma": "potentia passiva",
+      "lean_identifier": "PotentiaPassiva",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Passive potency or receptivity to be actualized by an agent",
+      "canonical_st_locus": "I.q25.a1"
+    },
+    {
+      "latin_lemma": "materia prima",
+      "lean_identifier": "MateriaPrima",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Prime matter; pure potency underlying substantial change",
+      "canonical_st_locus": "I.q66.a1"
+    },
+    {
+      "latin_lemma": "materia signata",
+      "lean_identifier": "MateriaSignata",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Signate/designated matter under determinate dimensions (principle of individuation)",
+      "canonical_st_locus": "I.q3.a3"
+    },
+    {
+      "latin_lemma": "forma substantialis",
+      "lean_identifier": "FormaSubstantialis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Substantial form; first act conferring species and unqualified being",
+      "canonical_st_locus": "I.q76.a4"
+    },
+    {
+      "latin_lemma": "forma accidentalis",
+      "lean_identifier": "FormaAccidentalis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Accidental form; secondary act modifying an already constituted substance",
+      "canonical_st_locus": "I.q77.a6"
+    },
+    {
+      "latin_lemma": "substantia",
+      "lean_identifier": "Substantia",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Substance; being whose essence is apt to exist per se (not in a subject)",
+      "canonical_st_locus": "I.q3.a5"
+    },
+    {
+      "latin_lemma": "accidens",
+      "lean_identifier": "Accidens",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Accident; being whose essence is apt to exist in another as in a subject",
+      "canonical_st_locus": "III.q77.a1"
+    },
+    {
+      "latin_lemma": "aptitudo ad subiectum",
+      "lean_identifier": "AptitudoAdSubiectum",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Intrinsic aptitude of an accident to inhere in a subject (compatible with sine subiecto)",
+      "canonical_st_locus": "III.q77.a1"
+    },
+    {
+      "latin_lemma": "inhaerentia actualis",
+      "lean_identifier": "InhaerentiaActualis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Actual inherence of an accident in a substantial subject",
+      "canonical_st_locus": "III.q77.a1"
+    },
+    {
+      "latin_lemma": "simpliciter",
+      "lean_identifier": "Simpliciter",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Unqualifiedly, absolutely, without restriction",
+      "canonical_st_locus": "I.q5.a1"
+    },
+    {
+      "latin_lemma": "secundum quid",
+      "lean_identifier": "SecundumQuid",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "In a certain respect; qualifiedly",
+      "canonical_st_locus": "I.q5.a1"
+    },
+    {
+      "latin_lemma": "quoad se",
+      "lean_identifier": "QuoadSe",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "In itself, ontologically prior",
+      "canonical_st_locus": "I.q2.a1"
+    },
+    {
+      "latin_lemma": "quoad nos",
+      "lean_identifier": "QuoadNos",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Relative to us, epistemically prior in human inquiry",
+      "canonical_st_locus": "I.q2.a1"
+    },
+    {
+      "latin_lemma": "secundum se",
+      "lean_identifier": "SecundumSe",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Considered in itself apart from human apprehension",
+      "canonical_st_locus": "I.q2.a1"
+    },
+    {
+      "latin_lemma": "per se",
+      "lean_identifier": "PerSe",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "By itself, essentially, non-accidentally",
+      "canonical_st_locus": "I.q2.a1"
+    },
+    {
+      "latin_lemma": "per accidens",
+      "lean_identifier": "PerAccidens",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Incidentally, accidentally, outside the essential order",
+      "canonical_st_locus": "I.q19.a8"
+    },
+    {
+      "latin_lemma": "per se notum",
+      "lean_identifier": "PerSeNotum",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Self-evident proposition whose predicate is included in the notion of its subject",
+      "canonical_st_locus": "I.q2.a1"
+    },
+    {
+      "latin_lemma": "idem re",
+      "lean_identifier": "IdemRe",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Really identical; same extra-mental reality",
+      "canonical_st_locus": "I.q13.a4"
+    },
+    {
+      "latin_lemma": "differens ratione",
+      "lean_identifier": "DifferensRatione",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Conceptually distinct; differing in formal notion or definition",
+      "canonical_st_locus": "I.q13.a4"
+    },
+    {
+      "latin_lemma": "quod intelligitur",
+      "lean_identifier": "QuodIntelligitur",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "That which is understood (direct object of intellection)",
+      "canonical_st_locus": "I.q85.a2"
+    },
+    {
+      "latin_lemma": "quo intelligitur",
+      "lean_identifier": "QuoIntelligitur",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "That by which something is understood (intelligible species)",
+      "canonical_st_locus": "I.q85.a2"
+    },
+    {
+      "latin_lemma": "analogia entis",
+      "lean_identifier": "AnalogiaEntis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Analogy of being; predication partly same and partly diverse by proportion",
+      "canonical_st_locus": "I.q13.a5"
+    },
+    {
+      "latin_lemma": "univocum",
+      "lean_identifier": "Univocum",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Univocal predication under an identical formal definition",
+      "canonical_st_locus": "I.q13.a5"
+    },
+    {
+      "latin_lemma": "aequivocum",
+      "lean_identifier": "Aequivocum",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Equivocal predication sharing only the name with wholly unrelated definitions",
+      "canonical_st_locus": "I.q13.a5"
+    },
+    {
+      "latin_lemma": "participatio",
+      "lean_identifier": "Participatio",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Participation; receiving in a limited way what belongs essentially to another",
+      "canonical_st_locus": "I.q44.a1"
+    },
+    {
+      "latin_lemma": "causa efficiens",
+      "lean_identifier": "CausaEfficiens",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Efficient cause; extrinsic principle of change or being",
+      "canonical_st_locus": "I.q2.a3"
+    },
+    {
+      "latin_lemma": "causa finalis",
+      "lean_identifier": "CausaFinalis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Final cause; that for the sake of which an agent acts",
+      "canonical_st_locus": "I.q2.a3"
+    },
+    {
+      "latin_lemma": "causa formalis",
+      "lean_identifier": "CausaFormalis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Formal cause; intrinsic determining principle of essence",
+      "canonical_st_locus": "I.q3.a2"
+    },
+    {
+      "latin_lemma": "causa materialis",
+      "lean_identifier": "CausaMaterialis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Material cause; intrinsic potential substrate",
+      "canonical_st_locus": "I.q3.a2"
+    },
+    {
+      "latin_lemma": "causa exemplaris",
+      "lean_identifier": "CausaExemplaris",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Exemplar cause; divine idea guiding creation",
+      "canonical_st_locus": "I.q44.a3"
+    },
+    {
+      "latin_lemma": "gradus entis",
+      "lean_identifier": "GradusEntis",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Ontological grade of being distinguishing God, angels, rational creatures, bodies, and accidents",
+      "canonical_st_locus": "I.q2.a3"
+    },
+    {
+      "latin_lemma": "sacra doctrina",
+      "lean_identifier": "SacraDoctrina",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Sacred doctrine; science proceeding from principles revealed by God",
+      "canonical_st_locus": "I.q1.a1"
+    },
+    {
+      "latin_lemma": "subalternatio",
+      "lean_identifier": "Subalternatio",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Subalternation of a science taking its first principles from a higher science",
+      "canonical_st_locus": "I.q1.a2"
+    },
+    {
+      "latin_lemma": "revelatio divina",
+      "lean_identifier": "RevelatioDivina",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Divine revelation disclosing truths exceeding or confirming natural reason",
+      "canonical_st_locus": "I.q1.a1"
+    },
+    {
+      "latin_lemma": "articulus fidei",
+      "lean_identifier": "ArticulusFidei",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Article of faith functioning as a first principle of sacra doctrina",
+      "canonical_st_locus": "I.q1.a7"
+    },
+    {
+      "latin_lemma": "praeambula fidei",
+      "lean_identifier": "PraeambulaFidei",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Preambles to faith demonstrable by natural reason",
+      "canonical_st_locus": "I.q2.a2"
+    },
+    {
+      "latin_lemma": "sensus litteralis",
+      "lean_identifier": "SensusLitteralis",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Literal sense of Scripture; foundation of all theological argumentation",
+      "canonical_st_locus": "I.q1.a10"
+    },
+    {
+      "latin_lemma": "sensus spiritualis",
+      "lean_identifier": "SensusSpiritualis",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Spiritual senses of Scripture (allegorical, moral, anagogical) grounded in the literal",
+      "canonical_st_locus": "I.q1.a10"
+    },
+    {
+      "latin_lemma": "motus",
+      "lean_identifier": "Motus",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Motion; reduction of something from potency to act",
+      "canonical_st_locus": "I.q2.a3"
+    },
+    {
+      "latin_lemma": "motor immotus",
+      "lean_identifier": "MotorImmotus",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Unmoved mover; first cause of motion not itself moved by another",
+      "canonical_st_locus": "I.q2.a3"
+    },
+    {
+      "latin_lemma": "contingens",
+      "lean_identifier": "Contingens",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Contingent being capable of existing or not existing",
+      "canonical_st_locus": "I.q2.a3"
+    },
+    {
+      "latin_lemma": "gubernatio divina",
+      "lean_identifier": "GubernatioDivina",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Divine governance directing all creatures to their proper end",
+      "canonical_st_locus": "I.q2.a3"
+    },
+    {
+      "latin_lemma": "demonstratio propter quid",
+      "lean_identifier": "DemonstratioPropterQuid",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "A priori demonstration from cause to effect",
+      "canonical_st_locus": "I.q2.a2"
+    },
+    {
+      "latin_lemma": "demonstratio quia",
+      "lean_identifier": "DemonstratioQuia",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "A posteriori demonstration from effect to cause",
+      "canonical_st_locus": "I.q2.a2"
+    },
+    {
+      "latin_lemma": "simplicitas divina",
+      "lean_identifier": "SimplicitasDivina",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Absolute divine simplicity excluding all composition (matter, essence/esse, genus, accident)",
+      "canonical_st_locus": "I.q3.a7"
+    },
+    {
+      "latin_lemma": "ipsum esse subsistens",
+      "lean_identifier": "IpsumEsseSubsistens",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Subsistent Act of Being itself, identical with the divine essence",
+      "canonical_st_locus": "I.q3.a4"
+    },
+    {
+      "latin_lemma": "necessarium absolute",
+      "lean_identifier": "NecessariumAbsolute",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Absolute metaphysical necessity whose opposite implies contradiction",
+      "canonical_st_locus": "I.q19.a3"
+    },
+    {
+      "latin_lemma": "necessarium ex suppositione",
+      "lean_identifier": "NecessariumExSuppositione",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Conditional/suppositional necessity given a prior divine decree or end",
+      "canonical_st_locus": "I.q19.a3"
+    },
+    {
+      "latin_lemma": "conveniens",
+      "lean_identifier": "Conveniens",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Fittingness; non-necessitating rational suitability (ex convenientia)",
+      "canonical_st_locus": "III.q1.a2"
+    },
+    {
+      "latin_lemma": "possibile",
+      "lean_identifier": "Possibile",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Possibility compatible with logical and metaphysical consistency",
+      "canonical_st_locus": "I.q25.a3"
+    },
+    {
+      "latin_lemma": "processio divina",
+      "lean_identifier": "ProcessioDivina",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Immanent divine procession within the Trinity",
+      "canonical_st_locus": "I.q27.a1"
+    },
+    {
+      "latin_lemma": "generatio divina",
+      "lean_identifier": "GeneratioDivina",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Eternal generation of the Son by way of intellect",
+      "canonical_st_locus": "I.q27.a2"
+    },
+    {
+      "latin_lemma": "spiratio",
+      "lean_identifier": "Spiratio",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Eternal spiration of the Holy Spirit by way of love/will",
+      "canonical_st_locus": "I.q27.a4"
+    },
+    {
+      "latin_lemma": "spiratio communis",
+      "lean_identifier": "SpiratioCommunis",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Common spiration of Father and Son as one principle of the Spirit",
+      "canonical_st_locus": "I.q36.a4"
+    },
+    {
+      "latin_lemma": "relatio realis",
+      "lean_identifier": "RelatioRealis",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Real relation founded on immanent divine origin",
+      "canonical_st_locus": "I.q28.a1"
+    },
+    {
+      "latin_lemma": "relatio subsistens",
+      "lean_identifier": "RelatioSubsistens",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Subsistent divine relation constituting a Trinity Person",
+      "canonical_st_locus": "I.q29.a4"
+    },
+    {
+      "latin_lemma": "relatio oppositionis",
+      "lean_identifier": "RelatioOppositionis",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Relative opposition of origin distinguishing the Divine Persons",
+      "canonical_st_locus": "I.q28.a3"
+    },
+    {
+      "latin_lemma": "essentia divina",
+      "lean_identifier": "EssentiaDivina",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "The single numerically identical divine essence",
+      "canonical_st_locus": "I.q28.a2"
+    },
+    {
+      "latin_lemma": "paternitas",
+      "lean_identifier": "Paternitas",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Relation of Fatherhood in the Trinity",
+      "canonical_st_locus": "I.q28.a4"
+    },
+    {
+      "latin_lemma": "filiatio",
+      "lean_identifier": "Filiatio",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Relation of Sonship in the Trinity",
+      "canonical_st_locus": "I.q28.a4"
+    },
+    {
+      "latin_lemma": "processio spiritus",
+      "lean_identifier": "ProcessioSpiritus",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Passive spiration constituting the Person of the Holy Spirit",
+      "canonical_st_locus": "I.q28.a4"
+    },
+    {
+      "latin_lemma": "missio divina",
+      "lean_identifier": "MissioDivina",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Temporal mission of a Divine Person adding a created terminus to eternal origin",
+      "canonical_st_locus": "I.q43.a1"
+    },
+    {
+      "latin_lemma": "persona divina",
+      "lean_identifier": "PersonaDivina",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Divine Person signified as a subsistent relation",
+      "canonical_st_locus": "I.q29.a4"
+    },
+    {
+      "latin_lemma": "beatitudo",
+      "lean_identifier": "Beatitudo",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Beatitude/happiness; ultimate perfection of rational nature in the vision of God",
+      "canonical_st_locus": "I-II.q3.a8"
+    },
+    {
+      "latin_lemma": "ultimus finis",
+      "lean_identifier": "UltimusFinis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Ultimate end ordering all human actions",
+      "canonical_st_locus": "I-II.q1.a4"
+    },
+    {
+      "latin_lemma": "visio beatifica",
+      "lean_identifier": "VisioBeatifica",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Direct vision of the divine essence constituting perfect beatitude",
+      "canonical_st_locus": "I-II.q3.a8"
+    },
+    {
+      "latin_lemma": "voluntarium",
+      "lean_identifier": "Voluntarium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Voluntary act proceeding from an intrinsic principle with knowledge of the end",
+      "canonical_st_locus": "I-II.q6.a1"
+    },
+    {
+      "latin_lemma": "actus humanus",
+      "lean_identifier": "ActusHumanus",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Human act proceeding from deliberate will and reason",
+      "canonical_st_locus": "I-II.q1.a1"
+    },
+    {
+      "latin_lemma": "actus hominis",
+      "lean_identifier": "ActusHominis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Non-deliberate act of a human being (not proper object of morality)",
+      "canonical_st_locus": "I-II.q1.a1"
+    },
+    {
+      "latin_lemma": "obiectum morale",
+      "lean_identifier": "ObiectumMorale",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Moral object giving an external human act its primary species",
+      "canonical_st_locus": "I-II.q18.a2"
+    },
+    {
+      "latin_lemma": "finis operantis",
+      "lean_identifier": "FinisOperantis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "End intended by the agent specifying the interior act of will",
+      "canonical_st_locus": "I-II.q18.a6"
+    },
+    {
+      "latin_lemma": "circumstantia",
+      "lean_identifier": "Circumstantia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Moral circumstance adding accidental goodness or malice to a human act",
+      "canonical_st_locus": "I-II.q18.a3"
+    },
+    {
+      "latin_lemma": "intentio",
+      "lean_identifier": "Intentio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Will act tending to an end through means",
+      "canonical_st_locus": "I-II.q12.a1"
+    },
+    {
+      "latin_lemma": "consilium",
+      "lean_identifier": "Consilium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Counsel; rational inquiry concerning means to an end",
+      "canonical_st_locus": "I-II.q14.a1"
+    },
+    {
+      "latin_lemma": "consensus",
+      "lean_identifier": "Consensus",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Consent; approval of the appetite to suitable means",
+      "canonical_st_locus": "I-II.q15.a1"
+    },
+    {
+      "latin_lemma": "electio",
+      "lean_identifier": "Electio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Choice; selection of one means over others",
+      "canonical_st_locus": "I-II.q13.a1"
+    },
+    {
+      "latin_lemma": "imperium",
+      "lean_identifier": "Imperium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Command; act of reason directing the will and subordinate powers to execute",
+      "canonical_st_locus": "I-II.q17.a1"
+    },
+    {
+      "latin_lemma": "usus activus",
+      "lean_identifier": "UsusActivus",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Active use applying powers to execution",
+      "canonical_st_locus": "I-II.q16.a1"
+    },
+    {
+      "latin_lemma": "fruitio",
+      "lean_identifier": "Fruitio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Fruition; restful delight of the will in an attained end",
+      "canonical_st_locus": "I-II.q11.a1"
+    },
+    {
+      "latin_lemma": "passio animae",
+      "lean_identifier": "PassioAnimae",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Passion/emotion of the sensitive appetite with bodily alteration",
+      "canonical_st_locus": "I-II.q22.a1"
+    },
+    {
+      "latin_lemma": "habitus",
+      "lean_identifier": "Habitus",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Habit; stable disposition disposing a power well or ill toward act",
+      "canonical_st_locus": "I-II.q49.a1"
+    },
+    {
+      "latin_lemma": "virtus",
+      "lean_identifier": "Virtus",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Virtue; operative habit perfecting a power for good action",
+      "canonical_st_locus": "I-II.q55.a1"
+    },
+    {
+      "latin_lemma": "virtus acquisita",
+      "lean_identifier": "VirtusAcquisita",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Acquired virtue formed through repeated human acts",
+      "canonical_st_locus": "I-II.q63.a2"
+    },
+    {
+      "latin_lemma": "virtus infusa",
+      "lean_identifier": "VirtusInfusa",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Infused virtue conferred by God for the supernatural end",
+      "canonical_st_locus": "I-II.q63.a3"
+    },
+    {
+      "latin_lemma": "virtus theologica",
+      "lean_identifier": "VirtusTheologica",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Theological virtue (faith, hope, charity) whose direct object is God",
+      "canonical_st_locus": "I-II.q62.a1"
+    },
+    {
+      "latin_lemma": "virtus cardinalis",
+      "lean_identifier": "VirtusCardinalis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Cardinal moral virtue (prudence, justice, fortitude, temperance)",
+      "canonical_st_locus": "I-II.q61.a2"
+    },
+    {
+      "latin_lemma": "vitium",
+      "lean_identifier": "Vitium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Vice; habit contrary to reason and virtue",
+      "canonical_st_locus": "I-II.q71.a1"
+    },
+    {
+      "latin_lemma": "peccatum mortale",
+      "lean_identifier": "PeccatumMortale",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Mortal sin turning away from the ultimate end and severing sanctifying grace",
+      "canonical_st_locus": "I-II.q72.a5"
+    },
+    {
+      "latin_lemma": "peccatum veniale",
+      "lean_identifier": "PeccatumVeniale",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Venial sin involving disorder in means without turning away from the ultimate end",
+      "canonical_st_locus": "I-II.q72.a5"
+    },
+    {
+      "latin_lemma": "synderesis",
+      "lean_identifier": "Synderesis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Innate habit of the first practical principles of natural law",
+      "canonical_st_locus": "I-II.q94.a1"
+    },
+    {
+      "latin_lemma": "conscientia",
+      "lean_identifier": "Conscientia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Conscience; act applying practical knowledge to a particular deed",
+      "canonical_st_locus": "I.q79.a13"
+    },
+    {
+      "latin_lemma": "lex",
+      "lean_identifier": "Lex",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Law; ordinance of reason for the common good promulgated by one having care of the community",
+      "canonical_st_locus": "I-II.q90.a4"
+    },
+    {
+      "latin_lemma": "lex aeterna",
+      "lean_identifier": "LexAeterna",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Eternal law; exemplar of divine wisdom governing all movements and acts",
+      "canonical_st_locus": "I-II.q91.a1"
+    },
+    {
+      "latin_lemma": "lex naturalis",
+      "lean_identifier": "LexNaturalis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Natural law; rational creature's participation in the eternal law",
+      "canonical_st_locus": "I-II.q91.a2"
+    },
+    {
+      "latin_lemma": "lex humana",
+      "lean_identifier": "LexHumana",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Human positive law derived from natural law by conclusion or determination",
+      "canonical_st_locus": "I-II.q91.a3"
+    },
+    {
+      "latin_lemma": "lex divina",
+      "lean_identifier": "LexDivina",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Revealed divine law ordering man to his supernatural end",
+      "canonical_st_locus": "I-II.q91.a4"
+    },
+    {
+      "latin_lemma": "lex vetus",
+      "lean_identifier": "LexVetus",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Old Law (moral, ceremonial, judicial precepts)",
+      "canonical_st_locus": "I-II.q91.a5"
+    },
+    {
+      "latin_lemma": "lex nova",
+      "lean_identifier": "LexNova",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "New Law; principally the grace of the Holy Spirit",
+      "canonical_st_locus": "I-II.q91.a5"
+    },
+    {
+      "latin_lemma": "promulgatio",
+      "lean_identifier": "Promulgatio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Promulgation making a law known to those subject to it",
+      "canonical_st_locus": "I-II.q90.a4"
+    },
+    {
+      "latin_lemma": "bonum commune",
+      "lean_identifier": "BonumCommune",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Common good toward which every genuine law is ordered",
+      "canonical_st_locus": "I-II.q90.a2"
+    },
+    {
+      "latin_lemma": "ordinatio rationis",
+      "lean_identifier": "OrdinatioRationis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Ordinance/dictate of practical reason (essence of law against voluntarism)",
+      "canonical_st_locus": "I-II.q90.a1"
+    },
+    {
+      "latin_lemma": "determinatio",
+      "lean_identifier": "Determinatio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Specification of general natural-law principles into concrete human statutes",
+      "canonical_st_locus": "I-II.q95.a2"
+    },
+    {
+      "latin_lemma": "conclusio ex principiis",
+      "lean_identifier": "ConclusioExPrincipiis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Deductive conclusion derived strictly from natural-law principles",
+      "canonical_st_locus": "I-II.q95.a2"
+    },
+    {
+      "latin_lemma": "habitualiter",
+      "lean_identifier": "Habitualiter",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Possessed habitually (as in conceded sense of natural law held in synderesis)",
+      "canonical_st_locus": "I-II.q94.a1"
+    },
+    {
+      "latin_lemma": "ius",
+      "lean_identifier": "Ius",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Right (ipsa res iusta); the just thing owed, distinct from lex (ratio iuris)",
+      "canonical_st_locus": "II-II.q57.a1"
+    },
+    {
+      "latin_lemma": "ipsa res iusta",
+      "lean_identifier": "IpsaResIusta",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "The very just thing or objective equality constituting the object of justice",
+      "canonical_st_locus": "II-II.q57.a1"
+    },
+    {
+      "latin_lemma": "ius naturale",
+      "lean_identifier": "IusNaturale",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Natural right arising from the very nature of things",
+      "canonical_st_locus": "II-II.q57.a2"
+    },
+    {
+      "latin_lemma": "ius positivum",
+      "lean_identifier": "IusPositivum",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Positive right fixed by agreement or public enactment",
+      "canonical_st_locus": "II-II.q57.a2"
+    },
+    {
+      "latin_lemma": "ius gentium",
+      "lean_identifier": "IusGentium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Law of nations; right derived from natural reason considering consequences",
+      "canonical_st_locus": "II-II.q57.a3"
+    },
+    {
+      "latin_lemma": "ius paternum",
+      "lean_identifier": "IusPaternum",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Paternal right within the family (distinguished from political right)",
+      "canonical_st_locus": "II-II.q57.a4"
+    },
+    {
+      "latin_lemma": "ius dominativum",
+      "lean_identifier": "IusDominativum",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Domestic mastership right (distinct from political ius)",
+      "canonical_st_locus": "II-II.q57.a4"
+    },
+    {
+      "latin_lemma": "iustitia",
+      "lean_identifier": "Iustitia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Justice; constant and perpetual will rendering to each his own right",
+      "canonical_st_locus": "II-II.q58.a1"
+    },
+    {
+      "latin_lemma": "iustitia generalis",
+      "lean_identifier": "IustitiaGeneralis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "General/legal justice ordering acts of all virtues to the common good",
+      "canonical_st_locus": "II-II.q58.a5"
+    },
+    {
+      "latin_lemma": "iustitia legalis",
+      "lean_identifier": "IustitiaLegalis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Legal justice directing the citizen toward the common good",
+      "canonical_st_locus": "II-II.q58.a5"
+    },
+    {
+      "latin_lemma": "iustitia particularis",
+      "lean_identifier": "IustitiaParticularis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Particular justice ordering a person immediately to another individual",
+      "canonical_st_locus": "II-II.q58.a7"
+    },
+    {
+      "latin_lemma": "iustitia commutativa",
+      "lean_identifier": "IustitiaCommutativa",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Commutative justice governing arithmetic equality between individuals",
+      "canonical_st_locus": "II-II.q61.a1"
+    },
+    {
+      "latin_lemma": "iustitia distributiva",
+      "lean_identifier": "IustitiaDistributiva",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Distributive justice governing proportional distribution of common goods",
+      "canonical_st_locus": "II-II.q61.a1"
+    },
+    {
+      "latin_lemma": "medium rei",
+      "lean_identifier": "MediumRei",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Objective real mean proper to justice (distinct from purely rational mean)",
+      "canonical_st_locus": "II-II.q58.a10"
+    },
+    {
+      "latin_lemma": "medium rationis",
+      "lean_identifier": "MediumRationis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Mean of reason relative to the agent's passions in moral virtues",
+      "canonical_st_locus": "II-II.q58.a10"
+    },
+    {
+      "latin_lemma": "aequalitas proportionalis",
+      "lean_identifier": "AequalitasProportionalis",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Proportional equality governing distributive justice",
+      "canonical_st_locus": "II-II.q61.a2"
+    },
+    {
+      "latin_lemma": "gratia",
+      "lean_identifier": "Gratia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Grace; gratuitous divine gift elevating rational nature",
+      "canonical_st_locus": "I-II.q110.a1"
+    },
+    {
+      "latin_lemma": "gratia sanctificans",
+      "lean_identifier": "GratiaSanctificans",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Sanctifying/habitual grace inhering in the essence of the soul",
+      "canonical_st_locus": "I-II.q110.a2"
+    },
+    {
+      "latin_lemma": "gratia operans",
+      "lean_identifier": "GratiaOperans",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Operating grace wherein God moves the will without prior cooperation",
+      "canonical_st_locus": "I-II.q111.a2"
+    },
+    {
+      "latin_lemma": "gratia cooperans",
+      "lean_identifier": "GratiaCooperans",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Cooperating grace assisting the moved will in external/secondary acts",
+      "canonical_st_locus": "I-II.q111.a2"
+    },
+    {
+      "latin_lemma": "meritum de condigno",
+      "lean_identifier": "MeritumDeCondigno",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Condign merit proportioned by the grace of the Holy Spirit",
+      "canonical_st_locus": "I-II.q114.a3"
+    },
+    {
+      "latin_lemma": "meritum de congruo",
+      "lean_identifier": "MeritumDeCongruo",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Congruous merit grounded in fittingness and divine liberality",
+      "canonical_st_locus": "I-II.q114.a3"
+    },
+    {
+      "latin_lemma": "unio hypostatica",
+      "lean_identifier": "UnioHypostatica",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Hypostatic union of divine and human natures in the one Person of the Word",
+      "canonical_st_locus": "III.q2.a6"
+    },
+    {
+      "latin_lemma": "communicatio idiomatum",
+      "lean_identifier": "CommunicatioIdiomatum",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Communication of idioms predicated of the single Person across both natures",
+      "canonical_st_locus": "III.q16.a4"
+    },
+    {
+      "latin_lemma": "causa principalis",
+      "lean_identifier": "CausaPrincipalis",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Principal efficient cause acting by its own proper power (God)",
+      "canonical_st_locus": "III.q62.a1"
+    },
+    {
+      "latin_lemma": "causa instrumentalis",
+      "lean_identifier": "CausaInstrumentalis",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Instrumental cause acting only as moved by the principal cause",
+      "canonical_st_locus": "III.q62.a1"
+    },
+    {
+      "latin_lemma": "sacramentum",
+      "lean_identifier": "Sacramentum",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Sacrament; efficacious sign of a sacred thing sanctifying humanity",
+      "canonical_st_locus": "III.q60.a2"
+    },
+    {
+      "latin_lemma": "sacramentum tantum",
+      "lean_identifier": "SacramentumTantum",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "The outward sacramental sign alone (signifying without being signified)",
+      "canonical_st_locus": "III.q66.a1"
+    },
+    {
+      "latin_lemma": "res et sacramentum",
+      "lean_identifier": "ResEtSacramentum",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Intermediate reality signified by outward rite and signifying grace (e.g., character, Real Presence)",
+      "canonical_st_locus": "III.q66.a1"
+    },
+    {
+      "latin_lemma": "res tantum",
+      "lean_identifier": "ResTantum",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Ultimate signified sacramental grace/effect (reality alone)",
+      "canonical_st_locus": "III.q66.a1"
+    },
+    {
+      "latin_lemma": "character sacramentalis",
+      "lean_identifier": "CharacterSacramentalis",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Indelible spiritual seal imprinted by Baptism, Confirmation, and Orders",
+      "canonical_st_locus": "III.q63.a5"
+    },
+    {
+      "latin_lemma": "transsubstantiatio",
+      "lean_identifier": "Transsubstantiatio",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Conversion of the whole substance of bread and wine into Christ's Body and Blood",
+      "canonical_st_locus": "III.q75.a4"
+    },
+    {
+      "latin_lemma": "conversio totalis substantiae",
+      "lean_identifier": "ConversioTotalisSubstantiae",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Total substantial conversion leaving neither matter nor form of bread/wine",
+      "canonical_st_locus": "III.q75.a4"
+    },
+    {
+      "latin_lemma": "corpus Christi verum",
+      "lean_identifier": "CorpusChristiVerum",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "True Body of Christ present in the Eucharist per modum substantiae",
+      "canonical_st_locus": "III.q75.a1"
+    },
+    {
+      "latin_lemma": "sanguis Christi",
+      "lean_identifier": "SanguisChristi",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "True Blood of Christ present sacramentally/concomitantly",
+      "canonical_st_locus": "III.q75.a1"
+    },
+    {
+      "latin_lemma": "concomitantia",
+      "lean_identifier": "Concomitantia",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Real concomitance by which whole Christ is present under either species",
+      "canonical_st_locus": "III.q76.a1"
+    },
+    {
+      "latin_lemma": "species sacramentalis",
+      "lean_identifier": "SpeciesSacramentalis",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Remaining Eucharistic accidents (bread/wine appearances) sustained without substrate",
+      "canonical_st_locus": "III.q77.a1"
+    },
+    {
+      "latin_lemma": "sine subiecto",
+      "lean_identifier": "SineSubiecto",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Sustained by divine power without an underlying substantial subject",
+      "canonical_st_locus": "III.q77.a1"
+    },
+    {
+      "latin_lemma": "dimensio quantitativa",
+      "lean_identifier": "DimensioQuantitativa",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Dimensive quantity serving as proximate subject for other Eucharistic accidents",
+      "canonical_st_locus": "III.q77.a2"
+    },
+    {
+      "latin_lemma": "subiectum proximum",
+      "lean_identifier": "SubiectumProximum",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Proximate subject supporting qualitative accidents in the Eucharist",
+      "canonical_st_locus": "III.q77.a2"
+    },
+    {
+      "latin_lemma": "status viae",
+      "lean_identifier": "StatusViae",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Condition of a rational creature (pilgrim, blessed comprehensor, damned, separated soul)",
+      "canonical_st_locus": "I-II.q5.a4"
+    },
+    {
+      "latin_lemma": "viator",
+      "lean_identifier": "Viator",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Wayfarer/pilgrim on earth capable of merit and change in grace",
+      "canonical_st_locus": "I-II.q5.a4"
+    },
+    {
+      "latin_lemma": "comprehensor beatus",
+      "lean_identifier": "ComprehensorBeatus",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Blessed possessor of the beatific vision confirmed in good",
+      "canonical_st_locus": "I-II.q5.a4"
+    },
+    {
+      "latin_lemma": "anima separata",
+      "lean_identifier": "AnimaSeparata",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Human soul separated from the body between death and resurrection",
+      "canonical_st_locus": "I.q89.a1"
+    },
+    {
+      "latin_lemma": "corpus caeleste",
+      "lean_identifier": "CorpusCaeleste",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "13th-century Aristotelian celestial body hypothesis (isolated in PhysicalCosmology)",
+      "canonical_st_locus": "I.q66.a2"
+    },
+    {
+      "latin_lemma": "incorruptibilitas caelestis",
+      "lean_identifier": "IncorruptibilitasCaelestis",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Supposed incorruptibility of heavenly spheres (IP-PHYS-*)",
+      "canonical_st_locus": "I.q66.a2"
+    },
+    {
+      "latin_lemma": "motus orbium caelestium",
+      "lean_identifier": "MotusOrbiumCaelestium",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Circular motion of Ptolemaic/Aristotelian celestial spheres (IP-PHYS-*)",
+      "canonical_st_locus": "I.q70.a1"
+    },
+    {
+      "latin_lemma": "elementum quattuor",
+      "lean_identifier": "ElementumQuattuor",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Four-element physics (earth, water, air, fire) isolated in PhysicalCosmology",
+      "canonical_st_locus": "I.q66.a2"
+    },
+    {
+      "latin_lemma": "locus naturalis",
+      "lean_identifier": "LocusNaturalis",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Aristotelian doctrine of natural place for heavy/light elements (IP-PHYS-*)",
+      "canonical_st_locus": "I.q66.a2"
+    },
+    {
+      "latin_lemma": "generatio aequivoca",
+      "lean_identifier": "GeneratioAequivoca",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Spontaneous/equivocal generation hypothesis (IP-PHYS-*)",
+      "canonical_st_locus": "I.q71.a1"
+    },
+    {
+      "latin_lemma": "animatio successiva",
+      "lean_identifier": "AnimatioSuccessiva",
+      "primary_register": "S5_EXEGETICAL_HISTORICAL",
+      "english_gloss": "Delayed hominization / successive ensoulment hypothesis (IP-PHYS-*)",
+      "canonical_st_locus": "I.q118.a2"
+    },
+    {
+      "latin_lemma": "caritas",
+      "lean_identifier": "Caritas",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Charity; theological virtue of supernatural friendship of man for God",
+      "canonical_st_locus": "II-II.q23.a1"
+    },
+    {
+      "latin_lemma": "voluntas",
+      "lean_identifier": "Voluntas",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Will; rational appetite inclined toward the apprehended universal good",
+      "canonical_st_locus": "I.q82.a1"
+    },
+    {
+      "latin_lemma": "fortitudo",
+      "lean_identifier": "Fortitudo",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Fortitude/courage; cardinal virtue moderating fear and daring in mortal dangers",
+      "canonical_st_locus": "II-II.q123.a1"
+    },
+    {
+      "latin_lemma": "peccatum",
+      "lean_identifier": "Peccatum",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Sin; word, deed, or desire contrary to the eternal law",
+      "canonical_st_locus": "I-II.q71.a6"
+    },
+    {
+      "latin_lemma": "intellectus",
+      "lean_identifier": "Intellectus",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Intellect; immaterial cognitive faculty or habit of first self-evident principles",
+      "canonical_st_locus": "I.q79.a1"
+    },
+    {
+      "latin_lemma": "temperantia",
+      "lean_identifier": "Temperantia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Temperance; cardinal virtue moderating concupiscence of pleasures of touch",
+      "canonical_st_locus": "II-II.q141.a2"
+    },
+    {
+      "latin_lemma": "fides",
+      "lean_identifier": "Fides",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Faith; theological virtue assenting to First Truth revealed by God",
+      "canonical_st_locus": "II-II.q4.a1"
+    },
+    {
+      "latin_lemma": "bonum",
+      "lean_identifier": "Bonum",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "The good; convertible with being under the aspect of desirability",
+      "canonical_st_locus": "I.q5.a1"
+    },
+    {
+      "latin_lemma": "prudentia",
+      "lean_identifier": "Prudentia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Prudence; right reason about things to be done (recta ratio agibilium)",
+      "canonical_st_locus": "II-II.q47.a2"
+    },
+    {
+      "latin_lemma": "praeceptum",
+      "lean_identifier": "Praeceptum",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Precept; binding command of law ordering actions toward due ends",
+      "canonical_st_locus": "I-II.q99.a1"
+    },
+    {
+      "latin_lemma": "sapientia",
+      "lean_identifier": "Sapientia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Wisdom; intellectual virtue and gift judging all things by highest divine causes",
+      "canonical_st_locus": "II-II.q45.a1"
+    },
+    {
+      "latin_lemma": "timor",
+      "lean_identifier": "Timor",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Fear; irascible passion regarding future arduous evil, or filial gift of fear of God",
+      "canonical_st_locus": "I-II.q41.a1"
+    },
+    {
+      "latin_lemma": "in via",
+      "lean_identifier": "InVia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Wayfarer state during earthly pilgrimage prior to final consummation",
+      "canonical_st_locus": "I-II.q5.a4"
+    },
+    {
+      "latin_lemma": "potentia",
+      "lean_identifier": "Potentia",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Potency or operative power/faculty distinct from essence in creatures",
+      "canonical_st_locus": "I.q77.a1"
+    },
+    {
+      "latin_lemma": "superbia",
+      "lean_identifier": "Superbia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Pride; inordinate appetite for one's own excellence and root of all sin",
+      "canonical_st_locus": "II-II.q162.a1"
+    },
+    {
+      "latin_lemma": "luxuria",
+      "lean_identifier": "Luxuria",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Lust; capital vice disordered regarding venereal pleasures",
+      "canonical_st_locus": "II-II.q153.a1"
+    },
+    {
+      "latin_lemma": "tristitia",
+      "lean_identifier": "Tristitia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Sorrow/sadness; concupiscible passion caused by apprehended present evil",
+      "canonical_st_locus": "I-II.q35.a1"
+    },
+    {
+      "latin_lemma": "substantia separata angelus",
+      "lean_identifier": "SubstantiaSeparataAngelus",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Created immaterial separate substance (angel) composed of essence and esse without matter",
+      "canonical_st_locus": "I.q50.a2"
+    },
+    {
+      "latin_lemma": "providentia",
+      "lean_identifier": "Providentia",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Providence; exemplar ratio in the divine intellect ordering things toward their end",
+      "canonical_st_locus": "I.q22.a1"
+    },
+    {
+      "latin_lemma": "superstitio",
+      "lean_identifier": "Superstitio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Superstition; vice opposed to religion by excess or undue worship",
+      "canonical_st_locus": "II-II.q92.a1"
+    },
+    {
+      "latin_lemma": "pietas",
+      "lean_identifier": "Pietas",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Piety; potential part of justice rendering due duty to parents and fatherland",
+      "canonical_st_locus": "II-II.q101.a1"
+    },
+    {
+      "latin_lemma": "veritas",
+      "lean_identifier": "Veritas",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Truth; conformity of intellect and reality (adaequatio rei et intellectus) or moral truthfulness",
+      "canonical_st_locus": "I.q16.a1"
+    },
+    {
+      "latin_lemma": "religio",
+      "lean_identifier": "Religio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Religion; chief moral virtue annexed to justice rendering due worship to God",
+      "canonical_st_locus": "II-II.q81.a1"
+    },
+    {
+      "latin_lemma": "misericordia",
+      "lean_identifier": "Misericordia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Mercy; heartfelt compassion moving one to relieve another's misery",
+      "canonical_st_locus": "II-II.q30.a1"
+    },
+    {
+      "latin_lemma": "magnanimitas",
+      "lean_identifier": "Magnanimitas",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Magnanimity; virtue stretching the spirit toward great honor-worthy deeds",
+      "canonical_st_locus": "II-II.q129.a1"
+    },
+    {
+      "latin_lemma": "liberum arbitrium",
+      "lean_identifier": "LiberumArbitrium",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Free choice; elective power of will and reason over contingent means",
+      "canonical_st_locus": "I.q83.a3"
+    },
+    {
+      "latin_lemma": "praesumptio",
+      "lean_identifier": "Praesumptio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Presumption; immoderate hope relying on disordered self-power or mercy without repentance",
+      "canonical_st_locus": "II-II.q21.a1"
+    },
+    {
+      "latin_lemma": "ira",
+      "lean_identifier": "Ira",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Anger; irascible passion or capital vice seeking disordered vengeance",
+      "canonical_st_locus": "I-II.q46.a1"
+    },
+    {
+      "latin_lemma": "spes",
+      "lean_identifier": "Spes",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Hope; theological virtue tending toward eternal beatitude through divine assistance",
+      "canonical_st_locus": "II-II.q17.a1"
+    },
+    {
+      "latin_lemma": "inanis gloria",
+      "lean_identifier": "InanisGloria",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Vainglory; disordered desire for empty or unreferred human praise",
+      "canonical_st_locus": "II-II.q132.a1"
+    },
+    {
+      "latin_lemma": "amicitia",
+      "lean_identifier": "Amicitia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Friendship; mutual love of benevolence grounded in shared communication",
+      "canonical_st_locus": "II-II.q23.a1"
+    },
+    {
+      "latin_lemma": "perseverantia",
+      "lean_identifier": "Perseverantia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Perseverance; virtue persisting steadfastly in arduous good despite long duration, or final gift of grace",
+      "canonical_st_locus": "II-II.q137.a1"
+    },
+    {
+      "latin_lemma": "latria",
+      "lean_identifier": "Latria",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Latria; supreme worship and adoration due exclusively to God as Creator and Lord",
+      "canonical_st_locus": "II-II.q84.a1"
+    },
+    {
+      "latin_lemma": "decalogus",
+      "lean_identifier": "Decalogus",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Decalogue; Ten Commandments summarizing first-order moral precepts of natural and divine law",
+      "canonical_st_locus": "I-II.q100.a3"
+    },
+    {
+      "latin_lemma": "gula",
+      "lean_identifier": "Gula",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Gluttony; capital vice of inordinate concupiscence in eating and drinking",
+      "canonical_st_locus": "II-II.q148.a1"
+    },
+    {
+      "latin_lemma": "anima",
+      "lean_identifier": "Anima",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Soul; first principle of life and substantial form of a living body",
+      "canonical_st_locus": "I.q75.a1"
+    },
+    {
+      "latin_lemma": "eleemosyna",
+      "lean_identifier": "Eleemosyna",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Almsgiving; corporeal or spiritual deed relieving neighbor's need out of mercy and charity",
+      "canonical_st_locus": "II-II.q32.a1"
+    },
+    {
+      "latin_lemma": "humilitas",
+      "lean_identifier": "Humilitas",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Humility; virtue restraining appetite from immoderate self-exaltation in reverence to God",
+      "canonical_st_locus": "II-II.q161.a1"
+    },
+    {
+      "latin_lemma": "divinatio",
+      "lean_identifier": "Divinatio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Divination; superstitious usurpation of foreknowledge of future contingents via demonic pact",
+      "canonical_st_locus": "II-II.q95.a1"
+    },
+    {
+      "latin_lemma": "obedientia",
+      "lean_identifier": "Obedientia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Obedience; moral virtue rendering due compliance to the lawful precept of a superior",
+      "canonical_st_locus": "II-II.q104.a1"
+    },
+    {
+      "latin_lemma": "baptismus",
+      "lean_identifier": "Baptismus",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Baptism; sacrament of regeneration by water and the Word imprinting indelible character",
+      "canonical_st_locus": "III.q66.a1"
+    },
+    {
+      "latin_lemma": "scientia",
+      "lean_identifier": "Scientia",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Science/demonstrative knowledge; intellectual habit knowing conclusions securely through proper causes",
+      "canonical_st_locus": "I-II.q57.a2"
+    },
+    {
+      "latin_lemma": "passio Christi",
+      "lean_identifier": "PassioChristi",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Passion of Christ; redemptive suffering meriting and efficiently causing human salvation",
+      "canonical_st_locus": "III.q48.a6"
+    },
+    {
+      "latin_lemma": "pax",
+      "lean_identifier": "Pax",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Peace; interior tranquility of order and concord among appetites flowing from charity",
+      "canonical_st_locus": "II-II.q29.a1"
+    },
+    {
+      "latin_lemma": "oratio",
+      "lean_identifier": "Oratio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Prayer; act of practical reason and religion presenting petitions and raising the mind to God",
+      "canonical_st_locus": "II-II.q83.a1"
+    },
+    {
+      "latin_lemma": "ordo sacramentalis",
+      "lean_identifier": "OrdoSacramentalis",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Sacramental Order (diaconate, presbyterate, episcopate) conferring sacred ministerial character",
+      "canonical_st_locus": "III.q63.a6"
+    },
+    {
+      "latin_lemma": "passio",
+      "lean_identifier": "Passio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Passion or undergoing; receptive movement of appetite or patient",
+      "canonical_st_locus": "I-II.q22.a1"
+    },
+    {
+      "latin_lemma": "invidia",
+      "lean_identifier": "Invidia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Envy; sorrow over another's good insofar as viewed as diminishing one's own glory",
+      "canonical_st_locus": "II-II.q36.a1"
+    },
+    {
+      "latin_lemma": "verecundia",
+      "lean_identifier": "Verecundia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Shamefastness; praiseworthy passion fearing disgraceful acts and integral part of temperance",
+      "canonical_st_locus": "II-II.q144.a1"
+    },
+    {
+      "latin_lemma": "scandalum",
+      "lean_identifier": "Scandalum",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Scandal; less right word or deed furnishing an occasion of spiritual ruin to one's neighbor",
+      "canonical_st_locus": "II-II.q43.a1"
+    },
+    {
+      "latin_lemma": "stultitia",
+      "lean_identifier": "Stultitia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Folly; dullness of heart in judging highest causes, opposed to the gift of wisdom",
+      "canonical_st_locus": "II-II.q46.a1"
+    },
+    {
+      "latin_lemma": "correctio fraterna",
+      "lean_identifier": "CorrectioFraterna",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Fraternal correction; act of charity admonishing an erring brother for his amendment",
+      "canonical_st_locus": "II-II.q33.a1"
+    },
+    {
+      "latin_lemma": "sacrificium",
+      "lean_identifier": "Sacrificium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Sacrifice; outward oblation offered to God alone in testimony of supreme dominion",
+      "canonical_st_locus": "II-II.q85.a1"
+    },
+    {
+      "latin_lemma": "delectatio",
+      "lean_identifier": "Delectatio",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Delight/pleasure; repose of appetite in an attained connatural good",
+      "canonical_st_locus": "I-II.q31.a1"
+    },
+    {
+      "latin_lemma": "Spiritus Sanctus",
+      "lean_identifier": "SpiritusSanctus",
+      "primary_register": "S2_TRINITARIAN",
+      "english_gloss": "Holy Spirit; Third Divine Person proceeding from Father and Son as subsistent Love and Gift",
+      "canonical_st_locus": "I.q36.a1"
+    },
+    {
+      "latin_lemma": "mendacium",
+      "lean_identifier": "Mendacium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Lying; speech contrary to one's own mind, intrinsically disordered against truthfulness",
+      "canonical_st_locus": "II-II.q110.a1"
+    },
+    {
+      "latin_lemma": "ieiunium",
+      "lean_identifier": "Ieiunium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Fasting; act of abstinence curbing concupiscence and elevating the mind to spiritual goods",
+      "canonical_st_locus": "II-II.q147.a1"
+    },
+    {
+      "latin_lemma": "idololatria",
+      "lean_identifier": "Idololatria",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Idolatry; gravest species of superstition rendering divine latria to a creature",
+      "canonical_st_locus": "II-II.q94.a1"
+    },
+    {
+      "latin_lemma": "modestia",
+      "lean_identifier": "Modestia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Modesty; potential part of temperance regulating lesser interior and exterior movements",
+      "canonical_st_locus": "II-II.q160.a1"
+    },
+    {
+      "latin_lemma": "similitudo",
+      "lean_identifier": "Similitudo",
+      "primary_register": "S1_METAPHYSICS",
+      "english_gloss": "Likeness; agreement or communication in form (analogical between creature and Creator)",
+      "canonical_st_locus": "I.q4.a3"
+    },
+    {
+      "latin_lemma": "usura",
+      "lean_identifier": "Usura",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Usury; illicit exaction of a price strictly for the use of a mutuum loan of a consumptible",
+      "canonical_st_locus": "II-II.q78.a1"
+    },
+    {
+      "latin_lemma": "paenitentia",
+      "lean_identifier": "Paenitentia",
+      "primary_register": "S4_SACRAMENTAL",
+      "english_gloss": "Penance; virtue and sacrament detesting past sin with purpose of amendment and sacramental absolution",
+      "canonical_st_locus": "III.q84.a1"
+    },
+    {
+      "latin_lemma": "continentia",
+      "lean_identifier": "Continentia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Continence; imperfect virtue in the will resisting vehement disordered concupiscences",
+      "canonical_st_locus": "II-II.q155.a1"
+    },
+    {
+      "latin_lemma": "martyrium",
+      "lean_identifier": "Martyrium",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Martyrdom; supreme act of fortitude enduring death in witness to faith and truth",
+      "canonical_st_locus": "II-II.q124.a1"
+    },
+    {
+      "latin_lemma": "studiositas",
+      "lean_identifier": "Studiositas",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Studiousness; potential part of temperance moderating the appetite for knowledge",
+      "canonical_st_locus": "II-II.q166.a1"
+    },
+    {
+      "latin_lemma": "clementia",
+      "lean_identifier": "Clementia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Clemency; potential part of temperance moderating external punishment through sweetness of soul",
+      "canonical_st_locus": "II-II.q157.a1"
+    },
+    {
+      "latin_lemma": "mansuetudo",
+      "lean_identifier": "Mansuetudo",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Meekness; potential part of temperance moderating the internal passion of anger",
+      "canonical_st_locus": "II-II.q157.a1"
+    },
+    {
+      "latin_lemma": "castitas",
+      "lean_identifier": "Castitas",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Chastity; subjective part of temperance ordering venereal pleasures according to right reason",
+      "canonical_st_locus": "II-II.q151.a1"
+    },
+    {
+      "latin_lemma": "sobrietas",
+      "lean_identifier": "Sobrietas",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Sobriety; subjective part of temperance moderating intoxicating drink to preserve reason",
+      "canonical_st_locus": "II-II.q149.a1"
+    },
+    {
+      "latin_lemma": "abstinentia",
+      "lean_identifier": "Abstinentia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Abstinence; subjective part of temperance regulating nourishment according to reason",
+      "canonical_st_locus": "II-II.q146.a1"
+    },
+    {
+      "latin_lemma": "epieikeia",
+      "lean_identifier": "Epieikeia",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Equity (epikeia); higher rule of human acts following natural justice where the letter of law fails",
+      "canonical_st_locus": "II-II.q120.a1"
+    },
+    {
+      "latin_lemma": "meritum",
+      "lean_identifier": "Meritum",
+      "primary_register": "S3_ACTION_LAW_VIRTUE",
+      "english_gloss": "Merit; title of a grace-elevated free human act to supernatural reward from God",
+      "canonical_st_locus": "I-II.q114.a1"
+    }
   ]
 }

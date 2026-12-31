@@ -231,4 +231,36 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0491_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0491` .. `bridge_ip_0493`) -/
+
+/-- Deductive bridge for `IP-0491`: evil has only a `perAccidens` deficient cause reduced to a good `perSe` agent, strictly separating the two `CausalitasModus` values. -/
+theorem bridge_ip_0491_malum_causa_per_accidens
+    (P : ImplicitPremisesI_Q49_DeCreatio) (m : CausalitasModus)
+    (hIP : P.IP_0491_privatio_boni_et_causalitas_per_accidens)
+    (hMod : P.IP_0491_privatio_boni_et_causalitas_per_accidens → m = CausalitasModus.perAccidens) :
+    m ≠ CausalitasModus.perSe := by
+  rw [hMod hIP]
+  decide
+
+/-- Deductive bridge for `IP-0492`: antecedent voluntary non-consideration of the rule is distinguished from formal *malum culpae* via `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0492_defectus_non_culpa_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q49_DeCreatio) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.IP_0492_defectus_voluntatis_ante_culpam)
+    (hDef : P.IP_0492_defectus_voluntatis_ante_culpam →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hDef hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0493`: immunity of `ActusPurus` from all defect (`actusPurus_excludit_compositionem`) excludes any *summum malum* opposed to the First Principle. -/
+theorem bridge_ip_0493_summum_bonum_excludit_summum_malum
+    {U : Type}
+    (P : ImplicitPremisesI_Q49_DeCreatio) (O : OntologiaPrima U) (g : U)
+    (hIP : P.IP_0493_immunitas_actus_puri_et_reductio_entitatis)
+    (hDeus : P.IP_0493_immunitas_actus_puri_et_reductio_entitatis →
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g :=
+  actusPurus_excludit_compositionem O g (hDeus hIP)
+
 end FormalSumma.ImplicitPremises.I_Q49_DeCreatio

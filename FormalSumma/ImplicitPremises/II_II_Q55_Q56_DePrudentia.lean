@@ -208,4 +208,42 @@ theorem ip_phys_0551_cosmology_sensitive :
   intro h
   exact h.1
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0551` .. `bridge_ip_0555`) -/
+
+/-- Deductive bridge for `IP-0551`: prudence of the flesh and false prudence are denied true prudence `simpliciter` and conceded only `secundumQuid` (`distinguo_simpliciter_secundumQuid`) in `actusHumanus`. -/
+theorem bridge_ip_0551_prudentia_falsa_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesII_II_Q55_Q56_DePrudentia) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (ga : GenusActus)
+    (hIP : P.ip_0551_teleologia_prudentiae_carnis)
+    (hPr : P.ip_0551_teleologia_prudentiae_carnis →
+      ga = GenusActus.actusHumanus ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ga ≠ GenusActus.actusHominis ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hPr hIP with ⟨hga, hNS, hSec⟩
+  rw [hga]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0553`: due temporal solicitude observes `mediumRationis` (`≠ mediumRei`) and fittingness (`conv_impl_poss`). -/
+theorem bridge_ip_0553_sollicitudo_licita_modalis
+    (P : ImplicitPremisesII_II_Q55_Q56_DePrudentia) (M : OrdoModalis) (mv : MediumVirtutis) (sol : Prop)
+    (hIP : P.ip_0553_circumstantiae_temporis_et_sollicitudo)
+    (hSol : P.ip_0553_circumstantiae_temporis_et_sollicitudo →
+      mv = MediumVirtutis.mediumRationis ∧ M.conveniens sol) :
+    mv ≠ MediumVirtutis.mediumRei ∧ M.possibile sol := by
+  rcases hSol hIP with ⟨hmv, hConv⟩
+  rw [hmv]
+  exact ⟨by decide, M.conv_impl_poss sol hConv⟩
+
+/-- Deductive bridge for `IP-0555`: Decalogue precepts implicitly direct prudence via `estLexVera` and `conclusioExPrincipiis` (`≠ determinatio`). -/
+theorem bridge_ip_0555_decalogus_ordinatio_legis
+    {Actus : Type}
+    (P : ImplicitPremisesII_II_Q55_Q56_DePrudentia) (l : Lex Actus) (d : DerivatioLegis)
+    (hIP : P.ip_0555_ratio_debiti_praeceptorum_decalogi)
+    (hDec : P.ip_0555_ratio_debiti_praeceptorum_decalogi →
+      estLexVera l ∧ d = DerivatioLegis.conclusioExPrincipiis) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ d ≠ DerivatioLegis.determinatio := by
+  rcases hDec hIP with ⟨hLex, hd⟩
+  rw [hd]
+  exact ⟨hLex.1, hLex.2.1, by decide⟩
+
 end FormalSumma.ImplicitPremises.II_II_Q55_Q56_DePrudentia

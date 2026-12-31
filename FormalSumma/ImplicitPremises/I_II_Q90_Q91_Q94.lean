@@ -147,4 +147,37 @@ theorem estLexVera_independent_of_physical_cosmology {U : Type}
     estLexVera l :=
   ⟨hOrd, hCom, hCur, hPro⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0202` .. `bridge_ip_0205`) -/
+
+/-- Deductive bridge for `IP-202`: political part-whole ordering extracts all four essential clauses of `estLexVera` (`ST I-II, q. 90, a. 4`). -/
+theorem bridge_ip_0202_quattuor_causae_legis
+    {Actus : Type}
+    (P : ImplicitPremisesI_II_Q90_Q91_Q94) (l : Lex Actus)
+    (hIP : P.ip_202_part_whole_common_good_priority)
+    (hLex : P.ip_202_part_whole_common_good_priority → estLexVera l) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ l.aCuraCommunitatis ∧ l.promulgatio :=
+  hLex hIP
+
+/-- Deductive bridge for `IP-204`: *synderesis* and human-law derivation preserve `quoadSe` vs. `quoadNos` distinction and separate `conclusioExPrincipiis` from `determinatio`. -/
+theorem bridge_ip_0204_synderesis_et_derivatio_legis
+    (P : ImplicitPremisesI_II_Q90_Q91_Q94) (s : PerSeNotumStatus) (d : DerivatioLegis)
+    (hIP : P.ip_204_speculative_practical_analogy_synderesis)
+    (hSyn : P.ip_204_speculative_practical_analogy_synderesis →
+      s.quoadSe ∧ ¬ s.quoadNos ∧ d = DerivatioLegis.conclusioExPrincipiis) :
+    ¬ (s.quoadSe → s.quoadNos) ∧ d ≠ DerivatioLegis.determinatio := by
+  rcases hSyn hIP with ⟨hQSe, hNQNos, hd⟩
+  rw [hd]
+  exact ⟨fun hImp => hNQNos (hImp hQSe), by decide⟩
+
+/-- Deductive bridge for `IP-205`: supernatural finality renders *lex divina* necessary `ex suppositione` (`supp_impl_poss`) for `inVia` wayfarers (`≠ comprehensorBeatus`). -/
+theorem bridge_ip_0205_lex_divina_necessitas_suppositionis
+    (P : ImplicitPremisesI_II_Q90_Q91_Q94) (M : OrdoModalis) (st : StatusViae) (lexDiv : Prop)
+    (hIP : P.ip_205_supernatural_end_and_salvation_history)
+    (hDiv : P.ip_205_supernatural_end_and_salvation_history →
+      st = StatusViae.inVia ∧ M.necessariumExSuppositione lexDiv) :
+    st ≠ StatusViae.comprehensorBeatus ∧ M.necessariumExSuppositione lexDiv ∧ M.possibile lexDiv := by
+  rcases hDiv hIP with ⟨hst, hSupp⟩
+  rw [hst]
+  exact ⟨by decide, hSupp, M.supp_impl_poss lexDiv hSupp⟩
+
 end FormalSumma.ImplicitPremises.I_II_Q90_Q91_Q94

@@ -254,4 +254,42 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0841_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0841` .. `bridge_ip_0845`) -/
+
+/-- Deductive bridge for `IP-0841`: proportionality of cognitive object to human composite nature separates `substantiaCompositaRationalis` from both `substantiaSeparataAngelus` and `actusPurusDeus`. -/
+theorem bridge_ip_0841_obiectum_proportionatum_gradus
+    {U : Type}
+    (P : ImplicitPremisesI_Q84_Q88_DeHomine) (O : OntologiaPrima U) (h a : U)
+    (hIP : P.IP_0841_proportio_obiecti_et_potentia_intellectus)
+    (hGrad : P.IP_0841_proportio_obiecti_et_potentia_intellectus →
+      O.gradus h = GradusEntis.substantiaCompositaRationalis ∧
+      O.gradus a = GradusEntis.substantiaSeparataAngelus) :
+    O.gradus h ≠ O.gradus a ∧ O.gradus h ≠ GradusEntis.actusPurusDeus := by
+  rcases hGrad hIP with ⟨hh, ha⟩
+  rw [hh, ha]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0842`: intelligible species serves as *quo intelligitur* rather than *quod intelligitur* (`CognitioMedium` + `distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0842_species_quo_intelligitur
+    {Obiectum Species Respectus : Type}
+    (P : ImplicitPremisesI_Q84_Q88_DeHomine) (cm : CognitioMedium Obiectum Species)
+    (Q : QualifiedPred Obiectum Respectus) (r : Respectus)
+    (hIP : P.IP_0842_participatio_luminis_et_abstractio_speciei)
+    (hMed : P.IP_0842_participatio_luminis_et_abstractio_speciei →
+      ¬ Q.simpliciter cm.quodIntelligitur ∧ Q.secundumQuid r cm.quodIntelligitur) :
+    ¬ Q.simpliciter cm.quodIntelligitur ∧ Q.secundumQuid r cm.quodIntelligitur := by
+  rcases hMed hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q cm.quodIntelligitur r hNS hSec
+
+/-- Deductive bridge for `IP-0845`: *in via* cognitive limits prevent `quoadSe` immaterial substances from being `per se nota quoad nos` (`StatusViae.inVia ≠ comprehensorBeatus`). -/
+theorem bridge_ip_0845_status_viae_et_quoad_nos
+    (P : ImplicitPremisesI_Q84_Q88_DeHomine) (s : PerSeNotumStatus) (st : StatusViae)
+    (hIP : P.IP_0845_limites_cognitionis_immaterialium_et_primum_cognitum)
+    (hVia : P.IP_0845_limites_cognitionis_immaterialium_et_primum_cognitum →
+      st = StatusViae.inVia ∧ s.quoadSe ∧ ¬ s.quoadNos) :
+    st ≠ StatusViae.comprehensorBeatus ∧ ¬ (s.quoadSe → s.quoadNos) := by
+  rcases hVia hIP with ⟨hst, hQSe, hNQNos⟩
+  rw [hst]
+  exact ⟨by decide, fun hImp => hNQNos (hImp hQSe)⟩
+
 end FormalSumma.ImplicitPremises.I_Q84_Q88_DeHomine

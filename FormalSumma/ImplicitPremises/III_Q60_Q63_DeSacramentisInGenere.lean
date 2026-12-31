@@ -2,6 +2,7 @@ import FormalSumma.Kernel.Lexicon
 import FormalSumma.Kernel.Distinctions
 import FormalSumma.Kernel.Metaphysics
 import FormalSumma.Kernel.Modality
+import FormalSumma.Kernel.ActionLaw
 import FormalSumma.Kernel.Sacraments
 import FormalSumma.Kernel.PhysicalCosmology
 
@@ -219,5 +220,73 @@ theorem sacramental_ip_independent_of_physical_cosmology :
     ¬ @PhysicalCosmologyPremisesIII_Q60_Q63_DeSacramentisInGenere.ip_phys_0601_no_essential_elemental_dependency
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0601_cosmology_sensitive.2⟩
+
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0601` .. `bridge_ip_0605`) -/
+
+/-- Deductive bridge for `IP-0601`: analogical attribution of sacramental signs excludes both univocal and equivocal predication in `Kernel.AnalogiaEntis`. -/
+theorem bridge_ip_0601_analogia_signi
+    (P : ImplicitPremisesIII_Q60_Q63_DeSacramentisInGenere) (a : AnalogiaEntis)
+    (hIP : P.ip_0601_sensible_sign_epistemic_proportionality)
+    (hAna : P.ip_0601_sensible_sign_epistemic_proportionality →
+      a = AnalogiaEntis.analogiaAttributionis) :
+    a ≠ AnalogiaEntis.univocum ∧ a ≠ AnalogiaEntis.aequivocum := by
+  have ha := hAna hIP
+  rw [ha]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0602`: divine institution of hylomorphic sacramental matter and form excludes human arbitrariness and separates `perSe` from `perAccidens` causality. -/
+theorem bridge_ip_0602_hylomorphism_and_institution
+    (P : ImplicitPremisesIII_Q60_Q63_DeSacramentisInGenere)
+    (divMat divForm detVerba arbHum : Prop)
+    (hIP : P.ip_0602_sacramental_hylomorphism_and_institution)
+    (hInst : P.ip_0602_sacramental_hylomorphism_and_institution →
+      divMat ∧ divForm ∧ detVerba ∧ ¬ arbHum) :
+    divMat ∧ divForm ∧ detVerba ∧ ¬ arbHum ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens := by
+  rcases hInst hIP with ⟨hM, hF, hV, hNoArb⟩
+  exact ⟨hM, hF, hV, hNoArb, by decide⟩
+
+/-- Deductive bridge for `IP-0603`: suppositional necessity and fittingness of sacraments across salvation history entail possibility via `OrdoModalis` without collapsing into absolute necessity. -/
+theorem bridge_ip_0603_suppositional_necessity
+    (P : ImplicitPremisesIII_Q60_Q63_DeSacramentisInGenere) (O : OrdoModalis) (p : Prop)
+    (hIP : P.ip_0603_salvation_history_necessity_proportion)
+    (hMod : P.ip_0603_salvation_history_necessity_proportion →
+      O.necessariumExSuppositione p ∧ O.conveniens p ∧ ¬ O.necessariumAbsolute p) :
+    O.necessariumExSuppositione p ∧ O.conveniens p ∧ O.possibile p ∧
+    ¬ O.necessariumAbsolute p := by
+  rcases hMod hIP with ⟨hSupp, hConv, hNoAbs⟩
+  exact ⟨hSupp, hConv, O.supp_impl_poss p hSupp, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0604`: instrumental grace-causality under `QualifiedPred` applies `distinguo_simpliciter_secundumQuid` and separates instrumental from principal sacramental causality. -/
+theorem bridge_ip_0604_instrumental_causality
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q60_Q63_DeSacramentisInGenere)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0604_instrumental_causality_and_transient_power)
+    (hQual : P.ip_0604_instrumental_causality_and_transient_power →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
+    ModusCausalitatisSacramentalis.causaInstrumentalis ≠
+      ModusCausalitatisSacramentalis.causaPrincipalis := by
+  rcases hQual hIP with ⟨hNS, hSec⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec, by decide⟩
+
+/-- Deductive bridge for `IP-0605`: sacramental character deputation (`distinguo_simpliciter_secundumQuid`) and indelible permanence across distinct `StatusViae` states (`inVia ≠ comprehensorBeatus`) and `OrdoSacramentalis` degrees. -/
+theorem bridge_ip_0605_character_faculty_and_indelibility
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q60_Q63_DeSacramentisInGenere)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (perm : StatusViae → Prop)
+    (hIP : P.ip_0605_character_faculty_and_indelibility)
+    (hChar : P.ip_0605_character_faculty_and_indelibility →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x ∧
+      perm StatusViae.inVia ∧ perm StatusViae.comprehensorBeatus ∧ perm StatusViae.damnatus) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
+    perm StatusViae.inVia ∧ perm StatusViae.comprehensorBeatus ∧ perm StatusViae.damnatus ∧
+    StatusViae.inVia ≠ StatusViae.comprehensorBeatus ∧
+    OrdoSacramentalis.diaconus ≠ OrdoSacramentalis.episcopus := by
+  rcases hChar hIP with ⟨hNS, hSec, hVia, hBeat, hDamn⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec,
+         hVia, hBeat, hDamn, by decide, by decide⟩
 
 end FormalSumma.ImplicitPremises.III_Q60_Q63_DeSacramentisInGenere

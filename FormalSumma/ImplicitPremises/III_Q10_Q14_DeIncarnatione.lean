@@ -257,4 +257,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0101_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0101` .. `bridge_ip_0105`) -/
+
+/-- Deductive bridge for `IP-0101`: unconfused natures preserve divine simplicity (`actusPurus_excludit_compositionem`) while denying comprehensive exhaustion of the infinite Word by the created soul (`distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0101_visio_animae_christi_distinguo
+    {U Respectus : Type}
+    (P : ImplicitPremisesIII_Q10_Q14_DeIncarnatione) (O : OntologiaPrima U)
+    (Q : QualifiedPred U Respectus) (g anima : U) (r : Respectus)
+    (hIP : P.IP_0101_naturae_inconfusae_et_limites_visionis)
+    (hVis : P.IP_0101_naturae_inconfusae_et_limites_visionis →
+      O.gradus g = GradusEntis.actusPurusDeus ∧ ¬ Q.simpliciter anima ∧ Q.secundumQuid r anima) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    ¬ Q.simpliciter anima ∧ Q.secundumQuid r anima := by
+  rcases hVis hIP with ⟨hg, hNS, hSec⟩
+  exact ⟨actusPurus_excludit_compositionem O g hg,
+         distinguo_simpliciter_secundumQuid Q anima r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0103`: experiential growth in Christ's acquired knowledge distinguishes habit vs. external effect (`DistinctioReEtRatione`) across `inVia ≠ comprehensorBeatus`. -/
+theorem bridge_ip_0103_scientia_acquisita_profectus_ratione
+    {Scientia : Type}
+    (P : ImplicitPremisesIII_Q10_Q14_DeIncarnatione) (D : DistinctioReEtRatione Scientia)
+    (s1 s2 : Scientia) (st : StatusViae)
+    (hIP : P.IP_0103_intellectus_agens_et_primus_motor_doctrinae)
+    (hSci : P.IP_0103_intellectus_agens_et_primus_motor_doctrinae →
+      st = StatusViae.inVia ∧ D.idemRe s1 s2 ∧ D.differensRatione s1 s2) :
+    st ≠ StatusViae.comprehensorBeatus ∧ D.idemRe s1 s2 ∧ D.differensRatione s1 s2 := by
+  rcases hSci hIP with ⟨hst, hRe, hRat⟩
+  rw [hst]
+  exact ⟨by decide, hRe, hRat⟩
+
+/-- Deductive bridge for `IP-0105`: dispensative assumption of bodily infirmities holds ex convenientia (`conv_impl_poss`) without `necessariumAbsolute` coercion. -/
+theorem bridge_ip_0105_defectus_assumpti_conveniens
+    (P : ImplicitPremisesIII_Q10_Q14_DeIncarnatione) (M : OrdoModalis) (defAssump : Prop)
+    (hIP : P.IP_0105_necessitas_naturalis_et_assumptio_dispensativa)
+    (hDef : P.IP_0105_necessitas_naturalis_et_assumptio_dispensativa →
+      M.conveniens defAssump ∧ ¬ M.necessariumAbsolute defAssump) :
+    M.possibile defAssump ∧ ¬ M.necessariumAbsolute defAssump := by
+  rcases hDef hIP with ⟨hConv, hNoAbs⟩
+  exact ⟨M.conv_impl_poss defAssump hConv, hNoAbs⟩
+
 end FormalSumma.ImplicitPremises.III_Q10_Q14_DeIncarnatione

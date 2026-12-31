@@ -4,7 +4,7 @@ import FormalSumma.Adjudicated.PrimaSecundae.I_II_Q54_Q58_DeHabitibusEtVirtutibu
 /-!
 @provenance st_id="I-II.q54.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Habitus", "Virtus", "PotentiaPassiva", "Natura", "Ratio", "Conveniens", "Simpliciter", "SecundumQuid", "PerSe", "PerSeNotum", "QuoadNos", "Iustitia", "Electio", "Consilium", "Imperium", "MediumRationis", "MediumRei"]
-@english_summary "Canonical non-trivial Ω₀ model witness for ST I-II, qq. 54-58 (De habitibus et virtutibus; 25 articles), instantiating I_II_Q54_Q58_DeHabitibusEtVirtutibusState from petrusViator, paulusViator, omega0Ontologia, defaultDisputatio, and defaultIP, and proving RespondeoBody witnessState."
+@english_summary "Canonical non-trivial Ω₀ model witness for deepened ST I-II, qq. 54-58 (De habitibus et virtutibus; 25 articles) over EntitasUniversi, unified by rfl with Ω₀, omega0Ontologia, and omega0OrdoModalis."
 -/
 
 namespace FormalSumma.Models.I_II_Q54_Q58_DeHabitibusEtVirtutibusModel
@@ -17,294 +17,639 @@ open FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus
 /-- Canonical Thomistic product-state universe anchoring this model witness. -/
 def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 
-/-- Exact definitional anchor tying `witnessUniverse` to `Ω₀`. -/
+/-- Exact `rfl` unification tying `witnessUniverse` to `Ω₀`. -/
 theorem witnessUniverse_eq_omega0 : witnessUniverse = Ω₀ := rfl
 
-/--
-`@non_trivial_witness`: `witnessUniverse` (`Ω₀`) contains two distinct rational agents
-(`|agents| = 2 > 1`) with distinct habitual and sacramental ledgers, plus distinct
-ontological grades in `omega0Ontologia`.
--/
+/-- Sixteen distinct concrete habit exemplars populating all habit, vice, speculative, artistic, prudential, cardinal, and theological categories of `ST I-II, qq. 54-58`. -/
+inductive ExemplarHabitus where
+  | sanitasEntitativa
+  | vitiumIniustitiae
+  | dispositioCogitativae
+  | habitusIntellectus
+  | habitusScientiae
+  | habitusSapientiae
+  | habitusArtis
+  | virtusPrudentiae
+  | virtusEubuliae
+  | virtusSynesis
+  | virtusGnomes
+  | virtusIustitiaeAcquisita
+  | virtusIustitiaeInfusa
+  | virtusFortitudinis
+  | virtusTemperantiae
+  | virtusCaritatis
+  deriving DecidableEq, Repr
+
+/-- Ten distinct soul-power and natural-power exemplars including brute sensitive appetite considered `secundumSe` and natural powers `determinataAdUnum`. -/
+inductive ExemplarPotentiae where
+  | potEssentiaAnimae
+  | potIntellectusSpeculativus
+  | potIntellectusPracticus
+  | potVoluntas
+  | potIrascibilisHumana
+  | potConcupiscibilisHumana
+  | potIrascibilisBrutiSecundumSe
+  | potSensitivaInterior
+  | potSensitivaExterior
+  | potNaturalisAdUnum
+  deriving DecidableEq, Repr
+
+/-- Distinct rational agent states in `EntitasUniversi` witnessing `q58.a4` and the four independent non-prudential witnesses of `q58.a5`. -/
+def viatorMoralisSimplex : RationalAgentState := stepActus paulusViator true false
+def viatorSapiensTantum  : RationalAgentState := { paulusViator with personId := 3 }
+def viatorSciensTantum   : RationalAgentState := { paulusViator with personId := 4 }
+def viatorArtifexTantum  : RationalAgentState := { paulusViator with personId := 5 }
+
+def formalRatioOfHabitus : ExemplarHabitus → Ratio
+  | .sanitasEntitativa         => ⟨"proportio_entitativa_corporis"⟩
+  | .vitiumIniustitiae         => ⟨"inordinatio_contra_ius"⟩
+  | .dispositioCogitativae     => ⟨"ministratio_particularis_rationi"⟩
+  | .habitusIntellectus        => ⟨"verum_per_se_notum"⟩
+  | .habitusScientiae          => ⟨"verum_demonstrabile_in_genere"⟩
+  | .habitusSapientiae         => ⟨"verum_altissimae_causae"⟩
+  | .habitusArtis              => ⟨"recta_ratio_factibilium"⟩
+  | .virtusPrudentiae          => ⟨"recta_ratio_agibilium"⟩
+  | .virtusEubuliae            => ⟨"rectum_consilium"⟩
+  | .virtusSynesis             => ⟨"rectum_iudicium_commune"⟩
+  | .virtusGnomes              => ⟨"rectum_iudicium_altius"⟩
+  | .virtusIustitiaeAcquisita  => ⟨"bonum_debitum_alteri_acquisitum"⟩
+  | .virtusIustitiaeInfusa     => ⟨"bonum_debitum_alteri_infusum"⟩
+  | .virtusFortitudinis        => ⟨"medium_rationis_circa_ardua"⟩
+  | .virtusTemperantiae        => ⟨"medium_rationis_circa_concupiscentias"⟩
+  | .virtusCaritatis           => ⟨"amicitia_divina_supernaturalis"⟩
+
+def powerOfHabitus : ExemplarHabitus → ExemplarPotentiae
+  | .sanitasEntitativa         => .potNaturalisAdUnum
+  | .vitiumIniustitiae         => .potVoluntas
+  | .dispositioCogitativae     => .potSensitivaInterior
+  | .habitusIntellectus        => .potIntellectusSpeculativus
+  | .habitusScientiae          => .potIntellectusSpeculativus
+  | .habitusSapientiae         => .potIntellectusSpeculativus
+  | .habitusArtis              => .potIntellectusPracticus
+  | .virtusPrudentiae          => .potIntellectusPracticus
+  | .virtusEubuliae            => .potIntellectusPracticus
+  | .virtusSynesis             => .potIntellectusPracticus
+  | .virtusGnomes              => .potIntellectusPracticus
+  | .virtusIustitiaeAcquisita  => .potVoluntas
+  | .virtusIustitiaeInfusa     => .potVoluntas
+  | .virtusFortitudinis        => .potIrascibilisHumana
+  | .virtusTemperantiae        => .potConcupiscibilisHumana
+  | .virtusCaritatis           => .potVoluntas
+
+def isVirtusSimpliciterHab : ExemplarHabitus → Bool
+  | .virtusPrudentiae         => true
+  | .virtusEubuliae           => true
+  | .virtusSynesis            => true
+  | .virtusGnomes             => true
+  | .virtusIustitiaeAcquisita => true
+  | .virtusIustitiaeInfusa    => true
+  | .virtusFortitudinis       => true
+  | .virtusTemperantiae       => true
+  | .virtusCaritatis          => true
+  | _                         => false
+
+def speciesOfPotentia : ExemplarPotentiae → SpeciesPotentiaeAnimae
+  | .potEssentiaAnimae             => .essentiaAnimae
+  | .potIntellectusSpeculativus    => .intellectusSpeculativus
+  | .potIntellectusPracticus       => .intellectusPracticus
+  | .potVoluntas                   => .voluntas
+  | .potIrascibilisHumana          => .irascibilis
+  | .potConcupiscibilisHumana      => .concupiscibilis
+  | .potIrascibilisBrutiSecundumSe => .irascibilis
+  | .potSensitivaInterior          => .apprehensivaSensitivaInterior
+  | .potSensitivaExterior          => .apprehensivaSensitivaExterior
+  | .potNaturalisAdUnum            => .potentiaNaturalisAdUnum
+
+def isIndeterminataPot : ExemplarPotentiae → Bool
+  | .potIntellectusSpeculativus => true
+  | .potIntellectusPracticus    => true
+  | .potVoluntas                => true
+  | .potIrascibilisHumana       => true
+  | .potConcupiscibilisHumana   => true
+  | _                           => false
+
+def isDeterminataAdUnumPot : ExemplarPotentiae → Bool
+  | .potIrascibilisBrutiSecundumSe => true
+  | .potSensitivaExterior          => true
+  | .potNaturalisAdUnum            => true
+  | _                              => false
+
+def origoOfHabitus : ExemplarHabitus → Option OrigoVirtutis
+  | .virtusIustitiaeInfusa    => some .infusaADeo
+  | .virtusCaritatis          => some .infusaADeo
+  | .habitusIntellectus       => some .acquisitaPerActus
+  | .habitusScientiae         => some .acquisitaPerActus
+  | .habitusSapientiae        => some .acquisitaPerActus
+  | .habitusArtis             => some .acquisitaPerActus
+  | .virtusPrudentiae         => some .acquisitaPerActus
+  | .virtusEubuliae           => some .acquisitaPerActus
+  | .virtusSynesis            => some .acquisitaPerActus
+  | .virtusGnomes             => some .acquisitaPerActus
+  | .virtusIustitiaeAcquisita => some .acquisitaPerActus
+  | .virtusFortitudinis       => some .acquisitaPerActus
+  | .virtusTemperantiae       => some .acquisitaPerActus
+  | _                         => none
+
+def genusVirtutisOfHabitus : ExemplarHabitus → Option GenusVirtutis
+  | .habitusIntellectus       => some .intellectualis
+  | .habitusScientiae         => some .intellectualis
+  | .habitusSapientiae        => some .intellectualis
+  | .habitusArtis             => some .intellectualis
+  | .virtusPrudentiae         => some .intellectualis
+  | .virtusEubuliae           => some .intellectualis
+  | .virtusSynesis            => some .intellectualis
+  | .virtusGnomes             => some .intellectualis
+  | .virtusIustitiaeAcquisita => some .moralis
+  | .virtusIustitiaeInfusa    => some .moralis
+  | .virtusFortitudinis       => some .moralis
+  | .virtusTemperantiae       => some .moralis
+  | .virtusCaritatis          => some .theologica
+  | _                         => none
+
+def speciesIntellectOfHabitus : ExemplarHabitus → Option SpeciesHabitusIntellectualis
+  | .habitusIntellectus => some .intellectusPrincipiorum
+  | .habitusScientiae   => some .scientia
+  | .habitusSapientiae  => some .sapientia
+  | .habitusArtis       => some .ars
+  | .virtusPrudentiae   => some .prudentia
+  | _                   => none
+
+def agentHasIntellectual (s : RationalAgentState) (sp : SpeciesHabitusIntellectualis) : Bool :=
+  if s.graceAndHabits.acquiredJustice then
+    match sp with
+    | .prudentia               => true
+    | .intellectusPrincipiorum => true
+    | .sapientia               => s.graceAndHabits.infusedVirtues
+    | .scientia                => s.graceAndHabits.infusedVirtues
+    | .ars                     => false
+  else
+    match sp with
+    | .prudentia               => false
+    | .intellectusPrincipiorum => s.personId == 2
+    | .sapientia               => s.personId == 3
+    | .scientia                => s.personId == 4
+    | .ars                     => s.personId == 5
+
+/-- Canonical adjudicated state witness grounded in `Ω₀`, `omega0Ontologia`, and `omega0OrdoModalis`. -/
+@[reducible] def witnessState :
+    I_II_Q54_Q58_DeHabitibusEtVirtutibusState EntitasUniversi ExemplarHabitus ExemplarPotentiae where
+  ip                := defaultIP
+  ontologia         := omega0Ontologia
+  modalis           := omega0OrdoModalis
+  distinctioHabituum := {
+    idemRe           := fun h₁ h₂ => h₁ = h₂
+    differensRatione := fun h₁ h₂ => formalRatioOfHabitus h₁ ≠ formalRatioOfHabitus h₂
+  }
+  compositusExHabitibus := {
+    simpliciter  := fun _ => petrusViator = paulusViator
+    secundumQuid := fun r h => r = .ordinatioAdPluraObiecta ∧ h = .habitusScientiae
+  }
+  estVirtusPred := {
+    simpliciter  := fun c =>
+      match c with
+      | .habitus h => isVirtusSimpliciterHab h = true
+      | _          => petrusViator = paulusViator
+    secundumQuid := fun r c =>
+      match r, c with
+      | .denominatioPotentiaeVelActus, .potentia p => isIndeterminataPot p = true
+      | .denominatioPotentiaeVelActus, .actus g    => g = .actusHumanus
+      | .habitusEntitativus, .habitus h            => h = .sanitasEntitativa
+      | .mediantePotentia, .habitus h              => isVirtusSimpliciterHab h = true
+      | .secundumOrdinemAdPrincipalem, .habitus h  => h = .virtusIustitiaeAcquisita
+      | .ministerRationis, .habitus h              => h = .dispositioCogitativae
+      | .facultasBonaeOperationis, .habitus h      =>
+          h = .habitusIntellectus ∨ h = .habitusScientiae ∨
+          h = .habitusSapientiae ∨ h = .habitusArtis
+      | _, _ => petrusViator = paulusViator
+  }
+  definitioVirtutisPred := {
+    simpliciter  := fun h => origoOfHabitus h = some .infusaADeo
+    secundumQuid := fun r h => r = .virtusAcquisita ∧ origoOfHabitus h = some .acquisitaPerActus
+  }
+
+  ensHabitus := fun h =>
+    match h with
+    | .sanitasEntitativa => .albedoInhaerens
+    | _                  => .habitusQualitasInhaerens
+  modusHabitus := fun h =>
+    match h with
+    | .sanitasEntitativa => .entitativus
+    | _                  => .operativus
+  qualitasHabitus := fun h =>
+    match h with
+    | .vitiumIniustitiae => .malus
+    | _                  => .bonus
+  speciesPotentiae        := speciesOfPotentia
+  potentiaIndeterminata   := fun p => isIndeterminataPot p = true
+  determinataAdUnum       := fun p => isDeterminataAdUnumPot p = true
+  inestIn                 := fun h p => powerOfHabitus h = p
+  perfectioPotentiae      := fun h p => powerOfHabitus h = p ∧ h ≠ .vitiumIniustitiae
+  causalitasSubiecti      := fun h p m =>
+    m = .perSe ∧ powerOfHabitus h = p ∧ speciesOfPotentia p ≠ .essentiaAnimae
+  extenditurExAequo       := fun _ p₁ p₂ => p₁ = p₂
+  estPrincipalisSubiectum := fun p h => powerOfHabitus h = p
+  participatInOrdine      := fun p h => p = .potIrascibilisHumana ∧ h = .virtusIustitiaeAcquisita
+  habetRatioFormalis      := fun h r => formalRatioOfHabitus h = r
+  habetObiectumMateriale  := fun h u =>
+    ((h = .habitusScientiae ∨ h = .habitusSapientiae) ∧ u = .corpusNaturaleLapideum) ∨
+    (h = .habitusScientiae ∧ u = .animalIrrationaleBrutum)
+  principiumActivumHabitus := fun h =>
+    match origoOfHabitus h with
+    | some .infusaADeo => ⟨"operatio_divina_infusa"⟩
+    | _                => ⟨"actus_humanus_vel_natura"⟩
+  causaSpeciei            := fun _ => .perSe
+  eiusdemSpeciei          := fun h₁ h₂ =>
+    formalRatioOfHabitus h₁ = formalRatioOfHabitus h₂ ∧ h₁ = h₂
+  naturaSubiecti          := fun _ => ⟨.homo petrusViator⟩
+  conveniensNaturae       := fun h u => h ≠ .vitiumIniustitiae ∧ u = .homo petrusViator
+  repugnansNaturae        := fun h u => h = .vitiumIniustitiae ∧ u = .homo petrusViator
+  qualitasSimplex         := fun h => h ≠ .sanitasEntitativa
+
+  ordinaturAdGenusActus   := fun h g => h ≠ .sanitasEntitativa ∧ g = .actusHumanus
+  esseSubiecti            := fun _ => ⟨.homo petrusViator⟩
+  ordinaturAdEsse         := fun h e => h = .sanitasEntitativa ∧ e = .homo petrusViator
+  estVitium               := fun h => h = .vitiumIniustitiae
+  origoVirtutis           := origoOfHabitus
+  satisfacitCausam        := fun h c =>
+    match origoOfHabitus h, c with
+    | some .infusaADeo, _ => petrusViator.personId = 1
+    | some .acquisitaPerActus, .efficiensDeusSineNobis => petrusViator = paulusViator
+    | some .acquisitaPerActus, _ => petrusViator.personId = 1
+    | none, _ => petrusViator = paulusViator
+
+  facultasBonaeOp := fun h => h ≠ .vitiumIniustitiae ∧ h ≠ .sanitasEntitativa
+  bonusUsus       := fun h => isVirtusSimpliciterHab h = true
+  secundumSe      := fun p => p = .potIrascibilisBrutiSecundumSe
+  perParticipationemRationis := fun p =>
+    p = .potIrascibilisHumana ∨ p = .potConcupiscibilisHumana ∨ p = .potVoluntas
+  imperaturARatione := fun p =>
+    p = .potIrascibilisHumana ∨ p = .potConcupiscibilisHumana ∨ p = .potSensitivaInterior
+  estHabitusDispositivus := fun h => h = .dispositioCogitativae
+  genusVirtutis          := genusVirtutisOfHabitus
+  genusMoralis           := fun h =>
+    match h with
+    | .virtusIustitiaeAcquisita => some .iustitia
+    | .virtusIustitiaeInfusa    => some .iustitia
+    | .virtusFortitudinis       => some .fortitudo
+    | .virtusTemperantiae       => some .temperantia
+    | _                         => none
+  mediumVirtutis         := fun h =>
+    match h with
+    | .virtusIustitiaeAcquisita => some .mediumRei
+    | .virtusIustitiaeInfusa    => some .mediumRei
+    | .virtusFortitudinis       => some .mediumRationis
+    | .virtusTemperantiae       => some .mediumRationis
+    | _                         => none
+  ordinaturAdBonum := fun h u =>
+    ((h = .virtusIustitiaeAcquisita ∨ h = .virtusIustitiaeInfusa) ∧ u = .homo paulusViator) ∨
+    (h = .virtusCaritatis ∧ u = .deusActusPurus)
+  estBonumAlteriusVelCommune := fun u => u = .homo paulusViator
+  estIus                     := fun u => u = .homo paulusViator
+  estBonumDivinum            := fun u => u = .deusActusPurus
+
+  speciesIntellectualis := speciesIntellectOfHabitus
+  modusSpeculativus     := fun sp =>
+    match sp with
+    | .intellectusPrincipiorum => some .perSeNotumQuoadSeEtQuoadNos
+    | .scientia                => some .perAliudUltimaInGenere
+    | .sapientia               => some .perAliudUltimaSimpliciter
+    | .ars                     => none
+    | .prudentia               => none
+  estPerSeNotum := fun h =>
+    { quoadSe  := h = .habitusIntellectus
+      quoadNos := h = .habitusIntellectus }
+  estCognitaPerAliud       := fun h => h = .habitusScientiae ∨ h = .habitusSapientiae
+  estVeritasUltimaInGenere := fun h => h = .habitusScientiae
+  estVeritasUltimaOmnium   := fun h => h = .habitusSapientiae
+  ordoOperationis          := fun h =>
+    match h with
+    | .habitusArtis     => some .factibileTransiens
+    | .virtusPrudentiae => some .agibileImmanens
+    | _                 => none
+  requiritRectitudinemAppetitus := fun h => isVirtusSimpliciterHab h = true
+  parsPrudentiae := fun h =>
+    match h with
+    | .virtusEubuliae => some .eubulia
+    | .virtusSynesis  => some .synesis
+    | .virtusGnomes   => some .gnome
+    | _               => none
+  ordinaturAdActumPrudentiae := fun h act =>
+    (h = .virtusPrudentiae ∧ act = .imperium) ∨
+    (h = .virtusEubuliae ∧ act = .consilium) ∨
+    (h = .virtusSynesis ∧ act = .iudiciumSecundumLegesCommunes) ∨
+    (h = .virtusGnomes ∧ act = .iudiciumSecundumAltioraPrincipia)
+
+  exInclinationeMoris := fun h => genusVirtutisOfHabitus h = some .moralis
+  ordoImperii         := fun p =>
+    match p with
+    | .potIrascibilisHumana    => some .politicusEtRegalis
+    | .potConcupiscibilisHumana => some .politicusEtRegalis
+    | _                        => none
+  modusParticipandi := fun p =>
+    match p with
+    | .potIntellectusSpeculativus => .essentialiter
+    | .potIntellectusPracticus    => .essentialiter
+    | .potVoluntas                => .perParticipationem
+    | .potIrascibilisHumana       => .perParticipationem
+    | .potConcupiscibilisHumana   => .perParticipationem
+    | .potSensitivaInterior       => .perParticipationem
+    | _                           => .nonParticipans
+  errorSocraticus    := fun _ => petrusViator = paulusViator
+  estAgensRationalis := fun u => gradusOf u = .substantiaCompositaRationalis
+  statusViaeAgentis  := fun u =>
+    match u with
+    | .homo s => some s.statusViae
+    | _       => none
+  beneVivere              := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  estElectioRecta         := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  habetIntentioFinisRecta := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  habetRectaRatioMediorum := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  habetVirtutemMoralem    := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  habetVirtutemIntellectualem := fun u sp =>
+    ∃ s : RationalAgentState, u = .homo s ∧ agentHasIntellectual s sp = true
+  habetAppetitumRectificatum := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = true
+  corruptioAestimationisFinis := fun u =>
+    ∃ s : RationalAgentState, u = .homo s ∧ s.graceAndHabits.acquiredJustice = false
+
+  disputatio     := defaultDisputatio
+  disputatioEdge := fun art e => e ∈ (defaultDisputatio art).nexus
+
+private theorem witness_disputatioVerified (stId : String) :
+    disputatioVerified witnessState stId :=
+  ⟨rfl, fun _ => Iff.rfl, fun _ hNot hIn => hNot hIn⟩
+
+/-- `@non_trivial_witness`: `witnessUniverse` (`Ω₀`) and `witnessState` populate distinct rational agents
+(`petrusViator ≠ paulusViator`), distinct accident exemplars (`albedoInhaerens ≠ habitusQualitasInhaerens`),
+and distinct habit/power exemplars. -/
 theorem witness_distinct_agents :
     petrusViator ≠ paulusViator ∧
     witnessUniverse.agents.length > 1 ∧
-    EntitasUniversi.homo petrusViator ≠ EntitasUniversi.homo paulusViator ∧
-    omega0Ontologia.gradus EntitasUniversi.deusActusPurus ≠
-      omega0Ontologia.gradus EntitasUniversi.albedoInhaerens :=
-  ⟨omega0_non_trivial_agents,
-   by decide,
-   fun h => omega0_non_trivial_agents (EntitasUniversi.homo.inj h),
-   by decide⟩
+    EntitasUniversi.albedoInhaerens ≠ EntitasUniversi.habitusQualitasInhaerens ∧
+    ExemplarHabitus.virtusPrudentiae ≠ ExemplarHabitus.habitusArtis ∧
+    witnessUniverse = Ω₀ :=
+  ⟨omega0_non_trivial_agents, by decide, by decide, by decide, rfl⟩
 
-/-- Non-vacuous adjudicated state witness grounded in `Ω₀`, `petrusViator`, `paulusViator`,
-`omega0Ontologia`, the four non-bijective Disputatio graphs, and `defaultIP`. -/
-def witnessState : I_II_Q54_Q58_DeHabitibusEtVirtutibusState where
-  -- Q. 54: Distinction of habits
-  q54_a1_multi_habitus_in_una_potentia :=
-    petrusViator.graceAndHabits.acquiredJustice = true ∧
-    petrusViator.graceAndHabits.synderesis = true ∧
-    SpeciesHabitusIntellectualis.scientia ≠ SpeciesHabitusIntellectualis.sapientia
-  q54_a1_potentia_indeterminata_requiritur :=
-    omega0Ontologia.habetPotentiamPass (EntitasUniversi.homo petrusViator) ∧
-    omega0Ontologia.gradus (EntitasUniversi.homo petrusViator) =
-      GradusEntis.substantiaCompositaRationalis
-  q54_a2_distinction_per_se_tres_causae :=
-    RatioSpecieiHabitus.principiumActivum ≠ RatioSpecieiHabitus.naturaConveniensVelNon ∧
-    RatioSpecieiHabitus.naturaConveniensVelNon ≠ RatioSpecieiHabitus.ratioFormalisObiecti ∧
-    RatioSpecieiHabitus.principiumActivum ≠ RatioSpecieiHabitus.ratioFormalisObiecti
-  q54_a2_ratio_formalis_non_solum_materialis :=
-    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
-    RatioSpecieiHabitus.ratioFormalisObiecti ≠ RatioSpecieiHabitus.principiumActivum
-  q54_a3_divisio_bonum_malum_secundum_naturam :=
-    QualitasMoralisHabitus.bonus ≠ QualitasMoralisHabitus.malus ∧
-    petrusViator.graceAndHabits.acquiredJustice = true ∧
-    paulusViator.graceAndHabits.acquiredJustice = false
-  q54_a3_bonus_malus_specie_distincti :=
-    QualitasMoralisHabitus.bonus ≠ QualitasMoralisHabitus.malus
-  q54_a4_habitus_operativus_qualitas_simplex :=
-    omega0Ontologia.gradus EntitasUniversi.albedoInhaerens = GradusEntis.accidensInhaerens ∧
-    omega0Ontologia.inhaerentiaActualis EntitasUniversi.albedoInhaerens
-  q54_a4_multiplicitas_obiectorum_secundum_quid :=
-    RespectusHabitus.ordinatioAdPluraObiecta ≠ RespectusHabitus.habitusEntitativus ∧
-    ModusHabitus.operativus ≠ ModusHabitus.entitativus
-
-  -- Q. 55: Essence and definition of virtue
-  q55_a1_virtus_humana_est_habitus :=
-    petrusViator.graceAndHabits.synderesis = true ∧
-    paulusViator.graceAndHabits.synderesis = true ∧
-    omega0Ontologia.aptitudoAdSubiectum EntitasUniversi.albedoInhaerens
-  q55_a1_potentia_ad_unum_non_subiectum :=
-    SpeciesPotentiaeAnimae.intellectusPracticus ≠ SpeciesPotentiaeAnimae.apprehensivaSensitivaExterior ∧
-    omega0Ontologia.gradus EntitasUniversi.panisSubstantia = GradusEntis.substantiaCorporeaBruta
-  q55_a1_potentia_vel_actus_secundum_quid :=
-    RespectusHabitus.denominatioPotentiaeVelActus ≠ RespectusHabitus.habitusEntitativus
-  q55_a2_virtus_est_habitus_operativus :=
-    ModusHabitus.operativus ≠ ModusHabitus.entitativus ∧
-    GenusActus.actusHumanus ≠ GenusActus.actusHominis
-  q55_a2_habitus_entitativus_secundum_quid :=
-    RespectusHabitus.habitusEntitativus ≠ RespectusHabitus.virtusAcquisita
-  q55_a3_virtus_est_habitus_bonus :=
-    petrusViator.graceAndHabits.charity = true ∧
-    (stepActus petrusViator true false).graceAndHabits.acquiredJustice = true
-  q55_a3_habitus_ad_malum_est_vitium :=
-    QualitasMoralisHabitus.malus ≠ QualitasMoralisHabitus.bonus ∧
-    (stepActus petrusViator false true).graceAndHabits.charity = false
-  q55_a4_definitio_quattuor_causae_infusa :=
-    CausaVirtutis.formalisBonaQualitas ≠ CausaVirtutis.materialisMens ∧
-    CausaVirtutis.finalisRecteVivere ≠ CausaVirtutis.efficiensDeusSineNobis ∧
-    (stepGratia paulusViator).graceAndHabits.infusedVirtues = true
-  q55_a4_virtus_acquisita_sine_clause_sine_nobis :=
-    OrigoVirtutis.infusaADeo ≠ OrigoVirtutis.acquisitaPerActus ∧
-    RespectusHabitus.virtusAcquisita ≠ RespectusHabitus.habitusEntitativus ∧
-    (stepActus paulusViator true false).graceAndHabits.acquiredJustice = true ∧
-    (stepActus paulusViator true false).graceAndHabits.infusedVirtues = false
-
-  -- Q. 56: Subjects of virtue
-  q56_a1_subiectum_virtutis_est_potentia_per_se :=
-    SpeciesPotentiaeAnimae.voluntas ≠ SpeciesPotentiaeAnimae.essentiaAnimae ∧
-    CausalitasModus.perSe ≠ CausalitasModus.perAccidens
-  q56_a1_essentia_animae_radicaliter_secundum_quid :=
-    RespectusHabitus.mediantePotentia ≠ RespectusHabitus.habitusEntitativus ∧
-    SpeciesPotentiaeAnimae.essentiaAnimae ≠ SpeciesPotentiaeAnimae.intellectusPracticus
-  q56_a2_non_ex_aequo_in_pluribus_potentiis :=
-    SpeciesPotentiaeAnimae.intellectusSpeculativus ≠ SpeciesPotentiaeAnimae.voluntas ∧
-    SpeciesPotentiaeAnimae.irascibilis ≠ SpeciesPotentiaeAnimae.concupiscibilis
-  q56_a2_secundum_ordinem_participative :=
-    RespectusHabitus.secundumOrdinemAdPrincipalem ≠ RespectusHabitus.mediantePotentia ∧
-    ModusParticipandiRationem.perParticipationem ≠ ModusParticipandiRationem.essentialiter
-  q56_a3_intellectus_facultas_vs_usus :=
-    RespectusHabitus.facultasBonaeOperationis ≠ RespectusHabitus.ministerRationis ∧
-    SpeciesPotentiaeAnimae.intellectusSpeculativus ≠ SpeciesPotentiaeAnimae.intellectusPracticus
-  q56_a3_prudentia_in_intellectu_simpliciter :=
-    SpeciesHabitusIntellectualis.prudentia ≠ SpeciesHabitusIntellectualis.ars ∧
-    SpeciesHabitusIntellectualis.prudentia ≠ SpeciesHabitusIntellectualis.scientia
-  q56_a4_irascibilis_concupiscibilis_participatio :=
-    ModusParticipandiRationem.perParticipationem ≠ ModusParticipandiRationem.nonParticipans ∧
-    SpeciesPotentiaeAnimae.irascibilis ≠ SpeciesPotentiaeAnimae.concupiscibilis
-  q56_a4_fortitudo_temperantia_medium_rationis :=
-    GenusVirtutisMoralis.fortitudo ≠ GenusVirtutisMoralis.temperantia ∧
-    MediumVirtutis.mediumRationis ≠ MediumVirtutis.mediumRei
-  q56_a5_sensitiva_apprehensiva_non_simpliciter :=
-    SpeciesPotentiaeAnimae.apprehensivaSensitivaInterior ≠
-      SpeciesPotentiaeAnimae.apprehensivaSensitivaExterior ∧
-    SpeciesPotentiaeAnimae.apprehensivaSensitivaExterior ≠
-      SpeciesPotentiaeAnimae.intellectusPracticus
-  q56_a5_interior_dispositiva_minister_rationis :=
-    RespectusHabitus.ministerRationis ≠ RespectusHabitus.facultasBonaeOperationis
-  q56_a6_voluntas_ad_alteritatem_vel_divinum :=
-    petrusViator ≠ paulusViator ∧
-    petrusViator.graceAndHabits.acquiredJustice = true ∧
-    petrusViator.graceAndHabits.charity = true
-  q56_a6_iustitia_medium_rei_et_caritas :=
-    GenusVirtutisMoralis.iustitia ≠ GenusVirtutisMoralis.fortitudo ∧
-    GenusVirtutisMoralis.iustitia ≠ GenusVirtutisMoralis.temperantia ∧
-    MediumVirtutis.mediumRei ≠ MediumVirtutis.mediumRationis
-
-  -- Q. 57: Intellectual virtues and prudence
-  q57_a1_speculativi_secundum_quid_facultas :=
-    RespectusHabitus.facultasBonaeOperationis ≠ RespectusHabitus.denominatioPotentiaeVelActus ∧
-    SpeciesHabitusIntellectualis.scientia ≠ SpeciesHabitusIntellectualis.prudentia
-  q57_a1_speculativi_non_garantizant_bonus_usus :=
-    paulusViator.graceAndHabits.synderesis = true ∧
-    paulusViator.graceAndHabits.charity = false
-  q57_a2_tres_speculativi_intellectus_scientia_sapientia :=
-    ModusCognoscendiVerum.perSeNotumQuoadSeEtQuoadNos ≠ ModusCognoscendiVerum.perAliudUltimaInGenere ∧
-    ModusCognoscendiVerum.perAliudUltimaInGenere ≠ ModusCognoscendiVerum.perAliudUltimaSimpliciter ∧
-    ModusCognoscendiVerum.perSeNotumQuoadSeEtQuoadNos ≠ ModusCognoscendiVerum.perAliudUltimaSimpliciter
-  q57_a2_ars_et_prudentia_non_speculativi :=
-    SpeciesHabitusIntellectualis.ars ≠ SpeciesHabitusIntellectualis.intellectusPrincipiorum ∧
-    SpeciesHabitusIntellectualis.prudentia ≠ SpeciesHabitusIntellectualis.sapientia ∧
-    SpeciesHabitusIntellectualis.ars ≠ SpeciesHabitusIntellectualis.scientia
-  q57_a3_ars_recta_ratio_factibilium :=
-    OrdoOperationis.factibileTransiens ≠ OrdoOperationis.agibileImmanens
-  q57_a3_ars_secundum_quid_non_simpliciter :=
-    SpeciesHabitusIntellectualis.ars ≠ SpeciesHabitusIntellectualis.prudentia ∧
-    RespectusHabitus.facultasBonaeOperationis ≠ RespectusHabitus.virtusAcquisita
-  q57_a4_prudentia_recta_ratio_agibilium :=
-    OrdoOperationis.agibileImmanens ≠ OrdoOperationis.factibileTransiens
-  q57_a4_prudentia_specie_distincta_ab_arte :=
-    SpeciesHabitusIntellectualis.prudentia ≠ SpeciesHabitusIntellectualis.ars ∧
-    OrdoOperationis.agibileImmanens ≠ OrdoOperationis.factibileTransiens
-  q57_a5_prudentia_necessaria_ex_suppositione :=
-    petrusViator.statusViae = StatusViae.inVia ∧
-    paulusViator.statusViae = StatusViae.inVia ∧
-    (∃ (O : OrdoModalis) (p : Prop), O.conveniens p ∧ ¬ O.necessariumAbsolute p)
-  q57_a5_electio_recta_requirit_prudentiam :=
-    ActusPrudentiae.imperium ≠ ActusPrudentiae.consilium ∧
-    petrusViator.graceAndHabits.acquiredJustice = true
-  q57_a6_eubulia_synesis_gnome_distinctae :=
-    PartesPotentialesPrudentiae.eubulia ≠ PartesPotentialesPrudentiae.synesis ∧
-    PartesPotentialesPrudentiae.synesis ≠ PartesPotentialesPrudentiae.gnome ∧
-    PartesPotentialesPrudentiae.eubulia ≠ PartesPotentialesPrudentiae.gnome
-  q57_a6_subordinatae_imperio_prudentiae :=
-    ActusPrudentiae.consilium ≠ ActusPrudentiae.imperium ∧
-    ActusPrudentiae.iudiciumSecundumLegesCommunes ≠ ActusPrudentiae.imperium ∧
-    ActusPrudentiae.iudiciumSecundumAltioraPrincipia ≠ ActusPrudentiae.imperium
-
-  -- Q. 58: Distinction and interdependence of moral and intellectual virtues
-  q58_a1_non_omnis_virtus_est_moralis :=
-    GenusVirtutis.intellectualis ≠ GenusVirtutis.moralis
-  q58_a1_moralis_ex_inclinatione_appetitus :=
-    ModusParticipandiRationem.perParticipationem ≠ ModusParticipandiRationem.essentialiter ∧
-    SpeciesPotentiaeAnimae.voluntas ≠ SpeciesPotentiaeAnimae.intellectusSpeculativus
-  q58_a2_principatus_politicus_et_regalis :=
-    OrdoImperiiRationis.politicusEtRegalis ≠ OrdoImperiiRationis.despoticus
-  q58_a2_distinctio_realis_moralis_intellectualis :=
-    GenusVirtutis.moralis ≠ GenusVirtutis.intellectualis ∧
-    ModusParticipandiRationem.perParticipationem ≠ ModusParticipandiRationem.essentialiter
-  q58_a2_refutatio_socratismi :=
-    OrdoImperiiRationis.politicusEtRegalis ≠ OrdoImperiiRationis.despoticus ∧
-    GenusVirtutis.moralis ≠ GenusVirtutis.intellectualis ∧
-    paulusViator.graceAndHabits.synderesis = true ∧
-    paulusViator.graceAndHabits.acquiredJustice = false
-  q58_a3_divisio_sufficienter_intellectualis_moralis :=
-    GenusVirtutis.intellectualis ≠ GenusVirtutis.moralis ∧
-    GenusVirtutis.moralis ≠ GenusVirtutis.theologica ∧
-    GenusVirtutis.intellectualis ≠ GenusVirtutis.theologica
-  q58_a3_theologicae_supra_naturam_humanam :=
-    GenusVirtutis.theologica ≠ GenusVirtutis.moralis ∧
-    GenusVirtutis.theologica ≠ GenusVirtutis.intellectualis ∧
-    petrusViator.graceAndHabits.infusedVirtues = true ∧
-    paulusViator.graceAndHabits.infusedVirtues = false
-  q58_a4_moralis_sine_sapientia_scientia_arte :=
-    petrusViator.graceAndHabits.acquiredJustice = true ∧
-    SpeciesHabitusIntellectualis.prudentia ≠ SpeciesHabitusIntellectualis.sapientia ∧
-    SpeciesHabitusIntellectualis.prudentia ≠ SpeciesHabitusIntellectualis.scientia ∧
-    SpeciesHabitusIntellectualis.prudentia ≠ SpeciesHabitusIntellectualis.ars
-  q58_a4_moralis_requirit_prudentiam_intellectum :=
-    petrusViator.graceAndHabits.acquiredJustice = true ∧
-    petrusViator.graceAndHabits.synderesis = true ∧
-    (∀ (pMoral pPrud : Prop), (pMoral → pPrud) → pMoral → pPrud)
-  q58_a5_aliae_intellectuales_sine_morali :=
-    paulusViator.graceAndHabits.synderesis = true ∧
-    paulusViator.graceAndHabits.acquiredJustice = false ∧
-    SpeciesHabitusIntellectualis.intellectusPrincipiorum ≠ SpeciesHabitusIntellectualis.prudentia
-  q58_a5_prudentia_requirit_moralem_rectum_appetitum :=
-    petrusViator.graceAndHabits.acquiredJustice = true ∧
-    petrusViator.graceAndHabits.charity = true ∧
-    (∀ (pMoral pPrud : Prop), (pMoral → pPrud) → (pPrud → pMoral) → (pMoral ↔ pPrud))
-
-  -- Non-bijective Disputatio map and IP-0541..IP-0545 bridge premises
-  disputatio := defaultDisputatio
-  ip := defaultIP
-
-/-- Proof that `witnessState` satisfies the full restrictive `RespondeoBody` across all 25
-articles, the four non-bijective Disputatio graphs, and `IP-0541`..`IP-0545`. -/
+/-- External Spine Contract: proves `witnessState` satisfies the full restrictive `RespondeoBody` across all 25 articles. -/
 theorem witness_satisfies_body :
     FormalSumma.Adjudicated.I_II_Q54_Q58_DeHabitibusEtVirtutibus.RespondeoBody witnessState := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · -- RespondeoQ54
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨rfl, rfl, fun h => SpeciesHabitusIntellectualis.noConfusion h⟩
-    · exact ⟨fun h => EntitasUniversi.noConfusion h, rfl⟩
-    · exact ⟨by decide, by decide, by decide⟩
-    · exact ⟨fun h => CausalitasModus.noConfusion h, by decide⟩
-    · exact ⟨by decide, rfl, rfl⟩
-    · exact fun h => QualitasMoralisHabitus.noConfusion h
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨by decide, by decide⟩
-  · -- RespondeoQ55
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨rfl, rfl, omega0Ontologia.accidens_aptitudo _ (Or.inl rfl)⟩
-    · exact ⟨by decide, rfl⟩
-    · exact fun h => RespectusHabitus.noConfusion h
-    · exact ⟨by decide, fun h => GenusActus.noConfusion h⟩
-    · exact fun h => RespectusHabitus.noConfusion h
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨by decide, rfl⟩
-    · exact ⟨by decide, by decide, rfl⟩
-    · exact ⟨by decide, by decide, rfl, rfl⟩
-  · -- RespondeoQ56
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨by decide, fun h => CausalitasModus.noConfusion h⟩
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨by decide, fun h => MediumVirtutis.noConfusion h⟩
-    · exact ⟨by decide, by decide⟩
-    · exact fun h => RespectusHabitus.noConfusion h
-    · exact ⟨omega0_non_trivial_agents, rfl, rfl⟩
-    · exact ⟨by decide, by decide, fun h => MediumVirtutis.noConfusion h⟩
-  · -- RespondeoQ57
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨rfl, rfl⟩
-    · exact ⟨by decide, by decide, by decide⟩
-    · exact ⟨by decide, by decide, by decide⟩
-    · exact fun h => OrdoOperationis.noConfusion h
-    · exact ⟨by decide, by decide⟩
-    · exact fun h => OrdoOperationis.noConfusion h
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨rfl, rfl, conveniens_non_est_necessariumAbsolute⟩
-    · exact ⟨by decide, rfl⟩
-    · exact ⟨by decide, by decide, by decide⟩
-    · exact ⟨by decide, by decide, by decide⟩
-  · -- RespondeoQ58
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact fun h => GenusVirtutis.noConfusion h
-    · exact ⟨by decide, by decide⟩
-    · exact fun h => OrdoImperiiRationis.noConfusion h
-    · exact ⟨by decide, by decide⟩
-    · exact ⟨by decide, by decide, rfl, rfl⟩
-    · exact ⟨by decide, by decide, by decide⟩
-    · exact ⟨by decide, by decide, rfl, rfl⟩
-    · exact ⟨rfl, by decide, by decide, by decide⟩
-    · exact ⟨rfl, rfl, fun _ _ h hm => h hm⟩
-    · exact ⟨rfl, rfl, by decide⟩
-    · exact ⟨rfl, rfl, fun _ _ hMP hPM => ⟨hMP, hPM⟩⟩
-  · -- DisputatioSoundness
-    exact ⟨rfl, rfl, rfl, rfl⟩
-  · -- ImplicitPremisesHold
-    exact defaultIP_all_hold
+  refine ⟨?_, ?_, ?_, ?_, ?_, defaultIP_all_hold⟩
+  · -- RespondeoQ54 (q54.a1 .. q54.a4)
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · -- q54.a1
+      refine ⟨?_, ?_, ?_, ?_, witness_disputatioVerified _⟩
+      · intro h; cases h <;> exact ⟨rfl, trivial, rfl⟩
+      · exact ⟨.potIntellectusSpeculativus, .habitusScientiae, .habitusSapientiae,
+          formalRatioOfHabitus .habitusScientiae, formalRatioOfHabitus .habitusSapientiae,
+          by decide, by decide, rfl, rfl, rfl, rfl, rfl, by decide⟩
+      · rintro p ⟨h₁, h₂, hNe, rfl, hEq⟩
+        dsimp [witnessState] at hEq
+        cases h₁ <;> cases h₂ <;> first | exact False.elim (hNe rfl) | (cases hEq; try rfl)
+      · intro h₁ h₂ p r₁ r₂ _ _ _ _ hr₁ hr₂ hNe hSpec
+        subst hr₁; subst hr₂
+        exact hNe hSpec.1
+    · -- q54.a2
+      refine ⟨rfl, rfl, rfl, ?_, ?_, witness_disputatioVerified _⟩
+      · intro h₁ h₂ r₁ r₂ _ _ hr₁ hr₂ hDisj hSpec
+        subst hr₁; subst hr₂
+        rcases hSpec with ⟨hRatEq, rfl⟩
+        rcases hDisj with hNe | hNe | hNe
+        · exact hNe hRatEq
+        · exact hNe rfl
+        · exact hNe rfl
+      · exact ⟨.habitusScientiae, .habitusSapientiae, .corpusNaturaleLapideum,
+          formalRatioOfHabitus .habitusScientiae, formalRatioOfHabitus .habitusSapientiae,
+          rfl, rfl, Or.inl ⟨Or.inl rfl, rfl⟩, Or.inl ⟨Or.inr rfl, rfl⟩,
+          rfl, rfl, by decide, by decide⟩
+    · -- q54.a3
+      refine ⟨?_, ?_, ⟨.virtusIustitiaeAcquisita, .vitiumIniustitiae, rfl, rfl, by decide⟩,
+        witness_disputatioVerified _⟩
+      · intro h; cases h <;> decide
+      · intro h₁ h₂ hB₁ hM₂ ⟨_, hEq⟩
+        subst hEq; rw [hB₁] at hM₂; cases hM₂
+    · -- q54.a4
+      refine ⟨?_, ?_, witness_disputatioVerified _⟩
+      · intro h hOp
+        cases h <;> try cases hOp
+        all_goals exact ⟨by decide, omega0_non_trivial_agents⟩
+      · exact ⟨.habitusScientiae, .corpusNaturaleLapideum, .animalIrrationaleBrutum,
+          formalRatioOfHabitus .habitusScientiae, rfl, by decide,
+          Or.inl ⟨Or.inl rfl, rfl⟩, Or.inr ⟨rfl, rfl⟩, rfl,
+          omega0_non_trivial_agents, ⟨rfl, rfl⟩⟩
+  · -- RespondeoQ55 (q55.a1 .. q55.a4)
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · -- q55.a1
+      refine ⟨?_, ?_, ⟨.potIntellectusPracticus, rfl, rfl, rfl⟩,
+        ⟨.potNaturalisAdUnum, rfl⟩, ?_, witness_disputatioVerified _⟩
+      · intro x hSimp
+        cases x with
+        | habitus v =>
+            refine ⟨v, powerOfHabitus v, rfl, rfl, ?_, ?_, rfl, ?_⟩
+            · cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;> rfl
+            · cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;> decide
+            · cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;> decide
+        | potentia _ => exact False.elim (omega0_non_trivial_agents hSimp)
+        | actus _    => exact False.elim (omega0_non_trivial_agents hSimp)
+      · intro x hSec hSimp
+        cases x with
+        | habitus _  => exact omega0_non_trivial_agents hSec
+        | potentia _ => exact omega0_non_trivial_agents hSimp
+        | actus _    => exact omega0_non_trivial_agents hSimp
+      · intro p hDet
+        refine ⟨?_, ?_⟩
+        · cases p <;> simp [isDeterminataAdUnumPot] at hDet <;> decide
+        · rintro ⟨v, rfl, hSimp⟩
+          cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;>
+            simp [powerOfHabitus, isDeterminataAdUnumPot] at hDet
+    · -- q55.a2
+      refine ⟨?_, ⟨.sanitasEntitativa, rfl, by decide, rfl⟩, ?_, witness_disputatioVerified _⟩
+      · intro v hSimp
+        cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;> decide
+      · intro h hEnt
+        cases h <;> try cases hEnt
+        exact ⟨by decide, ⟨.homo petrusViator, ⟨rfl, rfl⟩, rfl⟩, fun _ => rfl⟩
+    · -- q55.a3
+      refine ⟨?_, ?_, witness_disputatioVerified _⟩
+      · intro v hSimp
+        cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;> decide
+      · intro h hMal
+        cases h <;> try cases hMal
+        exact ⟨rfl, by decide⟩
+    · -- q55.a4
+      refine ⟨⟨.virtusIustitiaeInfusa, .virtusIustitiaeAcquisita, rfl, rfl⟩,
+        ?_, ?_, witness_disputatioVerified _⟩
+      · intro v hInf
+        cases v <;> try cases hInf
+        all_goals exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+      · intro v hAcq
+        cases v <;> try cases hAcq
+        all_goals exact ⟨by decide, ⟨rfl, rfl⟩, rfl, rfl, rfl, omega0_non_trivial_agents⟩
+  · -- RespondeoQ56 (q56.a1 .. q56.a6)
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    · -- q56.a1
+      refine ⟨⟨.potEssentiaAnimae, rfl⟩, ?_, witness_disputatioVerified _⟩
+      intro v hSimp
+      refine ⟨⟨powerOfHabitus v, ?_, rfl, ⟨rfl, ?_⟩, rfl, rfl, ?_⟩, ?_⟩
+      · cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;> decide
+      · cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;> decide
+      · cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;> decide
+      · intro e he
+        exact ⟨fun hC => hC.2.2 he, hSimp⟩
+    · -- q56.a2
+      refine ⟨fun _ _ _ hNe hEq => hNe hEq,
+        ⟨.virtusIustitiaeAcquisita, .potVoluntas, .potIrascibilisHumana,
+          by decide, rfl, rfl, ⟨rfl, rfl⟩, rfl⟩,
+        witness_disputatioVerified _⟩
+    · -- q56.a3
+      refine ⟨⟨.potIntellectusSpeculativus, .habitusScientiae,
+          rfl, rfl, ⟨by decide, by decide⟩, by decide, Or.inr (Or.inl rfl), by decide⟩,
+        ⟨.potIntellectusPracticus, .virtusPrudentiae,
+          rfl, rfl, rfl, ⟨by decide, by decide⟩, rfl, rfl⟩,
+        witness_disputatioVerified _⟩
+    · -- q56.a4
+      refine ⟨⟨.potIrascibilisBrutiSecundumSe, Or.inl rfl, rfl, by decide⟩,
+        ?_,
+        ⟨.potIrascibilisHumana, .potConcupiscibilisHumana, .virtusFortitudinis, .virtusTemperantiae,
+          rfl, Or.inl rfl, Or.inl rfl, rfl, rfl, rfl, rfl,
+          rfl, Or.inr (Or.inl rfl), Or.inr (Or.inl rfl), rfl, rfl, rfl, rfl⟩,
+        witness_disputatioVerified _⟩
+      intro p hp
+      refine ⟨?_, ?_⟩
+      · rintro ⟨rfl, _⟩ ⟨v, hIn, hSimp⟩
+        cases v <;> simp [powerOfHabitus] at hIn <;>
+          simp [isVirtusSimpliciterHab] at hSimp
+      · rintro ⟨hPart, _⟩
+        cases p <;> simp [speciesOfPotentia] at hp hPart
+        · exact ⟨.virtusFortitudinis, rfl, rfl, rfl⟩
+        · exact ⟨.virtusTemperantiae, rfl, rfl, rfl⟩
+    · -- q56.a5
+      refine ⟨?_,
+        ⟨.potSensitivaInterior, .potSensitivaExterior, .dispositioCogitativae,
+          rfl, rfl, Or.inr (Or.inr rfl), rfl, rfl, rfl⟩,
+        witness_disputatioVerified _⟩
+      intro p v hp hIn hSimp
+      subst hIn
+      cases v <;> simp [isVirtusSimpliciterHab] at hSimp <;>
+        simp [powerOfHabitus, speciesOfPotentia] at hp
+    · -- q56.a6
+      exact ⟨⟨.potVoluntas, .virtusIustitiaeAcquisita, .virtusCaritatis, .homo paulusViator, .deusActusPurus,
+        rfl, rfl, rfl, rfl, rfl, rfl, rfl, Or.inl ⟨Or.inl rfl, rfl⟩,
+        rfl, rfl, rfl, rfl, rfl, Or.inr ⟨rfl, rfl⟩⟩,
+        witness_disputatioVerified _⟩
+  · -- RespondeoQ57 (q57.a1 .. q57.a6)
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    · -- q57.a1
+      refine ⟨?_, witness_disputatioVerified _⟩
+      intro v sp hSp hSpec
+      cases v <;> simp [speciesIntellectOfHabitus] at hSp
+      all_goals
+        subst hSp
+        rcases hSpec with h | h | h <;> try cases h
+        try exact ⟨⟨by decide, by decide⟩, by decide, by decide, by decide⟩
+    · -- q57.a2
+      refine ⟨rfl, rfl, rfl, rfl, rfl, ?_,
+        ⟨.habitusIntellectus, .habitusScientiae, .habitusSapientiae,
+          by decide, by decide, by decide, rfl, rfl, rfl⟩,
+        witness_disputatioVerified _⟩
+      intro v hSpec
+      rcases hSpec with h | h | h <;> cases v <;> try cases h
+      all_goals decide
+    · -- q57.a3
+      refine ⟨⟨.habitusArtis, rfl⟩, ?_, witness_disputatioVerified _⟩
+      intro vA hArs
+      cases vA <;> try cases hArs
+      exact ⟨rfl, ⟨by decide, by decide⟩, by decide, by decide, Or.inr (Or.inr (Or.inr rfl)), by decide⟩
+    · -- q57.a4
+      refine ⟨⟨.virtusPrudentiae, .habitusArtis, rfl, rfl⟩, ?_, witness_disputatioVerified _⟩
+      intro vP vA hP hA
+      cases vP <;> try cases hP
+      cases vA <;> try cases hA
+      exact ⟨rfl, rfl, rfl, by decide, rfl, rfl, by decide, by decide⟩
+    · -- q57.a5
+      refine ⟨⟨.homo petrusViator, rfl, rfl, ⟨petrusViator, rfl, rfl⟩⟩, ?_, witness_disputatioVerified _⟩
+      intro a ha _
+      have hImp : witnessState.beneVivere a →
+          witnessState.estElectioRecta a ∧ witnessState.habetVirtutemIntellectualem a .prudentia := by
+        rintro ⟨s, rfl, hJ⟩
+        refine ⟨⟨s, rfl, hJ⟩, ⟨s, rfl, ?_⟩⟩
+        simp [agentHasIntellectual, hJ]
+      exact ⟨hImp, id, hImp⟩
+    · -- q57.a6
+      exact ⟨⟨.virtusPrudentiae, .virtusEubuliae, .virtusSynesis, .virtusGnomes,
+        by decide, by decide, by decide, by decide, by decide, by decide,
+        rfl, Or.inl ⟨rfl, rfl⟩,
+        rfl, Or.inr (Or.inl ⟨rfl, rfl⟩), by decide,
+        rfl, Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)), by decide,
+        rfl, Or.inr (Or.inr (Or.inr ⟨rfl, rfl⟩)), by decide⟩,
+        witness_disputatioVerified _⟩
+  · -- RespondeoQ58 (q58.a1 .. q58.a5)
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · -- q58.a1
+      refine ⟨?_,
+        ⟨.habitusScientiae, .potIntellectusSpeculativus, rfl, rfl, Or.inl rfl⟩,
+        witness_disputatioVerified _⟩
+      intro v hMor
+      cases v <;> try cases hMor
+      all_goals exact ⟨rfl, powerOfHabitus _, rfl, by decide⟩
+    · -- q58.a2
+      refine ⟨?_, ?_, witness_disputatioVerified _⟩
+      · intro p hp hPart
+        cases p <;> simp [speciesOfPotentia] at hp hPart <;> decide
+      · intro vM vI pM pI hM hI hInM hInI
+        subst hInM; subst hInI
+        cases vM <;> try cases hM
+        all_goals
+          cases vI <;> try cases hI
+          all_goals exact ⟨rfl, rfl, by decide, by decide, by decide, omega0_non_trivial_agents⟩
+    · -- q58.a3
+      refine ⟨?_, ?_, witness_disputatioVerified _⟩
+      · intro v hAcq
+        cases v <;> try cases hAcq
+        all_goals decide
+      · intro v hTh
+        cases v <;> try cases hTh
+        exact ⟨rfl, by decide, by decide⟩
+    · -- q58.a4
+      refine ⟨?_, ?_, ?_, witness_disputatioVerified _⟩
+      · intro a _
+        exact ⟨fun h => ⟨h, h⟩, fun h => h.1⟩
+      · rintro a _ ⟨s, rfl, hJ⟩
+        refine ⟨⟨s, rfl, hJ⟩, ⟨s, rfl, hJ⟩, ⟨s, rfl, hJ⟩, ⟨s, rfl, ?_⟩, ⟨s, rfl, ?_⟩⟩ <;>
+          simp [agentHasIntellectual, hJ]
+      · refine ⟨.homo viatorMoralisSimplex, rfl, ⟨viatorMoralisSimplex, rfl, rfl⟩, ?_, ?_, ?_⟩
+        · rintro ⟨s, hs, hSp⟩; cases hs; cases hSp
+        · rintro ⟨s, hs, hSp⟩; cases hs; cases hSp
+        · rintro ⟨s, hs, hSp⟩; cases hs; cases hSp
+    · -- q58.a5
+      refine ⟨?_, ?_, ?_, ?_, ?_, witness_disputatioVerified _⟩
+      · refine ⟨.homo viatorSapiensTantum, rfl, ?_, ⟨viatorSapiensTantum, rfl, rfl⟩⟩
+        rintro ⟨s, hs, hJ⟩; cases hs; cases hJ
+      · refine ⟨.homo viatorSciensTantum, rfl, ?_, ⟨viatorSciensTantum, rfl, rfl⟩⟩
+        rintro ⟨s, hs, hJ⟩; cases hs; cases hJ
+      · refine ⟨.homo paulusViator, rfl, ?_, ⟨paulusViator, rfl, rfl⟩⟩
+        rintro ⟨s, hs, hJ⟩; cases hs; cases hJ
+      · refine ⟨.homo viatorArtifexTantum, rfl, ?_, ⟨viatorArtifexTantum, rfl, rfl⟩⟩
+        rintro ⟨s, hs, hJ⟩; cases hs; cases hJ
+      · rintro a _ ⟨s, rfl, hPrud⟩
+        have hJ : s.graceAndHabits.acquiredJustice = true := by
+          dsimp [agentHasIntellectual] at hPrud
+          cases h : s.graceAndHabits.acquiredJustice <;> simp [h] at hPrud
+          rfl
+        refine ⟨⟨s, rfl, hJ⟩, ?_, ⟨s, rfl, hJ⟩⟩
+        rintro ⟨s', hs', hNotJ⟩
+        cases hs'
+        rw [hJ] at hNotJ
+        cases hNotJ
 
-/-- End-to-end instantiation certifying consistency of the adjudicated habit-and-virtue corpus
-with `ModernDetachedCosmology` via `witnessState`. -/
+/-- End-to-end physics-invariance instantiation certifying consistency of `witnessState` with `ModernDetachedCosmology`. -/
 theorem witness_instantiates_physics_invariance :
-    witnessState.q54_a1_multi_habitus_in_una_potentia ∧
-    witnessState.q58_a5_prudentia_requirit_moralem_rectum_appetitum ∧
+    thesis_I_II_q54_a1 witnessState ∧
+    thesis_I_II_q58_a5 witnessState ∧
     ¬ @PhysicalCosmologyPremisesI_II_Q54_Q58_DeHabitibusEtVirtutibus.ip_phys_0541_elemental_bodily_disposition_analogy
       ModernDetachedCosmology detachedPhysIP :=
   respondeo_independent_of_phys_cosmology witnessState witness_satisfies_body

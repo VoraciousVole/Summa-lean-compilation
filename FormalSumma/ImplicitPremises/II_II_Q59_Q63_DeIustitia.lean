@@ -114,4 +114,41 @@ theorem witness_moderna :
     @PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia ModernDetachedCosmology :=
   @invarians_cosmologia_de_iustitia ModernDetachedCosmology
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0592` .. `bridge_ip_0595`) -/
+
+/-- Deductive bridge for `IP-0592`: *volenti non fit iniuria* denies suffering injustice `simpliciter` while distinguishing `perAccidens` (`≠ perSe`) harm (`distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0592_volenti_non_fit_iniuria_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesII_II_Q59_Q63_DeIustitia) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (m : CausalitasModus)
+    (hIP : P.ip0592_volenti_non_fit_iniuria)
+    (hVol : P.ip0592_volenti_non_fit_iniuria →
+      m = CausalitasModus.perAccidens ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    m ≠ CausalitasModus.perSe ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hVol hIP with ⟨hm, hNS, hSec⟩
+  rw [hm]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0593`: *epikeia* corrects defective universal positive statutes (`iusPositivum`) by recourse to `iusNaturale` and separates `conclusioExPrincipiis` from `determinatio`. -/
+theorem bridge_ip_0593_epikeia_ius_naturale
+    (P : ImplicitPremisesII_II_Q59_Q63_DeIustitia) (sp : SpeciesIuris) (d : DerivatioLegis)
+    (hIP : P.ip0593_epikeia_defectus_legis_universalis)
+    (hEp : P.ip0593_epikeia_defectus_legis_universalis →
+      sp = SpeciesIuris.iusNaturale ∧ d = DerivatioLegis.determinatio) :
+    sp ≠ SpeciesIuris.iusPositivum ∧ d ≠ DerivatioLegis.conclusioExPrincipiis := by
+  rcases hEp hIP with ⟨hsp, hd⟩
+  rw [hsp, hd]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0595`: restitution according to `mediumRei` (`≠ mediumRationis`) holds by `necessariumExSuppositione` (`supp_impl_poss`) without collapsing into `necessariumAbsolute`. -/
+theorem bridge_ip_0595_restitutio_necessitas_suppositionis
+    (P : ImplicitPremisesII_II_Q59_Q63_DeIustitia) (M : OrdoModalis) (mv : MediumVirtutis) (rest : Prop)
+    (hIP : P.ip0595_restitutio_dominium_salus)
+    (hRes : P.ip0595_restitutio_dominium_salus →
+      mv = MediumVirtutis.mediumRei ∧ M.necessariumExSuppositione rest ∧ ¬ M.necessariumAbsolute rest) :
+    mv ≠ MediumVirtutis.mediumRationis ∧ M.possibile rest ∧ ¬ M.necessariumAbsolute rest := by
+  rcases hRes hIP with ⟨hmv, hSupp, hNoAbs⟩
+  rw [hmv]
+  exact ⟨by decide, M.supp_impl_poss rest hSupp, hNoAbs⟩
+
 end FormalSumma.ImplicitPremises.II_II_Q59_Q63_DeIustitia

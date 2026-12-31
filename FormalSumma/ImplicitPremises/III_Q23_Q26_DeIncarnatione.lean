@@ -288,4 +288,46 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0231_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0231` .. `bridge_ip_0235`) -/
+
+/-- Deductive bridge for `IP-0231`: divine adoption is a fitting work (`conv_impl_poss`) of the whole Trinity grounded in numerical identity of `EssentiaDivina` (`SystemaTrinitarium`). -/
+theorem bridge_ip_0231_adoptio_tota_trinitas
+    {Ess : Type}
+    (P : ImplicitPremisesIII_Q23_Q26_DeIncarnatione) (M : OrdoModalis)
+    (T : SystemaTrinitarium Ess) (adopt : Prop)
+    (hIP : P.ip_0231_bonitas_et_operatio_trinitatis_ad_extra)
+    (hAd : P.ip_0231_bonitas_et_operatio_trinitatis_ad_extra → M.conveniens adopt) :
+    M.possibile adopt ∧
+    T.essentiaPersonae .pater = T.essentiaPersonae .filius ∧
+    T.essentiaPersonae .filius = T.essentiaPersonae .spiritusSanctus :=
+  ⟨M.conv_impl_poss adopt (hAd hIP),
+   (T.idemReCumEssentia .pater).trans (T.idemReCumEssentia .filius).symm,
+   (T.idemReCumEssentia .filius).trans (T.idemReCumEssentia .spiritusSanctus).symm⟩
+
+/-- Deductive bridge for `IP-0232`: Christ's natural `filiatio` (`relatioOppositionis .paternitas .filiatio = true`) excludes adoptive sonship via `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0232_filiatio_naturalis_vs_adoptiva
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q23_Q26_DeIncarnatione) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0232_filiatio_hypostasis_et_non_participatio)
+    (hFil : P.ip_0232_filiatio_hypostasis_et_non_participatio →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
+    relatioOppositionis RelatioRealis.paternitas RelatioRealis.filiatio = true := by
+  rcases hFil hIP with ⟨hNS, hSec⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec, filiatio_opponitur_paternitati⟩
+
+/-- Deductive bridge for `IP-0235`: Christ is Mediator between God and men according to His assumed human nature (`substantiaCompositaRationalis ≠ actusPurusDeus`). -/
+theorem bridge_ip_0235_mediator_secundum_humanitatem
+    {U : Type}
+    (P : ImplicitPremisesIII_Q23_Q26_DeIncarnatione) (O : OntologiaPrima U) (h g : U)
+    (hIP : P.ip_0235_ratio_medii_et_mediatio_secundum_humanitatem)
+    (hMed : P.ip_0235_ratio_medii_et_mediatio_secundum_humanitatem →
+      O.gradus h = GradusEntis.substantiaCompositaRationalis ∧
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    O.gradus h ≠ O.gradus g ∧ O.esseIdemCumEssentia g := by
+  rcases hMed hIP with ⟨hh, hg⟩
+  refine ⟨?_, (actusPurus_excludit_compositionem O g hg).1⟩
+  rw [hh, hg]
+  decide
+
 end FormalSumma.ImplicitPremises.III_Q23_Q26_DeIncarnatione

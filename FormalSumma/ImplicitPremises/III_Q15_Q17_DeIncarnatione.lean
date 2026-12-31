@@ -165,4 +165,39 @@ theorem ip_phys_0151_cosmologia_discriminat :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨⟨trivial, trivial, trivial⟩, fun h => h.1⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0151` .. `bridge_ip_0171`) -/
+
+/-- Deductive bridge for `IP-0151`: voluntary assumption of sinless passibility holds by `conveniens → possibile` and separates `perSe` satisfaction from `perAccidens` defect. -/
+theorem bridge_ip_0151_passibilitas_sine_peccato_modalis
+    (P : ImplicitPremisesIII_Q15_Q17_DeIncarnatione) (M : OrdoModalis) (m : CausalitasModus) (pas : Prop)
+    (hIP : P.IP_0151_assumptio_defectuum_sine_culpa)
+    (hPas : P.IP_0151_assumptio_defectuum_sine_culpa →
+      M.conveniens pas ∧ m = CausalitasModus.perSe) :
+    M.possibile pas ∧ m ≠ CausalitasModus.perAccidens := by
+  rcases hPas hIP with ⟨hConv, hm⟩
+  rw [hm]
+  exact ⟨M.conv_impl_poss pas hConv, by decide⟩
+
+/-- Deductive bridge for `IP-0161`: *communicatio idiomatum* in the concrete vs. abstract nature obeys `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0161_communicatio_idiomatum_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q15_Q17_DeIncarnatione) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.IP_0161_communicatio_idiomatum_in_concreto)
+    (hCom : P.IP_0161_communicatio_idiomatum_in_concreto →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hCom hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0171`: unity of personal `esse` in the Word preserves divine simplicity (`actusPurus_excludit_compositionem`) and rejects accidental union (`substantiaCompositaRationalis ≠ accidensInhaerens`). -/
+theorem bridge_ip_0171_unum_esse_personale_non_accidens
+    {U : Type}
+    (P : ImplicitPremisesIII_Q15_Q17_DeIncarnatione) (O : OntologiaPrima U) (g : U)
+    (hIP : P.IP_0171_unitas_et_esse_pertinent_ad_suppositum)
+    (hUn : P.IP_0171_unitas_et_esse_pertinent_ad_suppositum →
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    GradusEntis.substantiaCompositaRationalis ≠ GradusEntis.accidensInhaerens :=
+  ⟨actusPurus_excludit_compositionem O g (hUn hIP), by decide⟩
+
 end FormalSumma.ImplicitPremises.III_Q15_Q17_DeIncarnatione

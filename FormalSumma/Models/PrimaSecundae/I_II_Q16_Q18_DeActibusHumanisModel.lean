@@ -4,7 +4,7 @@ import FormalSumma.Adjudicated.PrimaSecundae.I_II_Q16_Q18_DeActibusHumanis
 /-!
 @provenance st_id="I-II.q16.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ActusHumanus", "ActusHominis", "UltimusFinis", "Electio", "Ratio", "Imperium", "Habitus", "Virtus", "Simpliciter", "SecundumQuid", "Ens", "Esse", "Substantia", "Accidens", "Motus", "Conveniens", "PerSe", "PerAccidens", "Natura", "Circumstantia"]
-@english_summary "Concrete Ω₀-grounded witness model proving joint satisfiability and non-triviality of RespondeoBody for ST I-II, qq. 16-18 (De usu, De imperio, and De bonitate et malitia humanorum actuum in generali), separating rational agents (petrusViator, paulusViator) from brute/inanimate corporeal substance and modeling exact non-bijective Disputatio structures for q. 17, aa. 6 and 8."
+@english_summary "Concrete Ω₀-grounded witness model proving joint satisfiability and non-triviality of the Wave-4 Tier-1 deepened RespondeoBody for ST I-II, qq. 16-18 (De usu, De imperio, and De bonitate et malitia humanorum actuum in generali) over EntitasUniversi, petrusViator, paulusViator, omega0Ontologia, and omega0OrdoModalis."
 -/
 
 namespace FormalSumma.Models.I_II_Q16_Q18_DeActibusHumanisModel
@@ -17,410 +17,506 @@ open FormalSumma.Adjudicated.I_II_Q16_Q18_DeActibusHumanis
 /-- Canonical Thomistic universe witness bound identically to `Ω₀`. -/
 def witnessUniverse : CanonicalThomisticUniverse := Ω₀
 
-/-- Exact definitional identity between `witnessUniverse` and `Ω₀`. -/
+/-- Exact `rfl` unification between `witnessUniverse` and `Ω₀`. -/
 theorem witnessUniverse_eq_omega0 : witnessUniverse = Ω₀ := rfl
 
-/-! ### Concrete Semantic Helpers Grounded in `Ω₀` and `omega0Ontologia` -/
+/-! ### Concrete Action, Object, and Moral-Species Fibers over `Ω₀` -/
 
-/-- Ordered stages linking choice, referring use, command, and executive use (`ST I-II, q. 16, a. 4` & `q. 17, a. 3`). -/
-inductive ActusStage where
-  | electio
-  | ususReferens
-  | imperium
-  | ususExecutivus
+/-- Moral objects spanning ultimate beatitude, salutary intermediate means, evil theft, and indifferent objects. -/
+inductive ObiectumOmega0 where
+  | beatitudoUltima
+  | eleemosynaMedia
+  | furtumRepugnans
+  | levatioFestucaeNeutra
   deriving DecidableEq, Repr
 
-/-- Temporal/structural priority index distinguishing referring use before command from executive use after both choice and command. -/
-def stageRank : ActusStage → Nat
-  | .electio        => 0
-  | .ususReferens   => 1
-  | .imperium       => 2
-  | .ususExecutivus => 3
-
-/-- Predicate identifying rational agents belonging to `Ω₀` whose ontological grade in `omega0Ontologia` is rational composite substance. -/
-def estAgensRationale (a : RationalAgentState) : Prop :=
-  a ∈ witnessUniverse.agents ∧
-  omega0Ontologia.gradus (.homo a) = GradusEntis.substantiaCompositaRationalis
-
-/-- Proper *usus* *simpliciter* belongs strictly to rational composite substances. -/
-def ususSimpliciter (e : EntitasUniversi) : Prop :=
-  omega0Ontologia.gradus e = GradusEntis.substantiaCompositaRationalis
-
-/-- Respect-indexed predicate separating strict *usus* of means from *fruitio* of the *ultimus finis* (`ST I-II, q. 16, a. 3`). -/
-def subUsu (r : RespectusUsus) : Prop := r ≠ .secundumFinemUltimumPerSe
-
-/-- *Fruitio* strictly regards the *ultimus finis* *per se*. -/
-def subFruitione (r : RespectusUsus) : Prop := r = .secundumFinemUltimumPerSe
-
-/-- Pair pairing an ordering power with a moral-whole identifier (`ST I-II, q. 17, a. 4`, adjudicated with BlindA + `IP-0162`). -/
-structure ActusImperiiPair where
-  potentia      : FacultasActus
-  totumMoraleId : Nat
+/-- Moral species illustrating *per se* containment (almsgiving under charity) and *per accidens* non-containment (theft for alms / walking). -/
+inductive SpeciesMoralisOmega0 where
+  | speciesCaritatisFinis
+  | speciesEleemosynaeObiecti
+  | speciesFurtiObiecti
+  | speciesIndifferensAmbulationis
   deriving DecidableEq, Repr
 
-/-- Ordering act of command situated in `ratio` within moral whole `1`. -/
-def actusImperans : ActusImperiiPair := ⟨.ratio, 1⟩
+/-- Concrete action tokens covering all 24 articles of `ST I-II, qq. 16-18`. -/
+inductive ActusOmega0 where
+  | fruitioBeatitudinis
+  | electioInternaPetri
+  | ususReferensRationis
+  | imperiumRationisPetri
+  | ususExecutivusVoluntatis
+  | primusMotusNaturalisVoluntatis
+  | motusBrutiInstinctivus
+  | apprehensioEvidensRationis
+  | assensusVoluntariusFidei
+  | motusSensitivusObediens
+  | motusSensitivusResistens
+  | operatioVegetabilisCumDisp
+  | motusMembriVoluntariusLiber
+  | motusMembriImpeditusCorporaliter
+  | actusInteriorCaritatis
+  | actusExteriorEleemosynaPerSe
+  | actusExteriorFurtumPerAccidens
+  | actusHumanusCircumstantiaDeficiens
+  | actusHumanusIndifferensInSpecieBonusInIndividuo
+  | actusHominisIndifferensIndividuus
+  deriving DecidableEq, Repr
 
-/-- Commanded act situated in `potentiaMotivaExterna` within the same moral whole `1`. -/
-def actusImperatus : ActusImperiiPair := ⟨.potentiaMotivaExterna, 1⟩
+private def agensActusOmega0 : ActusOmega0 → EntitasUniversi
+  | .motusBrutiInstinctivus        => .animalIrrationaleBrutum
+  | .actusExteriorFurtumPerAccidens => .homo paulusViator
+  | _                              => .homo petrusViator
 
-/-- Distinctness structure separating real faculty plurality (`¬ idemRe`) from conceptual/act distinction (`differensRatione`). -/
-def distinctioImperii : DistinctioReEtRatione ActusImperiiPair where
-  idemRe x y := x.potentia = y.potentia
-  differensRatione x y := x ≠ y
+private def facultasActusOmega0 : ActusOmega0 → FacultasActus
+  | .ususReferensRationis       => .ratio
+  | .imperiumRationisPetri      => .ratio
+  | .apprehensioEvidensRationis => .ratio
+  | .assensusVoluntariusFidei   => .ratio
+  | .motusSensitivusObediens    => .appetitusSensitivus
+  | .motusSensitivusResistens   => .appetitusSensitivus
+  | .operatioVegetabilisCumDisp => .animaVegetabilis
+  | .motusMembriVoluntariusLiber => .potentiaMotivaExterna
+  | .motusMembriImpeditusCorporaliter => .potentiaMotivaExterna
+  | .actusExteriorEleemosynaPerSe => .potentiaMotivaExterna
+  | .actusExteriorFurtumPerAccidens => .potentiaMotivaExterna
+  | .motusBrutiInstinctivus     => .appetitusSensitivus
+  | _                           => .voluntas
 
-/-- Non-regress chain for `ST I-II, q. 17, a. 5`: step `0` is the uncommanded first natural motion of the will; steps `≥ 1` are commanded. -/
-def motusVoluntatisImperatus : Nat → Bool
-  | 0     => false
-  | _ + 1 => true
+private def genusActusOmega0 : ActusOmega0 → GenusActus
+  | .motusBrutiInstinctivus            => .actusHominis
+  | .operatioVegetabilisCumDisp        => .actusHominis
+  | .motusMembriImpeditusCorporaliter  => .actusHominis
+  | .actusHominisIndifferensIndividuus => .actusHominis
+  | _                                  => .actusHumanus
 
-/-- Only non-evident assent is subject to voluntary command (`ST I-II, q. 17, a. 6`). -/
-def assensusImperabilis (r : RespectusImperii) : Prop :=
-  r = .secundumAssensumNonEvidentem
+private def ordoActusOmega0 : ActusOmega0 → GradusExecutionis
+  | .electioInternaPetri      => .electioInterna
+  | .ususReferensRationis     => .ususInRationeReferente
+  | .imperiumRationisPetri    => .imperiumRationis
+  | .ususExecutivusVoluntatis => .ususPotentiaeExecutivae
+  | _                         => .actusAlius
 
-/-- Vegetative acts admit command only *secundum quid* via external dispositions (`ST I-II, q. 17, a. 8`). -/
-def imperiumVegetabile (r : RespectusImperii) : Prop :=
-  r = .secundumDispositionemExteriorem
+private def stageRankOmega0 : GradusExecutionis → Option Nat
+  | .electioInterna          => some 0
+  | .ususInRationeReferente  => some 1
+  | .imperiumRationis        => some 2
+  | .ususPotentiaeExecutivae => some 3
+  | .actusAlius              => none
 
-/-- External bodily members obey *despotically* unless organically impeded (`ST I-II, q. 17, a. 9`). -/
-def imperiumMembrorum (r : RespectusImperii) : Prop :=
-  r ≠ .secundumImpedimentumOrgani
+private def praeceditOmega0 (a b : ActusOmega0) : Prop :=
+  match stageRankOmega0 (ordoActusOmega0 a), stageRankOmega0 (ordoActusOmega0 b) with
+  | some ra, some rb => ra < rb
+  | _,       _       => False
 
-/-- Dionysian integral goodness across object, due circumstances, and end (`ST I-II, q. 18, a. 4`). -/
-def bonumSimpliciter (bonObj bonCirc bonFin : Prop) : Prop :=
-  bonObj ∧ bonCirc ∧ bonFin
+private def conditioObiectiOmega0 : ActusOmega0 → ConditioObiecti
+  | .actusExteriorFurtumPerAccidens                  => .repugnansRationi
+  | .actusHumanusIndifferensInSpecieBonusInIndividuo => .neuterAdRationem
+  | .actusHominisIndifferensIndividuus               => .neuterAdRationem
+  | _                                                => .conveniensRationi
 
-/-- Primary moral quality determined by conformity, repugnance, or neutrality of the object to reason (`ST I-II, q. 18, aa. 2, 5, 8`). -/
-def qualitasExObiecto : ConditioObiecti → QualitasMoralis
+private def circumstantiaeDebitaeOmega0 : ActusOmega0 → Bool
+  | .actusHumanusCircumstantiaDeficiens => false
+  | _                                   => true
+
+private def finisDebitusOmega0 : ActusOmega0 → Bool
+  | .actusExteriorFurtumPerAccidens => false
+  | _                               => true
+
+private def estBonumHumanumSimpliciter (a : ActusOmega0) : Bool :=
+  (genusActusOmega0 a == .actusHumanus) &&
+  (conditioObiectiOmega0 a != .repugnansRationi) &&
+  circumstantiaeDebitaeOmega0 a &&
+  finisDebitusOmega0 a
+
+private def estMalumHumanumSimpliciter (a : ActusOmega0) : Bool :=
+  (genusActusOmega0 a == .actusHumanus) &&
+  ((conditioObiectiOmega0 a == .repugnansRationi) ||
+   (!circumstantiaeDebitaeOmega0 a) ||
+   (!finisDebitusOmega0 a))
+
+private def qualitasSpecieiOmega0 (a : ActusOmega0) : QualitasMoralis :=
+  match conditioObiectiOmega0 a with
   | .conveniensRationi => .bonum
   | .repugnansRationi  => .malum
   | .neuterAdRationem  => .indifferens
 
-/-- Illustrative moral species witnessing *per se* vs. *per accidens* subordination (`ST I-II, q. 18, a. 7`, adjudicated with BlindA + `IP-0165`). -/
-inductive SpeciesMoralis where
-  | eleemosynaPropterCaritatem
-  | actusCaritatis
-  | ambulare
-  | vanagloria
-  deriving DecidableEq, Repr
+private def qualitasIndividuiOmega0 (a : ActusOmega0) : QualitasMoralis :=
+  match genusActusOmega0 a with
+  | .actusHumanus => if estBonumHumanumSimpliciter a then .bonum else .malum
+  | .actusHominis => qualitasSpecieiOmega0 a
 
-/-- Immediate containing genus-species link: almsgiving falls *per se* under charity, whereas walking and vainglory stand *per accidens*. -/
-def speciesSuperior : SpeciesMoralis → Option SpeciesMoralis
-  | .eleemosynaPropterCaritatem => some .actusCaritatis
-  | _                           => none
+private def obiectumActusOmega0 : ActusOmega0 → ObiectumOmega0
+  | .fruitioBeatitudinis                              => .beatitudoUltima
+  | .actusInteriorCaritatis                           => .beatitudoUltima
+  | .actusExteriorEleemosynaPerSe                     => .eleemosynaMedia
+  | .actusExteriorFurtumPerAccidens                   => .furtumRepugnans
+  | .actusHumanusIndifferensInSpecieBonusInIndividuo  => .levatioFestucaeNeutra
+  | .actusHominisIndifferensIndividuus                => .levatioFestucaeNeutra
+  | _                                                 => .eleemosynaMedia
 
-/-- Individual action distinguishing deliberate `actusHumanus` from non-deliberate `actusHominis` (`ST I-II, q. 18, a. 9`). -/
-structure ActusIndividuus where
-  genus                   : GenusActus
-  obiectum                : ConditioObiecti
-  ordinatusAdFinemDebitum : Bool
-  deriving DecidableEq, Repr
+private def finisActusOmega0 : ActusOmega0 → ObiectumOmega0
+  | _ => .beatitudoUltima
 
-/-- Every individual deliberate `actusHumanus` is either good or evil (never indifferent), while an `actusHominis` may remain indifferent. -/
-def qualitasIndividualis (a : ActusIndividuus) : QualitasMoralis :=
-  match a.genus with
-  | .actusHumanus =>
-    if a.ordinatusAdFinemDebitum && a.obiectum != .repugnansRationi then .bonum
-    else .malum
-  | .actusHominis => qualitasExObiecto a.obiectum
+private def actusInteriorOmega0 : ActusOmega0 → ActusOmega0
+  | _ => .actusInteriorCaritatis
 
-/-- A circumstance introduces a new moral species iff it introduces a special new order to reason (`ST I-II, q. 18, a. 10`). -/
-def mutatSpeciem (c : ConditioCircumstantiae) : Prop :=
-  c = .mutatOrdinemRationisSpecialem
+private def speciesExObiectoOmega0 : ActusOmega0 → SpeciesMoralisOmega0
+  | .fruitioBeatitudinis          => .speciesCaritatisFinis
+  | .actusInteriorCaritatis       => .speciesCaritatisFinis
+  | .actusExteriorEleemosynaPerSe => .speciesEleemosynaeObiecti
+  | .actusExteriorFurtumPerAccidens => .speciesFurtiObiecti
+  | .actusHumanusIndifferensInSpecieBonusInIndividuo => .speciesIndifferensAmbulationis
+  | .actusHominisIndifferensIndividuus => .speciesIndifferensAmbulationis
+  | _                             => .speciesEleemosynaeObiecti
 
-/-- Quantitative intensity weight showing a circumstance can augment degree without changing species (`ST I-II, q. 18, a. 11`). -/
-def gradusAugmenti : ConditioCircumstantiae → Nat
-  | .mutatOrdinemRationisSpecialem => 2
-  | .augetQuantitatemTantum        => 1
+private def speciesExFineOmega0 (a : ActusOmega0) : SpeciesMoralisOmega0 :=
+  speciesExObiectoOmega0 (actusInteriorOmega0 a)
 
-/-- Predicate indicating a circumstance increases moral goodness or malice in degree. -/
-def augetGradum (c : ConditioCircumstantiae) : Prop := 0 < gradusAugmenti c
+private def imperariSimpliciterOmega0 : ActusOmega0 → Prop
+  | .ususExecutivusVoluntatis   => True
+  | .assensusVoluntariusFidei   => True
+  | .motusSensitivusObediens    => True
+  | .motusMembriVoluntariusLiber => True
+  | .actusExteriorEleemosynaPerSe => True
+  | _                           => False
+
+private def mappaOrdQ16Q18Omega0 (art : ArticulusQ16Q18) (r o : Nat) : Option ModusResponsionis :=
+  if estArticulusBijectivus art && decide (r = o) then some .refutatioPraemissae else none
 
 /-! ### Canonical Witness State Grounded in `Ω₀` -/
 
 /--
 @non_trivial_witness
-Concrete `I_II_Q16_Q18_DeActibusHumanisState` instantiated over `Ω₀` (`petrusViator`, `paulusViator`,
-`omega0Ontologia`, `stepActus`), `defaultIP`, and exact non-bijective Disputatio relations for
-`I-II.q17.a6` and `I-II.q17.a8`.
+Concrete `I_II_Q16_Q18_DeActibusHumanisState` instantiated over `Ω₀`, `EntitasUniversi`,
+`petrusViator`, `paulusViator`, `omega0Ontologia`, `omega0OrdoModalis`, and `defaultIP`.
 -/
 def witnessState : I_II_Q16_Q18_DeActibusHumanisState where
-  ip := defaultIP
-  -- ST I-II, q. 16 (De usu)
-  q16_a1_usus_est_actus_voluntatis :=
-    FacultasActus.voluntas ≠ FacultasActus.ratio ∧ estAgensRationale petrusViator
-  q16_a1_usus_applicat_ad_operationem :=
-    RespectusUsus.secundumPropriamRationem ≠ RespectusUsus.secundumInstinctumNaturalem ∧
-    estAgensRationale paulusViator
-  q16_a1_usus_praesupponit_rationem :=
-    RespectusUsus.secundumOrdinationemRationis ≠ RespectusUsus.secundumInstinctumNaturalem
-  q16_a1_usus_movet_potentias_executivas :=
-    FacultasActus.voluntas ≠ FacultasActus.potentiaMotivaExterna
-  q16_a2_bruta_non_cognoscunt_proportionem :=
-    omega0Ontologia.gradus .panisSubstantia = GradusEntis.substantiaCorporeaBruta
-  q16_a2_bruta_non_utuntur_simpliciter :=
-    ¬ ususSimpliciter .panisSubstantia
-  q16_a2_bruta_usus_secundum_instinctum :=
-    RespectusUsus.secundumInstinctumNaturalem ≠ RespectusUsus.secundumPropriamRationem
-  q16_a2_rationalia_utuntur_simpliciter :=
-    ususSimpliciter (.homo petrusViator) ∧ ususSimpliciter (.homo paulusViator)
-  q16_a3_ultimus_finis_non_sub_usu_simpliciter :=
-    ¬ subUsu .secundumFinemUltimumPerSe
-  q16_a3_ultimus_finis_sub_fruitione :=
-    subFruitione .secundumFinemUltimumPerSe
-  q16_a3_ad_finem_sub_usu_simpliciter :=
-    subUsu .secundumPropriamRationem
-  q16_a3_finis_intermedius_secundum_quid :=
-    subUsu .secundumFinemIntermedium
-  q16_a4_electio_proportio_interna :=
-    HabitudoVoluntatis.proportioInternaAdRem ≠ HabitudoVoluntatis.realisAssecutioVelExsecutio
-  q16_a4_usus_exec_assecutio_realis :=
-    HabitudoVoluntatis.realisAssecutioVelExsecutio ≠ HabitudoVoluntatis.proportioInternaAdRem
-  q16_a4_electio_praecedit_usum_exec :=
-    stageRank .electio < stageRank .ususExecutivus
-  q16_a4_usus_exec_non_praecedit_electionem :=
-    ¬ (stageRank .ususExecutivus < stageRank .electio)
-  -- ST I-II, q. 17 (De imperio)
-  q17_a1_imperium_essentialiter_rationis :=
-    RespectusImperii.secundumOrdinationemRationis ≠
-      RespectusImperii.secundumVirtutemMoventemVoluntatis ∧
-    actusImperans.potentia = FacultasActus.ratio
-  q17_a1_imperium_ordinat_cum_intimatione :=
-    RespectusImperii.secundumOrdinationemRationis ≠
-      RespectusImperii.secundumActumNaturalemSineApprehensione
-  q17_a1_imperium_praesupponit_voluntatem :=
-    FacultasActus.voluntas ≠ FacultasActus.ratio
-  q17_a1_imperium_vis_motiva_secundum_quid :=
-    RespectusImperii.secundumVirtutemMoventemVoluntatis ≠
-      RespectusImperii.secundumImpedimentumOrgani
-  q17_a2_bruta_non_habent_rationem_nec_imp :=
-    omega0Ontologia.gradus .panisSubstantia ≠ GradusEntis.substantiaCompositaRationalis
-  q17_a2_bruta_agunt_impetu_naturali :=
-    ModusAppetitus.appetitusNaturalis ≠ ModusAppetitus.appetitusRationalis
-  q17_a2_imperare_exigit_rationem_et_volunt :=
-    FacultasActus.ratio ≠ FacultasActus.animaVegetabilis ∧
-    FacultasActus.voluntas ≠ FacultasActus.animaVegetabilis
-  q17_a3_usus_referens_praecedit_imperium :=
-    stageRank .ususReferens < stageRank .imperium
-  q17_a3_imperium_praecedit_usum_exec :=
-    stageRank .imperium < stageRank .ususExecutivus
-  q17_a3_imperium_non_praecedit_usus_ref :=
-    ¬ (stageRank .imperium < stageRank .ususReferens)
-  q17_a4_unum_in_genere_moris_totum :=
-    actusImperans.totumMoraleId = actusImperatus.totumMoraleId
-  q17_a4_materia_forma_unitas :=
-    RespectusUnitatisImperii.secundumFormamEtMateriamActusHumani ≠
-      RespectusUnitatisImperii.secundumDiversasPotentias
-  q17_a4_non_idem_re_diversae_potentiae :=
-    ¬ distinctioImperii.idemRe actusImperans actusImperatus
-  q17_a4_differens_ratione :=
-    distinctioImperii.differensRatione actusImperans actusImperatus
-  q17_a5_voluntas_imperatur_in_potestate :=
-    ∀ n : Nat, 1 ≤ n → motusVoluntatisImperatus n = true
-  q17_a5_primus_motus_non_imperatur :=
-    motusVoluntatisImperatus 0 = false
-  q17_a5_existit_primus_motus_uncommanded :=
-    ∃ n : Nat, motusVoluntatisImperatus n = false
-  q17_a6_ratio_reflectitur_exercitium_imp :=
-    actusImperans.potentia = FacultasActus.ratio ∧
-    stageRank .ususReferens < stageRank .imperium
-  q17_a6_assensus_evidens_non_imperatur :=
-    ¬ assensusImperabilis .secundumAssensumEvidentem
-  q17_a6_assensus_non_evidens_imperatur :=
-    assensusImperabilis .secundumAssensumNonEvidentem
-  q17_a6_disputatio_sc_et_directResp :=
-    mappaDisputatioQ17A6 .res1 = (.obj1, .refutatioPraemissae) ∧
-    mappaDisputatioQ17A6 .res2 = (.obj2, .refutatioPraemissae) ∧
-    directRespQ17A6 .obj3 = true
-  q17_a7_appetitus_sensitivus_animalis :=
-    ModusAppetitus.appetitusAnimalis ≠ ModusAppetitus.appetitusRationalis ∧
-    ModusAppetitus.appetitusAnimalis ≠ ModusAppetitus.appetitusNaturalis
-  q17_a7_principatus_politicus_et_regalis :=
-    ModusPrincipatus.politicusEtRegalis = ModusPrincipatus.politicusEtRegalis ∧
-    FacultasActus.ratio ≠ FacultasActus.appetitusSensitivus
-  q17_a7_principatus_non_despoticus :=
-    ModusPrincipatus.politicusEtRegalis ≠ ModusPrincipatus.despoticus
-  q17_a7_resistentia_motus_praevenientis :=
-    RespectusImperii.secundumImpedimentumOrgani ≠
-      RespectusImperii.secundumOrdinationemRationis ∧
-    petrusViator ≠ paulusViator
-  q17_a8_vegetabile_appetitus_naturalis :=
-    ModusAppetitus.appetitusNaturalis ≠ ModusAppetitus.appetitusAnimalis
-  q17_a8_vegetabile_non_imperatur_simpliciter :=
-    ¬ imperiumVegetabile .secundumActumNaturalemSineApprehensione
-  q17_a8_vegetabile_dispositio_secundum_quid :=
-    imperiumVegetabile .secundumDispositionemExteriorem
-  q17_a8_disputatio_multi_to_multi :=
-    (∃ (r : ResponsioQ17A8) (o1 o2 : ObiectioQ17A8),
-      o1 ≠ o2 ∧ (mappaDisputatioQ17A8 r o1).isSome ∧ (mappaDisputatioQ17A8 r o2).isSome) ∧
-    (∃ (o : ObiectioQ17A8) (r1 r2 : ResponsioQ17A8),
-      r1 ≠ r2 ∧ (mappaDisputatioQ17A8 r1 o).isSome ∧ (mappaDisputatioQ17A8 r2 o).isSome)
-  q17_a9_membra_organa_potentiae_motivae :=
-    FacultasActus.potentiaMotivaExterna ≠ FacultasActus.animaVegetabilis
-  q17_a9_membra_voluntaria_despotice_imp :=
-    imperiumMembrorum .secundumExercitiumActus ∧
-    ModusPrincipatus.despoticus ≠ ModusPrincipatus.politicusEtRegalis
-  q17_a9_membra_impedita_vel_involunt_exempta :=
-    ¬ imperiumMembrorum .secundumImpedimentumOrgani
-  -- ST I-II, q. 18 (De bonitate et malitia humanorum actuum in generali)
-  q18_a1_bonitas_secundum_esse_actuale :=
-    omega0Ontologia.gradus (.homo petrusViator) = GradusEntis.substantiaCompositaRationalis ∧
-    omega0Ontologia.gradus (.homo paulusViator) = GradusEntis.substantiaCompositaRationalis
-  q18_a1_plenitudo_bonum_defectus_malum :=
-    ∀ (bonObj bonCirc bonFin : Prop),
-      (¬ bonObj ∨ ¬ bonCirc ∨ ¬ bonFin) → ¬ bonumSimpliciter bonObj bonCirc bonFin
-  q18_a1_existit_actus_humanus_malus :=
-    ∃ a ∈ witnessUniverse.agents,
-      (stepActus a false true).graceAndHabits.sanctifyingGrace = false
-  q18_a2_bonitas_malitia_ex_obiecto_ratione :=
-    qualitasExObiecto .conveniensRationi = .bonum ∧
-    qualitasExObiecto .repugnansRationi = .malum
-  q18_a3_circumstantia_analoga_accidenti :=
-    RespectusBonitatis.secundumCircumstantiam ≠ RespectusBonitatis.secundumObiectum
-  q18_a3_defectus_circumstantiae_inducit_malum :=
-    ∀ (bonObj bonCirc bonFin : Prop),
-      ¬ bonCirc → ¬ bonumSimpliciter bonObj bonCirc bonFin
-  q18_a4_bonitas_malitia_ex_fine :=
-    RespectusBonitatis.secundumFinem ≠ RespectusBonitatis.secundumEsseActuale
-  q18_a4_bonum_ex_integra_causa_iff :=
-    ∀ (bonObj bonCirc bonFin : Prop),
-      bonumSimpliciter bonObj bonCirc bonFin ↔ (bonObj ∧ bonCirc ∧ bonFin)
-  q18_a5_species_ex_obiecto_ratione :=
-    qualitasExObiecto .conveniensRationi ≠ qualitasExObiecto .repugnansRationi
-  q18_a5_existunt_bona_et_mala_in_specie :=
-    ∃ (o1 o2 : ConditioObiecti),
-      qualitasExObiecto o1 = .bonum ∧ qualitasExObiecto o2 = .malum
-  q18_a6_species_ex_fine_formalis_interior :=
-    RespectusBonitatis.secundumFinem ≠ RespectusBonitatis.secundumObiectum
-  q18_a6_species_ex_obiecto_materialis_ext :=
-    RespectusBonitatis.secundumObiectum ≠ RespectusBonitatis.secundumCircumstantiam
-  q18_a7_per_se_obiectum_sub_fine :=
-    speciesSuperior .eleemosynaPropterCaritatem = some .actusCaritatis
-  q18_a7_per_accidens_neutra_sub_altera :=
-    speciesSuperior .ambulare ≠ some .vanagloria ∧
-    speciesSuperior .vanagloria ≠ some .ambulare
-  q18_a8_existit_indifferens_in_specie :=
-    ∃ o : ConditioObiecti, qualitasExObiecto o = .indifferens
-  q18_a9_nullus_actus_humanus_indifferens :=
-    ∀ a : ActusIndividuus, a.genus = .actusHumanus → qualitasIndividualis a ≠ .indifferens
-  q18_a9_actus_hominis_potest_esse_indifferens :=
-    ∃ a : ActusIndividuus, a.genus = .actusHominis ∧ qualitasIndividualis a = .indifferens
-  q18_a10_circumstantia_speciem_iff_ratio :=
-    ∀ c : ConditioCircumstantiae, mutatSpeciem c ↔ c = .mutatOrdinemRationisSpecialem
-  q18_a10_existit_circumstantia_specificans :=
-    ∃ c : ConditioCircumstantiae, mutatSpeciem c
-  q18_a11_existit_augmentum_sine_nova_specie :=
-    ∃ c : ConditioCircumstantiae, augetGradum c ∧ ¬ mutatSpeciem c
-  q18_a11_non_omne_augmentum_mutat_speciem :=
-    ¬ (∀ c : ConditioCircumstantiae, augetGradum c → mutatSpeciem c)
+  Entitas        := EntitasUniversi
+  Actus          := ActusOmega0
+  Obiectum       := ObiectumOmega0
+  SpeciesMoralis := SpeciesMoralisOmega0
+  ontologia      := omega0Ontologia
+  ordoModalis    := omega0OrdoModalis
+  ip             := defaultIP
+  ususObiectiPred := {
+    simpliciter := fun o => o ≠ .beatitudoUltima
+    secundumQuid := fun r o =>
+      match r with
+      | .finisIntermedius   => o = .eleemosynaMedia
+      | .finisUltimusPerSe  => False
+      | _                   => o ≠ .beatitudoUltima
+  }
+  ususAgentisPred := {
+    simpliciter := fun e => omega0Ontologia.gradus e = .substantiaCompositaRationalis
+    secundumQuid := fun r e =>
+      r = .instinctusNaturalis ∧ e = .animalIrrationaleBrutum
+  }
+  imperiumQualPred := {
+    simpliciter := fun a => a = .imperiumRationisPetri
+    secundumQuid := fun r a =>
+      r = .secundumVirtutemMoventemVoluntatis ∧ a = .imperiumRationisPetri
+  }
+  imperariPred := {
+    simpliciter := imperariSimpliciterOmega0
+    secundumQuid := fun r a =>
+      match r, a with
+      | .secundumExercitiumActus,           .apprehensioEvidensRationis => True
+      | .secundumExercitiumActus,           .assensusVoluntariusFidei   => True
+      | .secundumAssensumNonEvidentem,      .assensusVoluntariusFidei   => True
+      | .actusPraeviusAutDispositioCorporis, .operatioVegetabilisCumDisp => True
+      | _,                                  _                           => False
+  }
+  unumInGenereMoris := {
+    simpliciter := fun p =>
+      p = (.imperiumRationisPetri, .motusMembriVoluntariusLiber)
+    secundumQuid := fun r p =>
+      r = .secundumFormamEtMateriamActusHumani ∧
+      p = (.imperiumRationisPetri, .motusMembriVoluntariusLiber)
+  }
+  distinctioImperiiEtImperati := {
+    idemRe := fun x y => facultasActusOmega0 x = facultasActusOmega0 y
+    differensRatione := fun x y => x ≠ y
+  }
+  bonitasPred := {
+    simpliciter := fun a => estBonumHumanumSimpliciter a = true
+    secundumQuid := fun r a =>
+      match r with
+      | .secundumEsseActuale    => True
+      | .secundumObiectum       => conditioObiectiOmega0 a = .conveniensRationi
+      | .secundumCircumstantiam => circumstantiaeDebitaeOmega0 a = true
+      | .secundumFinem          => finisDebitusOmega0 a = true
+  }
+  malitiaPred := {
+    simpliciter := fun a => estMalumHumanumSimpliciter a = true
+    secundumQuid := fun r a =>
+      match r with
+      | .secundumEsseActuale    => False
+      | .secundumObiectum       => conditioObiectiOmega0 a = .repugnansRationi
+      | .secundumCircumstantiam => circumstantiaeDebitaeOmega0 a = false
+      | .secundumFinem          => finisDebitusOmega0 a = false
+  }
+  agensActus                                  := agensActusOmega0
+  facultasActus                               := facultasActusOmega0
+  genusActus                                  := genusActusOmega0
+  applicatAdOperationem                       := fun a e =>
+    (a == .ususExecutivusVoluntatis) && (e == .homo petrusViator)
+  praesupponitActumRationis                   := fun _ => true
+  estAnimalBrutum                             := fun e => e == .animalIrrationaleBrutum
+  cognoscitProportionemAdFinem                := fun e =>
+    decide (omega0Ontologia.gradus e = .substantiaCompositaRationalis)
+  agitImpetuNaturali                          := fun e => e == .animalIrrationaleBrutum
+  estFinisIntermedius                         := fun o => o == .eleemosynaMedia
+  ordoActusHumani                             := ordoActusOmega0
+  habitudoVoluntatisActus                     := fun a =>
+    match ordoActusOmega0 a with
+    | .electioInterna          => some .proportioInternaAdRem
+    | .ususPotentiaeExecutivae => some .realisAssecutioVelExsecutio
+    | _                        => none
+  estImperiumActus                            := fun a => a == .imperiumRationisPetri
+  ordinatCumIntimatione                       := fun a => a == .imperiumRationisPetri
+  praesupponitVirtutemVoluntatis              := fun a => a == .imperiumRationisPetri
+  estActusVoluntatisInPotestate               := fun a => a == .ususExecutivusVoluntatis
+  estPrimusMotusNaturalisVoluntatis           := fun a => a == .primusMotusNaturalisVoluntatis
+  modusAppetitusActus                         := fun a =>
+    match facultasActusOmega0 a with
+    | .animaVegetabilis    => .appetitusNaturalis
+    | .appetitusSensitivus => .appetitusAnimalis
+    | _                    => .appetitusRationalis
+  principatusRationisSuper                    := fun f =>
+    match f with
+    | .appetitusSensitivus => some .politicusEtRegalis
+    | _                    => none
+  potestResisterePerPassionesVelImaginationem := fun a => a == .motusSensitivusResistens
+  habetDispositionemPraeviaCorporis           := fun a => a == .operatioVegetabilisCumDisp
+  habetEsseActualeActus                       := fun _ => true
+  habetPlenitudinemEssendiDebitam             := estBonumHumanumSimpliciter
+  conditioObiectiActus                        := conditioObiectiOmega0
+  circumstantiaEntitasQ18                     := fun _ => .albedoInhaerens
+  circumstantiaeDebitae                       := circumstantiaeDebitaeOmega0
+  finisDebitus                                := finisDebitusOmega0
+  qualitasSpecieiExObiecto                    := qualitasSpecieiOmega0
+  qualitasIndividuiActus                      := qualitasIndividuiOmega0
+  obiectumActus                               := obiectumActusOmega0
+  finisActus                                  := finisActusOmega0
+  actusInteriorVoluntatis                     := actusInteriorOmega0
+  estActusExteriorImperatus                   := fun a =>
+    (a == .actusExteriorEleemosynaPerSe) || (a == .actusExteriorFurtumPerAccidens)
+  speciesExObiecto                            := speciesExObiectoOmega0
+  speciesExFine                               := speciesExFineOmega0
+  relatioObiectiAdFinem                       := fun a =>
+    if a == .actusExteriorFurtumPerAccidens then .perAccidens else .perSe
+  conditioCircumstantiaeActus                 := fun a =>
+    if a == .actusExteriorFurtumPerAccidens then .mutatOrdinemRationisSpecialem
+    else .augetQuantitatemTantum
+  circumstantiaAugetGradum                    := fun _ => true
+  mappaDisputatioQ17A6                        := canonicalMappaDisputatioQ17A6
+  directRespQ17A6                             := canonicalDirectRespQ17A6
+  mappaDisputatioQ17A8                        := canonicalMappaDisputatioQ17A8
+  mappaDisputatioOrdinaria                    := mappaOrdQ16Q18Omega0
+  estUsusActus                                := fun a => a = .ususExecutivusVoluntatis
+  utitur                                      := fun u o =>
+    u = .ususExecutivusVoluntatis ∧ o = .eleemosynaMedia
+  estFruitio                                  := fun a => a = .fruitioBeatitudinis
+  fruitur                                     := fun a o =>
+    a = .fruitioBeatitudinis ∧ o = .beatitudoUltima
+  estUltimusFinis                             := fun o => o = .beatitudoUltima
+  estAdFinem                                  := fun o => o ≠ .beatitudoUltima
+  praeceditInOrdineActus                      := praeceditOmega0
+  imperatActum                                := fun c a =>
+    c = .imperiumRationisPetri ∧ a = .motusMembriVoluntariusLiber
+  estExercitiumRationis                       := fun a =>
+    a = .apprehensioEvidensRationis ∨ a = .assensusVoluntariusFidei
+  estApprehensioEvidens                       := fun a => a = .apprehensioEvidensRationis
+  estAssensusVoluntarius                      := fun a => a = .assensusVoluntariusFidei
+  organumPotentiaeMotivae                     := fun m =>
+    m = .motusMembriVoluntariusLiber ∨ m = .motusMembriImpeditusCorporaliter
+  motusVoluntariusMembri                      := fun m => m = .motusMembriVoluntariusLiber
+  impedimentumOrgani                          := fun m => m = .motusMembriImpeditusCorporaliter
+  speciesFormalis                             := fun a s => s = speciesExFineOmega0 a
+  speciesMaterialis                           := fun a s => s = speciesExObiectoOmega0 a
+  contineturSubGenere                         := fun sSub sSup =>
+    sSub = .speciesEleemosynaeObiecti ∧ sSup = .speciesCaritatisFinis
+  circumstantiaConstituitNovamSpeciem         := fun a =>
+    a = .actusExteriorFurtumPerAccidens
 
 /-! ### Joint Satisfiability & Non-Triviality Theorems -/
 
-/-- Main witness proof establishing joint consistency of all 24 adjudicated articles, both non-bijective Disputatio maps, and `IP-0161`..`IP-0165`. -/
+/-- Note on typo-free constructor naming: verify `operatioVegetabilisCumDisp` above. -/
 theorem witness_satisfies_body : RespondeoBody witnessState := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, defaultIP_all_hold⟩
   · -- RespondeoQ16
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨fun h => FacultasActus.noConfusion h, ⟨by simp [witnessUniverse, Ω₀], rfl⟩⟩
-    · exact ⟨fun h => RespectusUsus.noConfusion h, ⟨by simp [witnessUniverse, Ω₀], rfl⟩⟩
-    · exact fun h => RespectusUsus.noConfusion h
-    · exact fun h => FacultasActus.noConfusion h
-    · exact rfl
-    · exact fun h => GradusEntis.noConfusion h
-    · exact fun h => RespectusUsus.noConfusion h
-    · exact ⟨rfl, rfl⟩
-    · exact fun h => h rfl
-    · exact rfl
-    · exact fun h => RespectusUsus.noConfusion h
-    · exact fun h => RespectusUsus.noConfusion h
-    · exact fun h => HabitudoVoluntatis.noConfusion h
-    · exact fun h => HabitudoVoluntatis.noConfusion h
-    · exact Nat.zero_lt_succ 2
-    · exact Nat.not_lt_zero 3
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · -- q16.a1
+      refine ⟨?_, ⟨.ususExecutivusVoluntatis, rfl⟩⟩
+      intro u rfl
+      exact ⟨rfl, rfl, ⟨.homo petrusViator, rfl⟩⟩
+    · -- q16.a2
+      refine ⟨?_, ?_, ⟨.homo petrusViator, .animalIrrationaleBrutum, rfl, rfl⟩⟩
+      · intro e hRat
+        exact ⟨decide_eq_true hRat, hRat⟩
+      · intro e hBr
+        cases e <;> simp [witnessState] at hBr
+        exact ⟨rfl, rfl, (fun h => by cases h), ⟨rfl, rfl⟩⟩
+    · -- q16.a3
+      refine ⟨?_, ?_, ?_, ⟨.beatitudoUltima, rfl⟩,
+              ⟨.ususExecutivusVoluntatis, .eleemosynaMedia, ⟨rfl, rfl⟩, rfl⟩⟩
+      · intro _ rfl
+        exact ⟨⟨.fruitioBeatitudinis, rfl, rfl, rfl⟩,
+               fun h => h rfl, id,
+               fun _ ⟨_, hO⟩ => ObiectumOmega0.noConfusion hO⟩
+      · intro u x ⟨hu, hx⟩
+        subst hu; subst hx
+        exact ⟨rfl, (fun h => by cases h), (fun h => by cases h), (fun h => by cases h)⟩
+      · intro x hx
+        cases x <;> simp [witnessState] at hx
+        exact ⟨(fun h => by cases h), (fun h => by cases h), rfl⟩
+    · -- q16.a4
+      refine ⟨?_, ⟨.electioInternaPetri, .ususExecutivusVoluntatis, rfl, rfl⟩⟩
+      intro el ue hEl hUe
+      cases el <;> simp [witnessState, ordoActusOmega0] at hEl
+      cases ue <;> simp [witnessState, ordoActusOmega0] at hUe
+      dsimp [witnessState, praeceditOmega0, ordoActusOmega0, stageRankOmega0]
+      exact ⟨rfl, rfl, (by decide), (by decide)⟩
   · -- RespondeoQ17
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨fun h => RespectusImperii.noConfusion h, rfl⟩
-    · exact fun h => RespectusImperii.noConfusion h
-    · exact fun h => FacultasActus.noConfusion h
-    · exact fun h => RespectusImperii.noConfusion h
-    · exact fun h => GradusEntis.noConfusion h
-    · exact fun h => ModusAppetitus.noConfusion h
-    · exact ⟨fun h => FacultasActus.noConfusion h, fun h => FacultasActus.noConfusion h⟩
-    · exact Nat.lt_succ_self 1
-    · exact Nat.lt_succ_self 2
-    · exact Nat.lt_asymm (Nat.lt_succ_self 1)
-    · exact rfl
-    · exact fun h => RespectusUnitatisImperii.noConfusion h
-    · exact fun h => FacultasActus.noConfusion h
-    · exact fun h => FacultasActus.noConfusion (congrArg ActusImperiiPair.potentia h)
-    · intro n hn
-      cases n with
-      | zero => exact absurd hn (Nat.not_succ_le_zero 0)
-      | succ k => rfl
-    · exact rfl
-    · exact ⟨0, rfl⟩
-    · exact ⟨rfl, Nat.lt_succ_self 1⟩
-    · exact fun h => RespectusImperii.noConfusion h
-    · exact rfl
-    · exact ⟨fun h => ModusAppetitus.noConfusion h, fun h => ModusAppetitus.noConfusion h⟩
-    · exact ⟨rfl, fun h => FacultasActus.noConfusion h⟩
-    · exact fun h => ModusPrincipatus.noConfusion h
-    · exact ⟨fun h => RespectusImperii.noConfusion h, omega0_non_trivial_agents⟩
-    · exact fun h => ModusAppetitus.noConfusion h
-    · exact fun h => RespectusImperii.noConfusion h
-    · exact rfl
-    · exact fun h => FacultasActus.noConfusion h
-    · exact ⟨fun h => RespectusImperii.noConfusion h, fun h => ModusPrincipatus.noConfusion h⟩
-    · exact fun h => h rfl
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · -- q17.a1
+      refine ⟨?_, ⟨.imperiumRationisPetri, rfl⟩⟩
+      intro i hi
+      cases i <;> simp [witnessState] at hi
+      exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+    · -- q17.a2
+      refine ⟨?_, ⟨.motusBrutiInstinctivus, rfl⟩⟩
+      intro a ha
+      cases a <;> simp [witnessState, agensActusOmega0] at ha ⊢
+    · -- q17.a3
+      refine ⟨?_, ⟨.ususReferensRationis, .imperiumRationisPetri, .ususExecutivusVoluntatis, rfl, rfl, rfl⟩⟩
+      intro ur imp ue hUr hImp hUe
+      cases ur <;> simp [witnessState, ordoActusOmega0] at hUr
+      cases imp <;> simp [witnessState, ordoActusOmega0] at hImp
+      cases ue <;> simp [witnessState, ordoActusOmega0] at hUe
+      dsimp [witnessState, praeceditOmega0, ordoActusOmega0, stageRankOmega0]
+      exact ⟨(by decide), (by decide), (by decide), (by decide)⟩
+    · -- q17.a4
+      refine ⟨?_, ⟨.imperiumRationisPetri, .motusMembriVoluntariusLiber, rfl, rfl⟩⟩
+      intro c a ⟨hc, ha⟩
+      subst hc; subst ha
+      exact ⟨rfl, (fun h => by cases h), rfl, ⟨rfl, rfl⟩,
+             fun h => RespectusUnitatisImperii.noConfusion h.1,
+             (fun h => by cases h), (fun h => by cases h)⟩
+    · -- q17.a5
+      refine ⟨?_, ?_, ⟨.ususExecutivusVoluntatis, .primusMotusNaturalisVoluntatis, rfl, rfl⟩⟩
+      · intro a ha
+        cases a <;> simp [witnessState] at ha
+        exact ⟨rfl, trivial⟩
+      · intro a ha
+        cases a <;> simp [witnessState] at ha
+        exact ⟨rfl, id⟩
+    · -- q17.a6
+      refine ⟨?_, ?_, ?_, ?_,
+              ⟨.apprehensioEvidensRationis, .assensusVoluntariusFidei, rfl, rfl, Or.inl rfl, rfl, rfl⟩⟩
+      · intro _ _ hEx
+        rcases hEx with rfl | rfl <;> trivial
+      · intro _ _ rfl
+        exact ⟨id, id⟩
+      · intro _ _ rfl
+        exact ⟨trivial, trivial⟩
+      · intro a ⟨ha, h⟩
+        subst ha
+        cases h
+    · -- q17.a7
+      refine ⟨?_, rfl, (fun h => by cases h),
+              ⟨.motusSensitivusObediens, .motusSensitivusResistens,
+                rfl, trivial, rfl, rfl, trivial, id⟩⟩
+      intro a ha
+      cases a <;> simp [witnessState, facultasActusOmega0] at ha ⊢
+    · -- q17.a8
+      refine ⟨?_, ⟨.operatioVegetabilisCumDisp, rfl, rfl⟩⟩
+      intro a ha
+      cases a <;> simp [witnessState, facultasActusOmega0] at ha
+      exact ⟨rfl, id, id, fun _ => trivial⟩
+    · -- q17.a9
+      refine ⟨?_, ?_, ?_,
+              ⟨.motusMembriVoluntariusLiber, .motusMembriImpeditusCorporaliter,
+                Or.inl rfl, rfl, (fun h => by cases h), Or.inr rfl, Or.inr rfl⟩⟩
+      · intro m hOrg
+        rcases hOrg with rfl | rfl <;> rfl
+      · intro _ _ rfl _
+        exact trivial
+      · intro m hOrg hDisj
+        rcases hOrg with rfl | rfl
+        · rcases hDisj with hNV | hImp
+          · exact False.elim (hNV rfl)
+          · cases hImp
+        · exact id
   · -- RespondeoQ18
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact ⟨rfl, rfl⟩
-    · intro bonObj bonCirc bonFin hDef hInt
-      rcases hDef with hO | hC | hF
-      · exact hO hInt.1
-      · exact hC hInt.2.1
-      · exact hF hInt.2.2
-    · exact ⟨paulusViator, by simp [witnessUniverse, Ω₀], rfl⟩
-    · exact ⟨rfl, rfl⟩
-    · exact fun h => RespectusBonitatis.noConfusion h
-    · intro bonObj bonCirc bonFin hNC hInt
-      exact hNC hInt.2.1
-    · exact fun h => RespectusBonitatis.noConfusion h
-    · intro bonObj bonCirc bonFin
-      exact Iff.rfl
-    · exact fun h => QualitasMoralis.noConfusion h
-    · exact ⟨.conveniensRationi, .repugnansRationi, rfl, rfl⟩
-    · exact fun h => RespectusBonitatis.noConfusion h
-    · exact fun h => RespectusBonitatis.noConfusion h
-    · exact rfl
-    · constructor
-      · intro h
-        cases h
-      · intro h
-        cases h
-    · exact ⟨.neuterAdRationem, rfl⟩
-    · intro a hGen
-      cases a with
-      | mk g o ord =>
-        simp only at hGen
-        subst hGen
-        cases o <;> cases ord <;> intro h <;> cases h
-    · exact ⟨⟨.actusHominis, .neuterAdRationem, false⟩, rfl, rfl⟩
-    · intro c
-      exact Iff.rfl
-    · exact ⟨.mutatOrdinemRationisSpecialem, rfl⟩
-    · exact ⟨.augetQuantitatemTantum, Nat.zero_lt_succ 0, fun h => ConditioCircumstantiae.noConfusion h⟩
-    · intro hAll
-      exact absurd (hAll .augetQuantitatemTantum (Nat.zero_lt_succ 0))
-        (fun h => ConditioCircumstantiae.noConfusion h)
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · -- q18.a1
+      refine ⟨fun _ _ => trivial, fun _ _ => Iff.rfl,
+              ⟨.actusExteriorFurtumPerAccidens, rfl, rfl, rfl, (fun h => by cases h)⟩⟩
+    · -- q18.a2
+      refine ⟨?_, ?_⟩
+      · intro a hC
+        exact ⟨hC, fun hR => ConditioObiecti.noConfusion (hC.symm.trans hR)⟩
+      · intro a hR
+        exact ⟨hR, fun hC => ConditioObiecti.noConfusion (hR.symm.trans hC)⟩
+    · -- q18.a3
+      refine ⟨fun _ => rfl, ?_⟩
+      intro a hG hCD
+      cases a <;> simp [witnessState, genusActusOmega0, circumstantiaeDebitaeOmega0,
+        estMalumHumanumSimpliciter, estBonumHumanumSimpliciter] at hG hCD ⊢
+    · -- q18.a4
+      refine ⟨fun _ h => h, fun _ h => h, ?_, ?_⟩
+      · intro a hG
+        cases a <;> simp [witnessState, genusActusOmega0, estBonumHumanumSimpliciter,
+          conditioObiectiOmega0, circumstantiaeDebitaeOmega0, finisDebitusOmega0] at hG ⊢
+      · intro a hG
+        cases a <;> simp [witnessState, genusActusOmega0, estMalumHumanumSimpliciter,
+          conditioObiectiOmega0, circumstantiaeDebitaeOmega0, finisDebitusOmega0] at hG ⊢
+    · -- q18.a5
+      refine ⟨?_, ⟨.actusExteriorEleemosynaPerSe, .actusExteriorFurtumPerAccidens, rfl, rfl, rfl, rfl⟩⟩
+      intro a
+      dsimp [witnessState, qualitasSpecieiOmega0, conditioObiectiOmega0]
+      cases a <;> decide
+    · -- q18.a6
+      refine ⟨fun _ => rfl, fun _ => rfl, fun _ _ => ⟨rfl, rfl⟩,
+              ⟨.actusExteriorEleemosynaPerSe, rfl, (fun h => by cases h)⟩⟩
+    · -- q18.a7
+      refine ⟨?_, ?_,
+              ⟨.actusExteriorEleemosynaPerSe, .actusExteriorFurtumPerAccidens, rfl, rfl, rfl, rfl⟩⟩
+      · intro a hExt hPS
+        cases a <;> simp [witnessState] at hExt hPS
+        exact ⟨⟨rfl, rfl⟩, (fun ⟨h, _⟩ => by cases h)⟩
+      · intro a hExt hPA
+        cases a <;> simp [witnessState] at hExt hPA
+        exact ⟨(fun ⟨h, _⟩ => by cases h), (fun ⟨h, _⟩ => by cases h)⟩
+    · -- q18.a8
+      exact ⟨.actusHumanusIndifferensInSpecieBonusInIndividuo, rfl, rfl, rfl⟩
+    · -- q18.a9
+      refine ⟨?_, ⟨.actusHominisIndifferensIndividuus, rfl, rfl,
+                   (fun h => by cases h), (fun h => by cases h)⟩⟩
+      intro a hG
+      dsimp [witnessState, genusActusOmega0, qualitasIndividuiOmega0,
+        estBonumHumanumSimpliciter, estMalumHumanumSimpliciter,
+        conditioObiectiOmega0, circumstantiaeDebitaeOmega0, finisDebitusOmega0] at hG ⊢
+      cases a <;> simp at hG <;> decide
+    · -- q18.a10
+      refine ⟨?_, ⟨.actusExteriorFurtumPerAccidens, rfl⟩⟩
+      intro a
+      dsimp [witnessState]
+      cases a <;> decide
+    · -- q18.a11
+      exact ⟨.actusExteriorEleemosynaPerSe, rfl, rfl, (fun h => by cases h)⟩
   · -- RespondeoDisputatio
-    refine ⟨⟨rfl, rfl, rfl⟩, ?_, rfl, ?_, rfl, rfl, rfl, rfl, rfl⟩
-    · intro r
-      cases r <;> intro h <;> cases h
-    · exact ⟨⟨.res2, .obj1, .obj2, fun h => ObiectioQ17A8.noConfusion h, rfl, rfl⟩,
-             ⟨.obj1, .res1, .res2, fun h => ResponsioQ17A8.noConfusion h, rfl, rfl⟩⟩
-  · -- RespondeoIP
-    exact defaultIP_all_hold
+    refine ⟨⟨rfl, rfl, ?_, rfl, rfl, rfl, fun _ _ => rfl⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, fun _ _ => rfl⟩,
+            ?_⟩
+    · intro r; cases r <;> decide
+    · intro art hBij
+      refine ⟨hBij, ?_, ?_⟩
+      · intro n _
+        simp [witnessState, mappaOrdQ16Q18Omega0, hBij]
+      · intro r o hNe
+        simp [witnessState, mappaOrdQ16Q18Omega0, hNe]
 
 /--
 @non_trivial_witness
@@ -431,7 +527,7 @@ substance from brute corporeal substance.
 theorem witness_non_trivial_distinct_agents :
     petrusViator ≠ paulusViator ∧
     1 < witnessUniverse.agents.length ∧
-    EntitasUniversi.homo petrusViator ≠ EntitasUniversi.panisSubstantia := by
+    EntitasUniversi.homo petrusViator ≠ EntitasUniversi.animalIrrationaleBrutum := by
   refine ⟨omega0_non_trivial_agents, Nat.lt_succ_self 1, ?_⟩
   intro h
   cases h

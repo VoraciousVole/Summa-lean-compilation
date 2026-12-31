@@ -1,6 +1,7 @@
 import FormalSumma.Kernel.Lexicon
 import FormalSumma.Kernel.Distinctions
 import FormalSumma.Kernel.Metaphysics
+import FormalSumma.Kernel.Modality
 import FormalSumma.Kernel.ActionLaw
 import FormalSumma.Kernel.Sacraments
 import FormalSumma.Kernel.PhysicalCosmology
@@ -172,5 +173,43 @@ theorem ip_phys_0681_cosmologia_discriminat :
     ¬ @PhysicalCosmologyPremisesIII_Q68_Q70_DeBaptismoEtConfirmatione.IP_PHYS_0681_cosmologia_hook_inactiva
       ModernDetachedCosmology detachedPhysIP :=
   ⟨⟨trivial, trivial, trivial⟩, fun h => h.1⟩
+
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0681` .. `bridge_ip_0691`) -/
+
+/-- Deductive bridge for `IP-0681`: Baptismal necessity for salvation is `necessariumExSuppositione` (`supp_impl_poss`) without subjecting divine power to `necessariumAbsolute`. -/
+theorem bridge_ip_0681_baptismus_necessitas_suppositionis
+    (P : ImplicitPremisesIII_Q68_Q70_DeBaptismoEtConfirmatione) (M : OrdoModalis) (necBap : Prop)
+    (hIP : P.IP_0681_necessitas_baptismi_et_suppletio_gratiae)
+    (hNec : P.IP_0681_necessitas_baptismi_et_suppletio_gratiae →
+      M.necessariumExSuppositione necBap ∧ ¬ M.necessariumAbsolute necBap) :
+    M.possibile necBap ∧ ¬ M.necessariumAbsolute necBap := by
+  rcases hNec hIP with ⟨hSupp, hNoAbs⟩
+  exact ⟨M.supp_impl_poss necBap hSupp, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0682`: parental custody over unbaptized children before the use of reason is protected by `iusNaturale` (`≠ iusPositivum`) for `StatusViae.inVia` (`≠ comprehensorBeatus`). -/
+theorem bridge_ip_0682_ius_naturale_parentum
+    (P : ImplicitPremisesIII_Q68_Q70_DeBaptismoEtConfirmatione) (sp : SpeciesIuris) (st : StatusViae)
+    (hIP : P.IP_0682_ius_naturale_parentum_et_signum_sensibile)
+    (hPar : P.IP_0682_ius_naturale_parentum_et_signum_sensibile →
+      sp = SpeciesIuris.iusNaturale ∧ st = StatusViae.inVia) :
+    sp ≠ SpeciesIuris.iusPositivum ∧ st ≠ StatusViae.comprehensorBeatus := by
+  rcases hPar hIP with ⟨hsp, hst⟩
+  rw [hsp, hst]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0691`: Baptism remits all guilt and eternal debt while leaving temporal *poenalitates* in this life (`distinguo_simpliciter_secundumQuid`) under `causaInstrumentalis`. -/
+theorem bridge_ip_0691_poenalitates_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q68_Q70_DeBaptismoEtConfirmatione)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus) (mc : ModusCausalitatisSacramentalis)
+    (hIP : P.IP_0691_remissio_culpae_et_remanentia_poenalitatum)
+    (hRem : P.IP_0691_remissio_culpae_et_remanentia_poenalitatum →
+      mc = ModusCausalitatisSacramentalis.causaInstrumentalis ∧
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    mc ≠ ModusCausalitatisSacramentalis.causaPrincipalis ∧
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hRem hIP with ⟨hmc, hNS, hSec⟩
+  rw [hmc]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
 
 end FormalSumma.ImplicitPremises.III_Q68_Q70_DeBaptismoEtConfirmatione

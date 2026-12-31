@@ -160,4 +160,43 @@ theorem defaultIP_independent_of_physical_cosmology :
   ⟨defaultIP_401_holds, defaultIP_402_holds, defaultIP_403_holds,
    defaultIP_404_holds, defaultIP_405_holds⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0401` .. `bridge_ip_0403`) -/
+
+/-- Deductive bridge for `IP-401`: instantaneous total conversion (`estTranssubstantiatioVera`) establishes true post-consecration presence while excluding remaining bread substance and annihilation. -/
+theorem bridge_ip_0401_transsubstantiatio_totalis
+    {S : Type}
+    (P : ImplicitPremisesIII_Q75_Q77) (sc : StatusConsecrationis S)
+    (hIP : P.ip401_potentiaConversionisInstantaneae)
+    (hTr : P.ip401_potentiaConversionisInstantaneae → estTranssubstantiatioVera sc) :
+    sc.substantiaPanisAnte ∧ ¬ sc.substantiaPanisPost ∧ sc.corpusChristiVerumPost ∧
+    ¬ sc.annihilatioPanis ∧ sc.estConversioTotalis := by
+  rcases hTr hIP with ⟨hAnte, hNoPost, hCorp, hNoAnn, _, _, hTot⟩
+  exact ⟨hAnte, hNoPost, hCorp, hNoAnn, hTot⟩
+
+/-- Deductive bridge for `IP-402`: Eucharistic accidents sustained *sine subiecto* retain `aptitudoAdSubiectum` while lacking `inhaerentiaActualis` (`species_retinet_aptitudinem`). -/
+theorem bridge_ip_0402_species_sine_subiecto_aptitudo
+    {U : Type}
+    (P : ImplicitPremisesIII_Q75_Q77) (O : OntologiaPrima U) (x : U)
+    (hIP : P.ip402_aptitudoNonInhaerentiaActualis)
+    (hSp : P.ip402_aptitudoNonInhaerentiaActualis →
+      O.gradus x = GradusEntis.speciesSacramentalisSineSubiecto) :
+    O.aptitudoAdSubiectum x ∧ ¬ O.inhaerentiaActualis x ∧
+    O.gradus x ≠ GradusEntis.accidensInhaerens := by
+  have hx := hSp hIP
+  have hRet := species_retinet_aptitudinem O x hx
+  refine ⟨hRet.1, hRet.2, ?_⟩
+  rw [hx]
+  decide
+
+/-- Deductive bridge for `IP-403`: dimensive quantity sustains the remaining accidents in `estTranssubstantiatioVera` with fitting modal possibility (`conv_impl_poss`). -/
+theorem bridge_ip_0403_dimensio_quantitativa_sustentat
+    {S : Type}
+    (P : ImplicitPremisesIII_Q75_Q77) (M : OrdoModalis) (sc : StatusConsecrationis S) (dim : Prop)
+    (hIP : P.ip403_dimensioPrimumSubiectumProximatum)
+    (hDim : P.ip403_dimensioPrimumSubiectumProximatum →
+      estTranssubstantiatioVera sc ∧ M.conveniens dim) :
+    sc.accidentiaPanisRemanent ∧ sc.dimensioQuantitativaSust ∧ M.possibile dim := by
+  rcases hDim hIP with ⟨hTr, hConv⟩
+  exact ⟨hTr.2.2.2.2.1, hTr.2.2.2.2.2.1, M.conv_impl_poss dim hConv⟩
+
 end FormalSumma.ImplicitPremises.III_Q75_Q77

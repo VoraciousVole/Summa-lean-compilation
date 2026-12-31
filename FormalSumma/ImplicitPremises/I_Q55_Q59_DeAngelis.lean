@@ -248,4 +248,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0551_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0551` .. `bridge_ip_0554`) -/
+
+/-- Deductive bridge for `IP-0551`: angelic cognition through connatural species separates `substantiaSeparataAngelus` from `actusPurusDeus` (`actusPurus_excludit_compositionem`). -/
+theorem bridge_ip_0551_angelus_non_actus_purus
+    {U : Type}
+    (P : ImplicitPremisesI_Q55_Q59_DeAngelis) (O : OntologiaPrima U) (a g : U)
+    (hIP : P.IP_0551_species_connaturales_et_hierarchia_universalitatis)
+    (hGrad : P.IP_0551_species_connaturales_et_hierarchia_universalitatis →
+      O.gradus a = GradusEntis.substantiaSeparataAngelus ∧
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    O.gradus a ≠ O.gradus g ∧
+    O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g := by
+  rcases hGrad hIP with ⟨ha, hg⟩
+  refine ⟨?_, actusPurus_excludit_compositionem O g hg⟩
+  rw [ha, hg]
+  decide
+
+/-- Deductive bridge for `IP-0552`: natural angelic knowledge of God by similitude vs. essence applies `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0552_cognitio_angelica_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q55_Q59_DeAngelis) (Q : QualifiedPred α Respectus) (a : α) (r : Respectus)
+    (hIP : P.IP_0552_immanentis_actio_et_cognitio_sui_et_Dei_naturalis)
+    (hCog : P.IP_0552_immanentis_actio_et_cognitio_sui_et_Dei_naturalis →
+      ¬ Q.simpliciter a ∧ Q.secundumQuid r a) :
+    ¬ Q.simpliciter a ∧ Q.secundumQuid r a := by
+  rcases hCog hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q a r hNS hSec
+
+/-- Deductive bridge for `IP-0554`: non-discursive angelic intuition is infallible `perSe` (excluding `perAccidens` collapse) and preserves modal possibility (`supp_impl_poss`). -/
+theorem bridge_ip_0554_infallibilitas_per_se
+    (P : ImplicitPremisesI_Q55_Q59_DeAngelis) (M : OrdoModalis) (m : CausalitasModus) (p : Prop)
+    (hIP : P.IP_0554_intuitus_sine_discursu_et_infallibilitas_quidditatis)
+    (hInf : P.IP_0554_intuitus_sine_discursu_et_infallibilitas_quidditatis →
+      m = CausalitasModus.perSe ∧ M.necessariumExSuppositione p) :
+    m ≠ CausalitasModus.perAccidens ∧ M.possibile p := by
+  rcases hInf hIP with ⟨hm, hSupp⟩
+  rw [hm]
+  exact ⟨by decide, M.supp_impl_poss p hSupp⟩
+
 end FormalSumma.ImplicitPremises.I_Q55_Q59_DeAngelis

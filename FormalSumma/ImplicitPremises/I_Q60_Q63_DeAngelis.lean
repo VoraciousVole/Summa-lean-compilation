@@ -226,4 +226,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0601_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0601` .. `bridge_ip_0605`) -/
+
+/-- Deductive bridge for `IP-0601`: natural angelic love of God above self follows ontological participation separating `substantiaSeparataAngelus` from `actusPurusDeus`. -/
+theorem bridge_ip_0601_dilectio_naturalis_gradus
+    {U : Type}
+    (P : ImplicitPremisesI_Q60_Q63_DeAngelis) (O : OntologiaPrima U) (a g : U)
+    (hIP : P.ip_0601_natura_prior_et_amor_totius_super_partem)
+    (hGrad : P.ip_0601_natura_prior_et_amor_totius_super_partem →
+      O.gradus a = GradusEntis.substantiaSeparataAngelus ∧
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    O.gradus a ≠ O.gradus g ∧ O.esseIdemCumEssentia g := by
+  rcases hGrad hIP with ⟨ha, hg⟩
+  refine ⟨?_, (actusPurus_excludit_compositionem O g hg).1⟩
+  rw [ha, hg]
+  decide
+
+/-- Deductive bridge for `IP-0603`: supernatural angelic beatitude requires meritorious grace (`StatusViae.inVia ≠ comprehensorBeatus`) under `necessariumExSuppositione` (`supp_impl_poss`). -/
+theorem bridge_ip_0603_beatitudo_status_et_modalitas
+    (P : ImplicitPremisesI_Q60_Q63_DeAngelis) (M : OrdoModalis) (s : StatusViae) (p : Prop)
+    (hIP : P.ip_0603_beatitudo_supernaturalis_et_meritum_instans)
+    (hMer : P.ip_0603_beatitudo_supernaturalis_et_meritum_instans →
+      s = StatusViae.inVia ∧ M.necessariumExSuppositione p) :
+    s ≠ StatusViae.comprehensorBeatus ∧ M.possibile p := by
+  rcases hMer hIP with ⟨hs, hSupp⟩
+  rw [hs]
+  exact ⟨by decide, M.supp_impl_poss p hSupp⟩
+
+/-- Deductive bridge for `IP-0605`: angelic sin by non-consideration of the divine rule applies `distinguo_simpliciter_secundumQuid` on seeking equality with God (`per aequiparantiam` vs. `per similitudinem`). -/
+theorem bridge_ip_0605_peccatum_angeli_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q60_Q63_DeAngelis) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0605_voluntas_regulata_et_peccatum_per_inconsiderationem)
+    (hPec : P.ip_0605_voluntas_regulata_et_peccatum_per_inconsiderationem →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
+    GenusActus.actusHumanus ≠ GenusActus.actusHominis := by
+  rcases hPec hIP with ⟨hNS, hSec⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec, by decide⟩
+
 end FormalSumma.ImplicitPremises.I_Q60_Q63_DeAngelis

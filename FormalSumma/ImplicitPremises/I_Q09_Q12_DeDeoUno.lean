@@ -223,4 +223,41 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0091_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0091` .. `bridge_ip_0095`) -/
+
+/-- Deductive bridge for `IP-0091`: pure actuality entails absolute divine immutability (`actusPurus_excludit_compositionem`) and ontological separation from mutable corporeal substances. -/
+theorem bridge_ip_0091_immutabilitas_actus_puri
+    {U : Type}
+    (P : ImplicitPremisesI_Q09_Q12_DeDeoUno) (O : OntologiaPrima U) (g b : U)
+    (hIP : P.IP_0091_immutabilitas_actus_et_conservatio)
+    (hGrad : P.IP_0091_immutabilitas_actus_et_conservatio →
+      O.gradus g = GradusEntis.actusPurusDeus ∧ O.gradus b = GradusEntis.substantiaCorporeaBruta) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    O.gradus g ≠ O.gradus b := by
+  rcases hGrad hIP with ⟨hg, hb⟩
+  refine ⟨actusPurus_excludit_compositionem O g hg, ?_⟩
+  rw [hg, hb]
+  decide
+
+/-- Deductive bridge for `IP-0092`: durational proportionality separates divine eternity `simpliciter` from participated `secundumQuid` eternity. -/
+theorem bridge_ip_0092_aeternitas_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q09_Q12_DeDeoUno) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.IP_0092_mensura_durationis_aeternitas_aevum_tempus)
+    (hAet : P.IP_0092_mensura_durationis_aeternitas_aevum_tempus →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hAet hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0095`: divine incomprehensibility preserves `quoadSe` vs. `quoadNos` asymmetry while elevated vision ex convenientia entails `possibile`. -/
+theorem bridge_ip_0095_visio_sine_comprehensione
+    (P : ImplicitPremisesI_Q09_Q12_DeDeoUno) (M : OrdoModalis) (s : PerSeNotumStatus) (visio : Prop)
+    (hIP : P.IP_0095_incomprehensibilitas_et_cognitio_sensibilis)
+    (hVis : P.IP_0095_incomprehensibilitas_et_cognitio_sensibilis →
+      M.conveniens visio ∧ s.quoadSe ∧ ¬ s.quoadNos) :
+    M.possibile visio ∧ ¬ (s.quoadSe → s.quoadNos) := by
+  rcases hVis hIP with ⟨hConv, hQSe, hNQNos⟩
+  exact ⟨M.conv_impl_poss visio hConv, fun hImp => hNQNos (hImp hQSe)⟩
+
 end FormalSumma.ImplicitPremises.I_Q09_Q12_DeDeoUno

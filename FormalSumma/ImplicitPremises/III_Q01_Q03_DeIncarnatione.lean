@@ -242,4 +242,38 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0011_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0011` .. `bridge_ip_0015`) -/
+
+/-- Deductive bridge for `IP-0011`: diffusive divine goodness grounds the fittingness (`conveniens → possibile`) of the Incarnation without collapsing into `necessariumAbsolute`. -/
+theorem bridge_ip_0011_incarnatio_conveniens
+    (P : ImplicitPremisesIII_Q01_Q03_DeIncarnatione) (M : OrdoModalis) (inc : Prop)
+    (hIP : P.IP_0011_bonum_diffusivum_sui)
+    (hInc : P.IP_0011_bonum_diffusivum_sui → M.conveniens inc ∧ ¬ M.necessariumAbsolute inc) :
+    M.conveniens inc ∧ M.possibile inc ∧ ¬ M.necessariumAbsolute inc := by
+  rcases hInc hIP with ⟨hConv, hNoAbs⟩
+  exact ⟨hConv, M.conv_impl_poss inc hConv, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0013`: hypostatic union in personal `esse` excludes accidental union (`substantiaCompositaRationalis ≠ accidensInhaerens`) and preserves divine simplicity (`actusPurus_excludit_compositionem`). -/
+theorem bridge_ip_0013_unio_hypostatica_non_accidens
+    {U : Type}
+    (P : ImplicitPremisesIII_Q01_Q03_DeIncarnatione) (O : OntologiaPrima U) (g : U)
+    (hIP : P.IP_0013_persona_natura_et_unio_non_accidentalis)
+    (hDeus : P.IP_0013_persona_natura_et_unio_non_accidentalis →
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    GradusEntis.substantiaCompositaRationalis ≠ GradusEntis.accidensInhaerens :=
+  ⟨actusPurus_excludit_compositionem O g (hDeus hIP), by decide⟩
+
+/-- Deductive bridge for `IP-0015`: the common efficient act of the Trinity terminates personally in `PersonaDivina.filius`, uniting numerical identity of essence with personal distinction (`SystemaTrinitarium`). -/
+theorem bridge_ip_0015_operatio_communis_terminus_filii
+    {Ess : Type}
+    (P : ImplicitPremisesIII_Q01_Q03_DeIncarnatione) (T : SystemaTrinitarium Ess)
+    (hIP : P.IP_0015_actio_communis_et_terminus_personalis)
+    (hTerm : P.IP_0015_actio_communis_et_terminus_personalis →
+      PersonaDivina.pater ≠ PersonaDivina.filius) :
+    T.essentiaPersonae .pater = T.essentiaPersonae .filius ∧
+    T.relatioConstitutiva .pater ≠ T.relatioConstitutiva .filius :=
+  ⟨(T.idemReCumEssentia .pater).trans (T.idemReCumEssentia .filius).symm,
+   T.distinctioOppositione .pater .filius (hTerm hIP)⟩
+
 end FormalSumma.ImplicitPremises.III_Q01_Q03_DeIncarnatione

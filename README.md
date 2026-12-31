@@ -2,7 +2,7 @@
 
 Machine-verified **Lean 4 (`v4.36.0`) + Z3 (`5.5.0`) bilingual (Latin/English) formal self-coherence audit** of St. Thomas Aquinas's ***Summa Theologiae*** — designed as a standalone sibling repository to [`VoraciousVole/CCC-lean-compilation`](https://github.com/VoraciousVole/CCC-lean-compilation).
 
-> **Current Status:** `PHASE_4_VERIFIED` — All `2,669 / 2,669` Authentic *Summa* articles across `132 / 132` `QuestionBlock`s (`586` standalone Lean 4 `v4.36.0` modules, `93,119+` declarations, `0` custom axioms/`sorry`) are compiled, audited via live `Lean.collectAxioms`, unified over `Ω₀` (`FormalSumma/GlobalCoherence.lean`), and certified for Swappable `PhysicalCosmology` Invariance (`FormalSumma/PhysicsInvariance.lean`, [`AUDIT_REPORT.md`](AUDIT_REPORT.md)).
+> **Current Status:** `PHASE_4_VERIFIED` — All `2,669 / 2,669` Authentic *Summa* articles across `132 / 132` `QuestionBlock`s (`586` standalone Lean 4 `v4.36.0` modules, `97,390` declarations, `0` custom axioms/`sorry`, `0` compiler warnings) are compiled, audited via live `Lean.collectAxioms`, unified over `Ω₀` (`FormalSumma/GlobalCoherence.lean`), and certified for Swappable `PhysicalCosmology` Invariance (`FormalSumma/PhysicsInvariance.lean`, [`AUDIT_REPORT.md`](AUDIT_REPORT.md)).
 
 ---
 
@@ -28,7 +28,7 @@ Machine-verified **Lean 4 (`v4.36.0`) + Z3 (`5.5.0`) bilingual (Latin/English) f
 
 | Path | Purpose |
 | :--- | :--- |
-| [`AUDIT_REPORT.md`](AUDIT_REPORT.md) | Complete Phase 0–4 bilingual formalization, axiom-purity, `Ω₀` coherence, mutant (`742` dual-proven pairs), and physics-invariance audit report |
+| [`AUDIT_REPORT.md`](AUDIT_REPORT.md) | Complete Phase 0–4 bilingual formalization, axiom-purity (`97,390` decls), `Ω₀` coherence, mutant (`752` dual-proven pairs), and physics-invariance audit report |
 | [`FormalSumma.lean`](FormalSumma.lean) | Root Lean 4 library importing Kernel, `Ω₀`, `GlobalCoherence.lean`, `PhysicsInvariance.lean`, and live `AxiomAudit.lean` |
 | [`FormalSumma/GlobalCoherence.lean`](FormalSumma/GlobalCoherence.lean) | Cross-Part *Exitus–Reditus* integration unifying all 4 `PartCoherence` hubs (`132` blocks, `2,669` articles) over `Ω₀` |
 | [`FormalSumma/PhysicsInvariance.lean`](FormalSumma/PhysicsInvariance.lean) | Parametric `PhysicalCosmology` invariance certification (`AristotelianPtolemaicCosmology` vs. `ModernDetachedCosmology`) |

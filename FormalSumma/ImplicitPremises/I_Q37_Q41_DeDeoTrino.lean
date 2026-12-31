@@ -238,4 +238,45 @@ theorem trinitarian_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0371_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0371` .. `bridge_ip_0411`) -/
+
+/-- Deductive bridge for `IP-0371`: notional vs. essential predication of `Amor` applies `distinguo_simpliciter_secundumQuid` while distinguishing the Holy Spirit from Father and Son. -/
+theorem bridge_ip_0371_amor_notionalis_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q37_Q41_DeDeoTrino) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0371_notional_love_and_ablative_disambiguation)
+    (hAm : P.ip_0371_notional_love_and_ablative_disambiguation →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
+    PersonaDivina.spiritusSanctus ≠ PersonaDivina.pater ∧
+    PersonaDivina.spiritusSanctus ≠ PersonaDivina.filius := by
+  rcases hAm hIP with ⟨hNS, hSec⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec, by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0391`: real identity of divine essence with each suppositum preserves numerical unity of essence alongside distinct constitutive relations (`SystemaTrinitarium`). -/
+theorem bridge_ip_0391_essentia_et_persona
+    {Ess : Type}
+    (P : ImplicitPremisesI_Q37_Q41_DeDeoTrino) (T : SystemaTrinitarium Ess) (p q : PersonaDivina)
+    (hIP : P.ip_0391_suppositum_essence_identity_and_modus_significandi)
+    (hNeq : P.ip_0391_suppositum_essence_identity_and_modus_significandi → p ≠ q) :
+    T.essentiaPersonae p = T.essentiaPersonae q ∧
+    T.relatioConstitutiva p ≠ T.relatioConstitutiva q := by
+  have hpq := hNeq hIP
+  exact ⟨(T.idemReCumEssentia p).trans (T.idemReCumEssentia q).symm,
+         T.distinctioOppositione p q hpq⟩
+
+/-- Deductive bridge for `IP-0411`: notional generative power in `ActusPurus` excludes passive potency and prime matter (`actusPurus_excludit_compositionem`) and entails modal possibility from necessity. -/
+theorem bridge_ip_0411_potentia_generandi_actus_purus
+    {U : Type}
+    (P : ImplicitPremisesI_Q37_Q41_DeDeoTrino) (O : OntologiaPrima U) (M : OrdoModalis)
+    (g : U) (gen : Prop)
+    (hIP : P.ip_0411_natural_notional_power_and_immaterial_uniqueness)
+    (hGen : P.ip_0411_natural_notional_power_and_immaterial_uniqueness →
+      O.gradus g = GradusEntis.actusPurusDeus ∧ M.necessariumAbsolute gen) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    M.necessariumExSuppositione gen ∧ M.possibile gen := by
+  rcases hGen hIP with ⟨hg, hAbs⟩
+  have hSupp := M.abs_impl_supp gen hAbs
+  exact ⟨actusPurus_excludit_compositionem O g hg, hSupp, M.supp_impl_poss gen hSupp⟩
+
 end FormalSumma.ImplicitPremises.I_Q37_Q41_DeDeoTrino

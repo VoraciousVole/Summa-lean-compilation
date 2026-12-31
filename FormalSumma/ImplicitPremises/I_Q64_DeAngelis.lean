@@ -205,4 +205,36 @@ theorem deAngelis_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0641_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0641` .. `bridge_ip_0644`) -/
+
+/-- Deductive bridge for `IP-0641`: integrity of natural angelic intellect after the fall applies `distinguo_simpliciter_secundumQuid` (darkened regarding grace, intact regarding natural truth). -/
+theorem bridge_ip_0641_integritas_naturalis_daemonum
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q64_DeAngelis) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0641_simplicitas_substantiae_et_natura_integra)
+    (hInt : P.ip_0641_simplicitas_substantiae_et_natura_integra →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
+    GradusEntis.substantiaSeparataAngelus ≠ GradusEntis.substantiaCompositaRationalis := by
+  rcases hInt hIP with ⟨hNS, hSec⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec, by decide⟩
+
+/-- Deductive bridge for `IP-0642`: immobility of angelic free choice fixes fallen spirits irreversibly in `StatusViae.damnatus` (distinct from `inVia` and `comprehensorBeatus`). -/
+theorem bridge_ip_0642_obstinatio_status_damnati
+    (P : ImplicitPremisesI_Q64_DeAngelis) (s : StatusViae)
+    (hIP : P.ip_0642_proportio_appetitus_et_immobilitas_electionis)
+    (hDam : P.ip_0642_proportio_appetitus_et_immobilitas_electionis → s = StatusViae.damnatus) :
+    s ≠ StatusViae.inVia ∧ s ≠ StatusViae.comprehensorBeatus := by
+  rw [hDam hIP]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0644`: providential ordering of the twofold penal locus holds ex convenientia (`conv_impl_poss`). -/
+theorem bridge_ip_0644_poena_locus_conveniens
+    (P : ImplicitPremisesI_Q64_DeAngelis) (M : OrdoModalis) (locusDuplex : Prop)
+    (hIP : P.ip_0644_mediatio_providentiae_et_locus_non_corporalis)
+    (hLoc : P.ip_0644_mediatio_providentiae_et_locus_non_corporalis → M.conveniens locusDuplex) :
+    M.conveniens locusDuplex ∧ M.possibile locusDuplex := by
+  have hc := hLoc hIP
+  exact ⟨hc, M.conv_impl_poss locusDuplex hc⟩
+
 end FormalSumma.ImplicitPremises.I_Q64_DeAngelis

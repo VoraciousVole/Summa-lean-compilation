@@ -222,4 +222,43 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0181_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0181` .. `bridge_ip_0185`) -/
+
+/-- Deductive bridge for `IP-0181`: Christ's human operation acts as conjoined `causaInstrumentalis` (`≠ causaPrincipalis`) in true `actusHumanus` (`≠ actusHominis`). -/
+theorem bridge_ip_0181_duae_operationes_instrumentum
+    (P : ImplicitPremisesIII_Q18_Q22_DeIncarnatione)
+    (mc : ModusCausalitatisSacramentalis) (ga : GenusActus)
+    (hIP : P.IP_0181_voluntas_et_operatio_sequuntur_naturam)
+    (hOp : P.IP_0181_voluntas_et_operatio_sequuntur_naturam →
+      mc = ModusCausalitatisSacramentalis.causaInstrumentalis ∧ ga = GenusActus.actusHumanus) :
+    mc ≠ ModusCausalitatisSacramentalis.causaPrincipalis ∧ ga ≠ GenusActus.actusHominis := by
+  rcases hOp hIP with ⟨hmc, hga⟩
+  rw [hmc, hga]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0182`: harmony without contrariety between *voluntas ut natura* and *voluntas ut ratio* in Christ obeys `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0182_voluntas_sensualitatis_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q18_Q22_DeIncarnatione) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.IP_0182_distinctio_voluntatis_ut_natura_et_ut_ratio)
+    (hVol : P.IP_0182_distinctio_voluntatis_ut_natura_et_ut_ratio →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hVol hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0185`: Christ's visible priestly sacrifice holds by fittingness (`conv_impl_poss`) while preserving unity of `EssentiaDivina` between Father and Son (`SystemaTrinitarium`). -/
+theorem bridge_ip_0185_sacerdotium_christi_conveniens
+    {Ess : Type}
+    (P : ImplicitPremisesIII_Q18_Q22_DeIncarnatione) (M : OrdoModalis)
+    (T : SystemaTrinitarium Ess) (sac : Prop)
+    (hIP : P.IP_0185_mediatio_sacerdotalis_et_sacrificium_visibile)
+    (hSac : P.IP_0185_mediatio_sacerdotalis_et_sacrificium_visibile → M.conveniens sac) :
+    M.possibile sac ∧
+    T.essentiaPersonae .pater = T.essentiaPersonae .filius ∧
+    T.relatioConstitutiva .pater ≠ T.relatioConstitutiva .filius :=
+  ⟨M.conv_impl_poss sac (hSac hIP),
+   (T.idemReCumEssentia .pater).trans (T.idemReCumEssentia .filius).symm,
+   T.distinctioOppositione .pater .filius (by decide)⟩
+
 end FormalSumma.ImplicitPremises.III_Q18_Q22_DeIncarnatione

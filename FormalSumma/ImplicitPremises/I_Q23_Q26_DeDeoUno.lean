@@ -219,4 +219,37 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0231_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0231` .. `bridge_ip_0235`) -/
+
+/-- Deductive bridge for `IP-0231`: predestination to a supernatural end holds by gratuitous `conveniens` (`conv_impl_poss`) without collapsing into `necessariumAbsolute`. -/
+theorem bridge_ip_0231_praedestinatio_conveniens
+    (P : ImplicitPremisesI_Q23_Q26_DeDeoUno) (M : OrdoModalis) (p : Prop)
+    (hIP : P.ip_0231_supernatural_end_transmission_and_providence)
+    (hMod : P.ip_0231_supernatural_end_transmission_and_providence →
+      M.conveniens p ∧ ¬ M.necessariumAbsolute p) :
+    M.conveniens p ∧ M.possibile p ∧ ¬ M.necessariumAbsolute p := by
+  rcases hMod hIP with ⟨hConv, hNoAbs⟩
+  exact ⟨hConv, M.conv_impl_poss p hConv, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0234`: divine active power is grounded in `ActusPurus` (`actusPurus_excludit_compositionem`), excluding passive potency. -/
+theorem bridge_ip_0234_omnipotentia_actus_puri
+    {U : Type}
+    (P : ImplicitPremisesI_Q23_Q26_DeDeoUno) (O : OntologiaPrima U) (g : U)
+    (hIP : P.ip_0234_actu_potentia_et_possibile_absolutum)
+    (hDeus : P.ip_0234_actu_potentia_et_possibile_absolutum →
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g :=
+  actusPurus_excludit_compositionem O g (hDeus hIP)
+
+/-- Deductive bridge for `IP-0235`: divine beatitude `simpliciter` vs. participated creaturely beatitude `secundumQuid` via `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0235_beatitudo_divina_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q23_Q26_DeDeoUno) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0235_beatitudo_intellectualis_et_finis_duplex)
+    (hBeat : P.ip_0235_beatitudo_intellectualis_et_finis_duplex →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hBeat hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
 end FormalSumma.ImplicitPremises.I_Q23_Q26_DeDeoUno

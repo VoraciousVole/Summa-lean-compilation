@@ -8,38 +8,7 @@ import FormalSumma.ImplicitPremises.I_II_Q16_Q18_DeActibusHumanis
 /-!
 @provenance st_id="I-II.q16.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ActusHumanus", "ActusHominis", "UltimusFinis", "Electio", "Ratio", "Imperium", "Habitus", "Virtus", "Simpliciter", "SecundumQuid", "Ens", "Esse", "Substantia", "Accidens", "Motus", "Conveniens", "PerSe", "PerAccidens", "Natura", "Circumstantia"]
-@english_summary "Adjudicated Lean 4 formalization of Summa Theologiae I-II, qq. 16-18 (De usu, De imperio, and De bonitate et malitia humanorum actuum in generali; 24 articles, S3_ACTION_LAW_VIRTUE), reconciling BlindA and BlindB specifications against the Aquinas corpus and ImplicitPremises IP-0161..IP-0165, with explicit non-bijective Disputatio encodings for I-II.q17.a6 and I-II.q17.a8."
-
-## Adjudication Record (BlindA vs. BlindB)
-1. `I-II.q17.a4` (Unity vs. distinction of `imperium` and commanded act):
-   - BlindA asserts `¬ distinctioActuum.idemRe i a ∧ distinctioActuum.differensRatione i a`,
-     matching `ImplicitPremises.bridge_ip_0162_imperium_unity_and_distinction`.
-   - BlindB asserts `idemRe c a ∧ differensRatione c a`.
-   - Adjudicated in favor of BlindA + IP-0162: command and the commanded act are distinct acts
-     of diverse powers (not identical *re*), yet form one *totum* *in genere moris* as form and
-     matter, retaining BlindB's `RespectusUnitatisImperii` qualification.
-2. `I-II.q18.a7` (Subordination of moral species when object is *per se* ordered to end):
-   - BlindA asserts `perSe → contineturSubGenere (speciesExObiecto a) (speciesExFine a)`,
-     matching `ImplicitPremises` IP-0165 and ST I-II, q. 18, a. 7 *respondeo* ("the specific
-     difference derived from the end, is more general; and that the difference derived from an
-     object which of itself is ordained to that end, is a specific difference in relation to the
-     former").
-   - BlindB inverts the direction (`subsumiturUtSubGenere sF sO`).
-   - Adjudicated in favor of BlindA + IP-0165: `speciesExObiecto` is contained under
-     `speciesExFine` under *per se* ordination; under *per accidens* ordination neither species
-     is contained under the other.
-3. `I-II.q16.a4` vs. `I-II.q17.a3` (Disambiguation of `usus`):
-   - Executive use (`ususInPotentiaExecutiva`) follows both `electio` and `imperium`, whereas
-     referring use in reason (`ususInRationeReferente`) precedes `imperium`, keeping both
-     orderings jointly consistent.
-4. `I-II.q17.a9` (External members):
-   - Combines BlindA's organic-impediment qualification with BlindB's `despoticus` organ-obedience
-     contrast (referencing *Politics* I.2/I.5 as cited in q. 17, a. 7), restricted to unimpeded
-     voluntary acts of motive-power organs.
-5. `I-II.q17.a6` and `I-II.q17.a8` (Non-bijective Disputatio):
-   - Encodes both exact inductive maps (`mappaDisputatioQ17A6`, `directRespQ17A6`,
-     `mappaDisputatioQ17A8`) and state-level soundness propositions for `sc`, `obj`, `res`, and
-     direct *respondeo* resolution.
+@english_summary "Wave-4 Tier-1 semantically deepened Adjudicated Lean 4 formalization of Summa Theologiae I-II, qq. 16-18 (De usu, De imperio, and De bonitate et malitia humanorum actuum in generali; 24 articles, S3_ACTION_LAW_VIRTUE) over rich typed domain carriers, Kernel structures (OntologiaPrima, OrdoModalis, QualifiedPred, DistinctioReEtRatione), deductive implicit-premise bridges (IP-0161..IP-0165), and complete negatively-guarded Disputatio edges across all 24 articles."
 -/
 
 namespace FormalSumma.Adjudicated.I_II_Q16_Q18_DeActibusHumanis
@@ -51,27 +20,22 @@ open FormalSumma.ImplicitPremises.I_II_Q16_Q18_DeActibusHumanis
 
 /-- Qualifying respects (*respectus*) for *usus* (`ST I-II, q. 16`). -/
 inductive RespectusUsus where
-  | secundumPropriamRationem
-  | secundumInstinctumNaturalem
-  | secundumFinemIntermedium
-  | secundumFinemUltimumPerSe
-  | secundumOrdinationemRationis
+  | propriaRatio
+  | instinctusNaturalis
+  | finisIntermedius
+  | finisUltimusPerSe
+  | ordinatioRationis
   deriving DecidableEq, Repr
 
 /-- Qualifying respects (*respectus*) for *imperium* (`ST I-II, q. 17`). -/
 inductive RespectusImperii where
   | secundumOrdinationemRationis
   | secundumVirtutemMoventemVoluntatis
-  | secundumUsusInRationeReferente
-  | secundumUsusInPotentiaExecutiva
-  | secundumTotumMorale
-  | secundumPartesPotentiarum
   | secundumExercitiumActus
   | secundumAssensumEvidentem
   | secundumAssensumNonEvidentem
-  | secundumActumNaturalemSineApprehensione
-  | secundumDispositionemExteriorem
-  | secundumImpedimentumOrgani
+  | actusNaturalisSineApprehensione
+  | actusPraeviusAutDispositioCorporis
   deriving DecidableEq, Repr
 
 /-- Respects qualifying the unity and distinction of command and commanded act (`ST I-II, q. 17, a. 4`). -/
@@ -83,12 +47,9 @@ inductive RespectusUnitatisImperii where
 /-- Qualifying respects (*respectus*) for moral goodness and malice (`ST I-II, q. 18`). -/
 inductive RespectusBonitatis where
   | secundumEsseActuale
-  | secundumPlenitudinemEssendi
   | secundumObiectum
   | secundumCircumstantiam
   | secundumFinem
-  | secundumSpeciem
-  | secundumIndividuum
   deriving DecidableEq, Repr
 
 /-- Soul powers involved in *usus* and *imperium*. -/
@@ -107,7 +68,7 @@ inductive ModusAppetitus where
   | appetitusRationalis
   deriving DecidableEq, Repr
 
-/-- Mode of governance distinguishing despotic from politic/royal supremacy (`ST I-II, q. 17, aa. 7, 9`). -/
+/-- Mode of governance distinguishing despotic from politic/royal rule (`ST I-II, q. 17, a. 7`). -/
 inductive ModusPrincipatus where
   | despoticus
   | politicusEtRegalis
@@ -119,10 +80,13 @@ inductive HabitudoVoluntatis where
   | realisAssecutioVelExsecutio
   deriving DecidableEq, Repr
 
-/-- Two senses of *usus* compared to *imperium* (`ST I-II, q. 17, a. 3`). -/
-inductive RatioUsusAdImperium where
+/-- Structural stage of human action ordering choice, referring use, command, and executive use (`ST I-II, q. 16, a. 4` & `q. 17, a. 3`). -/
+inductive GradusExecutionis where
+  | electioInterna
   | ususInRationeReferente
-  | ususPotentiaeExsecutivae
+  | imperiumRationis
+  | ususPotentiaeExecutivae
+  | actusAlius
   deriving DecidableEq, Repr
 
 /-- Moral qualification of an action (`bonum`, `malum`, `indifferens`). -/
@@ -145,7 +109,20 @@ inductive ConditioCircumstantiae where
   | augetQuantitatemTantum
   deriving DecidableEq, Repr
 
-/-! ### Explicit Non-Bijective Disputatio Maps (`I-II.q17.a6` & `I-II.q17.a8`) -/
+/-! ### Complete Negatively-Guarded Disputatio Architecture Across All 24 Articles -/
+
+/-- Enumeration of all 24 articles of `ST I-II, qq. 16-18`. -/
+inductive ArticulusQ16Q18 where
+  | q16_a1 | q16_a2 | q16_a3 | q16_a4
+  | q17_a1 | q17_a2 | q17_a3 | q17_a4 | q17_a5 | q17_a6 | q17_a7 | q17_a8 | q17_a9
+  | q18_a1 | q18_a2 | q18_a3 | q18_a4 | q18_a5 | q18_a6 | q18_a7 | q18_a8 | q18_a9 | q18_a10 | q18_a11
+  deriving DecidableEq, Repr
+
+/-- Whether an article follows a standard bijective 1-to-1 reply schedule (`true`) or a non-bijective map (`q17_a6`, `q17_a8`). -/
+def estArticulusBijectivus : ArticulusQ16Q18 → Bool
+  | .q17_a6 => false
+  | .q17_a8 => false
+  | _       => true
 
 /-- Disputatio reply taxonomy matching the packet map. -/
 inductive ModusResponsionis where
@@ -167,29 +144,15 @@ inductive ResponsioQ17A6 where
   | res2
   deriving DecidableEq, Repr
 
-/-- Exact non-bijective *ad*-reply map for `I-II.q17.a6`:
-`[RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_2:REFUTED_PREMISE]`. -/
-def mappaDisputatioQ17A6 : ResponsioQ17A6 → ObiectioQ17A6 × ModusResponsionis
-  | ResponsioQ17A6.res1 => (ObiectioQ17A6.obj1, ModusResponsionis.refutatioPraemissae)
-  | ResponsioQ17A6.res2 => (ObiectioQ17A6.obj2, ModusResponsionis.refutatioPraemissae)
+/-- Canonical total finite *ad*-reply map for `I-II.q17.a6`. -/
+def canonicalMappaDisputatioQ17A6 : ResponsioQ17A6 → ObiectioQ17A6 × ModusResponsionis
+  | .res1 => (.obj1, .refutatioPraemissae)
+  | .res2 => (.obj2, .refutatioPraemissae)
 
-/-- Direct-response indicator for `I-II.q17.a6`: `OBJ_3` is answered directly in *respondeo*. -/
-def directRespQ17A6 : ObiectioQ17A6 → Bool
-  | ObiectioQ17A6.obj3 => true
-  | _ => false
-
-/-- Proof that `I-II.q17.a6` has a non-bijective (non-surjective) *ad*-reply map whose missing
-objection `obj3` is resolved directly in the *respondeo*. -/
-theorem mappaDisputatioQ17A6_non_bijective :
-    mappaDisputatioQ17A6 .res1 = (.obj1, .refutatioPraemissae) ∧
-    mappaDisputatioQ17A6 .res2 = (.obj2, .refutatioPraemissae) ∧
-    (∀ r : ResponsioQ17A6, (mappaDisputatioQ17A6 r).1 ≠ .obj3) ∧
-    directRespQ17A6 .obj3 = true ∧
-    directRespQ17A6 .obj1 = false ∧
-    directRespQ17A6 .obj2 = false := by
-  refine ⟨rfl, rfl, ?_, rfl, rfl, rfl⟩
-  intro r
-  cases r <;> decide
+/-- Canonical direct-response indicator for `I-II.q17.a6` (`OBJ_3` answered directly in *respondeo*). -/
+def canonicalDirectRespQ17A6 : ObiectioQ17A6 → Bool
+  | .obj3 => true
+  | _     => false
 
 /-- Objections of `I-II.q17.a8` (3 OBJ, 1 SC, 3 RES, many-to-many relation). -/
 inductive ObiectioQ17A8 where
@@ -205,210 +168,347 @@ inductive ResponsioQ17A8 where
   | res3
   deriving DecidableEq, Repr
 
-/-- Exact many-to-many Disputatio map for `I-II.q17.a8`:
-`[RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_1,OBJ_2,OBJ_3:DISTINGUISHED_SECUNDUM_QUID; RES_3->OBJ_3:REFUTED_PREMISE]`. -/
-def mappaDisputatioQ17A8 : ResponsioQ17A8 → ObiectioQ17A8 → Option ModusResponsionis
-  | ResponsioQ17A8.res1, ObiectioQ17A8.obj1 => some ModusResponsionis.refutatioPraemissae
-  | ResponsioQ17A8.res2, ObiectioQ17A8.obj1 => some ModusResponsionis.distinctioSecundumQuid
-  | ResponsioQ17A8.res2, ObiectioQ17A8.obj2 => some ModusResponsionis.distinctioSecundumQuid
-  | ResponsioQ17A8.res2, ObiectioQ17A8.obj3 => some ModusResponsionis.distinctioSecundumQuid
-  | ResponsioQ17A8.res3, ObiectioQ17A8.obj3 => some ModusResponsionis.refutatioPraemissae
-  | _, _ => none
+/-- Canonical `Option`-valued functional Disputatio map for `I-II.q17.a8`. -/
+def canonicalMappaDisputatioQ17A8 : ResponsioQ17A8 → ObiectioQ17A8 → Option ModusResponsionis
+  | .res1, .obj1 => some .refutatioPraemissae
+  | .res2, .obj1 => some .distinctioSecundumQuid
+  | .res2, .obj2 => some .distinctioSecundumQuid
+  | .res2, .obj3 => some .distinctioSecundumQuid
+  | .res3, .obj3 => some .refutatioPraemissae
+  | _,     _     => none
 
-/-- Proof characterizing the exact many-to-many (non-bijective) structure of `I-II.q17.a8`:
-all 5 active links, all 4 absent links, `res2` covering all 3 objections, and `obj1`/`obj3`
-each receiving 2 distinct replies. -/
-theorem mappaDisputatioQ17A8_many_to_many :
-    mappaDisputatioQ17A8 .res1 .obj1 = some .refutatioPraemissae ∧
-    mappaDisputatioQ17A8 .res2 .obj1 = some .distinctioSecundumQuid ∧
-    mappaDisputatioQ17A8 .res2 .obj2 = some .distinctioSecundumQuid ∧
-    mappaDisputatioQ17A8 .res2 .obj3 = some .distinctioSecundumQuid ∧
-    mappaDisputatioQ17A8 .res3 .obj3 = some .refutatioPraemissae ∧
-    mappaDisputatioQ17A8 .res1 .obj2 = none ∧
-    mappaDisputatioQ17A8 .res1 .obj3 = none ∧
-    mappaDisputatioQ17A8 .res3 .obj1 = none ∧
-    mappaDisputatioQ17A8 .res3 .obj2 = none ∧
-    (∃ (r : ResponsioQ17A8) (o1 o2 : ObiectioQ17A8),
-      o1 ≠ o2 ∧ (mappaDisputatioQ17A8 r o1).isSome ∧ (mappaDisputatioQ17A8 r o2).isSome) ∧
-    (∃ (o : ObiectioQ17A8) (r1 r2 : ResponsioQ17A8),
-      r1 ≠ r2 ∧ (mappaDisputatioQ17A8 r1 o).isSome ∧ (mappaDisputatioQ17A8 r2 o).isSome) := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_⟩
-  · exact ⟨.res2, .obj1, .obj2, by decide, rfl, rfl⟩
-  · exact ⟨.obj1, .res1, .res2, by decide, rfl, rfl⟩
-
-/-! ### Open Adjudicated State Record & Restrictive `RespondeoBody` -/
+/-! ### Semantically Deepened Typed State Record (`I_II_Q16_Q18_DeActibusHumanisState`) -/
 
 /--
-Open, clean record representing the doctrinal state of `ST I-II, qq. 16-18` (24 articles)
-together with the isolated Scholastic bridge premises (`IP-0161`..`IP-0165`). Individual `Prop`
-fields can be instantiated over `Ω₀` or flipped independently to construct counterfeit-satisfiable
-mutants without modifying this module.
+@provenance st_id="I-II.q16.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["ActusHumanus", "UltimusFinis", "Electio", "Ratio", "Imperium", "Simpliciter", "SecundumQuid", "PerSe", "PerAccidens", "Circumstantia"]
+@english_summary "Richly typed domain state for ST I-II, qq. 16-18 (24 articles) over explicit carriers, Kernel structures (OntologiaPrima, OrdoModalis, QualifiedPred, DistinctioReEtRatione), functional classifiers, negatively-guarded Disputatio maps across all 24 articles, and isolated implicit premises (IP-0161..IP-0165)."
 -/
 structure I_II_Q16_Q18_DeActibusHumanisState where
-  /-- Isolated unstated Scholastic/Aristotelian/Patristic bridge premises (`IP-0161`..`IP-0165`). -/
-  ip : ImplicitPremisesI_II_Q16_Q18_DeActibusHumanis
-  -- ST I-II, q. 16 (De usu)
-  q16_a1_usus_est_actus_voluntatis             : Prop
-  q16_a1_usus_applicat_ad_operationem          : Prop
-  q16_a1_usus_praesupponit_rationem            : Prop
-  q16_a1_usus_movet_potentias_executivas       : Prop
-  q16_a2_bruta_non_cognoscunt_proportionem     : Prop
-  q16_a2_bruta_non_utuntur_simpliciter         : Prop
-  q16_a2_bruta_usus_secundum_instinctum        : Prop
-  q16_a2_rationalia_utuntur_simpliciter        : Prop
-  q16_a3_ultimus_finis_non_sub_usu_simpliciter : Prop
-  q16_a3_ultimus_finis_sub_fruitione           : Prop
-  q16_a3_ad_finem_sub_usu_simpliciter          : Prop
-  q16_a3_finis_intermedius_secundum_quid       : Prop
-  q16_a4_electio_proportio_interna             : Prop
-  q16_a4_usus_exec_assecutio_realis            : Prop
-  q16_a4_electio_praecedit_usum_exec           : Prop
-  q16_a4_usus_exec_non_praecedit_electionem    : Prop
-  -- ST I-II, q. 17 (De imperio)
-  q17_a1_imperium_essentialiter_rationis       : Prop
-  q17_a1_imperium_ordinat_cum_intimatione      : Prop
-  q17_a1_imperium_praesupponit_voluntatem      : Prop
-  q17_a1_imperium_vis_motiva_secundum_quid     : Prop
-  q17_a2_bruta_non_habent_rationem_nec_imp     : Prop
-  q17_a2_bruta_agunt_impetu_naturali           : Prop
-  q17_a2_imperare_exigit_rationem_et_volunt    : Prop
-  q17_a3_usus_referens_praecedit_imperium      : Prop
-  q17_a3_imperium_praecedit_usum_exec          : Prop
-  q17_a3_imperium_non_praecedit_usus_ref       : Prop
-  q17_a4_unum_in_genere_moris_totum            : Prop
-  q17_a4_materia_forma_unitas                  : Prop
-  q17_a4_non_idem_re_diversae_potentiae        : Prop
-  q17_a4_differens_ratione                     : Prop
-  q17_a5_voluntas_imperatur_in_potestate       : Prop
-  q17_a5_primus_motus_non_imperatur            : Prop
-  q17_a5_existit_primus_motus_uncommanded      : Prop
-  q17_a6_ratio_reflectitur_exercitium_imp      : Prop
-  q17_a6_assensus_evidens_non_imperatur        : Prop
-  q17_a6_assensus_non_evidens_imperatur        : Prop
-  q17_a6_disputatio_sc_et_directResp           : Prop
-  q17_a7_appetitus_sensitivus_animalis         : Prop
-  q17_a7_principatus_politicus_et_regalis      : Prop
-  q17_a7_principatus_non_despoticus            : Prop
-  q17_a7_resistentia_motus_praevenientis       : Prop
-  q17_a8_vegetabile_appetitus_naturalis        : Prop
-  q17_a8_vegetabile_non_imperatur_simpliciter  : Prop
-  q17_a8_vegetabile_dispositio_secundum_quid   : Prop
-  q17_a8_disputatio_multi_to_multi             : Prop
-  q17_a9_membra_organa_potentiae_motivae       : Prop
-  q17_a9_membra_voluntaria_despotice_imp       : Prop
-  q17_a9_membra_impedita_vel_involunt_exempta  : Prop
-  -- ST I-II, q. 18 (De bonitate et malitia humanorum actuum in generali)
-  q18_a1_bonitas_secundum_esse_actuale         : Prop
-  q18_a1_plenitudo_bonum_defectus_malum        : Prop
-  q18_a1_existit_actus_humanus_malus           : Prop
-  q18_a2_bonitas_malitia_ex_obiecto_ratione    : Prop
-  q18_a3_circumstantia_analoga_accidenti       : Prop
-  q18_a3_defectus_circumstantiae_inducit_malum : Prop
-  q18_a4_bonitas_malitia_ex_fine               : Prop
-  q18_a4_bonum_ex_integra_causa_iff            : Prop
-  q18_a5_species_ex_obiecto_ratione            : Prop
-  q18_a5_existunt_bona_et_mala_in_specie       : Prop
-  q18_a6_species_ex_fine_formalis_interior     : Prop
-  q18_a6_species_ex_obiecto_materialis_ext     : Prop
-  q18_a7_per_se_obiectum_sub_fine              : Prop
-  q18_a7_per_accidens_neutra_sub_altera        : Prop
-  q18_a8_existit_indifferens_in_specie         : Prop
-  q18_a9_nullus_actus_humanus_indifferens      : Prop
-  q18_a9_actus_hominis_potest_esse_indifferens : Prop
-  q18_a10_circumstantia_speciem_iff_ratio      : Prop
-  q18_a10_existit_circumstantia_specificans    : Prop
-  q18_a11_existit_augmentum_sine_nova_specie   : Prop
-  q18_a11_non_omne_augmentum_mutat_speciem     : Prop
+  -- Rich domain carriers
+  Entitas        : Type
+  Actus          : Type
+  Obiectum       : Type
+  SpeciesMoralis : Type
+  -- Core Kernel structures & isolated implicit premises
+  ontologia                   : OntologiaPrima Entitas
+  ordoModalis                 : OrdoModalis
+  ip                          : ImplicitPremisesI_II_Q16_Q18_DeActibusHumanis
+  ususObiectiPred             : QualifiedPred Obiectum RespectusUsus
+  ususAgentisPred             : QualifiedPred Entitas RespectusUsus
+  imperiumQualPred            : QualifiedPred Actus RespectusImperii
+  imperariPred                : QualifiedPred Actus RespectusImperii
+  unumInGenereMoris           : QualifiedPred (Actus × Actus) RespectusUnitatisImperii
+  distinctioImperiiEtImperati : DistinctioReEtRatione Actus
+  bonitasPred                 : QualifiedPred Actus RespectusBonitatis
+  malitiaPred                 : QualifiedPred Actus RespectusBonitatis
+  -- Rich typed structural functions & classifiers
+  agensActus                                  : Actus → Entitas
+  facultasActus                               : Actus → FacultasActus
+  genusActus                                  : Actus → GenusActus
+  applicatAdOperationem                       : Actus → Entitas → Bool
+  praesupponitActumRationis                   : Actus → Bool
+  estAnimalBrutum                             : Entitas → Bool
+  cognoscitProportionemAdFinem                : Entitas → Bool
+  agitImpetuNaturali                          : Entitas → Bool
+  estFinisIntermedius                         : Obiectum → Bool
+  ordoActusHumani                             : Actus → GradusExecutionis
+  habitudoVoluntatisActus                     : Actus → Option HabitudoVoluntatis
+  estImperiumActus                            : Actus → Bool
+  ordinatCumIntimatione                       : Actus → Bool
+  praesupponitVirtutemVoluntatis              : Actus → Bool
+  estActusVoluntatisInPotestate               : Actus → Bool
+  estPrimusMotusNaturalisVoluntatis           : Actus → Bool
+  modusAppetitusActus                         : Actus → ModusAppetitus
+  principatusRationisSuper                    : FacultasActus → Option ModusPrincipatus
+  potestResisterePerPassionesVelImaginationem : Actus → Bool
+  habetDispositionemPraeviaCorporis           : Actus → Bool
+  habetEsseActualeActus                       : Actus → Bool
+  habetPlenitudinemEssendiDebitam             : Actus → Bool
+  conditioObiectiActus                        : Actus → ConditioObiecti
+  circumstantiaEntitasQ18                     : Actus → Entitas
+  circumstantiaeDebitae                       : Actus → Bool
+  finisDebitus                                : Actus → Bool
+  qualitasSpecieiExObiecto                    : Actus → QualitasMoralis
+  qualitasIndividuiActus                      : Actus → QualitasMoralis
+  obiectumActus                               : Actus → Obiectum
+  finisActus                                  : Actus → Obiectum
+  actusInteriorVoluntatis                     : Actus → Actus
+  estActusExteriorImperatus                   : Actus → Bool
+  speciesExObiecto                            : Actus → SpeciesMoralis
+  speciesExFine                               : Actus → SpeciesMoralis
+  relatioObiectiAdFinem                       : Actus → CausalitasModus
+  conditioCircumstantiaeActus                 : Actus → ConditioCircumstantiae
+  circumstantiaAugetGradum                    : Actus → Bool
+  -- Complete Disputatio edge maps across all 24 articles
+  mappaDisputatioQ17A6     : ResponsioQ17A6 → ObiectioQ17A6 × ModusResponsionis
+  directRespQ17A6          : ObiectioQ17A6 → Bool
+  mappaDisputatioQ17A8     : ResponsioQ17A8 → ObiectioQ17A8 → Option ModusResponsionis
+  mappaDisputatioOrdinaria : ArticulusQ16Q18 → Nat → Nat → Option ModusResponsionis
+  -- Typed domain predicates & relations (zero bare Prop fields)
+  estUsusActus                       : Actus → Prop
+  utitur                             : Actus → Obiectum → Prop
+  estFruitio                         : Actus → Prop
+  fruitur                            : Actus → Obiectum → Prop
+  estUltimusFinis                    : Obiectum → Prop
+  estAdFinem                         : Obiectum → Prop
+  praeceditInOrdineActus             : Actus → Actus → Prop
+  imperatActum                       : Actus → Actus → Prop
+  estExercitiumRationis              : Actus → Prop
+  estApprehensioEvidens              : Actus → Prop
+  estAssensusVoluntarius             : Actus → Prop
+  organumPotentiaeMotivae            : Actus → Prop
+  motusVoluntariusMembri             : Actus → Prop
+  impedimentumOrgani                 : Actus → Prop
+  speciesFormalis                    : Actus → SpeciesMoralis → Prop
+  speciesMaterialis                  : Actus → SpeciesMoralis → Prop
+  contineturSubGenere                : SpeciesMoralis → SpeciesMoralis → Prop
+  circumstantiaConstituitNovamSpeciem : Actus → Prop
 
-/-- Conjunction of the adjudicated `ST I-II, q. 16` propositions (*De usu*). -/
+/-! ### Question-Level & Disputatio Axiomatizations (`RespondeoBody`) -/
+
+/-- Negatively-guarded standard bijective Disputatio invariant for an unflagged article in `ST I-II, qq. 16-18`. -/
+def DisputatioBijectivaArticuli (M : I_II_Q16_Q18_DeActibusHumanisState) (art : ArticulusQ16Q18) : Prop :=
+  estArticulusBijectivus art = true ∧
+  (∀ n : Nat, n < 3 → (M.mappaDisputatioOrdinaria art n n).isSome = true) ∧
+  (∀ r o : Nat, r ≠ o → M.mappaDisputatioOrdinaria art r o = none)
+
+/-- Doctrinal clauses for `ST I-II, q. 16` (*De usu*, 4 articles). -/
 def RespondeoQ16 (M : I_II_Q16_Q18_DeActibusHumanisState) : Prop :=
-  M.q16_a1_usus_est_actus_voluntatis ∧
-  M.q16_a1_usus_applicat_ad_operationem ∧
-  M.q16_a1_usus_praesupponit_rationem ∧
-  M.q16_a1_usus_movet_potentias_executivas ∧
-  M.q16_a2_bruta_non_cognoscunt_proportionem ∧
-  M.q16_a2_bruta_non_utuntur_simpliciter ∧
-  M.q16_a2_bruta_usus_secundum_instinctum ∧
-  M.q16_a2_rationalia_utuntur_simpliciter ∧
-  M.q16_a3_ultimus_finis_non_sub_usu_simpliciter ∧
-  M.q16_a3_ultimus_finis_sub_fruitione ∧
-  M.q16_a3_ad_finem_sub_usu_simpliciter ∧
-  M.q16_a3_finis_intermedius_secundum_quid ∧
-  M.q16_a4_electio_proportio_interna ∧
-  M.q16_a4_usus_exec_assecutio_realis ∧
-  M.q16_a4_electio_praecedit_usum_exec ∧
-  M.q16_a4_usus_exec_non_praecedit_electionem
+  -- q16.a1: usus is an act of the will applying powers to operation, presupposing directing reason
+  ((∀ u, M.estUsusActus u →
+      M.facultasActus u = .voluntas ∧
+      M.praesupponitActumRationis u = true ∧
+      (∃ p, M.applicatAdOperationem u p = true)) ∧
+   (∃ u, M.estUsusActus u)) ∧
+  -- q16.a2: rational creatures know proportion to end and use simpliciter; brutes lack simpliciter, have instinctusNaturalis secundumQuid
+  ((∀ e, M.ontologia.gradus e = .substantiaCompositaRationalis →
+      M.cognoscitProportionemAdFinem e = true ∧ M.ususAgentisPred.simpliciter e) ∧
+   (∀ e, M.estAnimalBrutum e = true →
+      M.ontologia.gradus e = .substantiaCorporeaBruta ∧
+      M.cognoscitProportionemAdFinem e = false ∧
+      ¬ M.ususAgentisPred.simpliciter e ∧
+      M.ususAgentisPred.secundumQuid .instinctusNaturalis e) ∧
+   (∃ r b, M.ontologia.gradus r = .substantiaCompositaRationalis ∧ M.estAnimalBrutum b = true)) ∧
+  -- q16.a3: explicit estFruitio/fruitur for estUltimusFinis, strict exclusion of finisUltimusPerSe from simpliciter & secundumQuid use, and estAdFinem & not estUltimusFinis for utitur
+  ((∀ f, M.estUltimusFinis f →
+      (∃ fr, M.estFruitio fr ∧ M.fruitur fr f) ∧
+      ¬ M.ususObiectiPred.simpliciter f ∧
+      ¬ M.ususObiectiPred.secundumQuid .finisUltimusPerSe f ∧
+      (∀ u, ¬ M.utitur u f)) ∧
+   (∀ u x, M.utitur u x →
+      M.estUsusActus u ∧
+      M.estAdFinem x ∧
+      ¬ M.estUltimusFinis x ∧
+      M.ususObiectiPred.simpliciter x) ∧
+   (∀ x, M.estFinisIntermedius x = true →
+      M.estAdFinem x ∧ ¬ M.estUltimusFinis x ∧
+      M.ususObiectiPred.secundumQuid .finisIntermedius x) ∧
+   (∃ f, M.estUltimusFinis f) ∧
+   (∃ u x, M.utitur u x ∧ M.estFinisIntermedius x = true)) ∧
+  -- q16.a4: electio terminates in internal proportion, executive usus in real execution; electio precedes executive usus
+  ((∀ el ue, M.ordoActusHumani el = .electioInterna →
+      M.ordoActusHumani ue = .ususPotentiaeExecutivae →
+      M.habitudoVoluntatisActus el = some .proportioInternaAdRem ∧
+      M.habitudoVoluntatisActus ue = some .realisAssecutioVelExsecutio ∧
+      M.praeceditInOrdineActus el ue ∧
+      ¬ M.praeceditInOrdineActus ue el) ∧
+   (∃ el ue, M.ordoActusHumani el = .electioInterna ∧
+      M.ordoActusHumani ue = .ususPotentiaeExecutivae))
 
-/-- Conjunction of the adjudicated `ST I-II, q. 17` propositions (*De imperio*). -/
+/-- Doctrinal clauses for `ST I-II, q. 17` (*De imperio*, 9 articles, with `q17.a9` `despoticus` reversal fixed). -/
 def RespondeoQ17 (M : I_II_Q16_Q18_DeActibusHumanisState) : Prop :=
-  M.q17_a1_imperium_essentialiter_rationis ∧
-  M.q17_a1_imperium_ordinat_cum_intimatione ∧
-  M.q17_a1_imperium_praesupponit_voluntatem ∧
-  M.q17_a1_imperium_vis_motiva_secundum_quid ∧
-  M.q17_a2_bruta_non_habent_rationem_nec_imp ∧
-  M.q17_a2_bruta_agunt_impetu_naturali ∧
-  M.q17_a2_imperare_exigit_rationem_et_volunt ∧
-  M.q17_a3_usus_referens_praecedit_imperium ∧
-  M.q17_a3_imperium_praecedit_usum_exec ∧
-  M.q17_a3_imperium_non_praecedit_usus_ref ∧
-  M.q17_a4_unum_in_genere_moris_totum ∧
-  M.q17_a4_materia_forma_unitas ∧
-  M.q17_a4_non_idem_re_diversae_potentiae ∧
-  M.q17_a4_differens_ratione ∧
-  M.q17_a5_voluntas_imperatur_in_potestate ∧
-  M.q17_a5_primus_motus_non_imperatur ∧
-  M.q17_a5_existit_primus_motus_uncommanded ∧
-  M.q17_a6_ratio_reflectitur_exercitium_imp ∧
-  M.q17_a6_assensus_evidens_non_imperatur ∧
-  M.q17_a6_assensus_non_evidens_imperatur ∧
-  M.q17_a7_appetitus_sensitivus_animalis ∧
-  M.q17_a7_principatus_politicus_et_regalis ∧
-  M.q17_a7_principatus_non_despoticus ∧
-  M.q17_a7_resistentia_motus_praevenientis ∧
-  M.q17_a8_vegetabile_appetitus_naturalis ∧
-  M.q17_a8_vegetabile_non_imperatur_simpliciter ∧
-  M.q17_a8_vegetabile_dispositio_secundum_quid ∧
-  M.q17_a9_membra_organa_potentiae_motivae ∧
-  M.q17_a9_membra_voluntaria_despotice_imp ∧
-  M.q17_a9_membra_impedita_vel_involunt_exempta
+  -- q17.a1: imperium essentially an act of reason ordering with intimation, retaining motive virtue from prior will-act
+  ((∀ i, M.estImperiumActus i = true →
+      M.facultasActus i = .ratio ∧
+      M.ordinatCumIntimatione i = true ∧
+      M.praesupponitVirtutemVoluntatis i = true ∧
+      M.imperiumQualPred.simpliciter i ∧
+      M.imperiumQualPred.secundumQuid .secundumVirtutemMoventemVoluntatis i) ∧
+   (∃ i, M.estImperiumActus i = true)) ∧
+  -- q17.a2: brute animals lack reason and command, acting by natural impulse
+  ((∀ a, M.estAnimalBrutum (M.agensActus a) = true →
+      M.estImperiumActus a = false ∧ M.agitImpetuNaturali (M.agensActus a) = true) ∧
+   (∃ a, M.estAnimalBrutum (M.agensActus a) = true)) ∧
+  -- q17.a3: referring use in reason precedes command; command precedes executive use
+  ((∀ ur imp ue,
+      M.ordoActusHumani ur = .ususInRationeReferente →
+      M.ordoActusHumani imp = .imperiumRationis →
+      M.ordoActusHumani ue = .ususPotentiaeExecutivae →
+      M.praeceditInOrdineActus ur imp ∧
+      ¬ M.praeceditInOrdineActus imp ur ∧
+      M.praeceditInOrdineActus imp ue ∧
+      ¬ M.praeceditInOrdineActus ue imp) ∧
+   (∃ ur imp ue,
+      M.ordoActusHumani ur = .ususInRationeReferente ∧
+      M.ordoActusHumani imp = .imperiumRationis ∧
+      M.ordoActusHumani ue = .ususPotentiaeExecutivae)) ∧
+  -- q17.a4: moral-whole unity (simpliciter & secundumFormamEtMateriamActusHumani, denying secundumDiversasPotentias) vs real faculty plurality (differensRatione & not idemRe)
+  ((∀ c a, M.imperatActum c a →
+      M.estImperiumActus c = true ∧
+      M.facultasActus c ≠ M.facultasActus a ∧
+      M.unumInGenereMoris.simpliciter (c, a) ∧
+      M.unumInGenereMoris.secundumQuid .secundumFormamEtMateriamActusHumani (c, a) ∧
+      ¬ M.unumInGenereMoris.secundumQuid .secundumDiversasPotentias (c, a) ∧
+      M.distinctioImperiiEtImperati.differensRatione c a ∧
+      ¬ M.distinctioImperiiEtImperati.idemRe c a) ∧
+   (∃ c a, M.imperatActum c a)) ∧
+  -- q17.a5: acts of the will in our power are commanded; first natural motion of the will is uncommanded (halting regress)
+  ((∀ a, M.estActusVoluntatisInPotestate a = true →
+      M.facultasActus a = .voluntas ∧ M.imperariPred.simpliciter a) ∧
+   (∀ a, M.estPrimusMotusNaturalisVoluntatis a = true →
+      M.facultasActus a = .voluntas ∧ ¬ M.imperariPred.simpliciter a) ∧
+   (∃ a1 a0, M.estActusVoluntatisInPotestate a1 = true ∧
+      M.estPrimusMotusNaturalisVoluntatis a0 = true)) ∧
+  -- q17.a6: conditional guards estApprehensioEvidens (not commanded) vs estAssensusVoluntarius (commanded) + self-reflexive exercise
+  ((∀ a, M.facultasActus a = .ratio → M.estExercitiumRationis a →
+      M.imperariPred.secundumQuid .secundumExercitiumActus a) ∧
+   (∀ a, M.facultasActus a = .ratio → M.estApprehensioEvidens a →
+      ¬ M.imperariPred.simpliciter a ∧
+      ¬ M.imperariPred.secundumQuid .secundumAssensumEvidentem a) ∧
+   (∀ a, M.facultasActus a = .ratio → M.estAssensusVoluntarius a →
+      M.imperariPred.simpliciter a ∧
+      M.imperariPred.secundumQuid .secundumAssensumNonEvidentem a) ∧
+   (∀ a, ¬ (M.estApprehensioEvidens a ∧ M.estAssensusVoluntarius a)) ∧
+   (∃ aEv aVol, M.facultasActus aEv = .ratio ∧ M.estApprehensioEvidens aEv ∧
+      M.estExercitiumRationis aEv ∧
+      M.facultasActus aVol = .ratio ∧ M.estAssensusVoluntarius aVol)) ∧
+  -- q17.a7: sensitive appetite governed by politic/royal (not despotic) rule, admitting antecedent resistance
+  ((∀ a, M.facultasActus a = .appetitusSensitivus →
+      M.modusAppetitusActus a = .appetitusAnimalis) ∧
+   M.principatusRationisSuper .appetitusSensitivus = some .politicusEtRegalis ∧
+   M.principatusRationisSuper .appetitusSensitivus ≠ some .despoticus ∧
+   (∃ aOb aRes,
+      M.facultasActus aOb = .appetitusSensitivus ∧ M.imperariPred.simpliciter aOb ∧
+      M.facultasActus aRes = .appetitusSensitivus ∧
+      M.potestResisterePerPassionesVelImaginationem aRes = true ∧
+      M.ordoModalis.conveniens (M.imperariPred.simpliciter aOb) ∧
+      ¬ M.ordoModalis.necessariumAbsolute (M.imperariPred.simpliciter aOb))) ∧
+  -- q17.a8: vegetal acts from natural appetite: deny simpliciter and actusNaturalisSineApprehensione, concede actusPraeviusAutDispositioCorporis
+  ((∀ a, M.facultasActus a = .animaVegetabilis →
+      M.modusAppetitusActus a = .appetitusNaturalis ∧
+      ¬ M.imperariPred.simpliciter a ∧
+      ¬ M.imperariPred.secundumQuid .actusNaturalisSineApprehensione a ∧
+      (M.habetDispositionemPraeviaCorporis a = true →
+        M.imperariPred.secundumQuid .actusPraeviusAutDispositioCorporis a)) ∧
+   (∃ a, M.facultasActus a = .animaVegetabilis ∧ M.habetDispositionemPraeviaCorporis a = true)) ∧
+  -- q17.a9: external bodily members characterized strictly as organs of motive power (no ModusPrincipatus.despoticus forced), denying command simpliciter whenever involuntary or corporally impeded
+  ((∀ m, M.organumPotentiaeMotivae m →
+      M.facultasActus m = .potentiaMotivaExterna) ∧
+   (∀ m, M.organumPotentiaeMotivae m →
+      M.motusVoluntariusMembri m → ¬ M.impedimentumOrgani m →
+      M.imperariPred.simpliciter m) ∧
+   (∀ m, M.organumPotentiaeMotivae m →
+      (¬ M.motusVoluntariusMembri m ∨ M.impedimentumOrgani m) →
+      ¬ M.imperariPred.simpliciter m) ∧
+   (∃ mVol mImp,
+      M.organumPotentiaeMotivae mVol ∧ M.motusVoluntariusMembri mVol ∧ ¬ M.impedimentumOrgani mVol ∧
+      M.organumPotentiaeMotivae mImp ∧ (¬ M.motusVoluntariusMembri mImp ∨ M.impedimentumOrgani mImp)))
 
-/-- Conjunction of the adjudicated `ST I-II, q. 18` propositions (*De bonitate et malitia*). -/
+/-- Doctrinal clauses for `ST I-II, q. 18` (*De bonitate et malitia humanorum actuum in generali*, 11 articles). -/
 def RespondeoQ18 (M : I_II_Q16_Q18_DeActibusHumanisState) : Prop :=
-  M.q18_a1_bonitas_secundum_esse_actuale ∧
-  M.q18_a1_plenitudo_bonum_defectus_malum ∧
-  M.q18_a1_existit_actus_humanus_malus ∧
-  M.q18_a2_bonitas_malitia_ex_obiecto_ratione ∧
-  M.q18_a3_circumstantia_analoga_accidenti ∧
-  M.q18_a3_defectus_circumstantiae_inducit_malum ∧
-  M.q18_a4_bonitas_malitia_ex_fine ∧
-  M.q18_a4_bonum_ex_integra_causa_iff ∧
-  M.q18_a5_species_ex_obiecto_ratione ∧
-  M.q18_a5_existunt_bona_et_mala_in_specie ∧
-  M.q18_a6_species_ex_fine_formalis_interior ∧
-  M.q18_a6_species_ex_obiecto_materialis_ext ∧
-  M.q18_a7_per_se_obiectum_sub_fine ∧
-  M.q18_a7_per_accidens_neutra_sub_altera ∧
-  M.q18_a8_existit_indifferens_in_specie ∧
-  M.q18_a9_nullus_actus_humanus_indifferens ∧
-  M.q18_a9_actus_hominis_potest_esse_indifferens ∧
-  M.q18_a10_circumstantia_speciem_iff_ratio ∧
-  M.q18_a10_existit_circumstantia_specificans ∧
-  M.q18_a11_existit_augmentum_sine_nova_specie ∧
-  M.q18_a11_non_omne_augmentum_mutat_speciem
+  -- q18.a1: goodness secundum quid from esse actuale; fullness of due being vs privative defect
+  ((∀ a, M.habetEsseActualeActus a = true →
+      M.bonitasPred.secundumQuid .secundumEsseActuale a) ∧
+   (∀ a, M.genusActus a = .actusHumanus →
+      (M.habetPlenitudinemEssendiDebitam a = true ↔ M.bonitasPred.simpliciter a)) ∧
+   (∃ aMal, M.genusActus aMal = .actusHumanus ∧
+      M.habetEsseActualeActus aMal = true ∧
+      M.malitiaPred.simpliciter aMal ∧ ¬ M.bonitasPred.simpliciter aMal)) ∧
+  -- q18.a2: primary goodness/malice from object's conformity or repugnance to reason
+  ((∀ a, M.conditioObiectiActus a = .conveniensRationi →
+      M.bonitasPred.secundumQuid .secundumObiectum a ∧
+      ¬ M.malitiaPred.secundumQuid .secundumObiectum a) ∧
+   (∀ a, M.conditioObiectiActus a = .repugnansRationi →
+      M.malitiaPred.secundumQuid .secundumObiectum a ∧
+      ¬ M.bonitasPred.secundumQuid .secundumObiectum a)) ∧
+  -- q18.a3: circumstances analogous to inhering accidents; defective circumstance induces malice
+  ((∀ a, M.ontologia.gradus (M.circumstantiaEntitasQ18 a) = .accidensInhaerens) ∧
+   (∀ a, M.genusActus a = .actusHumanus → M.circumstantiaeDebitae a = false →
+      M.malitiaPred.secundumQuid .secundumCircumstantiam a ∧
+      M.malitiaPred.simpliciter a ∧ ¬ M.bonitasPred.simpliciter a)) ∧
+  -- q18.a4: goodness/malice from end + full De Morgan biconditionals for bonum ex integra causa, malum ex quocumque defectu
+  ((∀ a, M.finisDebitus a = true → M.bonitasPred.secundumQuid .secundumFinem a) ∧
+   (∀ a, M.finisDebitus a = false → M.malitiaPred.secundumQuid .secundumFinem a) ∧
+   (∀ a, M.genusActus a = .actusHumanus →
+      (M.bonitasPred.simpliciter a ↔
+        (M.conditioObiectiActus a ≠ .repugnansRationi ∧
+         M.circumstantiaeDebitae a = true ∧
+         M.finisDebitus a = true))) ∧
+   (∀ a, M.genusActus a = .actusHumanus →
+      (M.malitiaPred.simpliciter a ↔
+        (M.conditioObiectiActus a = .repugnansRationi ∨
+         M.circumstantiaeDebitae a = false ∨
+         M.finisDebitus a = false)))) ∧
+  -- q18.a5: moral specification from object relative to reason; both good and evil in species exist
+  ((∀ a, (M.qualitasSpecieiExObiecto a = .bonum ↔ M.conditioObiectiActus a = .conveniensRationi) ∧
+      (M.qualitasSpecieiExObiecto a = .malum ↔ M.conditioObiectiActus a = .repugnansRationi) ∧
+      (M.qualitasSpecieiExObiecto a = .indifferens ↔ M.conditioObiectiActus a = .neuterAdRationem)) ∧
+   (∃ aB aM, M.genusActus aB = .actusHumanus ∧ M.qualitasSpecieiExObiecto aB = .bonum ∧
+      M.genusActus aM = .actusHumanus ∧ M.qualitasSpecieiExObiecto aM = .malum)) ∧
+  -- q18.a6: functional obiectumActus (actusInteriorVoluntatis a) = finisActus a + speciesFormalis (from speciesExFine) vs speciesMaterialis (from speciesExObiecto)
+  ((∀ a, M.obiectumActus (M.actusInteriorVoluntatis a) = M.finisActus a) ∧
+   (∀ a, M.speciesExFine a = M.speciesExObiecto (M.actusInteriorVoluntatis a)) ∧
+   (∀ a, M.estActusExteriorImperatus a = true →
+      M.speciesFormalis a (M.speciesExFine a) ∧
+      M.speciesMaterialis a (M.speciesExObiecto a)) ∧
+   (∃ a, M.estActusExteriorImperatus a = true ∧ M.speciesExFine a ≠ M.speciesExObiecto a)) ∧
+  -- q18.a7: perSe containment (speciesExObiecto contained under speciesExFine as under a genus) + mutual non-containment for perAccidens
+  ((∀ a, M.estActusExteriorImperatus a = true → M.relatioObiectiAdFinem a = .perSe →
+      M.contineturSubGenere (M.speciesExObiecto a) (M.speciesExFine a) ∧
+      ¬ M.contineturSubGenere (M.speciesExFine a) (M.speciesExObiecto a)) ∧
+   (∀ a, M.estActusExteriorImperatus a = true → M.relatioObiectiAdFinem a = .perAccidens →
+      ¬ M.contineturSubGenere (M.speciesExObiecto a) (M.speciesExFine a) ∧
+      ¬ M.contineturSubGenere (M.speciesExFine a) (M.speciesExObiecto a)) ∧
+   (∃ aPS aPA,
+      M.estActusExteriorImperatus aPS = true ∧ M.relatioObiectiAdFinem aPS = .perSe ∧
+      M.estActusExteriorImperatus aPA = true ∧ M.relatioObiectiAdFinem aPA = .perAccidens)) ∧
+  -- q18.a8: existence of actions indifferent in species (object neutral to reason)
+  (∃ aIndSp, M.genusActus aIndSp = .actusHumanus ∧
+    M.conditioObiectiActus aIndSp = .neuterAdRationem ∧
+    M.qualitasSpecieiExObiecto aIndSp = .indifferens) ∧
+  -- q18.a9: no individual deliberate actusHumanus is indifferent; non-deliberate actusHominis can be indifferent
+  ((∀ a, M.genusActus a = .actusHumanus →
+      M.qualitasIndividuiActus a ≠ .indifferens ∧
+      (M.bonitasPred.simpliciter a ∨ M.malitiaPred.simpliciter a) ∧
+      ¬ (M.bonitasPred.simpliciter a ∧ M.malitiaPred.simpliciter a)) ∧
+   (∃ aHom, M.genusActus aHom = .actusHominis ∧
+      M.qualitasIndividuiActus aHom = .indifferens ∧
+      ¬ M.bonitasPred.simpliciter aHom ∧ ¬ M.malitiaPred.simpliciter aHom)) ∧
+  -- q18.a10: circumstance places action in new moral species iff it introduces a special order to reason
+  ((∀ a, M.circumstantiaConstituitNovamSpeciem a ↔
+      M.conditioCircumstantiaeActus a = .mutatOrdinemRationisSpecialem) ∧
+   (∃ aSpec, M.circumstantiaConstituitNovamSpeciem aSpec)) ∧
+  -- q18.a11: not every circumstance augmenting goodness or malice changes moral species
+  (∃ aAug, M.circumstantiaAugetGradum aAug = true ∧
+    M.conditioCircumstantiaeActus aAug = .augetQuantitatemTantum ∧
+    ¬ M.circumstantiaConstituitNovamSpeciem aAug)
 
-/-- Non-bijective Disputatio soundness for `I-II.q17.a6` and `I-II.q17.a8`. -/
+/-- Complete positively- and negatively-guarded Disputatio soundness across all 24 articles (`M-05`). -/
 def RespondeoDisputatio (M : I_II_Q16_Q18_DeActibusHumanisState) : Prop :=
-  M.q17_a6_disputatio_sc_et_directResp ∧
-  (∀ r : ResponsioQ17A6, (mappaDisputatioQ17A6 r).1 ≠ .obj3) ∧
-  directRespQ17A6 .obj3 = true ∧
-  M.q17_a8_disputatio_multi_to_multi ∧
-  mappaDisputatioQ17A8 .res1 .obj1 = some .refutatioPraemissae ∧
-  mappaDisputatioQ17A8 .res2 .obj1 = some .distinctioSecundumQuid ∧
-  mappaDisputatioQ17A8 .res2 .obj2 = some .distinctioSecundumQuid ∧
-  mappaDisputatioQ17A8 .res2 .obj3 = some .distinctioSecundumQuid ∧
-  mappaDisputatioQ17A8 .res3 .obj3 = some .refutatioPraemissae
+  -- I-II.q17.a6: total finite 2-reply map + explicit obj3 non-coverage + negative directResp guards on obj1, obj2
+  (M.mappaDisputatioQ17A6 .res1 = (.obj1, .refutatioPraemissae) ∧
+   M.mappaDisputatioQ17A6 .res2 = (.obj2, .refutatioPraemissae) ∧
+   (∀ r : ResponsioQ17A6, (M.mappaDisputatioQ17A6 r).1 ≠ .obj3) ∧
+   M.directRespQ17A6 .obj3 = true ∧
+   M.directRespQ17A6 .obj1 = false ∧
+   M.directRespQ17A6 .obj2 = false ∧
+   (∀ r o : Nat, M.mappaDisputatioOrdinaria .q17_a6 r o = none)) ∧
+  -- I-II.q17.a8: Option-valued functional many-to-many map with all 5 active edges and all 4 negative none guards
+  (M.mappaDisputatioQ17A8 .res1 .obj1 = some .refutatioPraemissae ∧
+   M.mappaDisputatioQ17A8 .res2 .obj1 = some .distinctioSecundumQuid ∧
+   M.mappaDisputatioQ17A8 .res2 .obj2 = some .distinctioSecundumQuid ∧
+   M.mappaDisputatioQ17A8 .res2 .obj3 = some .distinctioSecundumQuid ∧
+   M.mappaDisputatioQ17A8 .res3 .obj3 = some .refutatioPraemissae ∧
+   M.mappaDisputatioQ17A8 .res1 .obj2 = none ∧
+   M.mappaDisputatioQ17A8 .res1 .obj3 = none ∧
+   M.mappaDisputatioQ17A8 .res3 .obj1 = none ∧
+   M.mappaDisputatioQ17A8 .res3 .obj2 = none ∧
+   (∀ r o : Nat, M.mappaDisputatioOrdinaria .q17_a8 r o = none)) ∧
+  -- Negatively-guarded bijective Disputatio across all remaining 22 articles
+  (∀ art : ArticulusQ16Q18, estArticulusBijectivus art = true → DisputatioBijectivaArticuli M art)
 
-/-- Conjunction of the five unstated Scholastic/Aristotelian/Patristic bridge premises. -/
+/-- Conjunction of the five unstated Scholastic/Aristotelian/Patristic bridge premises (`IP-0161`..`IP-0165`). -/
 def RespondeoIP (M : I_II_Q16_Q18_DeActibusHumanisState) : Prop :=
   M.ip.ip_0161_augustinian_uti_frui_and_faculty_coordination ∧
   M.ip.ip_0162_imperium_synergy_and_hylomorphic_act_unity ∧
@@ -417,8 +517,7 @@ def RespondeoIP (M : I_II_Q16_Q18_DeActibusHumanisState) : Prop :=
   M.ip.ip_0165_formal_object_specification_and_ratio_measure
 
 /-- Restrictive `RespondeoBody` conjoining all key doctrinal theses of `ST I-II, qq. 16-18`,
-explicit non-bijective Disputatio soundness for `I-II.q17.a6` and `I-II.q17.a8`, and
-`IP-0161`..`IP-0165` (never vacuous). -/
+complete negatively-guarded Disputatio soundness across all 24 articles, and `IP-0161`..`IP-0165`. -/
 def RespondeoBody (M : I_II_Q16_Q18_DeActibusHumanisState) : Prop :=
   RespondeoQ16 M ∧ RespondeoQ17 M ∧ RespondeoQ18 M ∧ RespondeoDisputatio M ∧ RespondeoIP M
 
@@ -427,145 +526,188 @@ def RespondeoBody (M : I_II_Q16_Q18_DeActibusHumanisState) : Prop :=
 /--
 @provenance st_id="I-II.q16.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Usus", "Voluntas", "Ratio", "ActusHumanus", "Motus"]
-@english_summary "Use (uti) implies applying a thing to an operation and is primarily an act of the will moving executive powers, presupposing a directing act of reason."
+@english_summary "Use (uti) applies an interior or executive principle to an operation and is primarily an act of the will presupposing directing reason."
 -/
 theorem thm_I_II_q16_a1 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q16_a1_usus_est_actus_voluntatis ∧
-    M.q16_a1_usus_applicat_ad_operationem ∧
-    M.q16_a1_usus_praesupponit_rationem ∧
-    M.q16_a1_usus_movet_potentias_executivas ∧
-    M.ip.ip_0161_augustinian_uti_frui_and_faculty_coordination ∧
-    FacultasActus.voluntas ≠ FacultasActus.ratio := by
-  rcases hB with ⟨h16, _, _, _, hIP⟩
-  exact ⟨h16.1, h16.2.1, h16.2.2.1, h16.2.2.2.1, hIP.1, fun h => FacultasActus.noConfusion h⟩
+    (∀ u, M.estUsusActus u →
+      M.facultasActus u = .voluntas ∧
+      M.praesupponitActumRationis u = true ∧
+      (∃ p, M.applicatAdOperationem u p = true)) ∧
+    (∃ u, M.estUsusActus u) ∧
+    ¬ (∃ u, M.estUsusActus u ∧ M.facultasActus u = .ratio) ∧
+    DisputatioBijectivaArticuli M .q16_a1 := by
+  rcases hB with ⟨h16, _, _, hDisp, _⟩
+  rcases h16.1 with ⟨hU, hEx⟩
+  refine ⟨hU, hEx, ?_, hDisp.2.2 .q16_a1 rfl⟩
+  intro ⟨u, hu, hRat⟩
+  exact FacultasActus.noConfusion ((hU u hu).1.symm.trans hRat)
 
 /--
 @provenance st_id="I-II.q16.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Usus", "Ratio", "Substantia", "Simpliciter", "SecundumQuid", "Natura"]
-@english_summary "Proper use simpliciter belongs only to rational creatures apprehending the proportion of means to end; irrational animals lack use simpliciter and exhibit only a likeness of use secundum quid by natural instinct."
+@english_summary "Proper use simpliciter belongs solely to rational creatures knowing the proportion of means to end; irrational animals lack use simpliciter and exhibit only a likeness secundum quid by natural instinct."
 -/
 theorem thm_I_II_q16_a2 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q16_a2_bruta_non_cognoscunt_proportionem ∧
-    M.q16_a2_bruta_non_utuntur_simpliciter ∧
-    M.q16_a2_bruta_usus_secundum_instinctum ∧
-    M.q16_a2_rationalia_utuntur_simpliciter ∧
-    (∀ {α : Type} (P : QualifiedPred α RespectusUsus) (x : α),
-      ¬ P.simpliciter x →
-      P.secundumQuid RespectusUsus.secundumInstinctumNaturalem x →
-      ¬ P.simpliciter x ∧ P.secundumQuid RespectusUsus.secundumInstinctumNaturalem x) ∧
-    (∀ {U : Type} (O : OntologiaPrima U) (x : U),
-      O.gradus x = GradusEntis.substantiaCompositaRationalis →
-      O.gradus x ≠ GradusEntis.substantiaCorporeaBruta) := by
-  rcases hB with ⟨h16, _, _, _, hIP⟩
+    (∀ e, M.ontologia.gradus e = .substantiaCompositaRationalis →
+      M.cognoscitProportionemAdFinem e = true ∧ M.ususAgentisPred.simpliciter e) ∧
+    (∀ e, M.estAnimalBrutum e = true →
+      ¬ M.ususAgentisPred.simpliciter e ∧
+      M.ususAgentisPred.secundumQuid .instinctusNaturalis e) ∧
+    ¬ (∃ e, M.estAnimalBrutum e = true ∧ M.ususAgentisPred.simpliciter e) ∧
+    DisputatioBijectivaArticuli M .q16_a2 := by
+  rcases hB with ⟨h16, _, _, hDisp, hIP⟩
   have hBr := M.ip.bridge_ip_0161_uti_frui_and_grades hIP.1
-  rcases h16 with ⟨_, _, _, _, hNP, hNS, hSec, hRat, _⟩
-  exact ⟨hNP, hNS, hSec, hRat,
-    fun P x hN hS => hBr.1 P x RespectusUsus.secundumInstinctumNaturalem hN hS,
-    hBr.2⟩
+  rcases h16.2.1 with ⟨hRat, hBrut, _⟩
+  exact ⟨hRat,
+    fun e hb => hBr.1 M.ususAgentisPred e .instinctusNaturalis (hBrut e hb).2.2.1 (hBrut e hb).2.2.2,
+    fun ⟨e, hb, hS⟩ => (hBrut e hb).2.2.1 hS,
+    hDisp.2.2 .q16_a2 rfl⟩
 
 /--
 @provenance st_id="I-II.q16.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Usus", "UltimusFinis", "Simpliciter", "SecundumQuid"]
-@english_summary "By the Augustinian uti/frui distinction, strict use regards only things ordered to the end (ea quae sunt ad finem), not the ultimus finis (which is enjoyed rather than used); intermediate ends admit use secundum quid insofar as ordered further."
+@english_summary "Explicit Augustinian uti/frui contrast: estUltimusFinis links to enjoyment (estFruitio/fruitur) and strictly excludes both simpliciter and secundumQuid finisUltimusPerSe use, while utitur u x requires estAdFinem x and not estUltimusFinis x."
 -/
 theorem thm_I_II_q16_a3 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q16_a3_ultimus_finis_non_sub_usu_simpliciter ∧
-    M.q16_a3_ultimus_finis_sub_fruitione ∧
-    M.q16_a3_ad_finem_sub_usu_simpliciter ∧
-    M.q16_a3_finis_intermedius_secundum_quid ∧
-    M.ip.ip_0161_augustinian_uti_frui_and_faculty_coordination ∧
-    RespectusUsus.secundumFinemIntermedium ≠ RespectusUsus.secundumFinemUltimumPerSe := by
-  rcases hB with ⟨h16, _, _, _, hIP⟩
-  rcases h16 with ⟨_, _, _, _, _, _, _, _, hU1, hU2, hU3, hU4, _⟩
-  exact ⟨hU1, hU2, hU3, hU4, hIP.1, fun h => RespectusUsus.noConfusion h⟩
+    (∀ f, M.estUltimusFinis f →
+      (∃ fr, M.estFruitio fr ∧ M.fruitur fr f) ∧
+      ¬ M.ususObiectiPred.simpliciter f ∧
+      ¬ M.ususObiectiPred.secundumQuid .finisUltimusPerSe f ∧
+      (∀ u, ¬ M.utitur u f)) ∧
+    (∀ u x, M.utitur u x →
+      M.estAdFinem x ∧ ¬ M.estUltimusFinis x ∧ M.ususObiectiPred.simpliciter x) ∧
+    (∀ x, M.estFinisIntermedius x = true →
+      M.ususObiectiPred.secundumQuid .finisIntermedius x) ∧
+    ¬ (∃ f, M.estUltimusFinis f ∧
+        (M.ususObiectiPred.simpliciter f ∨ M.ususObiectiPred.secundumQuid .finisUltimusPerSe f)) ∧
+    DisputatioBijectivaArticuli M .q16_a3 := by
+  rcases hB with ⟨h16, _, _, hDisp, _⟩
+  rcases h16.2.2.1 with ⟨hUlt, hUt, hInt, _, _⟩
+  refine ⟨hUlt,
+    fun u x h => ⟨(hUt u x h).2.1, (hUt u x h).2.2.1, (hUt u x h).2.2.2⟩,
+    fun x hx => (hInt x hx).2.2,
+    ?_,
+    hDisp.2.2 .q16_a3 rfl⟩
+  intro ⟨f, hf, hOr⟩
+  rcases hOr with hS | hQ
+  · exact (hUlt f hf).2.1 hS
+  · exact (hUlt f hf).2.2.1 hQ
 
 /--
 @provenance st_id="I-II.q16.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Usus", "Electio", "ActusHumanus", "Motus"]
-@english_summary "Choice (electio) terminates in the will's internal proportion to the means, whereas executive use (usus) applies powers to real execution; therefore choice precedes executive use and not conversely."
+@english_summary "Choice (electio) terminates in internal proportion to the means, whereas executive use applies powers to real execution; hence electio precedes executive use and never conversely."
 -/
 theorem thm_I_II_q16_a4 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q16_a4_electio_proportio_interna ∧
-    M.q16_a4_usus_exec_assecutio_realis ∧
-    M.q16_a4_electio_praecedit_usum_exec ∧
-    M.q16_a4_usus_exec_non_praecedit_electionem ∧
-    HabitudoVoluntatis.proportioInternaAdRem ≠ HabitudoVoluntatis.realisAssecutioVelExsecutio := by
-  rcases hB with ⟨h16, _, _, _, _⟩
-  rcases h16 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hE1, hE2, hE3, hE4⟩
-  exact ⟨hE1, hE2, hE3, hE4, fun h => HabitudoVoluntatis.noConfusion h⟩
+    (∀ el ue, M.ordoActusHumani el = .electioInterna →
+      M.ordoActusHumani ue = .ususPotentiaeExecutivae →
+      M.habitudoVoluntatisActus el = some .proportioInternaAdRem ∧
+      M.habitudoVoluntatisActus ue = some .realisAssecutioVelExsecutio ∧
+      M.praeceditInOrdineActus el ue ∧
+      ¬ M.praeceditInOrdineActus ue el) ∧
+    (∃ el ue, M.ordoActusHumani el = .electioInterna ∧
+      M.ordoActusHumani ue = .ususPotentiaeExecutivae) ∧
+    ¬ (∃ el ue, M.ordoActusHumani el = .electioInterna ∧
+        M.ordoActusHumani ue = .ususPotentiaeExecutivae ∧
+        M.praeceditInOrdineActus ue el) ∧
+    DisputatioBijectivaArticuli M .q16_a4 := by
+  rcases hB with ⟨h16, _, _, hDisp, _⟩
+  rcases h16.2.2.2 with ⟨hOrd, hEx⟩
+  exact ⟨hOrd, hEx,
+    fun ⟨el, ue, hE, hU, hRev⟩ => (hOrd el ue hE hU).2.2.2 hRev,
+    hDisp.2.2 .q16_a4 rfl⟩
 
 /--
 @provenance st_id="I-II.q17.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Imperium", "Ratio", "Simpliciter", "SecundumQuid", "Motus"]
-@english_summary "Command (imperium) is essentially an act of reason ordering with a motion of intimation, presupposing a prior act of the will from which it retains motive efficacy secundum quid."
+@english_summary "Command (imperium) is essentially an act of reason ordering with intimation while retaining motive efficacy secundum quid from a prior act of the will."
 -/
 theorem thm_I_II_q17_a1 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a1_imperium_essentialiter_rationis ∧
-    M.q17_a1_imperium_ordinat_cum_intimatione ∧
-    M.q17_a1_imperium_praesupponit_voluntatem ∧
-    M.q17_a1_imperium_vis_motiva_secundum_quid ∧
-    (∀ {α : Type} (P : QualifiedPred α RespectusImperii) (i : α),
-      P.simpliciter i →
-      P.secundumQuid RespectusImperii.secundumVirtutemMoventemVoluntatis i →
-      P.simpliciter i ∧
-      P.secundumQuid RespectusImperii.secundumVirtutemMoventemVoluntatis i) := by
-  rcases hB with ⟨_, h17, _, _, hIP⟩
+    (∀ i, M.estImperiumActus i = true →
+      M.facultasActus i = .ratio ∧
+      M.ordinatCumIntimatione i = true ∧
+      M.imperiumQualPred.simpliciter i ∧
+      M.imperiumQualPred.secundumQuid .secundumVirtutemMoventemVoluntatis i) ∧
+    (∃ i, M.estImperiumActus i = true) ∧
+    ¬ (∃ i, M.estImperiumActus i = true ∧ M.facultasActus i = .voluntas) ∧
+    DisputatioBijectivaArticuli M .q17_a1 := by
+  rcases hB with ⟨_, h17, _, hDisp, hIP⟩
   have hBr := M.ip.bridge_ip_0162_imperium_unity_and_distinction hIP.2.1
-  rcases h17 with ⟨h1, h2, h3, h4, _⟩
-  exact ⟨h1, h2, h3, h4,
-    fun P i hS hSec => hBr.2 P i RespectusImperii.secundumVirtutemMoventemVoluntatis hS hSec⟩
+  rcases h17.1 with ⟨hImp, hEx⟩
+  refine ⟨fun i hi =>
+    let h := hImp i hi
+    let hQ := hBr.2 M.imperiumQualPred i .secundumVirtutemMoventemVoluntatis h.2.2.2.1 h.2.2.2.2
+    ⟨h.1, h.2.1, hQ.1, hQ.2⟩,
+    hEx, ?_, hDisp.2.2 .q17_a1 rfl⟩
+  intro ⟨i, hi, hVol⟩
+  exact FacultasActus.noConfusion ((hImp i hi).1.symm.trans hVol)
 
 /--
 @provenance st_id="I-II.q17.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Imperium", "Ratio", "Substantia", "Natura"]
-@english_summary "Because command intimates an ordered direction belonging to reason, irrational animals lack command and act by natural impulse, separating rational and brute grades of being."
+@english_summary "Irrational animals lack reason and therefore cannot elicit command, acting instead by natural impulse."
 -/
 theorem thm_I_II_q17_a2 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a2_bruta_non_habent_rationem_nec_imp ∧
-    M.q17_a2_bruta_agunt_impetu_naturali ∧
-    M.q17_a2_imperare_exigit_rationem_et_volunt ∧
-    (∀ {U : Type} (O : OntologiaPrima U) (x : U),
-      O.gradus x = GradusEntis.substantiaCompositaRationalis →
-      O.gradus x ≠ GradusEntis.substantiaCorporeaBruta) := by
-  rcases hB with ⟨_, h17, _, _, hIP⟩
-  have hBr := M.ip.bridge_ip_0161_uti_frui_and_grades hIP.1
-  rcases h17 with ⟨_, _, _, _, h5, h6, h7, _⟩
-  exact ⟨h5, h6, h7, hBr.2⟩
+    (∀ a, M.estAnimalBrutum (M.agensActus a) = true →
+      M.estImperiumActus a = false ∧ M.agitImpetuNaturali (M.agensActus a) = true) ∧
+    (∃ a, M.estAnimalBrutum (M.agensActus a) = true) ∧
+    ¬ (∃ a, M.estAnimalBrutum (M.agensActus a) = true ∧ M.estImperiumActus a = true) ∧
+    DisputatioBijectivaArticuli M .q17_a2 := by
+  rcases hB with ⟨_, h17, _, hDisp, _⟩
+  rcases h17.2.1 with ⟨hBr, hEx⟩
+  refine ⟨hBr, hEx, ?_, hDisp.2.2 .q17_a2 rfl⟩
+  intro ⟨a, hb, hI⟩
+  exact Bool.noConfusion ((hBr a hb).1.symm.trans hI)
 
 /--
 @provenance st_id="I-II.q17.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Imperium", "Ratio", "Electio", "SecundumQuid"]
-@english_summary "Use in reason referring means to the end precedes command, whereas command precedes executive use in the commanded power, harmonizing with I-II.q16.a4's ordering of choice before executive use."
+@english_summary "Use in reason referring means to the end precedes command, whereas command precedes executive use in the commanded power."
 -/
 theorem thm_I_II_q17_a3 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a3_usus_referens_praecedit_imperium ∧
-    M.q17_a3_imperium_praecedit_usum_exec ∧
-    M.q17_a3_imperium_non_praecedit_usus_ref ∧
-    M.q16_a4_electio_praecedit_usum_exec ∧
-    RatioUsusAdImperium.ususInRationeReferente ≠ RatioUsusAdImperium.ususPotentiaeExsecutivae := by
-  rcases hB with ⟨h16, h17, _, _, _⟩
-  rcases h16 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hE3, _⟩
-  rcases h17 with ⟨_, _, _, _, _, _, _, h8, h9, h10, _⟩
-  exact ⟨h8, h9, h10, hE3, fun h => RatioUsusAdImperium.noConfusion h⟩
+    (∀ ur imp ue,
+      M.ordoActusHumani ur = .ususInRationeReferente →
+      M.ordoActusHumani imp = .imperiumRationis →
+      M.ordoActusHumani ue = .ususPotentiaeExecutivae →
+      M.praeceditInOrdineActus ur imp ∧
+      ¬ M.praeceditInOrdineActus imp ur ∧
+      M.praeceditInOrdineActus imp ue ∧
+      ¬ M.praeceditInOrdineActus ue imp) ∧
+    ¬ (∃ ur imp, M.ordoActusHumani ur = .ususInRationeReferente ∧
+        M.ordoActusHumani imp = .imperiumRationis ∧
+        M.praeceditInOrdineActus imp ur) ∧
+    DisputatioBijectivaArticuli M .q17_a3 := by
+  rcases hB with ⟨_, h17, _, hDisp, _⟩
+  rcases h17.2.2.1 with ⟨hOrd, ⟨_, _, ue0, _, _, hUe0⟩⟩
+  exact ⟨hOrd,
+    fun ⟨ur, imp, hUr, hImp, hRev⟩ => (hOrd ur imp ue0 hUr hImp hUe0).2.1 hRev,
+    hDisp.2.2 .q17_a3 rfl⟩
 
 /--
 @provenance st_id="I-II.q17.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Imperium", "ActusHumanus", "Simpliciter", "SecundumQuid"]
-@english_summary "Adjudicated with BlindA and IP-0162: command (form) and the commanded act (matter) are one whole in genere moris while remaining really distinct (not idemRe) and conceptually distinct (differensRatione) acts of diverse powers."
+@english_summary "Command and the commanded act are one moral whole in unumInGenereMoris (simpliciter and secundumFormamEtMateriamActusHumani, denying secundumDiversasPotentias) while remaining really plural acts of diverse faculties (distinctioImperiiEtImperati.differensRatione c a and not idemRe c a)."
 -/
 theorem thm_I_II_q17_a4 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a4_unum_in_genere_moris_totum ∧
-    M.q17_a4_materia_forma_unitas ∧
-    M.q17_a4_non_idem_re_diversae_potentiae ∧
-    M.q17_a4_differens_ratione ∧
-    (∀ {α : Type} (D : DistinctioReEtRatione α) (i a : α),
-      ¬ D.idemRe i a → D.differensRatione i a → ¬ D.idemRe i a ∧ D.differensRatione i a) ∧
-    RespectusUnitatisImperii.secundumFormamEtMateriamActusHumani ≠
-      RespectusUnitatisImperii.secundumDiversasPotentias := by
-  rcases hB with ⟨_, h17, _, _, hIP⟩
+    (∀ c a, M.imperatActum c a →
+      M.unumInGenereMoris.simpliciter (c, a) ∧
+      M.unumInGenereMoris.secundumQuid .secundumFormamEtMateriamActusHumani (c, a) ∧
+      ¬ M.unumInGenereMoris.secundumQuid .secundumDiversasPotentias (c, a) ∧
+      M.distinctioImperiiEtImperati.differensRatione c a ∧
+      ¬ M.distinctioImperiiEtImperati.idemRe c a) ∧
+    (∃ c a, M.imperatActum c a) ∧
+    ¬ (∃ c a, M.imperatActum c a ∧ M.distinctioImperiiEtImperati.idemRe c a) ∧
+    DisputatioBijectivaArticuli M .q17_a4 := by
+  rcases hB with ⟨_, h17, _, hDisp, hIP⟩
   have hBr := M.ip.bridge_ip_0162_imperium_unity_and_distinction hIP.2.1
-  rcases h17 with ⟨_, _, _, _, _, _, _, _, _, _, h11, h12, h13, h14, _⟩
-  exact ⟨h11, h12, h13, h14, hBr.1, fun h => RespectusUnitatisImperii.noConfusion h⟩
+  rcases h17.2.2.2.1 with ⟨hU, hEx⟩
+  refine ⟨fun c a hIA =>
+    let h := hU c a hIA
+    let hD := hBr.1 M.distinctioImperiiEtImperati c a h.2.2.2.2.2.2 h.2.2.2.2.2.1
+    ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, hD.2, hD.1⟩,
+    hEx,
+    fun ⟨c, a, hIA, hId⟩ => (hU c a hIA).2.2.2.2.2.2 hId,
+    hDisp.2.2 .q17_a4 rfl⟩
 
 /--
 @provenance st_id="I-II.q17.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -573,160 +715,216 @@ theorem thm_I_II_q17_a4 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : Respondeo
 @english_summary "Acts of the will in our power are subject to command, while an uncommanded first natural motion of the will halts infinite regress."
 -/
 theorem thm_I_II_q17_a5 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a5_voluntas_imperatur_in_potestate ∧
-    M.q17_a5_primus_motus_non_imperatur ∧
-    M.q17_a5_existit_primus_motus_uncommanded ∧
-    M.ip.ip_0163_non_regress_self_reflexivity_and_politic_rule := by
-  rcases hB with ⟨_, h17, _, _, hIP⟩
-  rcases h17 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, h15, h16, h17_, _⟩
-  exact ⟨h15, h16, h17_, hIP.2.2.1⟩
+    (∀ a, M.estActusVoluntatisInPotestate a = true → M.imperariPred.simpliciter a) ∧
+    (∀ a, M.estPrimusMotusNaturalisVoluntatis a = true → ¬ M.imperariPred.simpliciter a) ∧
+    (∃ a0, M.estPrimusMotusNaturalisVoluntatis a0 = true ∧ ¬ M.imperariPred.simpliciter a0) ∧
+    ¬ (∀ a, M.facultasActus a = .voluntas → M.imperariPred.simpliciter a) ∧
+    DisputatioBijectivaArticuli M .q17_a5 := by
+  rcases hB with ⟨_, h17, _, hDisp, _⟩
+  rcases h17.2.2.2.2.1 with ⟨hPot, hPrim, ⟨_, a0, _, ha0⟩⟩
+  exact ⟨fun a ha => (hPot a ha).2,
+    fun a ha => (hPrim a ha).2,
+    ⟨a0, ha0, (hPrim a0 ha0).2⟩,
+    fun hAll => (hPrim a0 ha0).2 (hAll a0 (hPrim a0 ha0).1),
+    hDisp.2.2 .q17_a5 rfl⟩
 
 /--
 @provenance st_id="I-II.q17.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Imperium", "Ratio", "SecundumQuid", "Conveniens"]
-@english_summary "Reason reflects upon itself and commands its own exercise and non-evident voluntary assent, though not assent to evidently necessitated truth. Disputatio is explicitly non-bijective: 3 OBJ, 1 SC, 2 RES (res1->obj1, res2->obj2 refuting premises), and obj3 answered directly in respondeo."
+@english_summary "Conditional guards estApprehensioEvidens (not commandable) vs estAssensusVoluntarius (commanded) plus total finite mappaDisputatioQ17A6 (3 OBJ, 2 RES, DirectResp OBJ_3 with explicit obj3 non-coverage and negative directResp guards on obj1, obj2)."
 -/
 theorem thm_I_II_q17_a6 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a6_ratio_reflectitur_exercitium_imp ∧
-    M.q17_a6_assensus_evidens_non_imperatur ∧
-    M.q17_a6_assensus_non_evidens_imperatur ∧
-    M.q17_a6_disputatio_sc_et_directResp ∧
-    mappaDisputatioQ17A6 .res1 = (.obj1, .refutatioPraemissae) ∧
-    mappaDisputatioQ17A6 .res2 = (.obj2, .refutatioPraemissae) ∧
-    (∀ r : ResponsioQ17A6, (mappaDisputatioQ17A6 r).1 ≠ .obj3) ∧
-    directRespQ17A6 .obj3 = true ∧
-    (∃ (Om : OrdoModalis) (p : Prop), Om.conveniens p ∧ ¬ Om.necessariumAbsolute p) := by
-  rcases hB with ⟨_, h17, _, hDisp, hIP⟩
-  have hMod := M.ip.bridge_ip_0163_modal_separation_of_assent_and_rule hIP.2.2.1
-  rcases h17 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h18, h19, h20, _⟩
-  exact ⟨h18, h19, h20, hDisp.1, rfl, rfl, hDisp.2.1, hDisp.2.2.1, hMod.1⟩
+    (∀ a, M.facultasActus a = .ratio → M.estExercitiumRationis a →
+      M.imperariPred.secundumQuid .secundumExercitiumActus a) ∧
+    (∀ a, M.facultasActus a = .ratio → M.estApprehensioEvidens a →
+      ¬ M.imperariPred.simpliciter a ∧
+      ¬ M.imperariPred.secundumQuid .secundumAssensumEvidentem a) ∧
+    (∀ a, M.facultasActus a = .ratio → M.estAssensusVoluntarius a →
+      M.imperariPred.simpliciter a ∧
+      M.imperariPred.secundumQuid .secundumAssensumNonEvidentem a) ∧
+    ¬ (∃ a, M.facultasActus a = .ratio ∧ M.estApprehensioEvidens a ∧ M.imperariPred.simpliciter a) ∧
+    M.mappaDisputatioQ17A6 .res1 = (.obj1, .refutatioPraemissae) ∧
+    M.mappaDisputatioQ17A6 .res2 = (.obj2, .refutatioPraemissae) ∧
+    (∀ r : ResponsioQ17A6, (M.mappaDisputatioQ17A6 r).1 ≠ .obj3) ∧
+    M.directRespQ17A6 .obj3 = true ∧
+    M.directRespQ17A6 .obj1 = false ∧
+    M.directRespQ17A6 .obj2 = false := by
+  rcases hB with ⟨_, h17, _, hDisp, _⟩
+  rcases h17.2.2.2.2.2.1 with ⟨hExer, hEv, hVol, _, _⟩
+  rcases hDisp.1 with ⟨m1, m2, hNo3, d3, d1, d2, _⟩
+  exact ⟨hExer, hEv, hVol,
+    fun ⟨a, hR, hE, hS⟩ => (hEv a hR hE).1 hS,
+    m1, m2, hNo3, d3, d1, d2⟩
 
 /--
 @provenance st_id="I-II.q17.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Imperium", "Ratio", "Motus", "Virtus", "SecundumQuid", "Conveniens"]
-@english_summary "The sensitive appetite is commanded by reason under a politic and royal (not despotic) governance through particular reason, admitting antecedent resistance secundum quid."
+@english_summary "The sensitive appetite is governed by reason under a politic and royal (not despotic) supremacy, admitting resistance via imagination or bodily passion."
 -/
 theorem thm_I_II_q17_a7 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a7_appetitus_sensitivus_animalis ∧
-    M.q17_a7_principatus_politicus_et_regalis ∧
-    M.q17_a7_principatus_non_despoticus ∧
-    M.q17_a7_resistentia_motus_praevenientis ∧
-    ModusPrincipatus.politicusEtRegalis ≠ ModusPrincipatus.despoticus ∧
-    (∃ (Om : OrdoModalis) (p : Prop), Om.conveniens p ∧ ¬ Om.necessariumAbsolute p) := by
-  rcases hB with ⟨_, h17, _, _, hIP⟩
-  have hMod := M.ip.bridge_ip_0163_modal_separation_of_assent_and_rule hIP.2.2.1
-  rcases h17 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h21, h22, h23, h24, _⟩
-  exact ⟨h21, h22, h23, h24, fun h => ModusPrincipatus.noConfusion h, hMod.1⟩
+    (∀ a, M.facultasActus a = .appetitusSensitivus →
+      M.modusAppetitusActus a = .appetitusAnimalis) ∧
+    M.principatusRationisSuper .appetitusSensitivus = some .politicusEtRegalis ∧
+    M.principatusRationisSuper .appetitusSensitivus ≠ some .despoticus ∧
+    (∃ aRes, M.facultasActus aRes = .appetitusSensitivus ∧
+      M.potestResisterePerPassionesVelImaginationem aRes = true) ∧
+    DisputatioBijectivaArticuli M .q17_a7 := by
+  rcases hB with ⟨_, h17, _, hDisp, _⟩
+  rcases h17.2.2.2.2.2.2.1 with ⟨hAn, hPol, hNotDesp, ⟨_, aRes, _, _, hFR, hRes, _, _⟩⟩
+  exact ⟨hAn, hPol, hNotDesp, ⟨aRes, hFR, hRes⟩, hDisp.2.2 .q17_a7 rfl⟩
 
 /--
 @provenance st_id="I-II.q17.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Imperium", "Natura", "Simpliciter", "SecundumQuid"]
-@english_summary "Acts of the vegetal soul proceed from natural appetite and are not commanded simpliciter, though external dispositions affecting them can be ordered secundum quid. Disputatio is explicitly many-to-many: res1->obj1 (refuted), res2->obj1,obj2,obj3 (distinguished secundum quid), res3->obj3 (refuted)."
+@english_summary "Acts of the vegetal soul proceed from natural appetite without apprehension: command is denied both simpliciter and secundumQuid actusNaturalisSineApprehensione, while conceded secundumQuid actusPraeviusAutDispositioCorporis; Option-valued functional mappaDisputatioQ17A8 certifies all 5 active and 4 absent edges."
 -/
 theorem thm_I_II_q17_a8 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a8_vegetabile_appetitus_naturalis ∧
-    M.q17_a8_vegetabile_non_imperatur_simpliciter ∧
-    M.q17_a8_vegetabile_dispositio_secundum_quid ∧
-    M.q17_a8_disputatio_multi_to_multi ∧
-    mappaDisputatioQ17A8 .res1 .obj1 = some .refutatioPraemissae ∧
-    mappaDisputatioQ17A8 .res2 .obj1 = some .distinctioSecundumQuid ∧
-    mappaDisputatioQ17A8 .res2 .obj2 = some .distinctioSecundumQuid ∧
-    mappaDisputatioQ17A8 .res2 .obj3 = some .distinctioSecundumQuid ∧
-    mappaDisputatioQ17A8 .res3 .obj3 = some .refutatioPraemissae ∧
-    (∃ (r : ResponsioQ17A8) (o1 o2 : ObiectioQ17A8),
-      o1 ≠ o2 ∧ (mappaDisputatioQ17A8 r o1).isSome ∧ (mappaDisputatioQ17A8 r o2).isSome) ∧
-    (∀ {α : Type} (P : QualifiedPred α RespectusImperii) (a : α),
-      ¬ P.simpliciter a →
-      P.secundumQuid RespectusImperii.secundumDispositionemExteriorem a →
-      ¬ P.simpliciter a ∧
-      P.secundumQuid RespectusImperii.secundumDispositionemExteriorem a) := by
-  rcases hB with ⟨_, h17, _, hDisp, hIP⟩
-  have hBr := M.ip.bridge_ip_0161_uti_frui_and_grades hIP.1
-  rcases h17 with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h25, h26, h27, _⟩
-  rcases hDisp with ⟨_, _, _, hD8, he1, he2, he3, he4, he5⟩
-  exact ⟨h25, h26, h27, hD8, he1, he2, he3, he4, he5,
-    ⟨.res2, .obj1, .obj2, by decide, rfl, rfl⟩,
-    fun P a hN hS => hBr.1 P a RespectusImperii.secundumDispositionemExteriorem hN hS⟩
+    (∀ a, M.facultasActus a = .animaVegetabilis →
+      M.modusAppetitusActus a = .appetitusNaturalis ∧
+      ¬ M.imperariPred.simpliciter a ∧
+      ¬ M.imperariPred.secundumQuid .actusNaturalisSineApprehensione a ∧
+      (M.habetDispositionemPraeviaCorporis a = true →
+        M.imperariPred.secundumQuid .actusPraeviusAutDispositioCorporis a)) ∧
+    ¬ (∃ a, M.facultasActus a = .animaVegetabilis ∧
+        (M.imperariPred.simpliciter a ∨
+         M.imperariPred.secundumQuid .actusNaturalisSineApprehensione a)) ∧
+    M.mappaDisputatioQ17A8 .res1 .obj1 = some .refutatioPraemissae ∧
+    M.mappaDisputatioQ17A8 .res2 .obj1 = some .distinctioSecundumQuid ∧
+    M.mappaDisputatioQ17A8 .res2 .obj2 = some .distinctioSecundumQuid ∧
+    M.mappaDisputatioQ17A8 .res2 .obj3 = some .distinctioSecundumQuid ∧
+    M.mappaDisputatioQ17A8 .res3 .obj3 = some .refutatioPraemissae ∧
+    M.mappaDisputatioQ17A8 .res1 .obj2 = none ∧
+    M.mappaDisputatioQ17A8 .res1 .obj3 = none ∧
+    M.mappaDisputatioQ17A8 .res3 .obj1 = none ∧
+    M.mappaDisputatioQ17A8 .res3 .obj2 = none := by
+  rcases hB with ⟨_, h17, _, hDisp, _⟩
+  rcases h17.2.2.2.2.2.2.2.1 with ⟨hVeg, _⟩
+  rcases hDisp.2.1 with ⟨e1, e21, e22, e23, e3, n12, n13, n31, n32, _⟩
+  refine ⟨hVeg, ?_, e1, e21, e22, e23, e3, n12, n13, n31, n32⟩
+  intro ⟨a, hF, hOr⟩
+  rcases hOr with hS | hN
+  · exact (hVeg a hF).2.1 hS
+  · exact (hVeg a hF).2.2.1 hN
 
 /--
 @provenance st_id="I-II.q17.a9" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Imperium", "Motus", "SecundumQuid"]
-@english_summary "External bodily members are organs of the soul's motive power: unimpeded voluntary movements are commanded simpliciter (despotically), whereas involuntary or organically impeded movements are exempt."
+@english_summary "External bodily members are characterized as organs of the soul's motive power (organumPotentiaeMotivae) without forcing ModusPrincipatus.despoticus: unimpeded voluntary movements (motusVoluntariusMembri and not impedimentumOrgani) are commanded simpliciter, whereas involuntary or corporally impeded movements are strictly denied command simpliciter."
 -/
 theorem thm_I_II_q17_a9 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q17_a9_membra_organa_potentiae_motivae ∧
-    M.q17_a9_membra_voluntaria_despotice_imp ∧
-    M.q17_a9_membra_impedita_vel_involunt_exempta ∧
-    M.q17_a7_principatus_non_despoticus ∧
-    ModusPrincipatus.despoticus ≠ ModusPrincipatus.politicusEtRegalis := by
-  rcases hB with ⟨_, h17, _, _, _⟩
-  rcases h17 with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h23, _, _, _, _, h28, h29, h30⟩
-  exact ⟨h28, h29, h30, h23, fun h => ModusPrincipatus.noConfusion h⟩
+    (∀ m, M.organumPotentiaeMotivae m →
+      M.motusVoluntariusMembri m → ¬ M.impedimentumOrgani m →
+      M.imperariPred.simpliciter m) ∧
+    (∀ m, M.organumPotentiaeMotivae m →
+      (¬ M.motusVoluntariusMembri m ∨ M.impedimentumOrgani m) →
+      ¬ M.imperariPred.simpliciter m) ∧
+    (∃ m, M.organumPotentiaeMotivae m ∧ M.motusVoluntariusMembri m ∧ ¬ M.impedimentumOrgani m ∧
+      M.imperariPred.simpliciter m) ∧
+    ¬ (∃ m, M.organumPotentiaeMotivae m ∧
+        (¬ M.motusVoluntariusMembri m ∨ M.impedimentumOrgani m) ∧
+        M.imperariPred.simpliciter m) ∧
+    DisputatioBijectivaArticuli M .q17_a9 := by
+  rcases hB with ⟨_, h17, _, hDisp, _⟩
+  rcases h17.2.2.2.2.2.2.2.2 with ⟨_, hCmd, hExcl, ⟨mV, _, hOrgV, hVolV, hNoImpV, _, _⟩⟩
+  exact ⟨hCmd, hExcl,
+    ⟨mV, hOrgV, hVolV, hNoImpV, hCmd mV hOrgV hVolV hNoImpV⟩,
+    fun ⟨m, hOrg, hDisj, hSimp⟩ => hExcl m hOrg hDisj hSimp,
+    hDisp.2.2 .q17_a9 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Ens", "Esse", "ActusHumanus", "Simpliciter", "SecundumQuid"]
-@english_summary "Every action possesses goodness secundum quid insofar as it has esse, yet not every human action is good simpliciter: any defect in due fullness of being renders it evil."
+@english_summary "Every actual action has goodness secundum quid insofar as it possesses esse, yet a human action lacking due fullness of being is evil and not good simpliciter."
 -/
 theorem thm_I_II_q18_a1 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a1_bonitas_secundum_esse_actuale ∧
-    M.q18_a1_plenitudo_bonum_defectus_malum ∧
-    M.q18_a1_existit_actus_humanus_malus ∧
-    GenusActus.actusHumanus ≠ GenusActus.actusHominis ∧
-    (∀ {α : Type} (P : QualifiedPred α RespectusBonitatis) (a : α),
-      ¬ P.simpliciter a →
-      P.secundumQuid RespectusBonitatis.secundumEsseActuale a →
-      ¬ P.simpliciter a ∧ P.secundumQuid RespectusBonitatis.secundumEsseActuale a) := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
-  have hG := M.ip.bridge_ip_0164_integra_causa_and_genus_actus hIP.2.2.2.1
-  have hQ := M.ip.bridge_ip_0161_uti_frui_and_grades hIP.1
-  exact ⟨h18.1, h18.2.1, h18.2.2.1, hG.1,
-    fun P a hN hS => hQ.1 P a RespectusBonitatis.secundumEsseActuale hN hS⟩
+    (∀ a, M.habetEsseActualeActus a = true →
+      M.bonitasPred.secundumQuid .secundumEsseActuale a) ∧
+    (∃ aMal, M.genusActus aMal = .actusHumanus ∧
+      M.bonitasPred.secundumQuid .secundumEsseActuale aMal ∧
+      M.malitiaPred.simpliciter aMal ∧ ¬ M.bonitasPred.simpliciter aMal) ∧
+    ¬ (∀ a, M.genusActus a = .actusHumanus → M.bonitasPred.simpliciter a) ∧
+    DisputatioBijectivaArticuli M .q18_a1 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.1 with ⟨hEsse, _, ⟨aMal, hGen, hEs, hMal, hNBon⟩⟩
+  exact ⟨hEsse,
+    ⟨aMal, hGen, hEsse aMal hEs, hMal, hNBon⟩,
+    fun hAll => hNBon (hAll aMal hGen),
+    hDisp.2.2 .q18_a1 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ActusHumanus", "Conveniens", "Ratio", "SecundumQuid"]
-@english_summary "The primary moral goodness or malice of a human action derives from its object insofar as the object is conveniens or repugnans to reason."
+@english_summary "Primary moral goodness or malice of a human action derives from its object according to conformity or repugnance to reason."
 -/
 theorem thm_I_II_q18_a2 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a2_bonitas_malitia_ex_obiecto_ratione ∧
-    ConditioObiecti.conveniensRationi ≠ ConditioObiecti.repugnansRationi ∧
-    (∀ {Actus : Type} (l : Lex Actus), estLexVera l → l.estOrdinatioRationis) := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
-  have hSp := M.ip.bridge_ip_0165_specification_and_causalitas hIP.2.2.2.2
-  exact ⟨h18.2.2.2.1, fun h => ConditioObiecti.noConfusion h, hSp.2⟩
+    (∀ a, M.conditioObiectiActus a = .conveniensRationi →
+      M.bonitasPred.secundumQuid .secundumObiectum a ∧
+      ¬ M.malitiaPred.secundumQuid .secundumObiectum a) ∧
+    (∀ a, M.conditioObiectiActus a = .repugnansRationi →
+      M.malitiaPred.secundumQuid .secundumObiectum a ∧
+      ¬ M.bonitasPred.secundumQuid .secundumObiectum a) ∧
+    ¬ (∃ a, M.conditioObiectiActus a = .repugnansRationi ∧
+        M.bonitasPred.secundumQuid .secundumObiectum a) ∧
+    DisputatioBijectivaArticuli M .q18_a2 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.2.1 with ⟨hConv, hRep⟩
+  exact ⟨hConv, hRep,
+    fun ⟨a, hR, hB0⟩ => (hRep a hR).2 hB0,
+    hDisp.2.2 .q18_a2 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Circumstantia", "Substantia", "Accidens", "ActusHumanus", "SecundumQuid"]
-@english_summary "Analogously to accidents perfecting a substance, circumstances add moral goodness or malice to a human action, and an unfitting circumstance induces a defect of due perfection."
+@english_summary "Analogously to inhering accidents perfecting or marring a substance, a defective circumstance renders a human action evil."
 -/
 theorem thm_I_II_q18_a3 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a3_circumstantia_analoga_accidenti ∧
-    M.q18_a3_defectus_circumstantiae_inducit_malum ∧
-    (∀ (bonObj bonCirc bonFin : Prop),
-      ¬ bonCirc → ¬ (bonObj ∧ bonCirc ∧ bonFin)) := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
-  have hD := M.ip.bridge_ip_0164_integra_causa_and_genus_actus hIP.2.2.2.1
-  rcases h18 with ⟨_, _, _, _, h3a, h3b, _⟩
-  exact ⟨h3a, h3b, fun bonObj bonCirc bonFin hNC => hD.2 bonObj bonCirc bonFin (Or.inr (Or.inl hNC))⟩
+    (∀ a, M.ontologia.gradus (M.circumstantiaEntitasQ18 a) = .accidensInhaerens ∧
+      M.ontologia.aptitudoAdSubiectum (M.circumstantiaEntitasQ18 a) ∧
+      M.ontologia.inhaerentiaActualis (M.circumstantiaEntitasQ18 a)) ∧
+    (∀ a, M.genusActus a = .actusHumanus → M.circumstantiaeDebitae a = false →
+      M.malitiaPred.simpliciter a ∧ ¬ M.bonitasPred.simpliciter a) ∧
+    ¬ (∃ a, M.genusActus a = .actusHumanus ∧ M.circumstantiaeDebitae a = false ∧
+        M.bonitasPred.simpliciter a) ∧
+    DisputatioBijectivaArticuli M .q18_a3 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.2.2.1 with ⟨hAcc, hDef⟩
+  exact ⟨fun a =>
+      let hg := hAcc a
+      ⟨hg, M.ontologia.accidens_aptitudo _ (Or.inl hg), M.ontologia.inhaerens_actualis _ hg⟩,
+    fun a hG hF => ⟨(hDef a hG hF).2.1, (hDef a hG hF).2.2⟩,
+    fun ⟨a, hG, hF, hB0⟩ => (hDef a hG hF).2.2 hB0,
+    hDisp.2.2 .q18_a3 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["UltimusFinis", "Esse", "ActusHumanus", "Simpliciter", "SecundumQuid"]
-@english_summary "A human action derives goodness or malice from its end, and by the Dionysian principle (bonum ex integra causa, malum ex quocumque defectu) unqualified goodness requires integrity of object, due circumstances, and end."
+@english_summary "Full De Morgan biconditionals for bonum ex integra causa, malum ex quocumque defectu tied directly to bonitasPred.simpliciter and malitiaPred.simpliciter across object, due circumstances, and end."
 -/
 theorem thm_I_II_q18_a4 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a4_bonitas_malitia_ex_fine ∧
-    M.q18_a4_bonum_ex_integra_causa_iff ∧
-    (∀ (bonObj bonCirc bonFin : Prop),
-      (¬ bonObj ∨ ¬ bonCirc ∨ ¬ bonFin) → ¬ (bonObj ∧ bonCirc ∧ bonFin)) := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
-  have hD := M.ip.bridge_ip_0164_integra_causa_and_genus_actus hIP.2.2.2.1
-  rcases h18 with ⟨_, _, _, _, _, _, h4a, h4b, _⟩
-  exact ⟨h4a, h4b, hD.2⟩
+    (∀ a, M.genusActus a = .actusHumanus →
+      (M.bonitasPred.simpliciter a ↔
+        (M.conditioObiectiActus a ≠ .repugnansRationi ∧
+         M.circumstantiaeDebitae a = true ∧
+         M.finisDebitus a = true))) ∧
+    (∀ a, M.genusActus a = .actusHumanus →
+      (M.malitiaPred.simpliciter a ↔
+        (M.conditioObiectiActus a = .repugnansRationi ∨
+         M.circumstantiaeDebitae a = false ∨
+         M.finisDebitus a = false))) ∧
+    ¬ (∃ a, M.genusActus a = .actusHumanus ∧ M.bonitasPred.simpliciter a ∧
+        (M.conditioObiectiActus a = .repugnansRationi ∨
+         M.circumstantiaeDebitae a = false ∨
+         M.finisDebitus a = false)) ∧
+    DisputatioBijectivaArticuli M .q18_a4 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.2.2.2.1 with ⟨_, _, hBonIff, hMalIff⟩
+  refine ⟨hBonIff, hMalIff, ?_, hDisp.2.2 .q18_a4 rfl⟩
+  intro ⟨a, hG, hBon, hDef⟩
+  have hInt := (hBonIff a hG).mp hBon
+  rcases hDef with hO | hC | hF
+  · exact hInt.1 hO
+  · exact Bool.noConfusion (hC.symm.trans hInt.2.1)
+  · exact Bool.noConfusion (hF.symm.trans hInt.2.2)
 
 /--
 @provenance st_id="I-II.q18.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -734,111 +932,131 @@ theorem thm_I_II_q18_a4 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : Respondeo
 @english_summary "Human actions are specified as morally good or evil by their object's conformity or repugnance to reason, and both good-in-species and evil-in-species human actions exist."
 -/
 theorem thm_I_II_q18_a5 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a5_species_ex_obiecto_ratione ∧
-    M.q18_a5_existunt_bona_et_mala_in_specie ∧
-    QualitasMoralis.bonum ≠ QualitasMoralis.malum ∧
-    (∀ {Actus : Type} (l : Lex Actus), estLexVera l → l.estOrdinatioRationis) := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
-  have hSp := M.ip.bridge_ip_0165_specification_and_causalitas hIP.2.2.2.2
-  rcases h18 with ⟨_, _, _, _, _, _, _, _, h5a, h5b, _⟩
-  exact ⟨h5a, h5b, fun h => QualitasMoralis.noConfusion h, hSp.2⟩
+    (∀ a, (M.qualitasSpecieiExObiecto a = .bonum ↔ M.conditioObiectiActus a = .conveniensRationi) ∧
+      (M.qualitasSpecieiExObiecto a = .malum ↔ M.conditioObiectiActus a = .repugnansRationi)) ∧
+    (∃ aB aM, M.qualitasSpecieiExObiecto aB = .bonum ∧ M.qualitasSpecieiExObiecto aM = .malum) ∧
+    ¬ (∀ a, M.qualitasSpecieiExObiecto a = .indifferens) ∧
+    DisputatioBijectivaArticuli M .q18_a5 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.2.2.2.2.1 with ⟨hIff, ⟨aB, aM, _, hB0, _, hM0⟩⟩
+  refine ⟨fun a => ⟨(hIff a).1, (hIff a).2.1⟩, ⟨aB, aM, hB0, hM0⟩, ?_, hDisp.2.2 .q18_a5 rfl⟩
+  intro hAll
+  exact QualitasMoralis.noConfusion (hB0.symm.trans (hAll aB))
 
 /--
 @provenance st_id="I-II.q18.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ActusHumanus", "UltimusFinis", "Ratio"]
-@english_summary "The end is the proper object of the interior act of the will and confers the formal moral species, while the object of the exterior act confers the material moral species."
+@english_summary "Functional identity obiectumActus (actusInteriorVoluntatis a) = finisActus a combined with explicit speciesFormalis (from speciesExFine) vs speciesMaterialis (from speciesExObiecto)."
 -/
 theorem thm_I_II_q18_a6 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a6_species_ex_fine_formalis_interior ∧
-    M.q18_a6_species_ex_obiecto_materialis_ext ∧
-    M.ip.ip_0165_formal_object_specification_and_ratio_measure := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
-  rcases h18 with ⟨_, _, _, _, _, _, _, _, _, _, h6a, h6b, _⟩
-  exact ⟨h6a, h6b, hIP.2.2.2.2⟩
+    (∀ a, M.obiectumActus (M.actusInteriorVoluntatis a) = M.finisActus a) ∧
+    (∀ a, M.speciesExFine a = M.speciesExObiecto (M.actusInteriorVoluntatis a)) ∧
+    (∀ a, M.estActusExteriorImperatus a = true →
+      M.speciesFormalis a (M.speciesExFine a) ∧
+      M.speciesMaterialis a (M.speciesExObiecto a)) ∧
+    (∃ a, M.estActusExteriorImperatus a = true ∧ M.speciesExFine a ≠ M.speciesExObiecto a) ∧
+    ¬ (∀ a, M.estActusExteriorImperatus a = true → M.speciesExFine a = M.speciesExObiecto a) ∧
+    DisputatioBijectivaArticuli M .q18_a6 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.2.2.2.2.2.1 with ⟨hObj, hSpEq, hFM, ⟨a0, hExt0, hNe0⟩⟩
+  exact ⟨hObj, hSpEq, hFM, ⟨a0, hExt0, hNe0⟩,
+    fun hAll => hNe0 (hAll a0 hExt0),
+    hDisp.2.2 .q18_a6 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["PerSe", "PerAccidens", "ActusHumanus"]
-@english_summary "Adjudicated with BlindA, IP-0165, and ST I-II, q. 18, a. 7 respondeo: when the exterior object is ordered per se to the end, the object-species is contained under the more general end-species as under a genus; when ordered per accidens, neither species is contained under the other."
+@english_summary "When the exterior object is ordered perSe to the end, speciesExObiecto is contained under speciesExFine as under a more general genus (contineturSubGenere (speciesExObiecto a) (speciesExFine a)); when ordered perAccidens, neither species is contained under the other."
 -/
 theorem thm_I_II_q18_a7 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a7_per_se_obiectum_sub_fine ∧
-    M.q18_a7_per_accidens_neutra_sub_altera ∧
+    (∀ a, M.estActusExteriorImperatus a = true → M.relatioObiectiAdFinem a = .perSe →
+      M.contineturSubGenere (M.speciesExObiecto a) (M.speciesExFine a) ∧
+      ¬ M.contineturSubGenere (M.speciesExFine a) (M.speciesExObiecto a)) ∧
+    (∀ a, M.estActusExteriorImperatus a = true → M.relatioObiectiAdFinem a = .perAccidens →
+      ¬ M.contineturSubGenere (M.speciesExObiecto a) (M.speciesExFine a) ∧
+      ¬ M.contineturSubGenere (M.speciesExFine a) (M.speciesExObiecto a)) ∧
+    ¬ (∃ a, M.estActusExteriorImperatus a = true ∧ M.relatioObiectiAdFinem a = .perSe ∧
+        ¬ M.contineturSubGenere (M.speciesExObiecto a) (M.speciesExFine a)) ∧
     CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
-    M.ip.ip_0165_formal_object_specification_and_ratio_measure := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
+    DisputatioBijectivaArticuli M .q18_a7 := by
+  rcases hB with ⟨_, _, h18, hDisp, hIP⟩
   have hSp := M.ip.bridge_ip_0165_specification_and_causalitas hIP.2.2.2.2
-  rcases h18 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h7a, h7b, _⟩
-  exact ⟨h7a, h7b, hSp.1, hIP.2.2.2.2⟩
+  rcases h18.2.2.2.2.2.2.1 with ⟨hPS, hPA, _⟩
+  exact ⟨hPS, hPA,
+    fun ⟨a, hExt, hRel, hNSub⟩ => hNSub (hPS a hExt hRel).1,
+    hSp.1,
+    hDisp.2.2 .q18_a7 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ActusHumanus", "Ratio", "SecundumQuid"]
-@english_summary "There exist human actions indifferent in their species, whose objects bear neither conformity nor repugnance to the order of reason."
+@english_summary "There exist human actions indifferent in their species whose objects are neutral to the order of reason."
 -/
 theorem thm_I_II_q18_a8 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a8_existit_indifferens_in_specie ∧
-    ConditioObiecti.neuterAdRationem ≠ ConditioObiecti.conveniensRationi ∧
-    ConditioObiecti.neuterAdRationem ≠ ConditioObiecti.repugnansRationi ∧
-    QualitasMoralis.indifferens ≠ QualitasMoralis.bonum ∧
-    QualitasMoralis.indifferens ≠ QualitasMoralis.malum := by
-  rcases hB with ⟨_, _, h18, _, _⟩
-  rcases h18 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, h8, _⟩
-  exact ⟨h8,
-    fun h => ConditioObiecti.noConfusion h,
-    fun h => ConditioObiecti.noConfusion h,
-    fun h => QualitasMoralis.noConfusion h,
-    fun h => QualitasMoralis.noConfusion h⟩
+    (∃ a, M.genusActus a = .actusHumanus ∧
+      M.conditioObiectiActus a = .neuterAdRationem ∧
+      M.qualitasSpecieiExObiecto a = .indifferens) ∧
+    ¬ (∀ a, M.genusActus a = .actusHumanus → M.qualitasSpecieiExObiecto a ≠ .indifferens) ∧
+    DisputatioBijectivaArticuli M .q18_a8 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.2.2.2.2.2.2.2.1 with ⟨a0, hG, hN, hI⟩
+  exact ⟨⟨a0, hG, hN, hI⟩,
+    fun hAll => hAll a0 hG hI,
+    hDisp.2.2 .q18_a8 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a9" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ActusHumanus", "Circumstantia", "UltimusFinis"]
-@english_summary "No individual deliberate actus humanus is morally indifferent (each is ordered to a due end or deflected from it), whereas a non-deliberate actus hominis may be indifferent."
+@english_summary "No individual deliberate actusHumanus is morally indifferent (every concrete deliberate act is either good or evil), whereas a non-deliberate actusHominis may be morally indifferent."
 -/
 theorem thm_I_II_q18_a9 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a9_nullus_actus_humanus_indifferens ∧
-    M.q18_a9_actus_hominis_potest_esse_indifferens ∧
-    M.q18_a8_existit_indifferens_in_specie ∧
-    GenusActus.actusHumanus ≠ GenusActus.actusHominis := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
+    (∀ a, M.genusActus a = .actusHumanus →
+      M.qualitasIndividuiActus a ≠ .indifferens ∧
+      (M.bonitasPred.simpliciter a ∨ M.malitiaPred.simpliciter a)) ∧
+    (∃ aHom, M.genusActus aHom = .actusHominis ∧
+      M.qualitasIndividuiActus aHom = .indifferens) ∧
+    ¬ (∃ a, M.genusActus a = .actusHumanus ∧ M.qualitasIndividuiActus a = .indifferens) ∧
+    GenusActus.actusHumanus ≠ GenusActus.actusHominis ∧
+    DisputatioBijectivaArticuli M .q18_a9 := by
+  rcases hB with ⟨_, _, h18, hDisp, hIP⟩
   have hG := M.ip.bridge_ip_0164_integra_causa_and_genus_actus hIP.2.2.2.1
-  rcases h18 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, h8, h9a, h9b, _⟩
-  exact ⟨h9a, h9b, h8, hG.1⟩
+  rcases h18.2.2.2.2.2.2.2.2.1 with ⟨hHum, ⟨aHom, hGH, hIH, _, _⟩⟩
+  exact ⟨fun a ha => ⟨(hHum a ha).1, (hHum a ha).2.1⟩,
+    ⟨aHom, hGH, hIH⟩,
+    fun ⟨a, ha, hI⟩ => (hHum a ha).1 hI,
+    hG.1,
+    hDisp.2.2 .q18_a9 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a10" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Circumstantia", "Ratio", "ActusHumanus"]
-@english_summary "A circumstance places a moral action in a species of good or evil precisely when it introduces a special new relation of conformity or repugnance to reason."
+@english_summary "A circumstance places a moral action in a new species of good or evil iff it introduces a special new order of conformity or repugnance to reason."
 -/
 theorem thm_I_II_q18_a10 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a10_circumstantia_speciem_iff_ratio ∧
-    M.q18_a10_existit_circumstantia_specificans ∧
-    (∀ {Actus : Type} (l : Lex Actus), estLexVera l → l.estOrdinatioRationis) := by
-  rcases hB with ⟨_, _, h18, _, hIP⟩
-  have hSp := M.ip.bridge_ip_0165_specification_and_causalitas hIP.2.2.2.2
-  rcases h18 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h10a, h10b, _⟩
-  exact ⟨h10a, h10b, hSp.2⟩
+    (∀ a, M.circumstantiaConstituitNovamSpeciem a ↔
+      M.conditioCircumstantiaeActus a = .mutatOrdinemRationisSpecialem) ∧
+    (∃ a, M.circumstantiaConstituitNovamSpeciem a) ∧
+    ¬ (∀ a, ¬ M.circumstantiaConstituitNovamSpeciem a) ∧
+    DisputatioBijectivaArticuli M .q18_a10 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.2.2.2.2.2.2.2.2.2.1 with ⟨hIff, ⟨a0, ha0⟩⟩
+  exact ⟨hIff, ⟨a0, ha0⟩, fun hNone => hNone a0 ha0, hDisp.2.2 .q18_a10 rfl⟩
 
 /--
 @provenance st_id="I-II.q18.a11" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Circumstantia", "Ratio", "Virtus", "Habitus", "ActusHumanus"]
-@english_summary "Not every circumstance increasing goodness or malice places a moral action in a new species; some merely intensify degree within the same order of reason without constituting a new species."
+@english_summary "Not every circumstance augmenting moral goodness or malice changes the moral species; quantitative intensification within the same order of reason leaves species unchanged."
 -/
 theorem thm_I_II_q18_a11 (M : I_II_Q16_Q18_DeActibusHumanisState) (hB : RespondeoBody M) :
-    M.q18_a10_circumstantia_speciem_iff_ratio ∧
-    M.q18_a11_existit_augmentum_sine_nova_specie ∧
-    M.q18_a11_non_omne_augmentum_mutat_speciem ∧
-    ConditioCircumstantiae.augetQuantitatemTantum ≠
-      ConditioCircumstantiae.mutatOrdinemRationisSpecialem ∧
-    (∀ (mutatSpeciem constituitSpeciem augetGradum : Prop),
-      (mutatSpeciem ↔ constituitSpeciem) →
-      (augetGradum ∧ ¬ mutatSpeciem) →
-      augetGradum ∧ ¬ constituitSpeciem ∧ ¬ (augetGradum → constituitSpeciem)) := by
-  rcases hB with ⟨_, _, h18, _, _⟩
-  rcases h18 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h10a, _, h11a, h11b⟩
-  refine ⟨h10a, h11a, h11b, fun h => ConditioCircumstantiae.noConfusion h, ?_⟩
-  intro mutatSpeciem constituitSpeciem augetGradum hIff ⟨hAug, hNotMut⟩
-  have hNotConst : ¬ constituitSpeciem := fun hC => hNotMut (hIff.mpr hC)
-  exact ⟨hAug, hNotConst, fun hImp => hNotConst (hImp hAug)⟩
+    (∃ aAug, M.circumstantiaAugetGradum aAug = true ∧
+      M.conditioCircumstantiaeActus aAug = .augetQuantitatemTantum ∧
+      ¬ M.circumstantiaConstituitNovamSpeciem aAug) ∧
+    ¬ (∀ a, M.circumstantiaAugetGradum a = true → M.circumstantiaConstituitNovamSpeciem a) ∧
+    DisputatioBijectivaArticuli M .q18_a11 := by
+  rcases hB with ⟨_, _, h18, hDisp, _⟩
+  rcases h18.2.2.2.2.2.2.2.2.2.2 with ⟨aAug, hAug, hCond, hNSp⟩
+  exact ⟨⟨aAug, hAug, hCond, hNSp⟩,
+    fun hAll => hNSp (hAll aAug hAug),
+    hDisp.2.2 .q18_a11 rfl⟩
 
 end FormalSumma.Adjudicated.I_II_Q16_Q18_DeActibusHumanis

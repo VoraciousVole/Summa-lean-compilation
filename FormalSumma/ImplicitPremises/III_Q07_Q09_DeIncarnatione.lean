@@ -238,4 +238,45 @@ theorem defaultIP_independent_of_physical_cosmology :
       ModernDetachedCosmology modernDetachedPhysicalIP :=
   ⟨defaultIP_all_hold, ipPhys0071_cosmologia_discriminat.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0072` .. `bridge_ip_0074`) -/
+
+/-- Deductive bridge for `IP-0072`: Christ's beatific vision excludes faith and uncertain hope while distinguishing `comprehensorBeatus` from `inVia` via `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0072_comprehensor_et_viator
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q07_Q09_DeIncarnatione) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (st : StatusViae)
+    (hIP : P.ip0072_visioBeatificaExcluditIncertitudinem)
+    (hVis : P.ip0072_visioBeatificaExcluditIncertitudinem →
+      st = StatusViae.comprehensorBeatus ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    st ≠ StatusViae.inVia ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hVis hIP with ⟨hst, hNS, hSec⟩
+  rw [hst]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0073`: habitual grace in Christ's soul is a created inhering perfection (`accidensInhaerens`) finite in essence while infinite in virtual ratio (`distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0073_gratia_creata_finita_distinguo
+    {U Respectus : Type}
+    (P : ImplicitPremisesIII_Q07_Q09_DeIncarnatione) (O : OntologiaPrima U)
+    (Q : QualifiedPred U Respectus) (gr : U) (r : Respectus)
+    (hIP : P.ip0073_plenitudoIntensiveFinitaEtImmutabilis)
+    (hGr : P.ip0073_plenitudoIntensiveFinitaEtImmutabilis →
+      O.gradus gr = GradusEntis.accidensInhaerens ∧ ¬ Q.simpliciter gr ∧ Q.secundumQuid r gr) :
+    O.aptitudoAdSubiectum gr ∧ O.inhaerentiaActualis gr ∧
+    ¬ Q.simpliciter gr ∧ Q.secundumQuid r gr := by
+  rcases hGr hIP with ⟨hg, hNS, hSec⟩
+  exact ⟨O.accidens_aptitudo gr (Or.inl hg), O.inhaerens_actualis gr hg,
+         distinguo_simpliciter_secundumQuid Q gr r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0074`: *gratia capitis* and *gratia habitualis* in Christ are `idemRe` yet `differensRatione` (`DistinctioReEtRatione`). -/
+theorem bridge_ip_0074_gratia_capitis_idem_re
+    {α : Type}
+    (P : ImplicitPremisesIII_Q07_Q09_DeIncarnatione) (D : DistinctioReEtRatione α) (gCap gHab : α)
+    (hIP : P.ip0074_gratiaCapitisIdemReCumHabituali)
+    (hCap : P.ip0074_gratiaCapitisIdemReCumHabituali →
+      D.idemRe gCap gHab ∧ D.differensRatione gCap gHab) :
+    D.idemRe gCap gHab ∧ D.differensRatione gCap gHab ∧
+    ¬ (D.idemRe gCap gHab → ¬ D.differensRatione gCap gHab) := by
+  rcases hCap hIP with ⟨hRe, hRat⟩
+  exact ⟨hRe, hRat, fun hImp => hImp hRe hRat⟩
+
 end FormalSumma.ImplicitPremises.III_Q07_Q09_DeIncarnatione

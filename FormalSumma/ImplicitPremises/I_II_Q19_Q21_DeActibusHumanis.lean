@@ -255,4 +255,42 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0191_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0191` .. `bridge_ip_0195`) -/
+
+/-- Deductive bridge for `IP-0191`: moral goodness of the interior will depends on human reason subordinated to the eternal law (`estLexVera`) within `actusHumanus` (`≠ actusHominis`). -/
+theorem bridge_ip_0191_regula_rationis_et_lex_aeterna
+    {Actus : Type}
+    (P : ImplicitPremisesI_II_Q19_Q21_DeActibusHumanis) (l : Lex Actus) (ga : GenusActus)
+    (hIP : P.ip_0191_obiectum_ratio_et_subordinatio_legi_aeternae)
+    (hReg : P.ip_0191_obiectum_ratio_et_subordinatio_legi_aeternae →
+      estLexVera l ∧ ga = GenusActus.actusHumanus) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ ga ≠ GenusActus.actusHominis := by
+  rcases hReg hIP with ⟨hLex, hga⟩
+  rw [hga]
+  exact ⟨hLex.1, hLex.2.1, by decide⟩
+
+/-- Deductive bridge for `IP-0192`: erring conscience and *bonum ex integra causa* separate involuntary `perAccidens` ignorance from `perSe` malice via `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0192_conscientia_per_accidens_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_II_Q19_Q21_DeActibusHumanis) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (m : CausalitasModus)
+    (hIP : P.ip_0192_conscientia_errans_et_bonum_ex_integra_causa)
+    (hErr : P.ip_0192_conscientia_errans_et_bonum_ex_integra_causa →
+      m = CausalitasModus.perAccidens ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    m ≠ CausalitasModus.perSe ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hErr hIP with ⟨hm, hNS, hSec⟩
+  rw [hm]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0195`: merit and demerit before community and God presuppose `inVia` agency (`≠ damnatus`) and justice's `mediumRei` (`≠ mediumRationis`). -/
+theorem bridge_ip_0195_meritum_bonum_commune_et_status
+    (P : ImplicitPremisesI_II_Q19_Q21_DeActibusHumanis) (st : StatusViae) (mv : MediumVirtutis)
+    (hIP : P.ip_0195_rectitudo_culpa_et_meritum_secundum_iustitiam)
+    (hMer : P.ip_0195_rectitudo_culpa_et_meritum_secundum_iustitiam →
+      st = StatusViae.inVia ∧ mv = MediumVirtutis.mediumRei) :
+    st ≠ StatusViae.damnatus ∧ mv ≠ MediumVirtutis.mediumRationis := by
+  rcases hMer hIP with ⟨hst, hmv⟩
+  rw [hst, hmv]
+  exact ⟨by decide, by decide⟩
+
 end FormalSumma.ImplicitPremises.I_II_Q19_Q21_DeActibusHumanis

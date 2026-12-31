@@ -418,6 +418,18 @@ structure ArticleRecord where
 def natRange1 (n : Nat) : List Nat :=
   (List.range n).map (· + 1)
 
+/-- Number of standalone resolution nodes (`RES_1`..`RES_k`) recorded for an article. -/
+def numResponses (a : ArticleRecord) : Nat :=
+  a.resolutions.length
+
+/-- Decidable check that every resolution target (`OBJ_i` or `SC_j`) falls within `1..numObjections` or `1..numSedContra`. -/
+def allTargetsInBounds (a : ArticleRecord) : Bool :=
+  let okTarget : DisputatioTarget → Bool
+    | .obj idx => decide (1 ≤ idx ∧ idx ≤ a.numObjections)
+    | .sc idx  => decide (1 ≤ idx ∧ idx ≤ a.numSedContra)
+  a.resolutions.all (fun r => r.targets.all okTarget) &&
+  a.directRespondeoTargets.all okTarget
+
 /-- Decidable check that every OBJ_1..OBJ_k is covered by either a ResolutionSpec target or direct Respondeo resolution. -/
 def allObjectionsCovered (a : ArticleRecord) : Bool :=
   let coveredFromRes := a.resolutions.foldl (fun acc r => acc ++ r.targets) []

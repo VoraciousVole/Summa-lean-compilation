@@ -220,4 +220,41 @@ theorem trinitarian_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0321_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0321` .. `bridge_ip_0325`) -/
+
+/-- Deductive bridge for `IP-0321`: natural reason's epistemic limit regarding the Trinity preserves `quoadSe` vs. `quoadNos` separation and fitting (`conveniens → possibile`) Trinitarian reasons. -/
+theorem bridge_ip_0321_epistemic_limit_trinitas
+    (P : ImplicitPremisesI_Q32_Q36_DeDeoTrino) (M : OrdoModalis) (s : PerSeNotumStatus) (p : Prop)
+    (hIP : P.ip_0321_effect_to_common_cause_epistemic_limit)
+    (hLim : P.ip_0321_effect_to_common_cause_epistemic_limit →
+      s.quoadSe ∧ ¬ s.quoadNos ∧ M.conveniens p) :
+    ¬ (s.quoadSe → s.quoadNos) ∧ M.possibile p := by
+  rcases hLim hIP with ⟨hQSe, hNQNos, hConv⟩
+  exact ⟨fun hImp => hNQNos (hImp hQSe), M.conv_impl_poss p hConv⟩
+
+/-- Deductive bridge for `IP-0324`: the eternal Word (`filius`) shares one `EssentiaDivina` with the Father while opposed by constitutive relation (`paternitas`/`filiatio`). -/
+theorem bridge_ip_0324_verbum_paternitas_filiatio
+    {Ess : Type}
+    (P : ImplicitPremisesI_Q32_Q36_DeDeoTrino) (T : SystemaTrinitarium Ess)
+    (hIP : P.ip_0324_verbum_cordis_and_origin_based_image)
+    (hSys : P.ip_0324_verbum_cordis_and_origin_based_image →
+      PersonaDivina.pater ≠ PersonaDivina.filius) :
+    T.essentiaPersonae PersonaDivina.pater = T.essentiaPersonae PersonaDivina.filius ∧
+    T.relatioConstitutiva PersonaDivina.pater ≠ T.relatioConstitutiva PersonaDivina.filius ∧
+    relatioOppositionis RelatioRealis.paternitas RelatioRealis.filiatio = true := by
+  have hNeq := hSys hIP
+  exact ⟨(T.idemReCumEssentia .pater).trans (T.idemReCumEssentia .filius).symm,
+         T.distinctioOppositione .pater .filius hNeq,
+         filiatio_opponitur_paternitati⟩
+
+/-- Deductive bridge for `IP-0325`: spiration and relative opposition in `Kernel.Trinity` are symmetric and strictly irreflexive. -/
+theorem bridge_ip_0325_spiratio_oppositio
+    (P : ImplicitPremisesI_Q32_Q36_DeDeoTrino) (r1 r2 : RelatioRealis)
+    (hIP : P.ip_0325_intellect_before_will_and_immaterial_order)
+    (hOpp : P.ip_0325_intellect_before_will_and_immaterial_order →
+      relatioOppositionis r1 r2 = true) :
+    relatioOppositionis r2 r1 = true ∧ r1 ≠ r2 := by
+  have hr := hOpp hIP
+  cases r1 <;> cases r2 <;> simp [relatioOppositionis] at hr ⊢
+
 end FormalSumma.ImplicitPremises.I_Q32_Q36_DeDeoTrino

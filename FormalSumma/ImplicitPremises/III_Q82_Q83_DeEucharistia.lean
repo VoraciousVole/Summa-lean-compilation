@@ -270,4 +270,41 @@ theorem eucharistic_ministry_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0821_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0821` .. `bridge_ip_0825`) -/
+
+/-- Deductive bridge for `IP-0821`: Eucharistic consecration belongs exclusively to an ordained priest (`OrdoSacramentalis.presbyter ≠ diaconus`) acting *in persona Christi* as `causaInstrumentalis`. -/
+theorem bridge_ip_0821_sacerdos_minister_consecrationis
+    (P : ImplicitPremisesIII_Q82_Q83_DeEucharistia)
+    (ord : OrdoSacramentalis) (mc : ModusCausalitatisSacramentalis)
+    (hIP : P.ip_0821_ministerial_representation_and_co_consecration)
+    (hMin : P.ip_0821_ministerial_representation_and_co_consecration →
+      ord = OrdoSacramentalis.presbyter ∧ mc = ModusCausalitatisSacramentalis.causaInstrumentalis) :
+    ord ≠ OrdoSacramentalis.diaconus ∧ mc ≠ ModusCausalitatisSacramentalis.causaPrincipalis := by
+  rcases hMin hIP with ⟨ho, hmc⟩
+  rw [ho, hmc]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0823`: indelible priestly character preserves valid consecration by unworthy ministers while distinguishing validity from licitness (`distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0823_validitas_ex_charactere_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q82_Q83_DeEucharistia)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0823_indelible_character_and_valid_unworthy_ministry)
+    (hVal : P.ip_0823_indelible_character_and_valid_unworthy_ministry →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hVal hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0825`: liturgical rites of the Mass are instituted by ecclesial `estLexVera` and hold ex convenientia (`conv_impl_poss`). -/
+theorem bridge_ip_0825_ritus_missae_conveniens
+    {Actus : Type}
+    (P : ImplicitPremisesIII_Q82_Q83_DeEucharistia) (M : OrdoModalis) (l : Lex Actus) (ritus : Prop)
+    (hIP : P.ip_0825_twofold_liturgical_signification_and_defect_remediation)
+    (hRit : P.ip_0825_twofold_liturgical_signification_and_defect_remediation →
+      estLexVera l ∧ M.conveniens ritus) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ M.possibile ritus := by
+  rcases hRit hIP with ⟨hLex, hConv⟩
+  exact ⟨hLex.1, hLex.2.1, M.conv_impl_poss ritus hConv⟩
+
 end FormalSumma.ImplicitPremises.III_Q82_Q83_DeEucharistia

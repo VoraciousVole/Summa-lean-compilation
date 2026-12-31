@@ -219,4 +219,42 @@ theorem ip_phys_0641_cosmology_sensitive :
   intro h
   exact h.1
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0641` .. `bridge_ip_0643`) -/
+
+/-- Deductive bridge for `IP-0641`: teleological dominion of rational persons over irrational nature separates `substantiaCompositaRationalis` from `substantiaCorporeaBruta` in `OntologiaPrima`. -/
+theorem bridge_ip_0641_gradus_rationalis_et_bruta
+    {U : Type}
+    (P : ImplicitPremisesII_II_Q64_Q67_DeIustitia) (O : OntologiaPrima U) (h b : U)
+    (hIP : P.ip_0641_teleologia_graduum_entis_et_dominii)
+    (hGrad : P.ip_0641_teleologia_graduum_entis_et_dominii →
+      O.gradus h = GradusEntis.substantiaCompositaRationalis ∧
+      O.gradus b = GradusEntis.substantiaCorporeaBruta) :
+    O.gradus h ≠ O.gradus b := by
+  rcases hGrad hIP with ⟨hh, hb⟩
+  rw [hh, hb]
+  decide
+
+/-- Deductive bridge for `IP-0642`: exclusive public authority over capital punishment derives from `aCuraCommunitatis` and `adBonumCommune` in `estLexVera`. -/
+theorem bridge_ip_0642_auctoritas_publica_bonum_commune
+    {Actus : Type}
+    (P : ImplicitPremisesII_II_Q64_Q67_DeIustitia) (l : Lex Actus)
+    (hIP : P.ip_0642_mereologia_partium_et_auctoritas_publica)
+    (hLex : P.ip_0642_mereologia_partium_et_auctoritas_publica → estLexVera l) :
+    l.adBonumCommune ∧ l.aCuraCommunitatis ∧ l.estOrdinatioRationis := by
+  rcases hLex hIP with ⟨hOrd, hCom, hCur, _⟩
+  exact ⟨hCom, hCur, hOrd⟩
+
+/-- Deductive bridge for `IP-0643`: double-effect self-defense (`II-II.q64.a7`) separates intended `perSe` self-preservation from `perAccidens` (`praeter intentionem`) lethality via `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0643_duplex_effectus_per_se_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesII_II_Q64_Q67_DeIustitia) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (m : CausalitasModus)
+    (hIP : P.ip_0643_intentio_per_se_et_imputatio_casualis)
+    (hDE : P.ip_0643_intentio_per_se_et_imputatio_casualis →
+      m = CausalitasModus.perSe ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    m ≠ CausalitasModus.perAccidens ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hDE hIP with ⟨hm, hNS, hSec⟩
+  rw [hm]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
 end FormalSumma.ImplicitPremises.II_II_Q64_Q67_DeIustitia

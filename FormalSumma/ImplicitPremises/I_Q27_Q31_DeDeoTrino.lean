@@ -253,4 +253,42 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0271_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0281` .. `bridge_ip_0301`) -/
+
+/-- Deductive bridge for `IP-0281`: subsistent divine relations combine numerical unity of `EssentiaDivina` with personal distinction by opposition of origin (`SystemaTrinitarium`). -/
+theorem bridge_ip_0281_oppositio_et_unitas_essentiae
+    {Ess : Type}
+    (P : ImplicitPremisesI_Q27_Q31_DeDeoTrino) (T : SystemaTrinitarium Ess) (p q : PersonaDivina)
+    (hIP : P.IP_0281_relatio_realis_et_oppositio)
+    (hNeq : P.IP_0281_relatio_realis_et_oppositio → p ≠ q) :
+    T.essentiaPersonae p = T.essentiaPersonae q ∧
+    T.relatioConstitutiva p ≠ T.relatioConstitutiva q := by
+  have hpq := hNeq hIP
+  exact ⟨(T.idemReCumEssentia p).trans (T.idemReCumEssentia q).symm,
+         T.distinctioOppositione p q hpq⟩
+
+/-- Deductive bridge for `IP-0291`: Boethian personhood applies to God by `analogiaAttributionis` (neither univocal nor equivocal) and `conveniens` (`conv_impl_poss`). -/
+theorem bridge_ip_0291_persona_analogia_et_conveniens
+    (P : ImplicitPremisesI_Q27_Q31_DeDeoTrino) (M : OrdoModalis) (a : AnalogiaEntis) (q : Prop)
+    (hIP : P.IP_0291_definitio_boethii_et_via_eminentiae)
+    (hPers : P.IP_0291_definitio_boethii_et_via_eminentiae →
+      a = AnalogiaEntis.analogiaAttributionis ∧ M.conveniens q) :
+    a ≠ AnalogiaEntis.univocum ∧ a ≠ AnalogiaEntis.aequivocum ∧ M.possibile q := by
+  rcases hPers hIP with ⟨ha, hConv⟩
+  rw [ha]
+  exact ⟨by decide, by decide, M.conv_impl_poss q hConv⟩
+
+/-- Deductive bridge for `IP-0301`: exclusive Trinitarian dictions (`solus`) obey `distinguo_simpliciter_secundumQuid` across the three distinct `PersonaDivina` hypostases. -/
+theorem bridge_ip_0301_dictiones_exclusivae_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q27_Q31_DeDeoTrino) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.IP_0301_multitudo_transcendentalis_et_grammatica)
+    (hExcl : P.IP_0301_multitudo_transcendentalis_et_grammatica →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    (¬ Q.simpliciter x ∧ Q.secundumQuid r x) ∧
+    PersonaDivina.pater ≠ PersonaDivina.filius ∧
+    PersonaDivina.filius ≠ PersonaDivina.spiritusSanctus := by
+  rcases hExcl hIP with ⟨hNS, hSec⟩
+  exact ⟨distinguo_simpliciter_secundumQuid Q x r hNS hSec, by decide, by decide⟩
+
 end FormalSumma.ImplicitPremises.I_Q27_Q31_DeDeoTrino

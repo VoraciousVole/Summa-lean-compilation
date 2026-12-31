@@ -237,4 +237,43 @@ theorem eucharistic_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0761_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0761` .. `bridge_ip_0764`) -/
+
+/-- Deductive bridge for `IP-0761`: presence *ex vi sacramenti* (`perSe`) vs. *ex reali concomitantia* (`perAccidens` to conversion) obeys `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0761_vis_sacramenti_vs_concomitantia
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q76_Q78_ModusExistentiaeEtFormaEucharistiae)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus) (m : CausalitasModus)
+    (hIP : P.ip_0761_concomitantia_realis_vs_vis_sacramenti)
+    (hConc : P.ip_0761_concomitantia_realis_vs_vis_sacramenti →
+      m = CausalitasModus.perSe ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    m ≠ CausalitasModus.perAccidens ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hConc hIP with ⟨hm, hNS, hSec⟩
+  rw [hm]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0763`: bodily vision perceives the conserved sacramental species (`species_retinet_aptitudinem`), whereas Christ's substance is apprehended by intellective faith. -/
+theorem bridge_ip_0763_species_eucharistica_visibilis
+    {U : Type}
+    (P : ImplicitPremisesIII_Q76_Q78_ModusExistentiaeEtFormaEucharistiae) (O : OntologiaPrima U) (x : U)
+    (hIP : P.ip_0763_obiectum_visus_et_species_sine_subiecto)
+    (hSp : P.ip_0763_obiectum_visus_et_species_sine_subiecto →
+      O.gradus x = GradusEntis.speciesSacramentalisSineSubiecto) :
+    O.aptitudoAdSubiectum x ∧ ¬ O.inhaerentiaActualis x :=
+  species_retinet_aptitudinem O x (hSp hIP)
+
+/-- Deductive bridge for `IP-0764`: the words of Eucharistic consecration operate by `causaInstrumentalis` (`≠ causaPrincipalis`) effecting `estTranssubstantiatioVera`. -/
+theorem bridge_ip_0764_forma_consecrationis_instrumentalis
+    {S : Type}
+    (P : ImplicitPremisesIII_Q76_Q78_ModusExistentiaeEtFormaEucharistiae)
+    (sc : StatusConsecrationis S) (mc : ModusCausalitatisSacramentalis)
+    (hIP : P.ip_0764_virtus_instrumentalis_verborum)
+    (hForm : P.ip_0764_virtus_instrumentalis_verborum →
+      mc = ModusCausalitatisSacramentalis.causaInstrumentalis ∧ estTranssubstantiatioVera sc) :
+    mc ≠ ModusCausalitatisSacramentalis.causaPrincipalis ∧
+    sc.corpusChristiVerumPost ∧ ¬ sc.substantiaPanisPost := by
+  rcases hForm hIP with ⟨hmc, hTr⟩
+  rw [hmc]
+  exact ⟨by decide, hTr.2.2.1, hTr.2.1⟩
+
 end FormalSumma.ImplicitPremises.III_Q76_Q78_ModusExistentiaeEtFormaEucharistiae

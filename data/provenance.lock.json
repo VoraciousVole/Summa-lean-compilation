@@ -13,7 +13,7 @@
   },
   "normalized_corpus": {
     "path": "data/normalized/articles.jsonl",
-    "sha256": "bbca52c596b3c48a437c4a187ba28c442cb0779ff44945512e5afe64d62866d5",
+    "sha256": "0d5ba6477139a486074ab313ba19d0618a4775ce6b5409ca5e11164aa34fe38a",
     "total_questions": 611,
     "total_articles": 3125,
     "authentic_articles": 2669,

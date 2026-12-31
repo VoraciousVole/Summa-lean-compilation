@@ -242,4 +242,41 @@ theorem ip_phys_0321_cosmology_sensitive :
   intro h
   exact h.1
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0322` .. `bridge_ip_0351`) -/
+
+/-- Deductive bridge for `IP-0322`: affirmative precept of almsgiving from superflua binds under genuine law (`estLexVera`) with suppositional necessity (`supp_impl_poss`). -/
+theorem bridge_ip_0322_eleemosyna_praeceptum_suppositionis
+    {Actus : Type}
+    (P : ImplicitPremisesII_II_Q32_Q35_DeCaritate) (M : OrdoModalis) (l : Lex Actus) (el : Prop)
+    (hIP : P.ip_0322_praeceptum_affirmativum_superflua_et_iustitia)
+    (hEl : P.ip_0322_praeceptum_affirmativum_superflua_et_iustitia →
+      estLexVera l ∧ M.necessariumExSuppositione el) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ M.possibile el := by
+  rcases hEl hIP with ⟨hLex, hSupp⟩
+  exact ⟨hLex.1, hLex.2.1, M.supp_impl_poss el hSupp⟩
+
+/-- Deductive bridge for `IP-0341`: hatred of God cannot occur regarding His essence `simpliciter`, occurring only `secundumQuid` / `perAccidens` regarding punitive effects (`distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0341_odium_dei_distinguo_per_accidens
+    {α Respectus : Type}
+    (P : ImplicitPremisesII_II_Q32_Q35_DeCaritate) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (m : CausalitasModus)
+    (hIP : P.ip_0341_odium_per_accidens_et_ratio_boni)
+    (hOd : P.ip_0341_odium_per_accidens_et_ratio_boni →
+      m = CausalitasModus.perAccidens ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    m ≠ CausalitasModus.perSe ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hOd hIP with ⟨hm, hNS, hSec⟩
+  rw [hm]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0351`: *acedia* as consented sadness over the divine spiritual good constitutes a deliberate `actusHumanus` (`≠ actusHominis`) in `StatusViae.inVia` (`≠ comprehensorBeatus`). -/
+theorem bridge_ip_0351_acedia_actus_humanus
+    (P : ImplicitPremisesII_II_Q32_Q35_DeCaritate) (ga : GenusActus) (st : StatusViae)
+    (hIP : P.ip_0351_acedia_tristitia_de_bono_divino)
+    (hAc : P.ip_0351_acedia_tristitia_de_bono_divino →
+      ga = GenusActus.actusHumanus ∧ st = StatusViae.inVia) :
+    ga ≠ GenusActus.actusHominis ∧ st ≠ StatusViae.comprehensorBeatus := by
+  rcases hAc hIP with ⟨hga, hst⟩
+  rw [hga, hst]
+  exact ⟨by decide, by decide⟩
+
 end FormalSumma.ImplicitPremises.II_II_Q32_Q35_DeCaritate

@@ -231,4 +231,40 @@ theorem ip_phys_0871_cosmology_sensitive :
   intro h
   exact h.1
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0871` .. `bridge_ip_0873`) -/
+
+/-- Deductive bridge for `IP-0871`: positive determination of tithes (`DerivatioLegis.determinatio ≠ conclusioExPrincipiis`) instantiates natural-law support of ministers under `estLexVera`. -/
+theorem bridge_ip_0871_decimae_determinatio_legis
+    {Actus : Type}
+    (P : ImplicitPremisesII_II_Q87_Q89_DeIustitia) (l : Lex Actus) (d : DerivatioLegis)
+    (hIP : P.ip_0871_tripartitio_legis_et_determinatio_decimarum)
+    (hDec : P.ip_0871_tripartitio_legis_et_determinatio_decimarum →
+      estLexVera l ∧ d = DerivatioLegis.determinatio) :
+    l.estOrdinatioRationis ∧ l.adBonumCommune ∧ d ≠ DerivatioLegis.conclusioExPrincipiis := by
+  rcases hDec hIP with ⟨hLex, hd⟩
+  rw [hd]
+  exact ⟨hLex.1, hLex.2.1, by decide⟩
+
+/-- Deductive bridge for `IP-0872`: a vow (*votum*) is a deliberate `actusHumanus` (`≠ actusHominis`) inducing suppositional necessity of fidelity (`supp_impl_poss`). -/
+theorem bridge_ip_0872_votum_actus_humanus_et_modalitas
+    (P : ImplicitPremisesII_II_Q87_Q89_DeIustitia) (M : OrdoModalis) (ga : GenusActus) (fid : Prop)
+    (hIP : P.ip_0872_voluntarium_promissio_et_melius_bonum)
+    (hVot : P.ip_0872_voluntarium_promissio_et_melius_bonum →
+      ga = GenusActus.actusHumanus ∧ M.necessariumExSuppositione fid) :
+    ga ≠ GenusActus.actusHominis ∧ M.possibile fid := by
+  rcases hVot hIP with ⟨hga, hSupp⟩
+  rw [hga]
+  exact ⟨by decide, M.supp_impl_poss fid hSupp⟩
+
+/-- Deductive bridge for `IP-0873`: dispensation and commutation of vows under authority apply `distinguo_simpliciter_secundumQuid`. -/
+theorem bridge_ip_0873_dispensatio_voti_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesII_II_Q87_Q89_DeIustitia) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0873_potestas_alterius_et_epikeia_dispensationis)
+    (hDisp : P.ip_0873_potestas_alterius_et_epikeia_dispensationis →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hDisp hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
 end FormalSumma.ImplicitPremises.II_II_Q87_Q89_DeIustitia

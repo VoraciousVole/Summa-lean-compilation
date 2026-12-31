@@ -14,6 +14,11 @@ namespace FormalSumma.ImplicitPremises.II_II_Q123_Q127_DeFortitudine
 
 open FormalSumma.Kernel
 
+/-- Distinct subject carrier separating evaluated fortitude/passion theses from qualifying `Ratio` respects. -/
+structure SubiectumFortitudinis where
+  titulus : String
+  deriving DecidableEq, Repr
+
 /-! ### Core Unstated Scholastic / Aristotelian / Patristic Bridge Premises (`IP-1231` .. `IP-1235`) -/
 
 /--
@@ -102,9 +107,9 @@ structure ImplicitPremisesII_II_Q123_Q127_DeFortitudine where
     ip_1231_fortitudo_generalis_specialis_et_ordo_cardinalium →
     MediumVirtutis.mediumRationis ≠ MediumVirtutis.mediumRei ∧
     CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "fortitudoExcellitOmnesVirtutes") ∧
-      P.secundumQuid (Ratio.mk "firmitasContraTimoremMortis") (Ratio.mk "fortitudoExcellitOmnesVirtutes"))
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "fortitudoExcellitOmnesVirtutes") ∧
+      P.secundumQuid (Ratio.mk "firmitasContraTimoremMortis") (SubiectumFortitudinis.mk "fortitudoExcellitOmnesVirtutes"))
 
   /-- Bridge rule tying `IP-1232` to `GenusActus`, `OrdoModalis` (fittingness of instrumental anger in attack without absolute necessity), and `DistinctioReEtRatione` (proximate vs. ultimate end). -/
   bridge_ip_1232_sustinere_et_finis :
@@ -122,29 +127,29 @@ structure ImplicitPremisesII_II_Q123_Q127_DeFortitudine where
     (∃ (D : DistinctioReEtRatione Ratio),
       D.idemRe (Ratio.mk "actusMartyrii") (Ratio.mk "actusMartyrii") ∧
       D.differensRatione (Ratio.mk "elicitusAFortitudine") (Ratio.mk "imperatusACaritate")) ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "martyriumPraestatCaritati") ∧
-      P.secundumQuid (Ratio.mk "excellensGenusActusFortitudinis") (Ratio.mk "martyriumPraestatCaritati"))
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "martyriumPraestatCaritati") ∧
+      P.secundumQuid (Ratio.mk "excellensGenusActusFortitudinis") (SubiectumFortitudinis.mk "martyriumPraestatCaritati"))
 
   /-- Bridge rule tying `IP-1234` to `QualifiedPred` (*voluntarium simpliciter* vs. *involuntarium secundum quid*) and `StatusViae` (*inVia* moral culpability). -/
   bridge_ip_1234_timor_et_voluntarium :
     ip_1234_timor_inordinatus_et_voluntarium_mixtum →
     StatusViae.inVia ≠ StatusViae.comprehensorBeatus ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      P.simpliciter (Ratio.mk "actusExMetuVoluntarius") ∧
-      P.secundumQuid (Ratio.mk "involuntariumMixtum") (Ratio.mk "actusExMetuVoluntarius")) ∧
-    (∃ (Q : QualifiedPred Ratio Ratio),
-      ¬ Q.simpliciter (Ratio.mk "timorExcusatAPeccato") ∧
-      Q.secundumQuid (Ratio.mk "cumTollitUsumRationis") (Ratio.mk "timorExcusatAPeccato"))
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      P.simpliciter (SubiectumFortitudinis.mk "actusExMetuVoluntarius") ∧
+      P.secundumQuid (Ratio.mk "involuntariumMixtum") (SubiectumFortitudinis.mk "actusExMetuVoluntarius")) ∧
+    (∃ (Q : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ Q.simpliciter (SubiectumFortitudinis.mk "timorExcusatAPeccato") ∧
+      Q.secundumQuid (Ratio.mk "cumTollitUsumRationis") (SubiectumFortitudinis.mk "timorExcusatAPeccato"))
 
   /-- Bridge rule tying `IP-1235` to `MediumVirtutis.mediumRationis`, `AnalogiaEntis`, and `QualifiedPred` (daring indifferent *secundum se*, sinful *secundum quid* by excess). -/
   bridge_ip_1235_intimiditas_et_audacia :
     ip_1235_prioritas_amoris_intimiditas_et_audacia_ultra_medium →
     MediumVirtutis.mediumRationis ≠ MediumVirtutis.mediumRei ∧
     AnalogiaEntis.univocum ≠ AnalogiaEntis.analogiaAttributionis ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "audaciaPassioEstPeccatum") ∧
-      P.secundumQuid (Ratio.mk "excessusUltraMediumRationis") (Ratio.mk "audaciaPassioEstPeccatum"))
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "audaciaPassioEstPeccatum") ∧
+      P.secundumQuid (Ratio.mk "excessusUltraMediumRationis") (SubiectumFortitudinis.mk "audaciaPassioEstPeccatum"))
 
 /-! ### Modular 13th-Century Physical Cosmology Hook (`IP-PHYS-1231`) -/
 
@@ -178,9 +183,9 @@ def defaultIP : ImplicitPremisesII_II_Q123_Q127_DeFortitudine where
   ip_1231_fortitudo_generalis_specialis_et_ordo_cardinalium :=
     MediumVirtutis.mediumRationis ≠ MediumVirtutis.mediumRei ∧
     CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "fortitudoExcellitOmnesVirtutes") ∧
-      P.secundumQuid (Ratio.mk "firmitasContraTimoremMortis") (Ratio.mk "fortitudoExcellitOmnesVirtutes"))
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "fortitudoExcellitOmnesVirtutes") ∧
+      P.secundumQuid (Ratio.mk "firmitasContraTimoremMortis") (SubiectumFortitudinis.mk "fortitudoExcellitOmnesVirtutes"))
   ip_1232_sustinere_duplex_finis_delectatio_et_ira_instrumentalis :=
     GenusActus.actusHumanus ≠ GenusActus.actusHominis ∧
     (∃ (M : OrdoModalis) (p : Prop), M.conveniens p ∧ ¬ M.necessariumAbsolute p) ∧
@@ -192,23 +197,23 @@ def defaultIP : ImplicitPremisesII_II_Q123_Q127_DeFortitudine where
     (∃ (D : DistinctioReEtRatione Ratio),
       D.idemRe (Ratio.mk "actusMartyrii") (Ratio.mk "actusMartyrii") ∧
       D.differensRatione (Ratio.mk "elicitusAFortitudine") (Ratio.mk "imperatusACaritate")) ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "martyriumPraestatCaritati") ∧
-      P.secundumQuid (Ratio.mk "excellensGenusActusFortitudinis") (Ratio.mk "martyriumPraestatCaritati"))
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "martyriumPraestatCaritati") ∧
+      P.secundumQuid (Ratio.mk "excellensGenusActusFortitudinis") (SubiectumFortitudinis.mk "martyriumPraestatCaritati"))
   ip_1234_timor_inordinatus_et_voluntarium_mixtum :=
     StatusViae.inVia ≠ StatusViae.comprehensorBeatus ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      P.simpliciter (Ratio.mk "actusExMetuVoluntarius") ∧
-      P.secundumQuid (Ratio.mk "involuntariumMixtum") (Ratio.mk "actusExMetuVoluntarius")) ∧
-    (∃ (Q : QualifiedPred Ratio Ratio),
-      ¬ Q.simpliciter (Ratio.mk "timorExcusatAPeccato") ∧
-      Q.secundumQuid (Ratio.mk "cumTollitUsumRationis") (Ratio.mk "timorExcusatAPeccato"))
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      P.simpliciter (SubiectumFortitudinis.mk "actusExMetuVoluntarius") ∧
+      P.secundumQuid (Ratio.mk "involuntariumMixtum") (SubiectumFortitudinis.mk "actusExMetuVoluntarius")) ∧
+    (∃ (Q : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ Q.simpliciter (SubiectumFortitudinis.mk "timorExcusatAPeccato") ∧
+      Q.secundumQuid (Ratio.mk "cumTollitUsumRationis") (SubiectumFortitudinis.mk "timorExcusatAPeccato"))
   ip_1235_prioritas_amoris_intimiditas_et_audacia_ultra_medium :=
     MediumVirtutis.mediumRationis ≠ MediumVirtutis.mediumRei ∧
     AnalogiaEntis.univocum ≠ AnalogiaEntis.analogiaAttributionis ∧
-    (∃ (P : QualifiedPred Ratio Ratio),
-      ¬ P.simpliciter (Ratio.mk "audaciaPassioEstPeccatum") ∧
-      P.secundumQuid (Ratio.mk "excessusUltraMediumRationis") (Ratio.mk "audaciaPassioEstPeccatum"))
+    (∃ (P : QualifiedPred SubiectumFortitudinis Ratio),
+      ¬ P.simpliciter (SubiectumFortitudinis.mk "audaciaPassioEstPeccatum") ∧
+      P.secundumQuid (Ratio.mk "excessusUltraMediumRationis") (SubiectumFortitudinis.mk "audaciaPassioEstPeccatum"))
   bridge_ip_1231_fortitudo_et_cardinales := fun h => h
   bridge_ip_1232_sustinere_et_finis      := fun h => h
   bridge_ip_1233_martyrium_et_imperium   := fun h => h
@@ -269,7 +274,7 @@ theorem defaultIP_1233_holds :
 theorem defaultIP_1234_holds :
     defaultIP.ip_1234_timor_inordinatus_et_voluntarium_mixtum := by
   refine ⟨fun h => StatusViae.noConfusion h, ?_, ?_⟩
-  · exact ⟨⟨fun x => x = Ratio.mk "actusExMetuVoluntarius",
+  · exact ⟨⟨fun x => x = SubiectumFortitudinis.mk "actusExMetuVoluntarius",
             fun r _ => r = Ratio.mk "involuntariumMixtum"⟩, rfl, rfl⟩
   · exact ⟨⟨fun _ => False,
             fun r _ => r = Ratio.mk "cumTollitUsumRationis"⟩, id, rfl⟩

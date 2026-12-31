@@ -190,4 +190,41 @@ theorem ip_phys_0251_cosmology_sensitive :
   intro h
   exact h.1
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0251` .. `bridge_ip_0254`) -/
+
+/-- Deductive bridge for `IP-0251`: loving God and neighbor under one formal ratio preserves unity of habit (`idemRe`) with conceptual distinction of acts (`differensRatione`) in `actusHumanus`. -/
+theorem bridge_ip_0251_ratio_diligendi_idem_habitus
+    {α : Type}
+    (P : ImplicitPremisesII_II_Q25_Q26_DeCaritate) (D : DistinctioReEtRatione α)
+    (dDei dProx : α) (ga : GenusActus)
+    (hIP : P.ip_0251_unitas_habitus_et_ratio_diligendi)
+    (hUni : P.ip_0251_unitas_habitus_et_ratio_diligendi →
+      D.idemRe dDei dProx ∧ D.differensRatione dDei dProx ∧ ga = GenusActus.actusHumanus) :
+    D.idemRe dDei dProx ∧ D.differensRatione dDei dProx ∧ ga ≠ GenusActus.actusHominis := by
+  rcases hUni hIP with ⟨hRe, hRat, hga⟩
+  rw [hga]
+  exact ⟨hRe, hRat, by decide⟩
+
+/-- Deductive bridge for `IP-0252`: charity as friendship of beatitude excludes irrational creatures `simpliciter` while admitting love for them `secundumQuid` (`distinguo_simpliciter_secundumQuid`). -/
+theorem bridge_ip_0252_amicitia_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesII_II_Q25_Q26_DeCaritate) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.ip_0252_amicitia_beatitudinis_vs_concupiscentia)
+    (hAm : P.ip_0252_amicitia_beatitudinis_vs_concupiscentia →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hAm hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
+/-- Deductive bridge for `IP-0254`: the order of charity toward Principle and whole endures into patria while separating `inVia` from `comprehensorBeatus` under `supp_impl_poss`. -/
+theorem bridge_ip_0254_ordo_caritatis_et_patria
+    (P : ImplicitPremisesII_II_Q25_Q26_DeCaritate) (M : OrdoModalis) (st : StatusViae) (ordo : Prop)
+    (hIP : P.ip_0254_ordo_ad_principium_et_pars_totum)
+    (hOrd : P.ip_0254_ordo_ad_principium_et_pars_totum →
+      st = StatusViae.comprehensorBeatus ∧ M.necessariumExSuppositione ordo) :
+    st ≠ StatusViae.inVia ∧ M.possibile ordo := by
+  rcases hOrd hIP with ⟨hst, hSupp⟩
+  rw [hst]
+  exact ⟨by decide, M.supp_impl_poss ordo hSupp⟩
+
 end FormalSumma.ImplicitPremises.II_II_Q25_Q26_DeCaritate

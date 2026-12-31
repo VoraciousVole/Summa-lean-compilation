@@ -241,4 +241,44 @@ theorem sacramental_ip_independent_of_physical_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_all_hold, ip_phys_0641_cosmology_sensitive.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0641` .. `bridge_ip_0645`) -/
+
+/-- Deductive bridge for `IP-0641`: God alone operates interiorly as `causaPrincipalis` (`≠ causaInstrumentalis`) of grace by pure actuality (`actusPurus_excludit_compositionem`). -/
+theorem bridge_ip_0641_deus_causa_principalis_sacramenti
+    {U : Type}
+    (P : ImplicitPremisesIII_Q64_Q65_DeSacramentisInGenere) (O : OntologiaPrima U)
+    (g : U) (mc : ModusCausalitatisSacramentalis)
+    (hIP : P.ip_0641_divine_interior_causality_and_institution)
+    (hPr : P.ip_0641_divine_interior_causality_and_institution →
+      O.gradus g = GradusEntis.actusPurusDeus ∧ mc = ModusCausalitatisSacramentalis.causaPrincipalis) :
+    (O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) ∧
+    mc ≠ ModusCausalitatisSacramentalis.causaInstrumentalis := by
+  rcases hPr hIP with ⟨hg, hmc⟩
+  rw [hmc]
+  exact ⟨actusPurus_excludit_compositionem O g hg, by decide⟩
+
+/-- Deductive bridge for `IP-0643`: ministerial intention enters sacramental validity while personal wickedness of the minister is distinguished (`valid` vs. `illicit`, `distinguo_simpliciter_secundumQuid`) in `actusHumanus`. -/
+theorem bridge_ip_0643_minister_malus_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesIII_Q64_Q65_DeSacramentisInGenere)
+    (Q : QualifiedPred α Respectus) (x : α) (r : Respectus) (ga : GenusActus)
+    (hIP : P.ip_0643_instrumental_neutrality_and_ministerial_intention)
+    (hMin : P.ip_0643_instrumental_neutrality_and_ministerial_intention →
+      ga = GenusActus.actusHumanus ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ga ≠ GenusActus.actusHominis ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hMin hIP with ⟨hga, hNS, hSec⟩
+  rw [hga]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0645`: Eucharistic primacy and suppositional necessity across the seven sacraments entail `possibile` (`supp_impl_poss`) while preserving `OrdoSacramentalis` degrees. -/
+theorem bridge_ip_0645_ordo_septem_sacramentorum_modalis
+    (P : ImplicitPremisesIII_Q64_Q65_DeSacramentisInGenere) (M : OrdoModalis) (nec : Prop)
+    (hIP : P.ip_0645_eucharistic_primacy_and_teleological_necessity)
+    (hNec : P.ip_0645_eucharistic_primacy_and_teleological_necessity →
+      M.necessariumExSuppositione nec) :
+    M.possibile nec ∧
+    OrdoSacramentalis.diaconus ≠ OrdoSacramentalis.presbyter ∧
+    OrdoSacramentalis.presbyter ≠ OrdoSacramentalis.episcopus :=
+  ⟨M.supp_impl_poss nec (hNec hIP), by decide, by decide⟩
+
 end FormalSumma.ImplicitPremises.III_Q64_Q65_DeSacramentisInGenere

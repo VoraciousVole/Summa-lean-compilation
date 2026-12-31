@@ -216,4 +216,41 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0111_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0111` .. `bridge_ip_0114`) -/
+
+/-- Deductive bridge for `IP-0111`: appetitive *fruitio* distinguishes perfect enjoyment of the possessed end from imperfect *in via* enjoyment via `distinguo_simpliciter_secundumQuid` (`inVia ≠ comprehensorBeatus`). -/
+theorem bridge_ip_0111_fruitio_distinguo_et_status
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_II_Q11_Q15_DeActibusHumanis) (Q : QualifiedPred α Respectus)
+    (x : α) (r : Respectus) (st : StatusViae)
+    (hIP : P.ip_0111_fruitio_appetitiva_et_quies_in_ultimo_fine)
+    (hFr : P.ip_0111_fruitio_appetitiva_et_quies_in_ultimo_fine →
+      st = StatusViae.inVia ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    st ≠ StatusViae.comprehensorBeatus ∧ ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hFr hIP with ⟨hst, hNS, hSec⟩
+  rw [hst]
+  exact ⟨by decide, distinguo_simpliciter_secundumQuid Q x r hNS hSec⟩
+
+/-- Deductive bridge for `IP-0113`: free *electio* over contingent means belongs to `actusHumanus` (`≠ actusHominis`) and preserves modal contingency (`conveniens → possibile`, `¬ necessariumAbsolute`). -/
+theorem bridge_ip_0113_electio_actus_humanus_contingens
+    (P : ImplicitPremisesI_II_Q11_Q15_DeActibusHumanis) (M : OrdoModalis) (ga : GenusActus) (el : Prop)
+    (hIP : P.ip_0113_electio_contingentium_et_libertas_arbitrii)
+    (hEl : P.ip_0113_electio_contingentium_et_libertas_arbitrii →
+      ga = GenusActus.actusHumanus ∧ M.conveniens el ∧ ¬ M.necessariumAbsolute el) :
+    ga ≠ GenusActus.actusHominis ∧ M.possibile el ∧ ¬ M.necessariumAbsolute el := by
+  rcases hEl hIP with ⟨hga, hConv, hNoAbs⟩
+  rw [hga]
+  exact ⟨by decide, M.conv_impl_poss el hConv, hNoAbs⟩
+
+/-- Deductive bridge for `IP-0114`: resolutive *consilium* terminates at finite first principles in an essential `perSe` (not `perAccidens`) practical order. -/
+theorem bridge_ip_0114_consilium_ordo_per_se
+    (P : ImplicitPremisesI_II_Q11_Q15_DeActibusHumanis) (m : CausalitasModus) (term : Prop)
+    (hIP : P.ip_0114_consilium_resolutorium_et_finitudo_principiorum)
+    (hCon : P.ip_0114_consilium_resolutorium_et_finitudo_principiorum →
+      m = CausalitasModus.perSe ∧ term) :
+    m ≠ CausalitasModus.perAccidens ∧ term := by
+  rcases hCon hIP with ⟨hm, ht⟩
+  rw [hm]
+  exact ⟨by decide, ht⟩
+
 end FormalSumma.ImplicitPremises.I_II_Q11_Q15_DeActibusHumanis

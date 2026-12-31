@@ -105,7 +105,9 @@
     "adjudicated_clusters": 132,
     "implicit_premises_cataloged": 421,
     "physical_cosmology_premises": 82,
-    "mutants_dual_proven_pairs": 742,
-    "mutants_refuted": 750
+    "thomistic_lexicon_entries": 240,
+    "verified_lean_declarations": 97390,
+    "mutants_dual_proven_pairs": 752,
+    "mutants_refuted": 760
   }
 }

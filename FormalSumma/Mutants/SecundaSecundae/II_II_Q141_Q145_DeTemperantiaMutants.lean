@@ -2,9 +2,9 @@ import FormalSumma.Models.CanonicalUniverse
 import FormalSumma.Adjudicated.SecundaSecundae.II_II_Q141_Q145_DeTemperantia
 
 /-!
-@provenance st_id="II-II.q141.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@provenance st_id="II-II.q141.a1" locus="obiectio" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Temperantia", "Virtus", "MediumRei", "MediumRationis", "Tactus", "Visus", "Conveniens", "NecessariumAbsolute", "Insensibilitas", "Verecundia", "Honestum", "Utile", "DifferensRatione"]
-@english_summary "Adversarial objection and historical counter-position mutants for ST II-II, qq. 141-145 (De Temperantia), proving both refutation by RespondeoBody and counterfeit satisfiability without importing the witness model."
+@english_summary "Adversarial objection and historical counter-position mutants for ST II-II, qq. 141-145 (De Temperantia), grounded in Ω₀ (omega0OrdoModalis, omega0Ontologia) without importing the Model module, each dual-proven refuted by RespondeoBody and counterfeit-satisfiable."
 -/
 
 namespace FormalSumma.Mutants.II_II_Q141_Q145_DeTemperantiaMutants
@@ -14,8 +14,8 @@ open FormalSumma.Models
 open FormalSumma.ImplicitPremises.II_II_Q141_Q145_DeTemperantia
 open FormalSumma.Adjudicated.II_II_Q141_Q145_DeTemperantia
 
-/-- Collapsed modal structure in which fittingness (`conveniens`) collapses into
-absolute metaphysical necessity (`necessariumAbsolute`). -/
+/-- Collapsed modal structure in which fittingness (`conveniens`) and suppositional necessity
+    collapse into absolute metaphysical necessity (`necessariumAbsolute`). -/
 private def collapsedOrdoModalis : OrdoModalis where
   necessariumAbsolute       := fun p => p
   necessariumExSuppositione := fun p => p
@@ -25,219 +25,222 @@ private def collapsedOrdoModalis : OrdoModalis where
   supp_impl_poss            := fun _ h => h
   conv_impl_poss            := fun _ h => h
 
-/-- Independent baseline state grounded in `Ω₀` used to witness counterfeit satisfiability
-of each mutant without importing the Model file. -/
-private def baseCounterState : II_II_Q141_Q145_DeTemperantiaState where
-  ip                     := suspendedIP
-  ordoModalis            := collapsedOrdoModalis
-  disputatioQ141A1       := disputatio_q141_a1_maps
+/-- Independent baseline state over `EntitasUniversi` grounded in `Ω₀` and `omega0OrdoModalis`
+    without importing `II_II_Q141_Q145_DeTemperantiaModel`. -/
+private def baseCounterState : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi where
+  ip          := defaultIP
+  ordoModalis := omega0OrdoModalis
+
+  numObjections          := canonNumObjections
+  numSedContra           := canonNumSedContra
+  disputatioEdge         := canonDisputatioEdge
   disputatioQ141A1Status := disputatio_q141_a1_status
 
-  temperantiaEstVirtus                        := petrusViator.graceAndHabits.infusedVirtues = true
-  temperantiaModeratMotusContraRationem       := petrusViator.graceAndHabits.synderesis = true
-  temperantiaInclinatAdBonumRationis          := petrusViator.graceAndHabits.acquiredJustice = true
-  mediumTemperantiae                          := .mediumRationis
-  temperantiaGeneralisSecundumQuid            := Ω₀.agents.length > 1
-  temperantiaEstVirtusSpecialisSimpliciter    := petrusViator ≠ paulusViator
-  temperantiaCircaConcupiscentias             := petrusViator.statusViae = .inVia
-  temperantiaCircaDelectationes               := paulusViator.statusViae = .inVia
-  temperantiaCircaTristitiasIndirecte         := petrusViator.personId ≠ paulusViator.personId
-  sensusPrimariusTemperantiae                 := fun s => s = .tactus ∨ s = .gustusQuaTactus
-  sensusParticipatSecundario                  := fun s => s = .visus
-  tactusNecessariusAdConservationemVitae      := omega0Ontologia.materiaPrima (.homo petrusViator)
-  gustusUtTactusEstMateriaTemperantiae        := omega0Ontologia.materiaPrima (.homo paulusViator)
-  gustusUtSaporNonEstMateriaTemperantiae      :=
-    SensusExterior.gustusQuaDiscretorSaporum ≠ SensusExterior.gustusQuaTactus
-  regulaEstNecessitasPraesentisVitae          := petrusViator.statusViae = .inVia
-  conservatIndividuumEtSpeciem                := Ω₀.agents.length = 2
-  temperantiaEstVirtusCardinalis              := petrusViator.graceAndHabits.infusedVirtues = true
-  cardinalis                                  := fun _ => petrusViator ≠ paulusViator
-  ordinatInDifficillimis                      := petrusViator.graceAndHabits.charity = true
-  modusRedundatInAlias                        := petrusViator.graceAndHabits.sanctifyingGrace = true
-  temperantiaNonPotissimaSimpliciter          :=
-    VirtusCardinalis.temperantia ≠ VirtusCardinalis.prudentia
-  prudentiaIustitiaFortitudoSuperantTemperantiam :=
-    VirtusCardinalis.iustitia ≠ VirtusCardinalis.temperantia
-  temperantiaExcellitSecundumQuidRefrenatio   := petrusViator.ecclesialBonds.vows = true
-  bonumCommuneSuperatPrivatum                 := Ω₀.agents.length ≥ 2
+  estTemperantia             := fun x => x = .habitusQualitasInhaerens
+  estVirtusQual := {
+    simpliciter  := fun x => x = .habitusQualitasInhaerens
+    secundumQuid := fun _ _ => petrusViator.statusViae = .inVia
+  }
+  estVirtusSpecialis         := fun x => x = .habitusQualitasInhaerens
+  moderatMotusContraRationem := fun x => x = .habitusQualitasInhaerens
+  inclinatAdBonumRationis    := fun x => x = .habitusQualitasInhaerens
+  mediumVirtutis             := fun _ => .mediumRationis
+  ordoPassionis := fun _ p =>
+    match p with
+    | .tristitiaExAbsentia => .indirecteExConsequenti
+    | _                    => .directePerSe
+  ordoSensus := fun s =>
+    match s with
+    | .tactus                    => .materiaPrincipalisPerSe
+    | .gustusQuaTactus           => .materiaAdiunctaUtTactus
+    | .gustusQuaDiscretorSaporum => .exclusaAMateriaPropria
+    | _                          => .participatioSecundariaAdTactum
+  regulaUsus := fun _ => .necessitasPraesentisVitae
+  conservatVitamIndividuiEtSpeciei := fun r => r = .necessitasPraesentisVitae
+  estCardinalis         := fun _ => true
+  adBonumCommune        := fun c => c ≠ .temperantia
+  adBonumPrivatum       := fun c => c = .temperantia
+  minimaInterCardinales := fun c => c = .temperantia
+  superatSimpliciter    := fun c1 c2 => c1 ≠ .temperantia ∧ c2 = .temperantia
+  praecellentiaVirtutis := {
+    simpliciter  := fun c => c ≠ .temperantia
+    secundumQuid := fun _ _ => petrusViator.statusViae = .inVia
+  }
 
-  insensibilitasEstVitium                     := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  insensibilitasContraOrdinemNaturae          := omega0Ontologia.formaSubstantialis (.homo paulusViator)
-  naturaDelectationemOrdinaAdNecessaria       := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
-  intemperantiaEstVitiumPuerile               := petrusViator.personId < paulusViator.personId
-  intemperantiaSimilisPueriDesiderio          := paulusViator.personId = 2
-  intemperantiaCrescitSineRefrenatione        := paulusViator.graceAndHabits.acquiredJustice = false
-  timiditasGraviorExParteMateriae             := omega0Ontologia.habetPotentiamPass .panisSubstantia
-  intemperantiaGraviorExParteVoluntarii       := paulusViator.graceAndHabits.synderesis = true
-  intemperantiaMagisVoluntariaQuamTimiditas   := GenusActus.actusHumanus ≠ GenusActus.actusHominis
-  intemperantiaMaximeOpprobriosum             :=
-    EntitasUniversi.homo petrusViator ≠ EntitasUniversi.panisSubstantia
-  intemperantiaObscuratLumenRationis          :=
-    EntitasUniversi.homo paulusViator ≠ EntitasUniversi.angelusMichael
-  intemperantiaAssimilaBrutis                 :=
-    omega0Ontologia.gradus .panisSubstantia = GradusEntis.substantiaCorporeaBruta
+  insensibilitas     := .corpusNaturaleLapideum
+  intemperantia      := .animalIrrationaleBrutum
+  timiditas          := .panisSubstantia
+  estVitiumCulpae    := fun _ => paulusViator.graceAndHabits.sanctifyingGrace = false
+  habetNotamVitii    := fun _ _ => paulusViator.graceAndHabits.charity = false
+  graviusVitium := {
+    simpliciter  := fun _ => omega0Ontologia.habetPotentiamPass .deusActusPurus
+    secundumQuid := fun r x =>
+      (r = .exParteMateriae ∧ x = .panisSubstantia) ∨
+      (r = .exParteVoluntarii ∧ x = .animalIrrationaleBrutum)
+  }
+  estVoluntarium     := fun _ => paulusViator.graceAndHabits.synderesis = true
+  magisVoluntarium   := fun v1 v2 => v1 = .animalIrrationaleBrutum ∧ v2 = .panisSubstantia
+  fugaPericuliMaximi := fun x => x = .panisSubstantia
 
-  partesIntegralesRecte                       := canonicaGenusPartis .verecundia = .integralis
-  partesSubiectivaeRecte                      := canonicaGenusPartis .abstinentia = .subiectiva
-  partesPotentialesRecte                      := canonicaGenusPartis .continentia = .potentialis
-  genusPartis                                 := canonicaGenusPartis
+  genusPartis := canonicaGenusPartis
 
-  verecundiaEstPassioLaudabilis               := petrusViator.characters.baptism = true
-  verecundiaNonEstVirtusSimpliciter           := petrusViator.statusViae ≠ .comprehensorBeatus
-  verecundiaEstVirtusLargeSecundumQuid        := paulusViator.characters.baptism = true
-  verecundiaCircaActumTurpemVoluntarium       := petrusViator.graceAndHabits.synderesis = true
-  verecundiaGenusActus                        := .actusHumanus
-  verecundiaMagisCoramPropinquis              := petrusViator ∈ Ω₀.agents
-  virtuosusNonVerecundaturSimpliciter         := petrusViator.graceAndHabits.charity = true
-  virtuosusVerecundaturExSuppositione         :=
-    (stepActus petrusViator false false).personId = petrusViator.personId
+  verecundia                       := .albedoInhaerens
+  estPassioLaudabilis              := fun x => x = .albedoInhaerens
+  obiectumVerecundiaeGenus         := fun _ => .actusHumanus
+  magisVerecundaturCoram           := fun g => g == .coniunctiEtSapientes
+  estVirVirtuosus                  := fun x => x = .homo petrusViator
+  habetActumTurpem                 := fun x => x = .homo paulusViator
+  potestVerecundari := {
+    simpliciter  := fun x => x = .homo paulusViator
+    secundumQuid := fun _ x => x = .homo petrusViator
+  }
+  recederetATurpitudineSiAccideret := fun x => x = .homo petrusViator
 
-  honestasEstStatusHonorabilis                := petrusViator.characters.confirmation = true
-  honestasIdemReCumVirtute                    :=
-    omega0Ontologia.gradus (.homo petrusViator) = omega0Ontologia.gradus (.homo paulusViator)
-  honestasDifferensRationeAVirtute            := RatioBoni.honestum ≠ RatioBoni.delectabile
-  honestasEstDecorSpiritualis                 := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  honestasConsistitInProportioneEtClaritate   :=
-    omega0Ontologia.esseIdemCumEssentia .deusActusPurus
-  analogiaHonestatis                          := .analogiaAttributionis
-  distinctioBonorum                           :=
-    { idemRe          := fun _ _ =>
-        omega0Ontologia.gradus (.homo petrusViator) = omega0Ontologia.gradus (.homo paulusViator)
-      differensRatione := fun a b => a ≠ b }
-  honestumAppetiturPerSe                      := CausalitasModus.perSe ≠ CausalitasModus.perAccidens
-  utileAppetiturPropterAliud                  := RatioBoni.utile ≠ RatioBoni.honestum
-  delectabileEstQuietatioAppetitus            := RatioBoni.delectabile ≠ RatioBoni.utile
-  honestasParsIntegralisTemperantiae          := canonicaGenusPartis .honestas = .integralis
-  intemperantiaOpponiturMaximeDecori          :=
-    EntitasUniversi.albedoInhaerens ≠ EntitasUniversi.speciesEucharisticaSineSubiecto
-  causaHonestatisAdTemperantiam               := .perSe
+  honestas                          := .angelusMichael
+  estStatusHonorabilis              := fun x => x = .angelusMichael
+  estDecorSpiritualis               := fun x => x = .angelusMichael
+  consistitInProportioneEtClaritate := fun x => x = .angelusMichael
+  distinctioHonestasVirtus := {
+    idemRe           := fun _ _ => petrusViator.statusViae = .inVia
+    differensRatione := fun x y => x ≠ y
+  }
+  analogiaHonestatis := .analogiaAttributionis
+  distinctioBonorum := {
+    idemRe           := fun _ _ => petrusViator.statusViae = paulusViator.statusViae
+    differensRatione := fun a b => a ≠ b
+  }
+  estPerSeAppetendum            := fun r => r = .honestum
+  estPropterAliudAppetendum     := fun r => r = .utile
+  estQuietatioAppetitus         := fun r => r = .delectabile
+  opponiturMaximeDecori         := fun x => x = .animalIrrationaleBrutum
+  causaHonestatisAdTemperantiam := .perSe
 
-/-! ### Mutant 1: `II-II.q141.a1` objection denying that temperance is a virtue -/
+/-! ### Mutant 1: `II-II.q141.a1` Collapse of `mediumRationis` into Justice's `mediumRei` -/
 
-def OBJ_q141_a1_TemperantiaNonEstVirtus (M : II_II_Q141_Q145_DeTemperantiaState) : Prop :=
-  ¬ M.temperantiaEstVirtus
+def MUT_q141_a1_MediumReiProRationis {U : Type} (M : II_II_Q141_Q145_DeTemperantiaState U) : Prop :=
+  ∃ t, M.estTemperantia t ∧ M.mediumVirtutis t = .mediumRei
 
-theorem OBJ_q141_a1_TemperantiaNonEstVirtus_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_q141_a1_TemperantiaNonEstVirtus M := by
-  intro M hB hMut
-  exact hMut hB.2.2.1.1.1
-
-theorem OBJ_q141_a1_TemperantiaNonEstVirtus_counterfeit_sat :
-    ∃ M_counter, OBJ_q141_a1_TemperantiaNonEstVirtus M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with temperantiaEstVirtus := paulusViator.graceAndHabits.charity = true }, ?_, ?_⟩
-  · intro h; exact Bool.noConfusion h
-  · intro hB
-    exact OBJ_q141_a1_TemperantiaNonEstVirtus_refuted _ hB (fun h => Bool.noConfusion h)
-
-/-! ### Mutant 2: `II-II.q141.a1` collapse of `mediumRationis` into justice's `mediumRei` -/
-
-def MUT_q141_a1_MediumReiProRationis (M : II_II_Q141_Q145_DeTemperantiaState) : Prop :=
-  M.mediumTemperantiae = .mediumRei
-
-theorem MUT_q141_a1_MediumReiProRationis_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_q141_a1_MediumReiProRationis M := by
-  intro M hB hMut
-  dsimp [MUT_q141_a1_MediumReiProRationis] at hMut
-  have hMed : M.mediumTemperantiae = .mediumRationis := hB.2.2.1.1.2.2.2
-  rw [hMed] at hMut
-  exact nomatch hMut
+theorem MUT_q141_a1_MediumReiProRationis_refuted {U : Type} :
+    ∀ (M : II_II_Q141_Q145_DeTemperantiaState U), RespondeoBody M →
+      ¬ MUT_q141_a1_MediumReiProRationis M := by
+  intro M hB ⟨t, ht, hMed⟩
+  exact ((thm_II_II_q141_a1 M hB).1 t ht).2.2.2.2 hMed
 
 theorem MUT_q141_a1_MediumReiProRationis_counterfeit_sat :
-    ∃ M_counter, MUT_q141_a1_MediumReiProRationis M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with mediumTemperantiae := .mediumRei }, rfl, ?_⟩
-  intro hB
-  exact MUT_q141_a1_MediumReiProRationis_refuted _ hB rfl
+    ∃ (M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi),
+      MUT_q141_a1_MediumReiProRationis M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi :=
+    { baseCounterState with mediumVirtutis := fun _ => .mediumRei }
+  have hM : MUT_q141_a1_MediumReiProRationis M_counter :=
+    ⟨.habitusQualitasInhaerens, rfl, rfl⟩
+  exact ⟨M_counter, hM, fun hB => MUT_q141_a1_MediumReiProRationis_refuted M_counter hB hM⟩
 
-/-! ### Mutant 3: `II-II.q141.a4` objection placing sight as primary proper matter of temperance -/
+/-! ### Mutant 2: `II-II.q141.a8` Objection (Temperance Excels *Simpliciter* as Greatest Virtue) -/
 
-def OBJ_q141_a4_VisusPrimarius (M : II_II_Q141_Q145_DeTemperantiaState) : Prop :=
-  M.sensusPrimariusTemperantiae .visus
+def OBJ_q141_a8_TemperantiaPotissimaSimpliciter {U : Type} (M : II_II_Q141_Q145_DeTemperantiaState U) : Prop :=
+  M.praecellentiaVirtutis.simpliciter .temperantia
 
-theorem OBJ_q141_a4_VisusPrimarius_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_q141_a4_VisusPrimarius M := by
-  intro M hB hMut
-  exact hB.2.2.1.2.2.2.1.2.2.1 hMut
+theorem OBJ_q141_a8_TemperantiaPotissimaSimpliciter_refuted {U : Type} :
+    ∀ (M : II_II_Q141_Q145_DeTemperantiaState U), RespondeoBody M →
+      ¬ OBJ_q141_a8_TemperantiaPotissimaSimpliciter M := by
+  intro M hB hM
+  exact (thm_II_II_q141_a8 M hB).2.2.2.2.2.2.2.1 hM
 
-theorem OBJ_q141_a4_VisusPrimarius_counterfeit_sat :
-    ∃ M_counter, OBJ_q141_a4_VisusPrimarius M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-    sensusPrimariusTemperantiae := fun s => s = .tactus ∨ s = .visus }, Or.inr rfl, ?_⟩
-  intro hB
-  exact OBJ_q141_a4_VisusPrimarius_refuted _ hB (Or.inr rfl)
+theorem OBJ_q141_a8_TemperantiaPotissimaSimpliciter_counterfeit_sat :
+    ∃ (M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi),
+      OBJ_q141_a8_TemperantiaPotissimaSimpliciter M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi :=
+    { baseCounterState with
+      praecellentiaVirtutis := { baseCounterState.praecellentiaVirtutis with
+        simpliciter := fun c => c = .temperantia } }
+  have hM : OBJ_q141_a8_TemperantiaPotissimaSimpliciter M_counter := rfl
+  exact ⟨M_counter, hM, fun hB => OBJ_q141_a8_TemperantiaPotissimaSimpliciter_refuted M_counter hB hM⟩
 
-/-! ### Mutant 4: `II-II.q141.a6` modal collapse of fitting life-necessity into absolute necessity -/
+/-! ### Mutant 3: `II-II.q142.a3` Sharp Dichotomy Denying Voluntariness to Cowardice -/
 
-def MUT_q141_a6_RegulaNecessitasAbsoluta (M : II_II_Q141_Q145_DeTemperantiaState) : Prop :=
-  M.ordoModalis.necessariumAbsolute M.regulaEstNecessitasPraesentisVitae
+def MUT_q142_a3_TimiditasNonEstVoluntaria {U : Type} (M : II_II_Q141_Q145_DeTemperantiaState U) : Prop :=
+  ¬ M.estVoluntarium M.timiditas
 
-theorem MUT_q141_a6_RegulaNecessitasAbsoluta_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_q141_a6_RegulaNecessitasAbsoluta M := by
-  intro M hB hMut
-  exact hB.2.2.1.2.2.2.2.2.1.2.2.2 hMut
+theorem MUT_q142_a3_TimiditasNonEstVoluntaria_refuted {U : Type} :
+    ∀ (M : II_II_Q141_Q145_DeTemperantiaState U), RespondeoBody M →
+      ¬ MUT_q142_a3_TimiditasNonEstVoluntaria M := by
+  intro M hB hM
+  exact hM (thm_II_II_q142_a3 M hB).1
 
-theorem MUT_q141_a6_RegulaNecessitasAbsoluta_counterfeit_sat :
-    ∃ M_counter, MUT_q141_a6_RegulaNecessitasAbsoluta M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨baseCounterState, rfl, ?_⟩
-  intro hB
-  exact MUT_q141_a6_RegulaNecessitasAbsoluta_refuted _ hB rfl
+theorem MUT_q142_a3_TimiditasNonEstVoluntaria_counterfeit_sat :
+    ∃ (M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi),
+      MUT_q142_a3_TimiditasNonEstVoluntaria M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi :=
+    { baseCounterState with estVoluntarium := fun x => x = .animalIrrationaleBrutum }
+  have hM : MUT_q142_a3_TimiditasNonEstVoluntaria M_counter :=
+    fun h => EntitasUniversi.noConfusion h
+  exact ⟨M_counter, hM, fun hB => MUT_q142_a3_TimiditasNonEstVoluntaria_refuted M_counter hB hM⟩
 
-/-! ### Mutant 5: `II-II.q142.a1` Stoic/rigorist objection denying insensibility is a vice -/
+/-! ### Mutant 4: `II-II.q143.a1` Misclassification of *Humilitas* as Subjective Rather than Potential Part -/
 
-def OBJ_q142_a1_InsensibilitasNonEstVitium (M : II_II_Q141_Q145_DeTemperantiaState) : Prop :=
-  ¬ M.insensibilitasEstVitium
+def MUT_q143_a1_HumilitasParsSubiectiva {U : Type} (M : II_II_Q141_Q145_DeTemperantiaState U) : Prop :=
+  M.genusPartis .humilitas = .subiectiva
 
-theorem OBJ_q142_a1_InsensibilitasNonEstVitium_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_q142_a1_InsensibilitasNonEstVitium M := by
-  intro M hB hMut
-  exact hMut hB.2.2.2.1.1.1
+theorem MUT_q143_a1_HumilitasParsSubiectiva_refuted {U : Type} :
+    ∀ (M : II_II_Q141_Q145_DeTemperantiaState U), RespondeoBody M →
+      ¬ MUT_q143_a1_HumilitasParsSubiectiva M := by
+  intro M hB hM
+  dsimp only [MUT_q143_a1_HumilitasParsSubiectiva] at hM
+  have hPot : M.genusPartis .humilitas = .potentialis :=
+    (thm_II_II_q143_a1 M hB).2.2.1.2.1
+  rw [hPot] at hM
+  exact GenusPartisVirtutis.noConfusion hM
 
-theorem OBJ_q142_a1_InsensibilitasNonEstVitium_counterfeit_sat :
-    ∃ M_counter, OBJ_q142_a1_InsensibilitasNonEstVitium M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-    insensibilitasEstVitium := omega0Ontologia.esseIdemCumEssentia .panisSubstantia }, ?_, ?_⟩
-  · intro h; exact EntitasUniversi.noConfusion h
-  · intro hB
-    exact OBJ_q142_a1_InsensibilitasNonEstVitium_refuted _ hB
-      (fun h => EntitasUniversi.noConfusion h)
+theorem MUT_q143_a1_HumilitasParsSubiectiva_counterfeit_sat :
+    ∃ (M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi),
+      MUT_q143_a1_HumilitasParsSubiectiva M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi :=
+    { baseCounterState with genusPartis := fun _ => .subiectiva }
+  have hM : MUT_q143_a1_HumilitasParsSubiectiva M_counter := rfl
+  exact ⟨M_counter, hM, fun hB => MUT_q143_a1_HumilitasParsSubiectiva_refuted M_counter hB hM⟩
 
-/-! ### Mutant 6: `II-II.q144.a1` objection claiming shamefacedness is a full virtue *simpliciter* -/
+/-! ### Mutant 5: `II-II.q144.a4` Modal Collapse of Suppositional Recoil into Absolute Necessity -/
 
-def OBJ_q144_a1_VerecundiaEstVirtusSimpliciter (M : II_II_Q141_Q145_DeTemperantiaState) : Prop :=
-  ¬ M.verecundiaNonEstVirtusSimpliciter
+def MUT_q144_a4_SuppositioNecessariaAbsolute {U : Type} (M : II_II_Q141_Q145_DeTemperantiaState U) : Prop :=
+  ∃ v, M.estVirVirtuosus v ∧
+    M.ordoModalis.necessariumAbsolute (M.recederetATurpitudineSiAccideret v)
 
-theorem OBJ_q144_a1_VerecundiaEstVirtusSimpliciter_refuted :
-    ∀ M, RespondeoBody M → ¬ OBJ_q144_a1_VerecundiaEstVirtusSimpliciter M := by
-  intro M hB hMut
-  exact hMut hB.2.2.2.2.2.1.1.2.1
+theorem MUT_q144_a4_SuppositioNecessariaAbsolute_refuted {U : Type} :
+    ∀ (M : II_II_Q141_Q145_DeTemperantiaState U), RespondeoBody M →
+      ¬ MUT_q144_a4_SuppositioNecessariaAbsolute M := by
+  intro M hB ⟨v, hv, hAbs⟩
+  exact ((thm_II_II_q144_a4 M hB).2.1 v hv).2.2.2.2.2 hAbs
 
-theorem OBJ_q144_a1_VerecundiaEstVirtusSimpliciter_counterfeit_sat :
-    ∃ M_counter, OBJ_q144_a1_VerecundiaEstVirtusSimpliciter M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-    verecundiaNonEstVirtusSimpliciter := paulusViator.statusViae = .comprehensorBeatus }, ?_, ?_⟩
-  · intro h; exact StatusViae.noConfusion h
-  · intro hB
-    exact OBJ_q144_a1_VerecundiaEstVirtusSimpliciter_refuted _ hB
-      (fun h => StatusViae.noConfusion h)
+theorem MUT_q144_a4_SuppositioNecessariaAbsolute_counterfeit_sat :
+    ∃ (M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi),
+      MUT_q144_a4_SuppositioNecessariaAbsolute M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi :=
+    { baseCounterState with ordoModalis := collapsedOrdoModalis }
+  have hM : MUT_q144_a4_SuppositioNecessariaAbsolute M_counter :=
+    ⟨.homo petrusViator, rfl, rfl⟩
+  exact ⟨M_counter, hM, fun hB => MUT_q144_a4_SuppositioNecessariaAbsolute_refuted M_counter hB hM⟩
 
-/-! ### Mutant 7: `II-II.q145.a3` conflating `honestum` and `utile` conceptually -/
+/-! ### Mutant 6: `II-II.q145.a3` Conflating `utile` and `delectabile` Conceptually -/
 
-def MUT_q145_a3_HonestumUtileNonDifferensRatione (M : II_II_Q141_Q145_DeTemperantiaState) : Prop :=
-  ¬ M.distinctioBonorum.differensRatione .honestum .utile
+def MUT_q145_a3_UtileDelectabileNonDifferensRatione {U : Type}
+    (M : II_II_Q141_Q145_DeTemperantiaState U) : Prop :=
+  ¬ M.distinctioBonorum.differensRatione .utile .delectabile
 
-theorem MUT_q145_a3_HonestumUtileNonDifferensRatione_refuted :
-    ∀ M, RespondeoBody M → ¬ MUT_q145_a3_HonestumUtileNonDifferensRatione M := by
-  intro M hB hMut
-  exact hMut hB.2.2.2.2.2.2.2.2.1.2.2.1
+theorem MUT_q145_a3_UtileDelectabileNonDifferensRatione_refuted {U : Type} :
+    ∀ (M : II_II_Q141_Q145_DeTemperantiaState U), RespondeoBody M →
+      ¬ MUT_q145_a3_UtileDelectabileNonDifferensRatione M := by
+  intro M hB hM
+  exact hM (thm_II_II_q145_a3 M hB).2.2.2.1
 
-theorem MUT_q145_a3_HonestumUtileNonDifferensRatione_counterfeit_sat :
-    ∃ M_counter, MUT_q145_a3_HonestumUtileNonDifferensRatione M_counter ∧ ¬ RespondeoBody M_counter := by
-  refine ⟨{ baseCounterState with
-    distinctioBonorum :=
-      { idemRe := fun _ _ =>
-          omega0Ontologia.gradus (.homo petrusViator) = omega0Ontologia.gradus (.homo paulusViator)
-        differensRatione := fun a b => a = b } }, ?_, ?_⟩
-  · intro h; exact RatioBoni.noConfusion h
-  · intro hB
-    exact MUT_q145_a3_HonestumUtileNonDifferensRatione_refuted _ hB (fun h => RatioBoni.noConfusion h)
+theorem MUT_q145_a3_UtileDelectabileNonDifferensRatione_counterfeit_sat :
+    ∃ (M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi),
+      MUT_q145_a3_UtileDelectabileNonDifferensRatione M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q141_Q145_DeTemperantiaState EntitasUniversi :=
+    { baseCounterState with
+      distinctioBonorum := { baseCounterState.distinctioBonorum with
+        differensRatione := fun a b => a = b } }
+  have hM : MUT_q145_a3_UtileDelectabileNonDifferensRatione M_counter :=
+    fun h => RatioBoni.noConfusion h
+  exact ⟨M_counter, hM, fun hB => MUT_q145_a3_UtileDelectabileNonDifferensRatione_refuted M_counter hB hM⟩
 
 end FormalSumma.Mutants.II_II_Q141_Q145_DeTemperantiaMutants

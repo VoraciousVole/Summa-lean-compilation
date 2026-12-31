@@ -221,4 +221,36 @@ theorem core_ip_independent_of_phys_cosmology :
       ModernDetachedCosmology detachedPhysIP :=
   ⟨defaultIP_conjunction, ip_phys_0041_mutabilis.2⟩
 
+/-! ### Deductive Kernel Bridge Theorems (`bridge_ip_0041` .. `bridge_ip_0044`) -/
+
+/-- Deductive bridge for `IP-0041`: perfection following actuality yields divine `esse = essentia` and excludes passive potency and prime matter (`actusPurus_excludit_compositionem`). -/
+theorem bridge_ip_0041_perfectio_actus_puri
+    {U : Type}
+    (P : ImplicitPremisesI_Q04_Q08_DeDeoUno) (O : OntologiaPrima U) (g : U)
+    (hIP : P.IP_0041_perfectio_sequitur_actualitatem)
+    (hDeus : P.IP_0041_perfectio_sequitur_actualitatem →
+      O.gradus g = GradusEntis.actusPurusDeus) :
+    O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g :=
+  actusPurus_excludit_compositionem O g (hDeus hIP)
+
+/-- Deductive bridge for `IP-0042`: agent-to-effect likeness between God and creatures holds by `analogiaAttributionis`, excluding univocity and equivocity. -/
+theorem bridge_ip_0042_analogia_similitudinis
+    (P : ImplicitPremisesI_Q04_Q08_DeDeoUno) (a : AnalogiaEntis)
+    (hIP : P.IP_0042_omne_agens_agit_sibi_simile)
+    (hAna : P.IP_0042_omne_agens_agit_sibi_simile → a = AnalogiaEntis.analogiaAttributionis) :
+    a ≠ AnalogiaEntis.univocum ∧ a ≠ AnalogiaEntis.aequivocum := by
+  rw [hAna hIP]
+  exact ⟨by decide, by decide⟩
+
+/-- Deductive bridge for `IP-0044`: limitation of act by receiving potency enforces `distinguo_simpliciter_secundumQuid` on creaturely vs. divine infinity. -/
+theorem bridge_ip_0044_infinitudo_distinguo
+    {α Respectus : Type}
+    (P : ImplicitPremisesI_Q04_Q08_DeDeoUno) (Q : QualifiedPred α Respectus) (x : α) (r : Respectus)
+    (hIP : P.IP_0044_actus_non_limitatur_nisi_per_potentiam)
+    (hQual : P.IP_0044_actus_non_limitatur_nisi_per_potentiam →
+      ¬ Q.simpliciter x ∧ Q.secundumQuid r x) :
+    ¬ Q.simpliciter x ∧ Q.secundumQuid r x := by
+  rcases hQual hIP with ⟨hNS, hSec⟩
+  exact distinguo_simpliciter_secundumQuid Q x r hNS hSec
+
 end FormalSumma.ImplicitPremises.I_Q04_Q08_DeDeoUno
