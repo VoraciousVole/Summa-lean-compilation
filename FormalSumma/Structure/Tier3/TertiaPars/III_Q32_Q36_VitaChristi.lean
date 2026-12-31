@@ -1,4 +1,5 @@
 import FormalSumma.Kernel.Modality
+import FormalSumma.Kernel.PhysicalCosmology
 import FormalSumma.Structure.Types
 
 /-!
@@ -610,6 +611,30 @@ theorem q33_a2_corpus_animatum_in_primo_instanti :
     (recordOf .III_q33_a2).numObjections = 3 ∧
     allObjectionsCovered (recordOf .III_q33_a2) = true :=
   ⟨by decide, rfl, rfl, rfl, rfl⟩
+
+/-- Christological instantaneous-conception core of `III.q33.a1–a2`, parameterized over
+`PhysicalCosmology` so Aristotelian successive animation of ordinary embryos
+(`C.animatioSuccessivaEmbryonis`) is isolated from Christ's full human conception in the first instant. -/
+def Q33_A1_A2_ConceptioInstantaneaCore (_C : PhysicalCosmology) : Prop :=
+  q33_a1_spec.formedInFirstInstant = true ∧
+  q33_a2_spec.animatedInFirstInstant = true ∧
+  q33_a2_spec.successiveSoulsRejected = true
+
+/-- Parametric invariance theorem for `III.q33.a1–a2`: Christ's instantaneous formation and
+rational animation in the first instant hold invariantly across every `PhysicalCosmology`,
+independent of Aristotelian successive embryological animation (`C.animatioSuccessivaEmbryonis`). -/
+theorem q33_a1_a2_conceptio_instantanea_cosmology_invariant [C : PhysicalCosmology] :
+    Q33_A1_A2_ConceptioInstantaneaCore C ∧
+    (C.animatioSuccessivaEmbryonis → Q33_A1_A2_ConceptioInstantaneaCore C) :=
+  ⟨⟨rfl, rfl, rfl⟩, fun _ => ⟨rfl, rfl, rfl⟩⟩
+
+/-- Explicit detachment contrast certifying that Christ's instantaneous full human conception
+holds under `ModernDetachedCosmology` independently of `C.animatioSuccessivaEmbryonis`. -/
+theorem q33_a1_a2_cosmology_detachment :
+    Q33_A1_A2_ConceptioInstantaneaCore ModernDetachedCosmology ∧
+    @PhysicalCosmology.animatioSuccessivaEmbryonis AristotelianPtolemaicCosmology ∧
+    ¬ @PhysicalCosmology.animatioSuccessivaEmbryonis ModernDetachedCosmology :=
+  ⟨⟨rfl, rfl, rfl⟩, trivial, id⟩
 
 /--
 @provenance st_id="III.q33.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL

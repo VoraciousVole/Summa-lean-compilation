@@ -96,6 +96,7 @@ def witnessState : III_Q01_Q03_DeIncarnationeState where
   peccatumActuale := True
   ordinatioScripturae := True
   incarnatioSiNonFuissetPeccatum := False
+  incarnatioExOrdinationeScripturae := fun s => s = StatusHypotheticusHominis.postPeccatumLapsus
   remissioPeccatiOriginalis := True
   remissioPeccatiActualis := True
   ordinatioPrincipalis := fun g => g = GenusPeccati.originale
@@ -161,7 +162,7 @@ theorem witness_satisfies_body :
   · -- q1_a2
     exact ⟨id, id, fun h => h, trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial⟩
   · -- q1_a3
-    exact ⟨trivial, fun _ hnp => (hnp trivial).elim, id, id, trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial⟩
+    exact ⟨trivial, fun _ => ⟨(fun h => by cases h), rfl⟩, id, trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial⟩
   · -- q1_a4
     exact ⟨rfl, by simp [witnessState], fun _ => ⟨trivial, trivial⟩, fun _ => trivial, trivial, trivial, trivial, trivial, trivial⟩
   · -- q1_a5

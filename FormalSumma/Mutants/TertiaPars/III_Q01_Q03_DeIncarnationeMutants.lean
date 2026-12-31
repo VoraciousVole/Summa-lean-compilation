@@ -88,6 +88,7 @@ private def baseState : III_Q01_Q03_DeIncarnationeState where
   peccatumActuale := False
   ordinatioScripturae := True
   incarnatioSiNonFuissetPeccatum := False
+  incarnatioExOrdinationeScripturae := fun s => s = StatusHypotheticusHominis.postPeccatumLapsus
   remissioPeccatiOriginalis := True
   remissioPeccatiActualis := False
   ordinatioPrincipalis := fun g => g = GenusPeccati.originale
@@ -247,5 +248,22 @@ theorem OBJ_III_q3_a8_paterMagisConveniens_counterfeit_sat :
   let M_c : III_Q01_Q03_DeIncarnationeState :=
     { baseState with magisConveniensPersona := fun _ => True }
   exact ⟨M_c, trivial, fun hB => OBJ_III_q3_a8_paterMagisConveniens_refuted M_c hB trivial⟩
+
+/-- `MUT_III_q1_a4_ordinatioPrincipalis_actuale` (`ST III, q. 1, a. 4`): Counter-position claiming the Incarnation was principally ordered to taking away actual sin rather than original sin. -/
+def MUT_III_q1_a4_ordinatioPrincipalis_actuale (M : III_Q01_Q03_DeIncarnationeState) : Prop :=
+  M.ordinatioPrincipalis GenusPeccati.actuale
+
+theorem MUT_III_q1_a4_ordinatioPrincipalis_actuale_refuted :
+    ∀ M, FormalSumma.Adjudicated.III_Q01_Q03_DeIncarnatione.RespondeoBody M →
+      ¬ MUT_III_q1_a4_ordinatioPrincipalis_actuale M := by
+  intro M hB hMut
+  exact (thm_III_q1_a4 M hB).2.1 hMut
+
+theorem MUT_III_q1_a4_ordinatioPrincipalis_actuale_counterfeit_sat :
+    ∃ M_counter, MUT_III_q1_a4_ordinatioPrincipalis_actuale M_counter ∧
+      ¬ FormalSumma.Adjudicated.III_Q01_Q03_DeIncarnatione.RespondeoBody M_counter := by
+  let M_c : III_Q01_Q03_DeIncarnationeState :=
+    { baseState with ordinatioPrincipalis := fun _ => True }
+  exact ⟨M_c, trivial, fun hB => MUT_III_q1_a4_ordinatioPrincipalis_actuale_refuted M_c hB trivial⟩
 
 end FormalSumma.Mutants.III_Q01_Q03_DeIncarnationeMutants

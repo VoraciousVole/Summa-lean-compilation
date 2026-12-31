@@ -346,6 +346,6 @@ theorem witness_satisfies_body :
     · exact ⟨rfl, trivial, trivial, trivial, trivial, trivial, trivial, id⟩
     · exact ⟨trivial, id, trivial, trivial, trivial, id, trivial⟩
     · exact ⟨trivial, trivial, id, trivial, id⟩
-    · exact ⟨trivial, trivial, trivial, trivial, id, trivial⟩
+    · exact ⟨trivial, fun _ _ => ⟨trivial, trivial⟩, trivial, id, trivial⟩
 
 end FormalSumma.Models.I_Q107_Q111_DeGubernationeModel

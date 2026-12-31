@@ -234,6 +234,7 @@ def witnessState :
   licitaDefensioImmoderata                   := paulusViator.statusViae = .damnatus
   licetIntendereOccisionemInDefensionePrivata := paulusViator.ecclesialBonds.vows = true
   licetPublicoMinistroIntendereProBonoCommuni := petrusViator.ecclesialBonds.jurisdiction = true
+  ministerPublicusPeccatSiExPrivatoOdio      := petrusViator.graceAndHabits.charity = true
   casusEstCausaPraeterIntentionem            := EntitasUniversi.deusActusPurus ≠ panisEntity
   causaPerAccidensRemovensProhibens         := .perAccidens
   omneHomicidiumCasualeEstPeccatum           := witnessUniverse.agents.length = 1

@@ -132,6 +132,8 @@ structure II_II_Q78_Q82_DeIustitiaState where
   recompensatioBenevolentiaeLicita           : Prop
   licetExigerePretiumPecuniaeExPacto         : Prop
   recompensatioMutuiLicita                   : GenusRecompensationisMutui → Prop
+  compensatioDamniEmergentisLicita           : Prop
+  pactumDeLucroCessanteLicitum               : Prop
 
   teneturRestituereSortemUsurariam           : Prop
   lucrumExPecuniaEstFructusIndustriae        : Prop
@@ -496,7 +498,7 @@ def clause_q78_a1 (M : II_II_Q78_Q82_DeIustitiaState) : Prop :=
   M.teneturRestituereUsuram ∧
   disputatio_q78_a1 M
 
-/-- `II-II.q78.a2` clause: exacting any money-measurable consideration by pact is usurious; gratuitous gifts and benevolence remain lawful. -/
+/-- `II-II.q78.a2` clause: exacting any money-measurable consideration by pact is usurious; gratuitous gifts, benevolence, and compensation for actual emergent loss remain lawful, whereas selling probable foregone gain not yet possessed is unlawful (`ad 1`). -/
 def clause_q78_a2 (M : II_II_Q78_Q82_DeIustitiaState) : Prop :=
   M.recompensatioMensurabilisExPactoIllicita ∧
   M.donumGratuitumSineObligationeLicitum ∧
@@ -505,6 +507,8 @@ def clause_q78_a2 (M : II_II_Q78_Q82_DeIustitiaState) : Prop :=
   ¬ M.recompensatioMutuiLicita .pretiumPecuniaMensurabileExPacto ∧
   M.recompensatioMutuiLicita .donumGratuitumSineObligatione ∧
   M.recompensatioMutuiLicita .benevolentiaNonMensurabilisPecunia ∧
+  M.compensatioDamniEmergentisLicita ∧
+  ¬ M.pactumDeLucroCessanteLicitum ∧
   disputatio_q78_a2 M
 
 /-- `II-II.q78.a3` clause: usurious principal must be restored, not profits gained by human industry from consumptible money. -/
@@ -741,7 +745,7 @@ theorem thm_II_II_q78_a1 (M : II_II_Q78_Q82_DeIustitiaState) (hB : RespondeoBody
 /--
 @provenance st_id="II-II.q78.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Usura", "Mutuum", "Iustitia"]
-@english_summary "It is unlawful by tacit or express agreement to exact any consideration whose value can be measured by money for a loan, though gratuitous gifts without obligation and non-pecuniary benevolence remain lawful (IP-0781)."
+@english_summary "It is unlawful by tacit or express agreement to exact any consideration whose value can be measured by money for a loan, though gratuitous gifts without obligation, non-pecuniary benevolence, and compensation for actual emergent loss remain lawful; contracting to sell unpossessed probable foregone gain (lucrum cessans) is unlawful (ad 1, IP-0781)."
 -/
 theorem thm_II_II_q78_a2 (M : II_II_Q78_Q82_DeIustitiaState) (hB : RespondeoBody M) :
     M.ip.ip_0781_consumptibilium_usus_et_pecuniae_teleologia ∧
@@ -752,10 +756,12 @@ theorem thm_II_II_q78_a2 (M : II_II_Q78_Q82_DeIustitiaState) (hB : RespondeoBody
     ¬ M.recompensatioMutuiLicita .pretiumPecuniaMensurabileExPacto ∧
     M.recompensatioMutuiLicita .donumGratuitumSineObligatione ∧
     M.recompensatioMutuiLicita .benevolentiaNonMensurabilisPecunia ∧
+    M.compensatioDamniEmergentisLicita ∧
+    ¬ M.pactumDeLucroCessanteLicitum ∧
     disputatio_q78_a2 M := by
   rcases hB with ⟨⟨hIP, _⟩, ⟨_, hA2, _⟩, _⟩
-  rcases hA2 with ⟨hIll, hGrat, hBen, hNonEx, hNonP, hLicG, hLicB, hDisp⟩
-  exact ⟨hIP, hIll, hGrat, hBen, hNonEx, hNonP, hLicG, hLicB, hDisp⟩
+  rcases hA2 with ⟨hIll, hGrat, hBen, hNonEx, hNonP, hLicG, hLicB, hDamnum, hNonLucrum, hDisp⟩
+  exact ⟨hIP, hIll, hGrat, hBen, hNonEx, hNonP, hLicG, hLicB, hDamnum, hNonLucrum, hDisp⟩
 
 /--
 @provenance st_id="II-II.q78.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1186,6 +1192,8 @@ private def canonicalWitness : II_II_Q78_Q82_DeIustitiaState where
     | .pretiumPecuniaMensurabileExPacto => False
     | .donumGratuitumSineObligatione    => True
     | .benevolentiaNonMensurabilisPecunia => True
+  compensatioDamniEmergentisLicita := True
+  pactumDeLucroCessanteLicitum := False
   teneturRestituereSortemUsurariam := True
   lucrumExPecuniaEstFructusIndustriae := True
   teneturRestituereLucrumIndustriaeDePecunia := False

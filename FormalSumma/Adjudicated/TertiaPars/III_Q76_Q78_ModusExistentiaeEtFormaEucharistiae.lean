@@ -576,6 +576,8 @@ theorem thm_III_q76_a2 (M : III_Q76_Q78_ModusExistentiaeEtFormaEucharistiaeState
       ModusExistentiaeInSacramento.exViSacramenti ∧
     M.praesentiaSubSpecie SpeciesEucharistica.speciesVini M.corpusChristiVerum
       ModusExistentiaeInSacramento.exNaturaliConcomitantia ∧
+    ¬ M.praesentiaSubSpecie SpeciesEucharistica.speciesVini M.corpusChristiVerum
+      ModusExistentiaeInSacramento.exViSacramenti ∧
     (¬ M.predConcomitantiaSanguinis.simpliciter M.sanguisChristi ∧
      M.predConcomitantiaSanguinis.secundumQuid RespectusQ76Q78.quoadRealemConcomitantiam M.sanguisChristi) ∧
     ¬ M.predConcomitantiaSanguinis.secundumQuid RespectusQ76Q78.quoadVimSacramenti M.sanguisChristi ∧
@@ -584,9 +586,9 @@ theorem thm_III_q76_a2 (M : III_Q76_Q78_ModusExistentiaeEtFormaEucharistiaeState
     ¬ M.obiectioHold id_III_q76_a2 2 ∧
     ¬ M.obiectioHold id_III_q76_a2 3 := by
   rcases hB with ⟨⟨hIP1, _⟩, ⟨hR, hD⟩, _, h2, _⟩
-  rcases h2 with ⟨hPan, hVin, hDist, hSangVin, hSangPan, hNotSangPan, hCorpVin, _hNotCorpVin,
+  rcases h2 with ⟨hPan, hVin, hDist, hSangVin, hSangPan, hNotSangPan, hCorpVin, hNotCorpVin,
                   hNotSimp, hSecCon, hNotSecVi, _hResp, hSC, e1, e2, e3⟩
-  exact ⟨hIP1, hPan, hVin, hDist, hSangVin, hSangPan, hNotSangPan, hCorpVin,
+  exact ⟨hIP1, hPan, hVin, hDist, hSangVin, hSangPan, hNotSangPan, hCorpVin, hNotCorpVin,
          distinguo_simpliciter_secundumQuid M.predConcomitantiaSanguinis M.sanguisChristi
            RespectusQ76Q78.quoadRealemConcomitantiam hNotSimp hSecCon,
          hNotSecVi, hSC,

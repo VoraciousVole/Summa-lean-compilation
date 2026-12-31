@@ -158,6 +158,8 @@ def witnessState : II_II_Q78_Q82_DeIustitiaState where
     | .pretiumPecuniaMensurabileExPacto  => False
     | .donumGratuitumSineObligatione     => True
     | .benevolentiaNonMensurabilisPecunia => True
+  compensatioDamniEmergentisLicita := petrusViator.graceAndHabits.acquiredJustice = true
+  pactumDeLucroCessanteLicitum := petrusViator.personId = paulusViator.personId
 
   teneturRestituereSortemUsurariam := petrusViator.graceAndHabits.acquiredJustice = true
   lucrumExPecuniaEstFructusIndustriae :=

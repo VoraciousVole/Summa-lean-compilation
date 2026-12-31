@@ -106,6 +106,7 @@ inductive GradusNecessitatisRitus where
   | deNecessitateValiditatis
   | deNecessitatePraecepti
   | deSolemnitate
+  | exUrgentiNecessitateLiceitatis
   deriving DecidableEq, Repr
 
 /-- Essential versus solemn elements of the baptismal rite (`III.q66.a10`). -/
@@ -468,7 +469,8 @@ def Body_III_q67_a1 (M : III_Q66_Q67_DeBaptismoEtConfirmationeState) : Prop :=
   ¬ M.ministerOrdinariusPrimarius ConditioMinistri.diaconus ∧
   M.liciteBaptizat ConditioMinistri.diaconus StatusLicentiae.exNecessitate ∧
   ¬ M.officiumBaptizandi.simpliciter ConditioMinistri.diaconus ∧
-  M.officiumBaptizandi.secundumQuid GradusNecessitatisRitus.deNecessitateValiditatis ConditioMinistri.diaconus ∧
+  M.officiumBaptizandi.secundumQuid GradusNecessitatisRitus.exUrgentiNecessitateLiceitatis ConditioMinistri.diaconus ∧
+  ¬ M.officiumBaptizandi.secundumQuid GradusNecessitatisRitus.deNecessitateValiditatis ConditioMinistri.diaconus ∧
   M.respondeoHold id_III_q67_a1 ∧
   M.sedContraHold id_III_q67_a1 1 ∧
   M.nexusResolvit ⟨id_III_q67_a1, .obj 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -959,7 +961,8 @@ theorem thm_III_q67_a1 (M : III_Q66_Q67_DeBaptismoEtConfirmationeState) (hB : Re
     ¬ M.ministerOrdinariusPrimarius ConditioMinistri.diaconus ∧
     M.liciteBaptizat ConditioMinistri.diaconus StatusLicentiae.exNecessitate ∧
     (¬ M.officiumBaptizandi.simpliciter ConditioMinistri.diaconus ∧
-     M.officiumBaptizandi.secundumQuid GradusNecessitatisRitus.deNecessitateValiditatis ConditioMinistri.diaconus) ∧
+     M.officiumBaptizandi.secundumQuid GradusNecessitatisRitus.exUrgentiNecessitateLiceitatis ConditioMinistri.diaconus) ∧
+    ¬ M.officiumBaptizandi.secundumQuid GradusNecessitatisRitus.deNecessitateValiditatis ConditioMinistri.diaconus ∧
     M.sedContraHold id_III_q67_a1 1 ∧
     ¬ M.obiectioHold id_III_q67_a1 1 ∧
     ¬ M.obiectioHold id_III_q67_a1 2 ∧
@@ -967,10 +970,11 @@ theorem thm_III_q67_a1 (M : III_Q66_Q67_DeBaptismoEtConfirmationeState) (hB : Re
   rcases hB with ⟨hIP, hDisp, _, _, _, _, _, _, _, _, _, _, _, _, h67_1, _⟩
   rcases hIP with ⟨_, _, _, hIP4, _⟩
   rcases hDisp with ⟨hRef, _⟩
-  rcases h67_1 with ⟨hOrd, hVal, hNotPrim, hLic, hNotSimp, hSec, _, hSC, hE1, hE2, hE3⟩
+  rcases h67_1 with ⟨hOrd, hVal, hNotPrim, hLic, hNotSimp, hSec, hNotValNec, _, hSC, hE1, hE2, hE3⟩
   exact ⟨hIP4, hOrd, hVal, hNotPrim, hLic,
          distinguo_simpliciter_secundumQuid M.officiumBaptizandi ConditioMinistri.diaconus
-           GradusNecessitatisRitus.deNecessitateValiditatis hNotSimp hSec,
+           GradusNecessitatisRitus.exUrgentiNecessitateLiceitatis hNotSimp hSec,
+         hNotValNec,
          hSC,
          (hRef id_III_q67_a1 1 1 hE1).2,
          (hRef id_III_q67_a1 2 2 hE2).2,

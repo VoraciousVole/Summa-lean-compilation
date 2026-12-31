@@ -124,7 +124,7 @@ def trinitarianDistEssentiaRel : DistinctioReEtRatione EnsTrinitarium where
     | .universi .deusActusPurus, .universi .deusActusPurus => True
     | .relatioDivina _, .universi .deusActusPurus          => True
     | .personaDivina _, .universi .deusActusPurus          => True
-    | .relatioDivina r1, .relatioDivina r2                 => relatioOppositionis r1 r2 = false
+    | .relatioDivina r1, .relatioDivina r2                 => r1 = r2
     | .personaDivina p1, .personaDivina p2                 => p1 = p2
     | _, _                                                 => False
   differensRatione x y := x ≠ y
@@ -314,9 +314,9 @@ theorem witness_satisfies_body :
         rw [hOpp] at hFalse
         cases hFalse
       · intro hIdem
-        change relatioOppositionis r1 r2 = false at hIdem
-        rw [hOpp] at hIdem
-        cases hIdem
+        change r1 = r2 at hIdem
+        subst hIdem
+        cases r1 <;> cases hOpp
     · intro r
       exact ⟨rfl, fun h => by cases h⟩
   · refine ⟨fun _ => Iff.rfl, fun _ _ => ⟨trivial, id⟩, Or.inl rfl, Or.inl rfl,
@@ -361,5 +361,11 @@ theorem witness_non_trivial_domain :
     exact omega0_non_trivial_agents ha
   · intro h
     cases h
+
+/-- Certifies that non-identical unopposed relations (e.g. paternity vs. passive spiration) are not `idemRe`. -/
+theorem trinitarianDistEssentiaRel_paternitas_not_idemRe_spiratioPassiva :
+    ¬ trinitarianDistEssentiaRel.idemRe (.relatioDivina .paternitas) (.relatioDivina .spiratioPassiva) := by
+  intro h
+  cases h
 
 end FormalSumma.Models.I_Q27_Q31_DeDeoTrinoModel

@@ -226,6 +226,27 @@ theorem MUT_astrological_celestial_determinism_counterfeit_sat :
   intro hB
   exact ((thm_I_II_q9_a5 _ hB).1 ModernDetachedCosmology).1
 
+/-! ### Mutant 5b: `MUT_q9a5_celestial_per_accidens_denied_under_ptolemaic` -/
+
+/-- Counter-position denying *per accidens* celestial bodily influence even under Aristotelian/Ptolemaic celestial motion. -/
+def MUT_q9a5_celestial_per_accidens_denied_under_ptolemaic
+    (M : I_II_Q06_Q10_DeActibusHumanisState) : Prop :=
+  @PhysicalCosmology.motusOrbiumCaelestium AristotelianPtolemaicCosmology ∧
+  ¬ M.q9a5_celestial_body_only_per_accidens_via_body_and_sense
+
+theorem MUT_q9a5_celestial_per_accidens_denied_under_ptolemaic_refuted :
+    ∀ M, RespondeoBody M → ¬ MUT_q9a5_celestial_per_accidens_denied_under_ptolemaic M := by
+  intro M hB hMut
+  exact hMut.2 (((thm_I_II_q9_a5 M hB).1 AristotelianPtolemaicCosmology).2.1 hMut.1)
+
+theorem MUT_q9a5_celestial_per_accidens_denied_under_ptolemaic_counterfeit_sat :
+    ∃ M_counter, MUT_q9a5_celestial_per_accidens_denied_under_ptolemaic M_counter ∧
+      ¬ RespondeoBody M_counter := by
+  refine ⟨{ counterfeitBase with q9a5_celestial_body_only_per_accidens_via_body_and_sense := False },
+    ⟨trivial, id⟩, ?_⟩
+  intro hB
+  exact ((thm_I_II_q9_a5 _ hB).1 AristotelianPtolemaicCosmology).2.1 trivial
+
 /-! ### Mutant 6: `OBJ_I_II_q10_a4_divine_motion_destroys_contingency` -/
 
 /-- Objection position / hard determinism (`ST I-II, q. 10, a. 4`, obj. 1–3): denying that efficacious divine motion preserves contingency and freedom. -/

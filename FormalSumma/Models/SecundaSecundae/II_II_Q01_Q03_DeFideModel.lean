@@ -79,6 +79,9 @@ def witnessState : FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.II_II_Q01_Q03_De
   distinctioTriplexActus :=
     { idemRe           := fun _ _ => omega0Ontologia.esseIdemCumEssentia .deusActusPurus
       differensRatione := fun r₁ r₂ => r₁ ≠ r₂ }
+  cognitioFidei :=
+    { quodIntelligitur := .obiectumMateriale
+      quoIntelligitur  := ⟨"ratioFormalisVeritatisPrimaeRevelatae"⟩ }
   ip                   := canonicalImplicitPremises
   disputatio_q1_a1     := disputatio_II_II_q1_a1
   disputatio_q2_a2     := disputatio_II_II_q2_a2
@@ -102,7 +105,7 @@ def witnessState : FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.II_II_Q01_Q03_De
   visioBeataExcluditFidem            := StatusViae.comprehensorBeatus ≠ StatusViae.inVia
   -- q1.a5
   scientiaExPrincipiisVisis           := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  perSeNotumDemonstrabileQuoadNos     := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  perSeNotumDemonstrabileQuoadNos     := omega0Ontologia.habetPotentiamPass .deusActusPurus
   scitumEtCreditumSimulEodemSubiecto  := petrusViator = paulusViator
   scitumEtCreditumInDiversisSubiectis := petrusViator ≠ paulusViator
   -- q1.a6
@@ -192,6 +195,7 @@ def witnessState : FormalSumma.Adjudicated.II_II_Q01_Q03_DeFide.II_II_Q01_Q03_De
   -- q2.a10
   ratioDiminuitMeritum               := fun o => o = .praecedensAssensum
   ratioPraecedensCompellensDiminuit  := petrusViator.statusViae = .inVia
+  refutatCredereSineRatione          := paulusViator.graceAndHabits.infusedVirtues = false
   ratioConsequensAugetMeritum        := petrusViator.graceAndHabits.charity = true
   ratioConsequensExAmoreVeritatis    := petrusViator.graceAndHabits.charity = true
   -- q3.a1
@@ -267,7 +271,7 @@ theorem witness_satisfies_body :
   dsimp only [witnessState, canonicalOrdoModalis, canonicalImplicitPremises, canonicalLexDivina]
   refine ⟨hFormaPet, hDeo, hPetInVia, hPotPet, ⟨hPetBap, hPauBap⟩, rfl, rfl,
     -- q1.a1
-    fun _ => hDeo, hGradDeo, hDeo,
+    ⟨rfl, rfl, fun _ => hDeo⟩, hGradDeo, hDeo,
     -- q1.a2
     hNotPotDeo, hDeo, fun _ => ⟨hMatPet, hDeo⟩,
     -- q1.a3
@@ -275,7 +279,7 @@ theorem witness_satisfies_body :
     -- q1.a4
     hPetInVia, hPetNotComp, hPetNotComp, by decide,
     -- q1.a5
-    hFormaPet, hDeo, hNotPetEqPau, hNotPetEqPau, hPetNePau,
+    hFormaPet, hNotPotDeo, hNotPetEqPau, hNotPetEqPau, hPetNePau,
     -- q1.a6
     hFormaPet, hNotPotDeo, hPotPet, hDeo, hNotDeoPet,
     -- q1.a7
@@ -312,7 +316,7 @@ theorem witness_satisfies_body :
     -- q2.a9
     rfl, hPetSyn, ⟨hPetGrace, hPetChar⟩, hPauNoChar, hGradPanisNotRat,
     -- q2.a10
-    rfl, by decide, hPetInVia, hPetChar, hPetChar,
+    rfl, by decide, hPetInVia, hPetChar, ⟨hPauNoInf, fun _ => rfl, hPetChar, fun _ => ⟨by decide, hPetChar⟩⟩,
     -- q3.a1
     hPetJur, hPetNoMat, hDeo, fun _ => hPetBap, hDeo, hPetConf,
     -- q3.a2

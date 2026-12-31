@@ -40,6 +40,9 @@ private def baseCounterState : II_II_Q01_Q03_DeFideState where
   distinctioTriplexActus :=
     { idemRe           := fun _ _ => omega0Ontologia.esseIdemCumEssentia .deusActusPurus
       differensRatione := fun r₁ r₂ => r₁ ≠ r₂ }
+  cognitioFidei :=
+    { quodIntelligitur := .obiectumMateriale
+      quoIntelligitur  := ⟨"counterfeitBase"⟩ }
   ip :=
     { ip_0011_cognitumPerModumCognoscentis                 := omega0Ontologia.formaSubstantialis (.homo petrusViator)
       ip_0012_habitusPerRationemFormalem                   := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
@@ -63,7 +66,7 @@ private def baseCounterState : II_II_Q01_Q03_DeFideState where
   visumEtCreditumSimulEodemSubiecto  := False
   visioBeataExcluditFidem            := StatusViae.comprehensorBeatus ≠ StatusViae.inVia
   scientiaExPrincipiisVisis           := omega0Ontologia.formaSubstantialis (.homo petrusViator)
-  perSeNotumDemonstrabileQuoadNos     := omega0Ontologia.esseIdemCumEssentia .deusActusPurus
+  perSeNotumDemonstrabileQuoadNos     := False
   scitumEtCreditumSimulEodemSubiecto  := False
   scitumEtCreditumInDiversisSubiectis := petrusViator ≠ paulusViator
   divisioInArticulos                                := omega0Ontologia.formaSubstantialis (.homo petrusViator)
@@ -138,6 +141,7 @@ private def baseCounterState : II_II_Q01_Q03_DeFideState where
   actusSineLiberoArbitrioMeritorius              := False
   ratioDiminuitMeritum              := fun o => o = .praecedensAssensum
   ratioPraecedensCompellensDiminuit := petrusViator.statusViae = .inVia
+  refutatCredereSineRatione         := paulusViator.graceAndHabits.infusedVirtues = false
   ratioConsequensAugetMeritum       := petrusViator.graceAndHabits.charity = true
   ratioConsequensExAmoreVeritatis   := petrusViator.graceAndHabits.charity = true
   confessioEstActusExterior             := petrusViator.ecclesialBonds.jurisdiction = true

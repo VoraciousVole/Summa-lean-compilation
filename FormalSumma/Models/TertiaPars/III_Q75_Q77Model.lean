@@ -167,7 +167,7 @@ def witnessState : III_Q75_Q77State where
     { simpliciter  := fun _ => False
       secundumQuid := fun r x => r = .quoadSubstantiam ∧ x = .panisSubstantia }
   predInstantaneitas :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun x => x = .speciesEucharisticaSineSubiecto
       secundumQuid := fun r _ => r = .quoadTerminumInstantaneum }
   predInhaerentia :=
     { simpliciter  := fun _ => False
@@ -182,7 +182,7 @@ def witnessState : III_Q75_Q77State where
     { simpliciter  := fun _ => False
       secundumQuid := fun r x => r = .quoadNutrimentumPerRestitutionem ∧ x = .speciesEucharisticaSineSubiecto }
   -- Domain classifiers
-  speciesSacramentalis := fun x => x = .speciesEucharisticaSineSubiecto ∨ x = .albedoInhaerens
+  speciesSacramentalis := fun x => x = .speciesEucharisticaSineSubiecto
   accidensAliud        := fun x => x = .albedoInhaerens
   corpusExtrinsecum    := fun x => x = .homo petrusViator ∨ x = .homo paulusViator
   liquorAdmixtus       := fun x => x = .speciesEucharisticaSineSubiecto ∨ x = .albedoInhaerens
@@ -348,8 +348,11 @@ theorem witness_body_q75_a4 : Body_III_q75_a4 witnessState := by
   · simp [witnessState, canonicalNexus]
 
 theorem witness_body_q75_a5 : Body_III_q75_a5 witnessState := by
-  refine ⟨trivial, trivial, rfl, rfl, rfl, rfl, ?_, rfl, trivial, trivial, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨trivial, trivial, rfl, rfl, rfl, rfl, ?_, rfl, ?_, trivial, trivial, ?_, ?_, ?_, ?_, ?_⟩
   · exact Or.inr ⟨rfl, rfl⟩
+  · intro a ha
+    subst ha
+    exact ⟨rfl, rfl, fun h => by cases h⟩
   · simp [witnessState, canonicalNexus]
   · simp [witnessState, canonicalNexus]
   · simp [witnessState, canonicalNexus]
@@ -364,7 +367,7 @@ theorem witness_body_q75_a6 : Body_III_q75_a6 witnessState := by
   · simp [witnessState, canonicalNexus]
 
 theorem witness_body_q75_a7 : Body_III_q75_a7 witnessState := by
-  refine ⟨trivial, id, trivial, trivial, trivial, id, rfl, ?_, trivial, trivial, ?_, ?_, ?_⟩
+  refine ⟨trivial, id, trivial, trivial, trivial, rfl, rfl, ?_, trivial, trivial, ?_, ?_, ?_⟩
   · intro h; cases h
   · simp [witnessState, canonicalNexus]
   · simp [witnessState, canonicalNexus]

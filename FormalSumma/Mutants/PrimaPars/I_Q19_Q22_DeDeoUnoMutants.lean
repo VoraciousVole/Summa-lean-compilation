@@ -16,11 +16,11 @@ open FormalSumma.Adjudicated.I_Q19_Q22_DeDeoUno
 
 /-- Local modal structure for constructing independent counterfeit counter-models. -/
 private def baseModalis : OrdoModalis where
-  necessariumAbsolute       := fun p => p
+  necessariumAbsolute       := fun _ => False
   necessariumExSuppositione := fun p => p
   conveniens                := fun p => p
   possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
+  abs_impl_supp             := fun _ h => False.elim h
   supp_impl_poss            := fun _ h => h
   conv_impl_poss            := fun _ h => h
 

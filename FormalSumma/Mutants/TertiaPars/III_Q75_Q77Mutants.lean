@@ -121,7 +121,7 @@ private def baseState : III_Q75_Q77State where
     { simpliciter  := fun _ => False
       secundumQuid := fun r x => r = .quoadSubstantiam ∧ x = .panisSubstantia }
   predInstantaneitas :=
-    { simpliciter  := fun _ => False
+    { simpliciter  := fun x => x = .speciesEucharisticaSineSubiecto
       secundumQuid := fun r _ => r = .quoadTerminumInstantaneum }
   predInhaerentia :=
     { simpliciter  := fun _ => False
@@ -135,7 +135,7 @@ private def baseState : III_Q75_Q77State where
   predNutritio :=
     { simpliciter  := fun _ => False
       secundumQuid := fun r x => r = .quoadNutrimentumPerRestitutionem ∧ x = .speciesEucharisticaSineSubiecto }
-  speciesSacramentalis := fun x => x = .speciesEucharisticaSineSubiecto ∨ x = .albedoInhaerens
+  speciesSacramentalis := fun x => x = .speciesEucharisticaSineSubiecto
   accidensAliud        := fun x => x = .albedoInhaerens
   corpusExtrinsecum    := fun x => x = .homo petrusViator ∨ x = .homo paulusViator
   liquorAdmixtus       := fun x => x = .speciesEucharisticaSineSubiecto ∨ x = .albedoInhaerens

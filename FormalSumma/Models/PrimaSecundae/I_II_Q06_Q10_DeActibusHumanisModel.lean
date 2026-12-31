@@ -381,7 +381,7 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
     · exact ⟨by simp [omega0Ontologia], by simp [omega0Ontologia]⟩
     · exact ⟨rfl, by simp [omega0Ontologia]⟩
     · exact ⟨by intro h; simp [omega0Ontologia, gradusOf] at h, cosmologia_mutabilis⟩
-    · exact ⟨fun h => CausalitasModus.noConfusion h, trivial⟩
+    · exact fun _ _ => ⟨fun h => CausalitasModus.noConfusion h, trivial⟩
     · exact actusPurus_excludit_compositionem omega0Ontologia .deusActusPurus rfl
     · exact ⟨by intro h; simp [omega0Ontologia, gradusOf] at h, by simp [omega0Ontologia]⟩
   · -- RespondeoQ10
@@ -414,5 +414,16 @@ theorem witness_ip_ne_suspended : witnessState.ip ≠ suspendedIP := by
   change defaultIP.ip_0061_principium_intrinsecum_voluntarii_et_ignorantia = False at h61
   rw [h61] at hTrue
   exact hTrue
+
+/-- Physics-invariance verification over `Ω₀` contrasting `historicalPhysIP` and `detachedPhysIP`. -/
+theorem witness_physics_invariant :
+    witnessState.q9a5_celestial_body_no_direct_or_necessitating_motion ∧
+    @PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis.ip_phys_0061_corpora_caelestia_et_appetitus_sensitivus
+      AristotelianPtolemaicCosmology historicalPhysIP ∧
+    ¬ @PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis.ip_phys_0061_corpora_caelestia_et_appetitus_sensitivus
+      ModernDetachedCosmology detachedPhysIP := by
+  have hInv := respondeoBody_physics_invariant witnessState witness_satisfies_body
+    historicalPhysIP detachedPhysIP
+  exact ⟨hInv.1.2.2, hInv.2.1.1, hInv.2.2.1⟩
 
 end FormalSumma.Models.I_II_Q06_Q10_DeActibusHumanisModel

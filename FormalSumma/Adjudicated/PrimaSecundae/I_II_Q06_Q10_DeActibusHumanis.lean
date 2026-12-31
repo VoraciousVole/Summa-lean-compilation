@@ -366,7 +366,8 @@ def RespondeoQ9 (M : I_II_Q06_Q10_DeActibusHumanisState) : Prop :=
   M.q9a4_not_always_in_act_no_infinite_regress ∧
   M.q9a4_first_motion_requires_exterior_principle_exercitium ∧
   M.q9a5_celestial_body_no_direct_or_necessitating_motion ∧
-  M.q9a5_celestial_body_only_per_accidens_via_body_and_sense ∧
+  (∀ C : PhysicalCosmology,
+    C.motusOrbiumCaelestium → M.q9a5_celestial_body_only_per_accidens_via_body_and_sense) ∧
   M.q9a6_only_actus_purus_moves_interiorly_quoad_exercitium ∧
   M.q9a6_no_creature_moves_will_interiorly_quoad_exercitium
 
@@ -746,7 +747,7 @@ theorem thm_I_II_q9_a4 (M : I_II_Q06_Q10_DeActibusHumanisState) (hB : RespondeoB
 theorem thm_I_II_q9_a5 (M : I_II_Q06_Q10_DeActibusHumanisState) (hB : RespondeoBody M) :
     (∀ C : PhysicalCosmology,
       M.q9a5_celestial_body_no_direct_or_necessitating_motion ∧
-      ((C.motusOrbiumCaelestium ∨ C.corpusCaelesteIncorruptibile) →
+      (C.motusOrbiumCaelestium →
         M.q9a5_celestial_body_only_per_accidens_via_body_and_sense) ∧
       (¬ C.corpusCaelesteIncorruptibile →
         M.q9a5_celestial_body_no_direct_or_necessitating_motion)) ∧
@@ -756,10 +757,43 @@ theorem thm_I_II_q9_a5 (M : I_II_Q06_Q10_DeActibusHumanisState) (hB : RespondeoB
     M.ip.ip_0064_impossibilitas_automotionis_secundum_idem_et_primus_motor := by
   rcases hB with ⟨_, _, _, hQ9, _, _, hIP⟩
   rcases hQ9 with ⟨_, _, _, _, _, _, _, _, h1, h2, _⟩
-  exact ⟨fun _ => ⟨h1, fun _ => h2, fun _ => h1⟩,
+  exact ⟨fun C => ⟨h1, h2 C, fun _ => h1⟩,
     cosmologia_mutabilis,
     fun h => CausalitasModus.noConfusion h,
     hIP.2.2.2.1⟩
+
+/--
+Physics-invariance witness (`I-II.q9.a5`): comparing `AristotelianPtolemaicCosmology` and
+`ModernDetachedCosmology`, `RespondeoBody` unconditionally guarantees that celestial bodies
+cannot directly move or necessitate the human will, while the gated *per accidens* influence
+via bodily organs and `IP-PHYS-0061` hold under `AristotelianPtolemaicCosmology` and detach
+under `ModernDetachedCosmology`.
+-/
+theorem respondeoBody_physics_invariant
+    (M : I_II_Q06_Q10_DeActibusHumanisState) (hB : RespondeoBody M)
+    (P_hist : @FormalSumma.ImplicitPremises.I_II_Q06_Q10_DeActibusHumanis.PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis AristotelianPtolemaicCosmology)
+    (P_mod  : @FormalSumma.ImplicitPremises.I_II_Q06_Q10_DeActibusHumanis.PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis ModernDetachedCosmology) :
+    ((@PhysicalCosmology.motusOrbiumCaelestium AristotelianPtolemaicCosmology →
+        M.q9a5_celestial_body_no_direct_or_necessitating_motion) ∧
+     (¬ @PhysicalCosmology.motusOrbiumCaelestium ModernDetachedCosmology →
+        M.q9a5_celestial_body_no_direct_or_necessitating_motion) ∧
+     M.q9a5_celestial_body_no_direct_or_necessitating_motion) ∧
+    (@FormalSumma.ImplicitPremises.I_II_Q06_Q10_DeActibusHumanis.PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis.ip_phys_0061_corpora_caelestia_et_appetitus_sensitivus
+       AristotelianPtolemaicCosmology P_hist ∧
+     M.q9a5_celestial_body_only_per_accidens_via_body_and_sense) ∧
+    (¬ @FormalSumma.ImplicitPremises.I_II_Q06_Q10_DeActibusHumanis.PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis.ip_phys_0061_corpora_caelestia_et_appetitus_sensitivus
+       ModernDetachedCosmology P_mod ∧
+     ¬ @PhysicalCosmology.motusOrbiumCaelestium ModernDetachedCosmology) := by
+  have hHist := (thm_I_II_q9_a5 M hB).1 AristotelianPtolemaicCosmology
+  have hMod  := (thm_I_II_q9_a5 M hB).1 ModernDetachedCosmology
+  refine ⟨⟨fun _ => hHist.1, fun _ => hMod.1, hMod.1⟩,
+          ⟨(@FormalSumma.ImplicitPremises.I_II_Q06_Q10_DeActibusHumanis.PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis.ip_phys_0061_iff_cosmologia
+              AristotelianPtolemaicCosmology P_hist).mpr ⟨trivial, trivial, trivial⟩,
+            hHist.2.1 trivial⟩,
+          ⟨?_, id⟩⟩
+  intro hFalse
+  exact ((@FormalSumma.ImplicitPremises.I_II_Q06_Q10_DeActibusHumanis.PhysicalCosmologyPremisesI_II_Q06_Q10_DeActibusHumanis.ip_phys_0061_iff_cosmologia
+    ModernDetachedCosmology P_mod).mp hFalse).1
 
 /--
 @provenance st_id="I-II.q9.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE

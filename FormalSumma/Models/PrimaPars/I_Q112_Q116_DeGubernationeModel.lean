@@ -214,7 +214,7 @@ theorem witness_satisfies_body :
       id, trivial, id, trivial, id, trivial⟩
   · -- CoreQ115_ActioCreaturaeCorporeae
     exact ⟨trivial, trivial, trivial, trivial, trivial, fun _ => trivial,
-      trivial, trivial, id, trivial, trivial, id, trivial, rfl, id, trivial, id⟩
+      fun _ _ => ⟨trivial, trivial⟩, id, fun _ _ => trivial, trivial, id, trivial, rfl, id, trivial, id⟩
   · -- CoreQ116_DeFato
     refine ⟨id, id, trivial, trivial, trivial, trivial, ?_,
       id, trivial, trivial, trivial, id, id, trivial, trivial⟩

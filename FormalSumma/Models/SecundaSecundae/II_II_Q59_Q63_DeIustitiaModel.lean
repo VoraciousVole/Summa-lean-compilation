@@ -61,6 +61,20 @@ def witnessIP : ImplicitPremisesII_II_Q59_Q63_DeIustitia where
   ip0593_epikeia_defectus_legis_universalis := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
   ip0594_commensurabilitas_medii_rei       := petrusViator.graceAndHabits.synderesis = true
   ip0595_restitutio_dominium_salus         := paulusViator.statusViae = .inVia
+  bridge_ip0591_illegalitas                := fun _ => ⟨⟨fun _ _ => True, fun a b => a ≠ b⟩, by decide⟩
+  bridge_ip0592_volenti                    := fun _ =>
+    ⟨by decide, ⟨⟨fun _ => False, fun c _ => c = CausalitasModus.perAccidens⟩, id, rfl⟩⟩
+  bridge_ip0593_epikeia                    := fun _ => ⟨by decide, by decide⟩
+  bridge_ip0594_commensurabilitas          := fun _ => by decide
+  bridge_ip0595_restitutio                 := fun _ =>
+    ⟨fun O _ h => O.supp_impl_poss _ h,
+     ⟨{ necessariumAbsolute := fun _ => False
+        necessariumExSuppositione := fun p => p
+        conveniens := fun p => p
+        possibile := fun p => p
+        abs_impl_supp := fun _ h => False.elim h
+        supp_impl_poss := fun _ h => h
+        conv_impl_poss := fun _ h => h }, True, trivial, id⟩⟩
 
 /-- Canonical `OrdoModalis` separating suppositional necessity from absolute necessity via `Ω₀`. -/
 def witnessOrdoModalis : OrdoModalis where
@@ -525,13 +539,15 @@ theorem witness_satisfies_disputatio : DisputatioSoundness witnessState := by
 
 theorem witness_satisfies_implicit_premises : ImplicitPremisesApplied witnessState := by
   have hNe : ratioLegalis ≠ ratioParticularis := by decide
-  refine ⟨?_, ?_, ?_, ⟨?_, ?_⟩, ?_⟩
-  · intro _ _; exact hNe
-  · intro _ h; exact not_factumFalseum h
-  · intro _ _; rfl
-  · intro _; exact ⟨rfl, rfl⟩
-  · intro h; exact False.elim (hNe h.symm)
-  · intro _ _; rfl
+  have hIdNe : petrusViator.personId ≠ paulusViator.personId := by decide
+  have hPotPet : omega0Ontologia.habetPotentiamPass (.homo petrusViator) := by
+    simp [omega0Ontologia]
+  refine ⟨hNe, hIdNe, hPotPet, rfl, rfl,
+    fun _ _ _ => hNe,
+    fun _ _ h => not_factumFalseum h,
+    fun _ _ _ => rfl,
+    fun _ => ⟨fun _ => ⟨rfl, rfl⟩, fun h => False.elim (hNe h.symm)⟩,
+    fun _ _ _ => rfl⟩
 
 /--
 @non_trivial_witness

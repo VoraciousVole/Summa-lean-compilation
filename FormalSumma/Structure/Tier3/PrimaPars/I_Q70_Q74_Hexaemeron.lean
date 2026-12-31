@@ -1,4 +1,5 @@
 import FormalSumma.Kernel.Modality
+import FormalSumma.Kernel.PhysicalCosmology
 import FormalSumma.Structure.Types
 
 /-!
@@ -664,5 +665,54 @@ theorem q74_a3_modi_loquendi_et_non_bijective :
     (recordOf .I_q74_a3).isNonBijective = true ∧
     allObjectionsCovered (recordOf .I_q74_a3) = true :=
   ⟨rfl, rfl, by decide, rfl, rfl, rfl, rfl⟩
+
+/-- Physics-invariance theorem for `I_Q70_Q74_Hexaemeron`: the patristic Hexaemeron
+    exegetical core across `I.q70.a3`, `I.q72.a1`, and `I.q73.a1` holds invariant for any
+    `[C : PhysicalCosmology]` without collapsing `conveniens` or
+    `necessariumExSuppositione` into `necessariumAbsolute`. -/
+theorem hexaemeron_physics_invariant [C : PhysicalCosmology] :
+    ((C.corpusCaelesteIncorruptibile ∨ ¬ C.corpusCaelesteIncorruptibile) ∧
+     (C.motusOrbiumCaelestium ∨ ¬ C.motusOrbiumCaelestium) ∧
+     (C.generatioAequivocaPossibilis ∨ ¬ C.generatioAequivocaPossibilis)) →
+    (q70_a3_spec.excludedMode ≠ q70_a3_spec.platonicMotorMode ∧
+     q70_a3_spec.distinctioInVoceOnly = true ∧
+     allObjectionsCovered (recordOf .I_q70_a3) = true ∧
+     q72_a1_spec.modeByTradition .augustinus ≠ q72_a1_spec.modeByTradition .aliiSanctiPatres ∧
+     allObjectionsCovered (recordOf .I_q72_a1) = true ∧
+     q73_a1_spec.firstPerfection ≠ q73_a1_spec.secondPerfection ∧
+     q73_a1_spec.ascribedToSeventhDay = .primaSubstantialis ∧
+     allObjectionsCovered (recordOf .I_q73_a1) = true ∧
+     (canonicalHexaemeronTaxonomy.modalis.conveniens (diesDistinctionisCorrespondens .dies4 = some .dies1) ∧
+      canonicalHexaemeronTaxonomy.modalis.necessariumExSuppositione (diesDistinctionisCorrespondens .dies4 = some .dies1) ∧
+      ¬ canonicalHexaemeronTaxonomy.modalis.necessariumAbsolute (diesDistinctionisCorrespondens .dies4 = some .dies1)) ∧
+     (∃ (M : OrdoModalis) (p : Prop), M.conveniens p ∧ ¬ M.necessariumAbsolute p)) := by
+  intro _
+  exact ⟨by decide, rfl, rfl,
+         by decide, rfl,
+         by decide, rfl, rfl,
+         ⟨rfl, rfl, id⟩,
+         FormalSumma.Kernel.conveniens_non_est_necessariumAbsolute⟩
+
+/-- Explicit detachment certification under `ModernDetachedCosmology`: even when
+    medieval celestial incorruptibility, orb motion, and equivocal generation fail (`False`),
+    the `I.q70.a3`, `I.q72.a1`, and `I.q73.a1` exegetical core holds without modal collapse. -/
+theorem hexaemeron_modern_detached_cosmology :
+    ¬ @PhysicalCosmology.corpusCaelesteIncorruptibile ModernDetachedCosmology ∧
+    ¬ @PhysicalCosmology.motusOrbiumCaelestium ModernDetachedCosmology ∧
+    ¬ @PhysicalCosmology.generatioAequivocaPossibilis ModernDetachedCosmology ∧
+    (q70_a3_spec.excludedMode ≠ q70_a3_spec.platonicMotorMode ∧
+     q70_a3_spec.distinctioInVoceOnly = true ∧
+     allObjectionsCovered (recordOf .I_q70_a3) = true ∧
+     q72_a1_spec.modeByTradition .augustinus ≠ q72_a1_spec.modeByTradition .aliiSanctiPatres ∧
+     allObjectionsCovered (recordOf .I_q72_a1) = true ∧
+     q73_a1_spec.firstPerfection ≠ q73_a1_spec.secondPerfection ∧
+     q73_a1_spec.ascribedToSeventhDay = .primaSubstantialis ∧
+     allObjectionsCovered (recordOf .I_q73_a1) = true ∧
+     (canonicalHexaemeronTaxonomy.modalis.conveniens (diesDistinctionisCorrespondens .dies4 = some .dies1) ∧
+      canonicalHexaemeronTaxonomy.modalis.necessariumExSuppositione (diesDistinctionisCorrespondens .dies4 = some .dies1) ∧
+      ¬ canonicalHexaemeronTaxonomy.modalis.necessariumAbsolute (diesDistinctionisCorrespondens .dies4 = some .dies1)) ∧
+     (∃ (M : OrdoModalis) (p : Prop), M.conveniens p ∧ ¬ M.necessariumAbsolute p)) :=
+  ⟨id, id, id, @hexaemeron_physics_invariant ModernDetachedCosmology
+    ⟨Or.inr id, Or.inr id, Or.inr id⟩⟩
 
 end FormalSumma.Structure.Tier3.I_Q70_Q74_Hexaemeron

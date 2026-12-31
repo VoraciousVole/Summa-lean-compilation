@@ -35,6 +35,28 @@ theorem OBJ_q110_a3_GoodEndJustifiesLie_counterfeit_sat :
   exact (thm_II_II_q110_a3 _ hB).2.2.2.1 omega0_non_trivial_agents
 
 /--
+@provenance st_id="II-II.q110.a3" locus="ad4" authorship=OBJECTION_POSITION register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["Mendacium", "Intentio", "Peccatum"]
+@english_summary "Objection mutant (ST II-II, q. 110, a. 3, ad 4) asserting it is lawful to lie to rescue another from danger."
+-/
+def OBJ_q110_a3_LieToRescueFromDanger (M : II_II_Q110_Q114_DeIustitiaState) : Prop :=
+  M.licetMentiriAdLiberandumAPericulo
+
+theorem OBJ_q110_a3_LieToRescueFromDanger_refuted :
+    ∀ M, FormalSumma.Adjudicated.II_II_Q110_Q114_DeIustitia.RespondeoBody M →
+      ¬ OBJ_q110_a3_LieToRescueFromDanger M := by
+  intro M hB hMut
+  exact (thm_II_II_q110_a3 M hB).2.2.2.2.2.1 hMut
+
+theorem OBJ_q110_a3_LieToRescueFromDanger_counterfeit_sat :
+    ∃ M_counter, OBJ_q110_a3_LieToRescueFromDanger M_counter ∧
+      ¬ FormalSumma.Adjudicated.II_II_Q110_Q114_DeIustitia.RespondeoBody M_counter := by
+  refine ⟨{ canonicalWitness with licetMentiriAdLiberandumAPericulo := petrusViator ≠ paulusViator },
+          omega0_non_trivial_agents, ?_⟩
+  intro hB
+  exact (thm_II_II_q110_a3 _ hB).2.2.2.2.2.1 omega0_non_trivial_agents
+
+/--
 @provenance st_id="II-II.q110.a4" locus="objectio" authorship=OBJECTION_POSITION register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Mendacium", "PeccatumMortale"]
 @english_summary "Objection mutant (ST II-II, q. 110, a. 4, obj. 1) asserting that every lie is a mortal sin."

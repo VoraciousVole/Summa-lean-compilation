@@ -38,9 +38,18 @@ private def counterfeitOntologia : OntologiaPrima Unit where
   inhaerens_actualis     := fun _ h => omega0Ontologia.inhaerens_actualis .deusActusPurus h
   species_sine_subiecto  := fun _ h => omega0Ontologia.species_sine_subiecto .deusActusPurus h
 
+/-- Standalone relational carrier type grounded in `Ω₀` for counterfeit verification. -/
+private inductive MutantCarrierQ71Q73 where
+  | persona (a : RationalAgentState)
+  | habitusVitii (a : RationalAgentState)
+  | actusPeccati (a : RationalAgentState) (deliberate : Bool)
+  | nocumentum (rel : RelatioNocumenti)
+  deriving DecidableEq, Repr
+
 /-- Standalone `Ω₀`-grounded baseline state carrying `defaultIP` for counterfeit mutant instantiation. -/
 private def counterfeitBase : I_II_Q71_Q73_DeVitiisEtPeccatisState where
   ip := defaultIP
+  U := MutantCarrierQ71Q73
   ordoModalis := counterfeitOrdoModalis
   disputatioEdge := fun _ _ _ _ => petrusViator = paulusViator
   vitiumHabitusMalusContrariusVirtuti := petrusViator.graceAndHabits.acquiredJustice = true
@@ -53,6 +62,14 @@ private def counterfeitBase : I_II_Q71_Q73_DeVitiisEtPeccatisState where
   virtusSecundumNaturamRationalem := petrusViator.graceAndHabits.synderesis = true
   habitusInterPotentiamEtActum := petrusViator.graceAndHabits.acquiredJustice = true
   actusVitiosusPeiorVitioSimpliciter := (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  estVitium := fun u => match u with
+    | .habitusVitii a => a ∈ Ω₀.agents
+    | _ => False
+  estActusPeccati := fun u => match u with
+    | .actusPeccati a _ => a ∈ Ω₀.agents
+    | _ => False
+  actusVitiiEiusdem := fun a v =>
+    ∃ ag ∈ Ω₀.agents, (a = .actusPeccati ag true ∨ a = .actusPeccati ag false) ∧ v = .habitusVitii ag
   vitiumPeiusActu := {
     simpliciter  := fun _ => petrusViator = paulusViator
     secundumQuid := fun _ _ => petrusViator = paulusViator
@@ -140,9 +157,18 @@ private def counterfeitBase : I_II_Q71_Q73_DeVitiisEtPeccatisState where
   mutatioSpecieiExCondicioneObiecti := ModusCircumstantiae.inCondicioneObiecti ≠ ModusCircumstantiae.mereAccidens
   nocumentumAggravat := fun r => r ≠ .necPraevisumNecIntentumPerAccidens
   nocumentumPraevisumDirecte := RespectusNocumenti.directe ≠ RespectusNocumenti.indirecte
+  estNocumentum := fun u => match u with
+    | .nocumentum _ => True
+    | _ => False
+  intentioNocumenti := fun _ n => n = .nocumentum .praevisumEtIntentum
+  relatioNocumentiDe := fun n _ => match n with
+    | .nocumentum r => r
+    | _ => .necPraevisumNecIntentumPerAccidens
   nocumentumImprovPerSe := {
     simpliciter  := fun _ => petrusViator = paulusViator
-    secundumQuid := fun r _ => r = .indirecte
+    secundumQuid := fun r p => match r with
+      | .directe   => p.1 = .nocumentum .praevisumEtIntentum ∨ p.1 = .nocumentum .praevisumNonIntentum
+      | .indirecte => p.1 = .nocumentum .necPraevisumNecIntentumPerSe
   }
   relatioIustitiaeOffensae := {
     ipsaResIusta := fun _ => petrusViator.graceAndHabits.acquiredJustice = true
@@ -155,9 +181,15 @@ private def counterfeitBase : I_II_Q71_Q73_DeVitiisEtPeccatisState where
   personaInQuamUtObiectum := petrusViator.personId ≠ paulusViator.personId
   dignitasVelVinculumPersonaeOffensaeAggravat :=
     omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus (.homo paulusViator)
+  personaPeccans := fun p s =>
+    ∃ a ∈ Ω₀.agents, ∃ d : Bool, p = .persona a ∧ s = .actusPeccati a d
+  exDeliberationePeccans := fun s =>
+    ∃ a ∈ Ω₀.agents, s = .actusPeccati a true
   personaPeccansAggravat := {
     simpliciter  := fun _ => petrusViator = paulusViator
-    secundumQuid := fun r _ => r = .exDeliberatione
+    secundumQuid := fun r p => match r with
+      | .exDeliberatione        => ∃ a ∈ Ω₀.agents, p.2 = .actusPeccati a true
+      | .exSubreptionePassionis => petrusViator = paulusViator
   }
   aggravatioExObligationeGratitudineEtScandalo :=
     petrusViator.characters.orders = some .presbyter ∧ paulusViator.characters.orders = none
@@ -311,5 +343,96 @@ theorem OBJ_Q72_A2_DISPUTATIO_COLLAPSE_counterfeit_sat :
   have hSat : OBJ_Q72_A2_DISPUTATIO_COLLAPSE M_counter :=
     ⟨defaultIP_all_hold, ⟨rfl, rfl, rfl, rfl⟩⟩
   exact ⟨M_counter, hSat, fun hB => OBJ_Q72_A2_DISPUTATIO_COLLAPSE_refuted M_counter hB hSat⟩
+
+/-! ## Mutant 8: Relational Collapse on `vitiumPeiusActu` (`I-II.q71.a3`) -/
+
+/-- Counter-position claiming a vicious habit is *simpliciter* worse than an act of the same vice. -/
+def MUT_Q71_A3_VITIUM_PEIUS_SIMPLICITER (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
+  allNonPhysicalIP M.ip ∧
+  ∃ v a : M.U, M.estVitium v ∧ M.estActusPeccati a ∧ M.actusVitiiEiusdem a v ∧
+    M.vitiumPeiusActu.simpliciter (v, a)
+
+theorem MUT_Q71_A3_VITIUM_PEIUS_SIMPLICITER_refuted :
+    ∀ M, RespondeoBody M → ¬ MUT_Q71_A3_VITIUM_PEIUS_SIMPLICITER M := by
+  intro M hB hMut
+  rcases hMut with ⟨_, v, a, hv, ha, hav, hSimp⟩
+  exact ((thm_I_II_q71_a3 M hB).2.2.2.1 v a hv ha hav).1.1 hSimp
+
+theorem MUT_Q71_A3_VITIUM_PEIUS_SIMPLICITER_counterfeit_sat :
+    ∃ M_counter, MUT_Q71_A3_VITIUM_PEIUS_SIMPLICITER M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q71_Q73_DeVitiisEtPeccatisState :=
+    { counterfeitBase with
+      vitiumPeiusActu := {
+        simpliciter  := fun _ => True
+        secundumQuid := fun _ _ => False
+      } }
+  have hSat : MUT_Q71_A3_VITIUM_PEIUS_SIMPLICITER M_counter := by
+    dsimp only [MUT_Q71_A3_VITIUM_PEIUS_SIMPLICITER, M_counter, counterfeitBase]
+    exact ⟨defaultIP_all_hold, .habitusVitii petrusViator, .actusPeccati petrusViator true,
+      by simp [Ω₀], by simp [Ω₀], ⟨petrusViator, by simp [Ω₀], Or.inl rfl, rfl⟩, trivial⟩
+  exact ⟨M_counter, hSat, fun hB => MUT_Q71_A3_VITIUM_PEIUS_SIMPLICITER_refuted M_counter hB hSat⟩
+
+/-! ## Mutant 9: Relational Collapse on `nocumentumImprovPerSe` (`I-II.q73.a8`) -/
+
+/-- Counter-position claiming unforeseen *per se* harm aggravates sin *simpliciter* (directly). -/
+def MUT_Q73_A8_NOCUMENTUM_IMPROV_PER_SE_SIMPLICITER
+    (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
+  allNonPhysicalIP M.ip ∧
+  ∃ n s : M.U, M.estNocumentum n ∧ M.estActusPeccati s ∧
+    M.relatioNocumentiDe n s = .necPraevisumNecIntentumPerSe ∧
+    M.nocumentumImprovPerSe.simpliciter (n, s)
+
+theorem MUT_Q73_A8_NOCUMENTUM_IMPROV_PER_SE_SIMPLICITER_refuted :
+    ∀ M, RespondeoBody M → ¬ MUT_Q73_A8_NOCUMENTUM_IMPROV_PER_SE_SIMPLICITER M := by
+  intro M hB hMut
+  rcases hMut with ⟨_, n, s, hn, hs, hRel, hSimp⟩
+  exact (((thm_I_II_q73_a8 M hB).2.2.2.2.2.2.1 n s hn hs).2.2 hRel).1 hSimp
+
+theorem MUT_Q73_A8_NOCUMENTUM_IMPROV_PER_SE_SIMPLICITER_counterfeit_sat :
+    ∃ M_counter, MUT_Q73_A8_NOCUMENTUM_IMPROV_PER_SE_SIMPLICITER M_counter ∧
+      ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q71_Q73_DeVitiisEtPeccatisState :=
+    { counterfeitBase with
+      nocumentumImprovPerSe := {
+        simpliciter  := fun _ => True
+        secundumQuid := fun _ _ => True
+      } }
+  have hSat : MUT_Q73_A8_NOCUMENTUM_IMPROV_PER_SE_SIMPLICITER M_counter := by
+    dsimp only [MUT_Q73_A8_NOCUMENTUM_IMPROV_PER_SE_SIMPLICITER, M_counter, counterfeitBase]
+    exact ⟨defaultIP_all_hold, .nocumentum .necPraevisumNecIntentumPerSe, .actusPeccati petrusViator true,
+      trivial, by simp [Ω₀], rfl, trivial⟩
+  exact ⟨M_counter, hSat,
+    fun hB => MUT_Q73_A8_NOCUMENTUM_IMPROV_PER_SE_SIMPLICITER_refuted M_counter hB hSat⟩
+
+/-! ## Mutant 10: Relational Collapse on `personaPeccansAggravat` (`I-II.q73.a10`) -/
+
+/-- Objection mutant claiming the sinning person's dignity aggravates sin *simpliciter* regardless of sudden passion. -/
+def MUT_Q73_A10_PERSONA_PECCANS_AGGRAVAT_SIMPLICITER
+    (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
+  allNonPhysicalIP M.ip ∧
+  ∃ p s : M.U, M.personaPeccans p s ∧ M.exDeliberationePeccans s ∧
+    M.personaPeccansAggravat.simpliciter (p, s)
+
+theorem MUT_Q73_A10_PERSONA_PECCANS_AGGRAVAT_SIMPLICITER_refuted :
+    ∀ M, RespondeoBody M → ¬ MUT_Q73_A10_PERSONA_PECCANS_AGGRAVAT_SIMPLICITER M := by
+  intro M hB hMut
+  rcases hMut with ⟨_, p, s, hps, hDelib, hSimp⟩
+  exact (((thm_I_II_q73_a10 M hB).2.2.1 p s hps).1 hDelib).1 hSimp
+
+theorem MUT_Q73_A10_PERSONA_PECCANS_AGGRAVAT_SIMPLICITER_counterfeit_sat :
+    ∃ M_counter, MUT_Q73_A10_PERSONA_PECCANS_AGGRAVAT_SIMPLICITER M_counter ∧
+      ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q71_Q73_DeVitiisEtPeccatisState :=
+    { counterfeitBase with
+      personaPeccansAggravat := {
+        simpliciter  := fun _ => True
+        secundumQuid := fun _ _ => True
+      } }
+  have hSat : MUT_Q73_A10_PERSONA_PECCANS_AGGRAVAT_SIMPLICITER M_counter :=
+    ⟨defaultIP_all_hold, .persona petrusViator, .actusPeccati petrusViator true,
+      ⟨petrusViator, by simp [Ω₀], true, rfl, rfl⟩,
+      ⟨petrusViator, by simp [Ω₀], rfl⟩, trivial⟩
+  exact ⟨M_counter, hSat,
+    fun hB => MUT_Q73_A10_PERSONA_PECCANS_AGGRAVAT_SIMPLICITER_refuted M_counter hB hSat⟩
 
 end FormalSumma.Mutants.I_II_Q71_Q73_DeVitiisEtPeccatisMutants

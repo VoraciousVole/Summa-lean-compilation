@@ -184,6 +184,11 @@ def witnessState :
   distinctioActusInteriorisEtExterioris :=
     { idemRe          := fun p1 p2 => (p1 = .actusInterior ∧ p2 = .actusExterior) ∨ p1 = p2
       differensRatione := fun p1 p2 => p1 ≠ p2 }
+  eademBonitasInteriorisEtExterioris := fun m =>
+    m = .bonitasExFineTantum
+  bonitasExteriorisOrdinataAdIntentionem :=
+    ∀ a ∈ witnessUniverse.agents,
+      omega0Ontologia.gradus (.homo a) = .substantiaCompositaRationalis
   actusExteriorAdditExFinePerSe :=
     petrusViator = paulusViator
   actusExteriorAdditPerfectionemExMateria :=
@@ -330,7 +335,8 @@ theorem witness_satisfies_body :
   · exact ⟨fun _ => ⟨omega0_non_trivial_agents, omega0_all_inVia⟩,
       ⟨trivial, trivial, trivial⟩⟩
   -- clause_q20_a3
-  · exact ⟨fun _ => ⟨Or.inl ⟨rfl, rfl⟩, (fun h => by cases h)⟩,
+  · exact ⟨fun _ => ⟨Or.inl ⟨rfl, rfl⟩, (fun h => by cases h),
+      rfl, (fun h => by cases h), omega0_all_rational_gradus⟩,
       ⟨trivial, trivial, trivial⟩⟩
   -- clause_q20_a4
   · exact ⟨fun _ => ⟨omega0_non_trivial_agents, trivial⟩,
@@ -375,7 +381,10 @@ theorem witness_satisfies_all_20 :
     (¬ witnessState.totaBonitasExteriorisExVoluntateSimpliciter ∧
       witnessState.bonitasExteriorisExFineTotaliterExVoluntate) ∧
     (witnessState.distinctioActusInteriorisEtExterioris.idemRe .actusInterior .actusExterior ∧
-      witnessState.distinctioActusInteriorisEtExterioris.differensRatione .actusInterior .actusExterior) ∧
+      witnessState.distinctioActusInteriorisEtExterioris.differensRatione .actusInterior .actusExterior ∧
+      witnessState.eademBonitasInteriorisEtExterioris .bonitasExFineTantum ∧
+      ¬ witnessState.eademBonitasInteriorisEtExterioris .bonitasExMateriaEtCircumstantiis ∧
+      witnessState.bonitasExteriorisOrdinataAdIntentionem) ∧
     (¬ witnessState.actusExteriorAdditExFinePerSe ∧
       witnessState.actusExteriorAdditPerfectionemExMateria) ∧
     (witnessState.eventusSequensAdditBonitatemVelMalitiam .praecogitatusVelPerSe ∧

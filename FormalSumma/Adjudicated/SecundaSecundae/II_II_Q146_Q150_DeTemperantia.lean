@@ -1372,20 +1372,65 @@ theorem respondeoBody_refutes_key_mutants (M : II_II_Q146_Q150_DeTemperantiaStat
 /--
 @provenance st_id="II-II.q147.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Abstinentia", "Ieiunium", "Gula", "Sobrietas", "Ebrietas", "Natura"]
-@english_summary "Physics-invariance witness (IP-PHYS-1461) showing that core moral, legal, and virtue theorems across qq. 146-150 derived from RespondeoBody hold identically under both AristotelianPtolemaicCosmology and ModernDetachedCosmology."
+@english_summary "Physics-invariance witness (IP-PHYS-1461) genuinely exercising PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia across AristotelianPtolemaicCosmology and ModernDetachedCosmology while proving RespondeoBody M and core moral/legal theorems across qq. 146-150 remain invariant."
 -/
-theorem respondeoBody_physics_invariant [C : PhysicalCosmology]
+theorem respondeoBody_physics_invariant
     (M : II_II_Q146_Q150_DeTemperantiaState) (hB : RespondeoBody M) :
-    (C.motusOrbiumCaelestium → M.q146_a2_abstinentiaEstVirtusSpecialis ∧ M.q147_a7_horaNonaConvenienterTaxatur) ∧
-    (¬ C.motusOrbiumCaelestium → M.q146_a2_abstinentiaEstVirtusSpecialis ∧ M.q147_a7_horaNonaConvenienterTaxatur) ∧
-    (C.elementaQuattuorLocusNat → M.q148_a1_gulaEstPeccatum ∧ M.q149_a3_ususViniSecundumSeEstLicitus ∧ M.q150_a2_sciensEtVolensPrivatioUsuRationisEstMortale) ∧
-    (¬ C.elementaQuattuorLocusNat → M.q148_a1_gulaEstPeccatum ∧ M.q149_a3_ususViniSecundumSeEstLicitus ∧ M.q150_a2_sciensEtVolensPrivatioUsuRationisEstMortale) := by
+    (∀ [C : PhysicalCosmology],
+      @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia C →
+      RespondeoBody M ∧
+      M.q146_a2_abstinentiaEstVirtusSpecialis ∧
+      M.q147_a7_horaNonaConvenienterTaxatur ∧
+      M.q148_a1_gulaEstPeccatum ∧
+      M.q149_a3_ususViniSecundumSeEstLicitus ∧
+      M.q150_a2_sciensEtVolensPrivatioUsuRationisEstMortale) ∧
+    (@PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_calor_solis_et_humores_hora_nona
+        AristotelianPtolemaicCosmology historicalPhysIP ∧
+      RespondeoBody M) ∧
+    (¬ @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_calor_solis_et_humores_hora_nona
+        ModernDetachedCosmology detachedPhysIP ∧
+      RespondeoBody M) := by
   have h146 := (thm_II_II_q146_a2 M hB).1
   have h147 := (thm_II_II_q147_a7 M hB).1
   have h148 := (thm_II_II_q148_a1 M hB).1
   have h149 := (thm_II_II_q149_a3 M hB).1
   have h150 := (thm_II_II_q150_a2 M hB).1
-  exact ⟨fun _ => ⟨h146, h147⟩, fun _ => ⟨h146, h147⟩,
-    fun _ => ⟨h148, h149, h150⟩, fun _ => ⟨h148, h149, h150⟩⟩
+  exact ⟨fun [_] _ => ⟨hB, h146, h147, h148, h149, h150⟩,
+    ⟨ip_phys_1461_cosmology_sensitive.1, hB⟩,
+    ⟨ip_phys_1461_cosmology_sensitive.2, hB⟩⟩
+
+/--
+@provenance st_id="II-II.q147.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL
+@latin_terms ["MotusOrbiumCaelestium", "ElementumQuattuor", "Natura"]
+@english_summary "Companion cosmology-sensitivity theorem directly exercising IP-PHYS-1461's ip_phys_1461_iff_cosmology across AristotelianPtolemaicCosmology vs. ModernDetachedCosmology while confirming RespondeoBody M is invariant across the cosmology swap."
+-/
+theorem ip_phys_1461_cosmology_sensitivity_and_body_invariance
+    (M : II_II_Q146_Q150_DeTemperantiaState) (hB : RespondeoBody M)
+    (hHist : @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia AristotelianPtolemaicCosmology)
+    (hMod : @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia ModernDetachedCosmology) :
+    @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_calor_solis_et_humores_hora_nona
+        AristotelianPtolemaicCosmology hHist ∧
+    ¬ @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_calor_solis_et_humores_hora_nona
+        ModernDetachedCosmology hMod ∧
+    (@PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_calor_solis_et_humores_hora_nona
+        AristotelianPtolemaicCosmology hHist ≠
+      @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_calor_solis_et_humores_hora_nona
+        ModernDetachedCosmology hMod) ∧
+    RespondeoBody M := by
+  have hHistTrue :
+      @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_calor_solis_et_humores_hora_nona
+        AristotelianPtolemaicCosmology hHist :=
+    (@PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_iff_cosmology
+      AristotelianPtolemaicCosmology hHist).mpr ⟨trivial, trivial⟩
+  have hModFalse :
+      ¬ @PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_calor_solis_et_humores_hora_nona
+        ModernDetachedCosmology hMod := by
+    intro h
+    exact ((@PhysicalCosmologyPremisesII_II_Q146_Q150_DeTemperantia.ip_phys_1461_iff_cosmology
+      ModernDetachedCosmology hMod).mp h).1
+  refine ⟨hHistTrue, hModFalse, ?_, hB⟩
+  intro hEq
+  rw [hEq] at hHistTrue
+  exact hModFalse hHistTrue
 
 end FormalSumma.Adjudicated.II_II_Q146_Q150_DeTemperantia

@@ -177,12 +177,12 @@ theorem witness_satisfies_body :
       ⟨rfl, trivial, trivial, trivial, trivial, id, id⟩,
       ⟨rfl, trivial, trivial, trivial, trivial, id, id⟩⟩
   · -- CoreQ118_DeTraductioneAnimae
-    exact ⟨⟨rfl, trivial, trivial, trivial, trivial, id, id, id, rfl⟩,
-      ⟨trivial, trivial, trivial, trivial, trivial, id, id, id, id, rfl⟩,
+    exact ⟨⟨rfl, trivial, trivial, trivial, fun _ _ => trivial, id, id, id, rfl⟩,
+      ⟨trivial, trivial, trivial, trivial, fun _ _ => trivial, id, id, id, id, rfl⟩,
       ⟨trivial, trivial, trivial, trivial, trivial, id, id, id⟩⟩
   · -- CoreQ119_DePropagationeCorporis
     exact ⟨⟨trivial, by dsimp [witnessState, witnessDistinctioCarnis]; decide, trivial, trivial, trivial, trivial, id, id, id, rfl⟩,
-      ⟨trivial, trivial, trivial, trivial, trivial, id, id, id, rfl⟩⟩
+      ⟨fun _ _ => trivial, trivial, trivial, trivial, trivial, id, id, id, rfl⟩⟩
 
 /--
 @non_trivial_witness

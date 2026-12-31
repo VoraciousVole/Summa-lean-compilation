@@ -38,17 +38,38 @@ def main() -> int:
     adj_parametric_or_independent = []
     adj_with_phys_param = []
     t3_modules = []
+    t3_with_phys_param = []
+    flagged_blocks_missing_pc = []
+
+    flagged_block_set = {
+        a["question_block_id"]
+        for a in articles
+        if a.get("requires_physical_cosmology") and a.get("authorship_layer") == "AUTHENTIC_ST"
+    }
 
     for b in blocks:
+        qbid = b["question_block_id"]
         if b["tier"] in (1, 2):
             ap = REPO_ROOT / b["adjudicated_path"]
             txt = ap.read_text(encoding="utf-8")
-            if "[PhysicalCosmology]" in txt or "[C : PhysicalCosmology]" in txt:
-                adj_with_phys_param.append(b["question_block_id"])
+            has_pc = bool(re.search(r"PhysicalCosmology", txt))
+            if has_pc:
+                adj_with_phys_param.append(qbid)
             else:
-                adj_parametric_or_independent.append(b["question_block_id"])
+                adj_parametric_or_independent.append(qbid)
+                if qbid in flagged_block_set:
+                    flagged_blocks_missing_pc.append(qbid)
         else:
-            t3_modules.append(b["question_block_id"])
+            t3_modules.append(qbid)
+            tp = REPO_ROOT / b["tier3_path"]
+            txt = tp.read_text(encoding="utf-8")
+            if re.search(r"PhysicalCosmology", txt):
+                t3_with_phys_param.append(qbid)
+            elif qbid in flagged_block_set:
+                flagged_blocks_missing_pc.append(qbid)
+
+    if flagged_blocks_missing_pc:
+        raise RuntimeError(f"Physics-flagged blocks missing PhysicalCosmology isolation: {flagged_blocks_missing_pc}")
 
     reg_counts = Counter(b["primary_register"] for b in blocks)
     part_counts = Counter(b["part_dir"] for b in blocks)
@@ -84,7 +105,10 @@ def main() -> int:
             "unconditionally_independent_count": len(adj_parametric_or_independent),
             "explicit_physical_cosmology_typeclass_count": len(adj_with_phys_param),
             "tier3_s5_structural_count": len(t3_modules),
+            "tier3_explicit_physical_cosmology_count": len(t3_with_phys_param),
+            "flagged_blocks_missing_isolation": flagged_blocks_missing_pc,
             "explicit_typeclass_blocks": sorted(adj_with_phys_param),
+            "tier3_explicit_cosmology_blocks": sorted(t3_with_phys_param),
         },
         "dual_cosmology_instances_verified": [
             "AristotelianPtolemaicCosmology",

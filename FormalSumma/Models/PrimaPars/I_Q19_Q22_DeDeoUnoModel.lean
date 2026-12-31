@@ -22,13 +22,18 @@ theorem witnessUniverse_eq_omega0 : witnessUniverse = Ω₀ := rfl
 
 /-- Three-tier modal structure satisfying the kernel `OrdoModalis` contract without vacuous collapse. -/
 def witnessModalis : OrdoModalis where
-  necessariumAbsolute       := fun p => p
+  necessariumAbsolute       := fun _ => False
   necessariumExSuppositione := fun p => p
   conveniens                := fun p => p
   possibile                 := fun p => p
-  abs_impl_supp             := fun _ h => h
+  abs_impl_supp             := fun _ h => False.elim h
   supp_impl_poss            := fun _ h => h
   conv_impl_poss            := fun _ h => h
+
+/-- Non-collapse certification: `witnessModalis` separates `necessariumExSuppositione` from `necessariumAbsolute`. -/
+theorem witnessModalis_non_collapse :
+    ∃ p : Prop, witnessModalis.necessariumExSuppositione p ∧ ¬ witnessModalis.necessariumAbsolute p :=
+  ⟨True, trivial, id⟩
 
 /-- Ontological goodness ordering over `EntitasUniversi`, distinguishing `petrusViator` (in grace) from `paulusViator` (lacking sanctifying grace). -/
 def bonitasRank : EntitasUniversi → Nat
@@ -278,7 +283,7 @@ theorem witness_core_q19 : CoreQ19_Voluntas witnessState := by
   -- a.3
   · refine ⟨⟨rfl, rfl⟩, rfl, ?_⟩
     intro x hNe _
-    exact ⟨fun h => hNe h.2, fun hV => ⟨⟨rfl, hNe⟩, hV⟩⟩
+    exact ⟨fun h => hNe h.2, id, fun hV => ⟨⟨rfl, hNe⟩, hV⟩⟩
   -- a.4
   · refine ⟨trivial, ?_, ?_⟩
     · intro h; cases h

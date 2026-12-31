@@ -771,19 +771,29 @@ def DisputatioSoundness (M : II_II_Q59_Q63_DeIustitiaState) : Prop :=
   disputatio_q62_a5 M ∧ disputatio_q62_a6 M ∧ disputatio_q62_a7 M ∧ disputatio_q62_a8 M ∧
   disputatio_q63_a1 M ∧ disputatio_q63_a2 M ∧ disputatio_q63_a3 M ∧ disputatio_q63_a4 M
 
-/-- Instantiated Scholastic bridge premises (`IP-0591` through `IP-0595`) applied to `M`. -/
+/-- Instantiated Scholastic bridge premises (`IP-0591` through `IP-0595`) applied to `M` directly via `M.ip`. -/
 def ImplicitPremisesApplied (M : II_II_Q59_Q63_DeIustitiaState) : Prop :=
-  (estLexVera M.lexHumana → M.lexHumana.adBonumCommune →
+  M.ip.ip0591_illegalitas_bonum_commune ∧
+  M.ip.ip0592_volenti_non_fit_iniuria ∧
+  M.ip.ip0593_epikeia_defectus_legis_universalis ∧
+  M.ip.ip0594_commensurabilitas_medii_rei ∧
+  M.ip.ip0595_restitutio_dominium_salus ∧
+  (M.ip.ip0591_illegalitas_bonum_commune →
+    estLexVera M.lexHumana → M.lexHumana.adBonumCommune →
     M.distRatioIniustitiae.differensRatione ratioLegalis ratioParticularis) ∧
-  (M.estVoluntarium M.sampleToken → ¬ M.qualPatiVolens.simpliciter M.sampleToken) ∧
-  (M.deficitInCasu M.sampleLexToken M.sampleToken →
+  (M.ip.ip0592_volenti_non_fit_iniuria →
+    M.estVoluntarium M.sampleToken → ¬ M.qualPatiVolens.simpliciter M.sampleToken) ∧
+  (M.ip.ip0593_epikeia_defectus_legis_universalis →
+    M.deficitInCasu M.sampleLexToken M.sampleToken →
     M.relatioIurisLegis.species M.sampleToken = .iusNaturale →
     M.relatioIurisLegis.ipsaResIusta M.sampleToken) ∧
-  ((M.estCommutatio M.sampleToken →
+  (M.ip.ip0594_commensurabilitas_medii_rei →
+    (M.estCommutatio M.sampleToken →
       M.mediumOf M.sampleToken = .mediumRei ∧ M.aequalitasArithmetica M.sampleToken) ∧
     (M.estDistributio M.sampleToken →
       M.mediumOf M.sampleToken = .mediumRei ∧ M.aequalitasGeometrica M.sampleToken)) ∧
-  (M.ablatumRetentum M.sampleToken → M.nonRemissum M.sampleToken →
+  (M.ip.ip0595_restitutio_dominium_salus →
+    M.ablatumRetentum M.sampleToken → M.nonRemissum M.sampleToken →
     M.ordoModalis.necessariumExSuppositione (M.restitutioAdSalutem M.sampleToken))
 
 /-- Restrictive cluster body conjoining all doctrinal theses (`qq. 59-63`), all 26 Disputatio maps
@@ -802,6 +812,26 @@ theorem implicitPremises_apply_from_ip (M : II_II_Q59_Q63_DeIustitiaState) (hB :
     ImplicitPremisesApplied M :=
   hB.2.2.2.2.2.2
 
+private theorem resp_ip_0591 {M : II_II_Q59_Q63_DeIustitiaState} (hB : RespondeoBody M) :
+    M.ip.ip0591_illegalitas_bonum_commune :=
+  (implicitPremises_apply_from_ip M hB).1
+
+private theorem resp_ip_0592 {M : II_II_Q59_Q63_DeIustitiaState} (hB : RespondeoBody M) :
+    M.ip.ip0592_volenti_non_fit_iniuria :=
+  (implicitPremises_apply_from_ip M hB).2.1
+
+private theorem resp_ip_0593 {M : II_II_Q59_Q63_DeIustitiaState} (hB : RespondeoBody M) :
+    M.ip.ip0593_epikeia_defectus_legis_universalis :=
+  (implicitPremises_apply_from_ip M hB).2.2.1
+
+private theorem resp_ip_0594 {M : II_II_Q59_Q63_DeIustitiaState} (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei :=
+  (implicitPremises_apply_from_ip M hB).2.2.2.1
+
+private theorem resp_ip_0595 {M : II_II_Q59_Q63_DeIustitiaState} (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus :=
+  (implicitPremises_apply_from_ip M hB).2.2.2.2.1
+
 /-! ### Quaestio 59: De Iniustitia (4 Articles) -/
 
 /--
@@ -810,6 +840,7 @@ theorem implicitPremises_apply_from_ip (M : II_II_Q59_Q63_DeIustitiaState) (hB :
 @english_summary "Injustice is a vice ordered ad alterum: a special vice insofar as it opposes particular justice and a general vice (illegalitas) insofar as it contemns the common good, distinct ratione (IP-0591). Encodes the non-bijective many-to-many Disputatio (3 OBJ, 1 SC, 3 RES; RES_2 and RES_3 jointly refute OBJ_1..3)."
 -/
 theorem thm_II_II_q59_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0591_illegalitas_bonum_commune ∧
     M.q59_a1_iniustitiaEstVitiumAdAlterum ∧
     M.q59_a1_iniustitiaParticularisEstVitiumSpeciale ∧
     M.q59_a1_iniustitiaLegalisEstVitiumGenerale ∧
@@ -817,14 +848,16 @@ theorem thm_II_II_q59_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     ¬ M.q59_a1_iniustitiaTantumGenerale ∧
     M.q59_a1_modusParticularis ≠ M.q59_a1_modusLegalis ∧
     M.distRatioIniustitiae.differensRatione ratioLegalis ratioParticularis ∧
+    (∃ D : DistinctioReEtRatione Ratio, D.differensRatione ratioLegalis ratioParticularis) ∧
     disputatio_q59_a1 M := by
+  have hIP := resp_ip_0591 hB
   rcases hB with ⟨hQ59, _, _, _, _, hDisp, _⟩
   rcases hQ59 with ⟨_, _, hDist, h1, h2, h3, h4, hNot, hMP, hML, _⟩
   have hNe : M.q59_a1_modusParticularis ≠ M.q59_a1_modusLegalis := by
     rw [hMP, hML]
     intro h
     cases h
-  exact ⟨h1, h2, h3, h4, hNot, hNe, hDist, hDisp.1⟩
+  exact ⟨hIP, h1, h2, h3, h4, hNot, hNe, hDist, M.ip.bridge_ip0591_illegalitas hIP, hDisp.1⟩
 
 /--
 @provenance st_id="II-II.q59.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -832,20 +865,23 @@ theorem thm_II_II_q59_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Doing an unjust act characterizes an unjust person simpliciter and per se only when done voluntarily by deliberate choice from habit; otherwise it is unjust only per accidens and does not prove the habit of injustice."
 -/
 theorem thm_II_II_q59_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0592_volenti_non_fit_iniuria ∧
     M.q59_a2_voluntariumExElectioneEtHabituEstIniustusSimp ∧
     M.q59_a2_sineElectioneVelHabituEstIniustusPerAccidens ∧
     ¬ M.q59_a2_omnisQuiAgitIniustumHabetHabitum ∧
     M.causalitasExHabitu ≠ M.causalitasSineHabitu ∧
     M.qualIniusteAgere.simpliciter M.sampleToken ∧
     M.qualIniusteAgere.secundumQuid .perAccidens M.sampleToken ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
     disputatio_q59_a2 M := by
+  have hIP := resp_ip_0592 hB
   rcases hB with ⟨hQ59, _, _, _, _, hDisp, _⟩
   rcases hQ59 with ⟨_, _, _, _, _, _, _, _, _, _, h1, h2, h3, hCH, hCS, hSimp, hSec, _⟩
   have hNe : M.causalitasExHabitu ≠ M.causalitasSineHabitu := by
     rw [hCH, hCS]
     intro h
     cases h
-  exact ⟨h1, h2, h3, hNe, hSimp, hSec, hDisp.2.1⟩
+  exact ⟨hIP, h1, h2, h3, hNe, hSimp, hSec, (M.ip.bridge_ip0592_volenti hIP).1, hDisp.2.1⟩
 
 /--
 @provenance st_id="II-II.q59.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -853,16 +889,19 @@ theorem thm_II_II_q59_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Volenti non fit iniuria (IP-0592): strictly speaking no one suffers injustice willingly because formal injustice opposes the sufferer's will; willingly endured harm is suffering injustice only per accidens."
 -/
 theorem thm_II_II_q59_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0592_volenti_non_fit_iniuria ∧
     M.q59_a3_nemoPatiturIniustumVolensSimpliciter ∧
     M.q59_a3_patiNocumentumVolensEstPerAccidens ∧
     M.q59_a3_patiIniustumContraVoluntatem ∧
     ¬ M.q59_a3_aliquisPatiturIniustumVolensSimpliciter ∧
     ¬ M.qualPatiVolens.simpliciter M.sampleToken ∧
     M.qualPatiVolens.secundumQuid .perAccidens M.sampleToken ∧
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
     disputatio_q59_a3 M := by
+  have hIP := resp_ip_0592 hB
   rcases hB with ⟨hQ59, _, _, _, _, hDisp, _⟩
   rcases hQ59 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, h4, hNS, hSec, _⟩
-  exact ⟨h1, h2, h3, h4, hNS, hSec, hDisp.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, h4, hNS, hSec, (M.ip.bridge_ip0592_volenti hIP).1, hDisp.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q59.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -870,6 +909,7 @@ theorem thm_II_II_q59_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "By its genus injustice is a mortal sin since it opposes charity toward one's neighbor and the equality of justice; per accidens it becomes venial through slightness of matter or imperfection of act."
 -/
 theorem thm_II_II_q59_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0591_illegalitas_bonum_commune ∧
     M.q59_a4_iniustitiaExGenereEstPeccatumMortale ∧
     M.q59_a4_iniustitiaOpponiturCaritatiEtAequalitati ∧
     M.q59_a4_parvitasMateriaeRedditVeniale ∧
@@ -880,9 +920,10 @@ theorem thm_II_II_q59_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     M.qualIniustitiaMortale.secundumQuid .exParvitateMateriae M.sampleToken ∧
     M.qualIniustitiaMortale.secundumQuid .exImperfectioneActus M.sampleToken ∧
     disputatio_q59_a4 M := by
+  have hIP := resp_ip_0591 hB
   rcases hB with ⟨hQ59, _, _, _, _, hDisp, _⟩
   rcases hQ59 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, h4, h5, hG, hS, hPM, hIA⟩
-  exact ⟨h1, h2, h3, h4, h5, hG, hS, hPM, hIA, hDisp.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, h4, h5, hG, hS, hPM, hIA, hDisp.2.2.2.1⟩
 
 /-! ### Quaestio 60: De Iudicio (6 Articles) -/
 
@@ -892,15 +933,17 @@ theorem thm_II_II_q59_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Judgment is elicited as an act of reason determining what is right (ius), yet properly belongs to justice insofar as right judgment proceeds from the inclinative habit of justice."
 -/
 theorem thm_II_II_q60_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0593_epikeia_defectus_legis_universalis ∧
     M.genusActusIudicii = .actusHumanus ∧
     M.q60_a1_iudiciumEstActusRationis ∧
     M.q60_a1_iudiciumDeterminatIus ∧
     M.q60_a1_iudiciumRectumExInclinationeIustitiae ∧
     M.q60_a1_iudiciumPropriePertinetAdIustitiam ∧
     disputatio_q60_a1 M := by
+  have hIP := resp_ip_0593 hB
   rcases hB with ⟨_, hQ60, _, _, _, hDisp, _⟩
   rcases hQ60 with ⟨hG, h1, h2, h3, h4, _⟩
-  exact ⟨hG, h1, h2, h3, h4, hDisp.2.2.2.2.1⟩
+  exact ⟨hIP, hG, h1, h2, h3, h4, hDisp.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q60.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -908,6 +951,7 @@ theorem thm_II_II_q60_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Judgment is lawful when proceeding from the inclination of justice, public authority, and prudence; failing any condition renders judgment iniquitous, usurped, or rash (temerarium)."
 -/
 theorem thm_II_II_q60_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0593_epikeia_defectus_legis_universalis ∧
     M.q60_a2_iudiciumLicitumExTribusCondicionibus ∧
     M.q60_a2_defectusInclinationisFacitIniquum ∧
     M.q60_a2_defectusAuctoritatisFacitUsurpatum ∧
@@ -917,9 +961,10 @@ theorem thm_II_II_q60_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     M.q60_a2_statusDefectusPrudentiae = .iudiciumTemerarium ∧
     ¬ M.q60_a2_iudicareSemperIllicitum ∧
     disputatio_q60_a2 M := by
+  have hIP := resp_ip_0593 hB
   rcases hB with ⟨_, hQ60, _, _, _, hDisp, _⟩
   rcases hQ60 with ⟨_, _, _, _, _, h1, h2, h3, h4, hS1, hS2, hS3, hNot, _⟩
-  exact ⟨h1, h2, h3, h4, hS1, hS2, hS3, hNot, hDisp.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, h4, hS1, hS2, hS3, hNot, hDisp.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q60.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -927,14 +972,16 @@ theorem thm_II_II_q60_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Forming a definitive judgment from mere suspicion based on slight or insufficient signs is rash (temerarium), unlawful, and unjust; sound judgment requires certain indications."
 -/
 theorem thm_II_II_q60_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0593_epikeia_defectus_legis_universalis ∧
     M.q60_a3_iudiciumExSuspicioneEstTemerarium ∧
     M.q60_a3_iudiciumExSuspicioneEstIllicitumEtIniustum ∧
     M.q60_a3_iudiciumRectumExigitIndiciaCerta ∧
     M.q60_a3_statusSuspicionis = .iudiciumTemerarium ∧
     disputatio_q60_a3 M := by
+  have hIP := resp_ip_0593 hB
   rcases hB with ⟨_, hQ60, _, _, _, hDisp, _⟩
   rcases hQ60 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, hS, _⟩
-  exact ⟨h1, h2, h3, hS, hDisp.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, hS, hDisp.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q60.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -942,13 +989,15 @@ theorem thm_II_II_q60_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Absent manifest contrary signs, doubtful matters concerning another must be interpreted for the best, preserving practical caution as distinct from inward definitive condemnation."
 -/
 theorem thm_II_II_q60_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0593_epikeia_defectus_legis_universalis ∧
     M.q60_a4_dubiaInMelioremPartemInterpretanda ∧
     M.q60_a4_sineIndiciisContrariisLaeditFamam ∧
     M.q60_a4_cautioPracticaNonEstIudiciumDefinitivum ∧
     disputatio_q60_a4 M := by
+  have hIP := resp_ip_0593 hB
   rcases hB with ⟨_, hQ60, _, _, _, hDisp, _⟩
   rcases hQ60 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, _⟩
-  exact ⟨h1, h2, h3, hDisp.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, hDisp.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q60.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -956,15 +1005,20 @@ theorem thm_II_II_q60_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Judgment follows valid written laws derived from natural right, never statutes contrary to natural right, and applies epikeia (IP-0593) when universal written law fails in a particular case. Encodes the non-bijective Disputatio (3 OBJ, 1 SC, 2 RES, DirectResp OBJ_3)."
 -/
 theorem thm_II_II_q60_a5 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0593_epikeia_defectus_legis_universalis ∧
     (M.derivatioLegisHumanae = .conclusioExPrincipiis ∨ M.derivatioLegisHumanae = .determinatio) ∧
     M.q60_a5_secundumLegemScriptamIustamIudicandum ∧
     M.q60_a5_contraIusNaturaleNonEstLexVera ∧
     M.q60_a5_epikeiaInDefectuLegisUniversalis ∧
     ¬ M.q60_a5_semperSecundumLitteramEtiamContraIus ∧
+    SpeciesIuris.iusNaturale ≠ SpeciesIuris.iusPositivum ∧
+    DerivatioLegis.conclusioExPrincipiis ≠ DerivatioLegis.determinatio ∧
     disputatio_q60_a5 M := by
+  have hIP := resp_ip_0593 hB
   rcases hB with ⟨_, hQ60, _, _, _, hDisp, _⟩
   rcases hQ60 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hDer, h1, h2, h3, hNot, _⟩
-  exact ⟨hDer, h1, h2, h3, hNot, hDisp.2.2.2.2.2.2.2.2.1⟩
+  have hBr := M.ip.bridge_ip0593_epikeia hIP
+  exact ⟨hIP, hDer, h1, h2, h3, hNot, hBr.1, hBr.2, hDisp.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q60.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -972,14 +1026,16 @@ theorem thm_II_II_q60_a5 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Usurped judgment lacking public authority is perverse, unlawful, non-binding, and unjust, even when its sentence happens to be materially true."
 -/
 theorem thm_II_II_q60_a6 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0593_epikeia_defectus_legis_universalis ∧
     M.q60_a6_iudiciumUsurpatumEstPerversum ∧
     M.q60_a6_iudiciumUsurpatumCarensAuctoritatePublica ∧
     M.q60_a6_iudiciumUsurpatumNonObligatEtEstIniustum ∧
     M.q60_a6_etiamMaterialiterVerumEstIllicitum ∧
     disputatio_q60_a6 M := by
+  have hIP := resp_ip_0593 hB
   rcases hB with ⟨_, hQ60, _, _, _, hDisp, _⟩
   rcases hQ60 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, h4⟩
-  exact ⟨h1, h2, h3, h4, hDisp.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, h4, hDisp.2.2.2.2.2.2.2.2.2.1⟩
 
 /-! ### Quaestio 61: De Partibus Iustitiae (4 Articles) -/
 
@@ -989,6 +1045,7 @@ theorem thm_II_II_q60_a6 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Particular justice has exactly two distinct species: commutative justice ordering part to part, and distributive justice ordering the whole to parts, each distinct from legal justice."
 -/
 theorem thm_II_II_q61_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei ∧
     M.q61_a1_duaeSpeciesIustitiaeParticularis ∧
     M.q61_a1_commutativaOrdinatPartemAdPartem ∧
     M.q61_a1_distributivaOrdinatTotumAdPartem ∧
@@ -996,6 +1053,7 @@ theorem thm_II_II_q61_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     M.q61_a1_speciesCommutativa ≠ .iustitiaLegalis ∧
     M.q61_a1_speciesDistributiva ≠ .iustitiaLegalis ∧
     disputatio_q61_a1 M := by
+  have hIP := resp_ip_0594 hB
   rcases hB with ⟨_, _, hQ61, _, _, hDisp, _⟩
   rcases hQ61 with ⟨h1, h2, h3, hSC, hSD, _⟩
   have hCD : M.q61_a1_speciesCommutativa ≠ M.q61_a1_speciesDistributiva := by
@@ -1004,7 +1062,7 @@ theorem thm_II_II_q61_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     rw [hSC]; intro h; cases h
   have hDL : M.q61_a1_speciesDistributiva ≠ .iustitiaLegalis := by
     rw [hSD]; intro h; cases h
-  exact ⟨h1, h2, h3, hCD, hCL, hDL, hDisp.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, hCD, hCL, hDL, hDisp.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q61.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1012,18 +1070,21 @@ theorem thm_II_II_q61_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Both commutative and distributive justice observe the objective real mean (mediumRei, IP-0594), using arithmetical equality in commutations and geometrical proportionality relative to persons in distributions."
 -/
 theorem thm_II_II_q61_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei ∧
     M.mediumCommutativae = .mediumRei ∧
     M.mediumDistributivae = .mediumRei ∧
     M.proportionalitasComm ≠ M.proportionalitasDist ∧
     M.q61_a2_commutativaAequalitasArithmetica ∧
     M.q61_a2_distributivaAequalitasGeometrica ∧
     M.q61_a2_utraqueObservatMediumRei ∧
+    MediumVirtutis.mediumRei ≠ MediumVirtutis.mediumRationis ∧
     disputatio_q61_a2 M := by
+  have hIP := resp_ip_0594 hB
   rcases hB with ⟨_, _, hQ61, _, _, hDisp, _⟩
   rcases hQ61 with ⟨_, _, _, _, _, hMC, hMD, hPC, hPD, hA, hG, hU, _⟩
   have hNe : M.proportionalitasComm ≠ M.proportionalitasDist := by
     rw [hPC, hPD]; intro h; cases h
-  exact ⟨hMC, hMD, hNe, hA, hG, hU, hDisp.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, hMC, hMD, hNe, hA, hG, hU, M.ip.bridge_ip0594_commensurabilitas hIP, hDisp.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q61.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1031,14 +1092,16 @@ theorem thm_II_II_q61_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Commutative and distributive justice share external things, persons, and actions as remote matter, yet differ formally in their proximate matter (exchanges vs. common goods). Encodes the non-bijective Disputatio (3 OBJ, 1 SC, 0 RES, DirectResp OBJ_1..3)."
 -/
 theorem thm_II_II_q61_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei ∧
     M.q61_a3_materiaRemotaCommunisResPersonaeActus ∧
     M.q61_a3_materiaProximaCommutativaVoluntariaEtInvol ∧
     M.q61_a3_materiaProximaDistributivaBonaCommunia ∧
     ¬ M.q61_a3_materiaProximaEademOmnino ∧
     disputatio_q61_a3 M := by
+  have hIP := resp_ip_0594 hB
   rcases hB with ⟨_, _, hQ61, _, _, hDisp, _⟩
   rcases hQ61 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, h4, _⟩
-  exact ⟨h1, h2, h3, h4, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, h4, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q61.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1046,6 +1109,7 @@ theorem thm_II_II_q61_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "The just is not simpliciter identical with retaliation (contrapassum): it has no place in distributive justice, and in commutative justice only equivalent proportional recompense expresses equality secundum quid."
 -/
 theorem thm_II_II_q61_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei ∧
     M.q61_a4_iustumNonEstSimpliciterContrapassum ∧
     M.q61_a4_contrapassumNonHabetLocumInDistributiva ∧
     M.q61_a4_contrapassumAequivalensInCommutativaSecQuid ∧
@@ -1053,9 +1117,10 @@ theorem thm_II_II_q61_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     ¬ M.qualContrapassum.simpliciter M.sampleToken ∧
     M.qualContrapassum.secundumQuid .quoadEffectumExterius M.sampleToken ∧
     disputatio_q61_a4 M := by
+  have hIP := resp_ip_0594 hB
   rcases hB with ⟨_, _, hQ61, _, _, hDisp, _⟩
   rcases hQ61 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, h4, hNS, hSec⟩
-  exact ⟨h1, h2, h3, h4, hNS, hSec, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, h4, hNS, hSec, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /-! ### Quaestio 62: De Restitutione (8 Articles) -/
 
@@ -1065,17 +1130,19 @@ theorem thm_II_II_q61_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Restitution is properly an act of commutative justice (not distributive justice), re-establishing the objective real equality (mediumRei) between thing and thing."
 -/
 theorem thm_II_II_q62_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus ∧
     M.q62_a1_restitutioEstActusCommutativae ∧
     M.q62_a1_restitutioReinstauratAequalitatemRei ∧
     ¬ M.q62_a1_restitutioEstActusDistributivae ∧
     M.q62_a1_actusPertinetAd = .iustitiaCommutativa ∧
     M.q62_a1_actusPertinetAd ≠ .iustitiaDistributiva ∧
     disputatio_q62_a1 M := by
+  have hIP := resp_ip_0595 hB
   rcases hB with ⟨_, _, _, hQ62, _, hDisp, _⟩
   rcases hQ62 with ⟨h1, h2, h3, hA, _⟩
   have hNe : M.q62_a1_actusPertinetAd ≠ .iustitiaDistributiva := by
     rw [hA]; intro h; cases h
-  exact ⟨h1, h2, h3, hA, hNe, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, hA, hNe, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q62.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1083,16 +1150,20 @@ theorem thm_II_II_q62_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Restitution of what was unjustly taken is necessary for salvation by suppositional necessity (IP-0595), not absolute necessity (owner may remit); when actual execution is impossible, a firm intention to restore suffices."
 -/
 theorem thm_II_II_q62_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus ∧
     M.q62_a2_restitutioNecessariaAdSalutemExSuppositione ∧
     M.q62_a2_remissioDominiTollitNecessitatem ∧
     M.q62_a2_inImpossibilitateSufficitVotumRestituendi ∧
     ¬ M.q62_a2_restitutioNecessariaAbsolute ∧
     M.ordoModalis.necessariumExSuppositione (M.restitutioAdSalutem M.sampleToken) ∧
+    M.ordoModalis.possibile (M.restitutioAdSalutem M.sampleToken) ∧
     ¬ M.ordoModalis.necessariumAbsolute (M.restitutioAdSalutem M.sampleToken) ∧
     disputatio_q62_a2 M := by
+  have hIP := resp_ip_0595 hB
   rcases hB with ⟨_, _, _, hQ62, _, hDisp, _⟩
   rcases hQ62 with ⟨_, _, _, _, h1, h2, h3, h4, hSup, hNA, _⟩
-  exact ⟨h1, h2, h3, h4, hSup, hNA, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  have hPoss := (M.ip.bridge_ip0595_restitutio hIP).1 M.ordoModalis (M.restitutioAdSalutem M.sampleToken) hSup
+  exact ⟨hIP, h1, h2, h3, h4, hSup, hPoss, hNA, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q62.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1100,16 +1171,18 @@ theorem thm_II_II_q62_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Simple restitution equal to the exact amount taken suffices for commutative justice; multiple restitution is a judicial penalty owed only by sentence. Encodes the non-bijective Disputatio (3 OBJ, 1 SC, 2 RES, RES_1→OBJ_2, RES_2→OBJ_3, DirectResp OBJ_1)."
 -/
 theorem thm_II_II_q62_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus ∧
     M.q62_a3_restitutioSimplexSufficitIustitiae ∧
     M.q62_a3_restitutioMultiplicataEstPoenaIudicialis ∧
     ¬ M.q62_a3_multiplicatumSemperDebeturSineSententia ∧
     M.q62_a3_modusRestitutionisDebitae ≠ M.q62_a3_modusPoenaeIudicialis ∧
     disputatio_q62_a3 M := by
+  have hIP := resp_ip_0595 hB
   rcases hB with ⟨_, _, _, hQ62, _, hDisp, _⟩
   rcases hQ62 with ⟨_, _, _, _, _, _, _, _, _, _, h1, h2, h3, hMD, hMP, _⟩
   have hNe : M.q62_a3_modusRestitutionisDebitae ≠ M.q62_a3_modusPoenaeIudicialis := by
     rw [hMD, hMP]; intro h; cases h
-  exact ⟨h1, h2, h3, hNe, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, hNe, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q62.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1117,14 +1190,16 @@ theorem thm_II_II_q62_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "One is bound to restore even without having received the thing when unjustly causing loss (fulfilled by equivalent compensation); absent both receipt and unjust damage, no obligation arises. Encodes the non-bijective Disputatio (3 OBJ, 1 SC, 1 RES, RES_1→OBJ_3, DirectResp OBJ_1, OBJ_2)."
 -/
 theorem thm_II_II_q62_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus ∧
     M.q62_a4_teneturQuiCausavitDamnumSineAcceptione ∧
     M.q62_a4_compensatioAequivalensExDamno ∧
     M.q62_a4_sineAcceptioneEtSineDamnoNonTenetur ∧
     M.q62_a4_modusCompensationis = .compensatioAequivalens ∧
     disputatio_q62_a4 M := by
+  have hIP := resp_ip_0595 hB
   rcases hB with ⟨_, _, _, hQ62, _, hDisp, _⟩
   rcases hQ62 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, hMC, _⟩
-  exact ⟨h1, h2, h3, hMC, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, h3, hMC, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q62.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1132,12 +1207,14 @@ theorem thm_II_II_q62_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Restitution is normally directed to the rightful owner from whom the thing was taken; when direct return threatens grave harm to the owner or community, it is withheld for safekeeping or pious/common uses."
 -/
 theorem thm_II_II_q62_a5 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus ∧
     M.q62_a5_regulariterReddendumVeroDomino ∧
     M.q62_a5_inPericuloGraviRetinendumVelPiiUsus ∧
     disputatio_q62_a5 M := by
+  have hIP := resp_ip_0595 hB
   rcases hB with ⟨_, _, _, hQ62, _, hDisp, _⟩
   rcases hQ62 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, _⟩
-  exact ⟨h1, h2, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q62.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1145,12 +1222,14 @@ theorem thm_II_II_q62_a5 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Whoever has unjustly taken or retains another's property (ratione rei or ratione acceptionis iniustae) is bound to restore it unless remitted by the true owner."
 -/
 theorem thm_II_II_q62_a6 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus ∧
     M.q62_a6_ablatorEtPossessorTenenturRestituere ∧
     M.q62_a6_obligatioRationeReiVelAcceptionisIniustae ∧
     disputatio_q62_a6 M := by
+  have hIP := resp_ip_0595 hB
   rcases hB with ⟨_, _, _, hQ62, _, hDisp, _⟩
   rcases hQ62 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, _⟩
-  exact ⟨h1, h2, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  exact ⟨hIP, h1, h2, hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
 @provenance st_id="II-II.q62.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1158,6 +1237,7 @@ theorem thm_II_II_q62_a6 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Non-takers are bound to restitution via the 6 positive cooperation modes (iussio, consilium, consensus, palpo, receptatio, participatio) and via the 3 negative modes (mutus, nonObstans, nonManifestans) only when bound by office; the obligation is subsidiary and discharged once full restitution is made."
 -/
 theorem thm_II_II_q62_a7 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus ∧
     (M.q62_a7_cooperatioPositivaObligat .iussio ∧
       M.q62_a7_cooperatioPositivaObligat .consilium ∧
       M.q62_a7_cooperatioPositivaObligat .consensus ∧
@@ -1171,10 +1251,11 @@ theorem thm_II_II_q62_a7 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     M.q62_a7_obligatioCooperatorisEstSubsidiaria ∧
     M.q62_a7_plenaRestitutioUniusLiberatAlios ∧
     disputatio_q62_a7 M := by
+  have hIP := resp_ip_0595 hB
   rcases hB with ⟨_, _, _, hQ62, _, hDisp, _⟩
   rcases hQ62 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     p1, p2, p3, p4, p5, p6, n1, n2, n3, hSola, hSub, hLib, _⟩
-  exact ⟨⟨p1, p2, p3, p4, p5, p6⟩, ⟨n1, n2, n3⟩, hSola, hSub, hLib,
+  exact ⟨hIP, ⟨p1, p2, p3, p4, p5, p6⟩, ⟨n1, n2, n3⟩, hSola, hSub, hLib,
     hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
@@ -1183,6 +1264,7 @@ theorem thm_II_II_q62_a7 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Because retaining another's property continues the injustice, restitution is owed immediately unless excused by impossibility, ignorance of the owner, owner's consent, or grave danger; unjustified delay aggravates the damage."
 -/
 theorem thm_II_II_q62_a8 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0595_restitutio_dominium_salus ∧
     M.q62_a8_restitutioDebeturStatim ∧
     (M.q62_a8_excusaturDilatioPerCondiciones .impossibilitasPhysica ∧
       M.q62_a8_excusaturDilatioPerCondiciones .ignorantiaDomini ∧
@@ -1192,10 +1274,11 @@ theorem thm_II_II_q62_a8 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     M.qualRestitutioImmediata.simpliciter M.sampleToken ∧
     M.qualRestitutioImmediata.secundumQuid .inCasuNecessitatisExtremae M.sampleToken ∧
     disputatio_q62_a8 M := by
+  have hIP := resp_ip_0595 hB
   rcases hB with ⟨_, _, _, hQ62, _, hDisp, _⟩
   rcases hQ62 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, hStat, e1, e2, e3, e4, hAgg, hS, hSec⟩
-  exact ⟨hStat, ⟨e1, e2, e3, e4⟩, hAgg, hS, hSec,
+  exact ⟨hIP, hStat, ⟨e1, e2, e3, e4⟩, hAgg, hS, hSec,
     hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /-! ### Quaestio 63: De Acceptione Personarum (4 Articles) -/
@@ -1206,15 +1289,17 @@ theorem thm_II_II_q62_a8 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Respect of persons is a sin opposed to distributive justice when a good is conferred for an irrelevant personal condition rather than due worthiness; giving freely from one's own goods out of liberality is not respect of persons."
 -/
 theorem thm_II_II_q63_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei ∧
     M.q63_a1_acceptioPersonarumEstPeccatum ∧
     M.q63_a1_opponiturIustitiaeDistributivae ∧
     M.q63_a1_exCondicioneIrrelevanti ∧
     M.q63_a1_liberalitasExPropriisNonEstAcceptio ∧
     M.q63_a1_causaAcceptionis = .condicioIrrelevans ∧
     disputatio_q63_a1 M := by
+  have hIP := resp_ip_0594 hB
   rcases hB with ⟨_, _, _, _, hQ63, hDisp, _⟩
   rcases hQ63 with ⟨h1, h2, h3, h4, hC, _⟩
-  exact ⟨h1, h2, h3, h4, hC,
+  exact ⟨hIP, h1, h2, h3, h4, hC,
     hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
@@ -1223,14 +1308,16 @@ theorem thm_II_II_q63_a1 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Respect of persons takes place in dispensing spiritual goods (e.g., ecclesiastical offices) when a less worthy candidate is preferred for an irrelevant condition, while sacraments given to the suitably disposed and gratuitous gifts incur no sin."
 -/
 theorem thm_II_II_q63_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei ∧
     M.q63_a2_inSpiritualibusLocumHabetAcceptio ∧
     M.q63_a2_praeferreMinusDignumEstPeccatum ∧
     M.q63_a2_sacramentaIdoneoEtGratiaNonSuntAcceptio ∧
     M.q63_a2_speciesBoni = .bonumSpirituale ∧
     disputatio_q63_a2 M := by
+  have hIP := resp_ip_0594 hB
   rcases hB with ⟨_, _, _, _, hQ63, hDisp, _⟩
   rcases hQ63 with ⟨_, _, _, _, _, h1, h2, h3, hSp, _⟩
-  exact ⟨h1, h2, h3, hSp,
+  exact ⟨hIP, h1, h2, h3, hSp,
     hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
@@ -1239,17 +1326,19 @@ theorem thm_II_II_q63_a2 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "In showing honor, respect of persons occurs when honor is paid solely for an extrinsic irrelevant attribute rather than excellence of virtue or rightful office. Encodes the non-bijective Disputatio (3 OBJ, 1 SC, 0 RES, DirectResp OBJ_1..3)."
 -/
 theorem thm_II_II_q63_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei ∧
     M.q63_a3_honorRationeVirtutisAutOfficiiNonEstAcceptio ∧
     M.q63_a3_honorExCondicioneExtrinsecaEstAcceptio ∧
     M.q63_a3_speciesBoni = .honor ∧
     M.q63_a3_causaDebitaHonoris = .virtusEtOfficium ∧
     M.q63_a3_causaDebitaHonoris ≠ .condicioIrrelevans ∧
     disputatio_q63_a3 M := by
+  have hIP := resp_ip_0594 hB
   rcases hB with ⟨_, _, _, _, hQ63, hDisp, _⟩
   rcases hQ63 with ⟨_, _, _, _, _, _, _, _, _, h1, h2, hSp, hC, _⟩
   have hNe : M.q63_a3_causaDebitaHonoris ≠ .condicioIrrelevans := by
     rw [hC]; intro h; cases h
-  exact ⟨h1, h2, hSp, hC, hNe,
+  exact ⟨hIP, h1, h2, hSp, hC, hNe,
     hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /--
@@ -1258,6 +1347,7 @@ theorem thm_II_II_q63_a3 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
 @english_summary "Respect of persons occurs in judicial sentences when a judge departs from the merits of the cause to favor an irrelevant personal condition, corrupting both distributive and commutative justice and rendering the sentence iniquitous."
 -/
 theorem thm_II_II_q63_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody M) :
+    M.ip.ip0594_commensurabilitas_medii_rei ∧
     M.q63_a4_inIudiciisLocumHabetAcceptio ∧
     M.q63_a4_praeterMeritaCausaeEstPeccatum ∧
     M.q63_a4_corrompitDistributivamEtCommutativam ∧
@@ -1265,9 +1355,10 @@ theorem thm_II_II_q63_a4 (M : II_II_Q59_Q63_DeIustitiaState) (hB : RespondeoBody
     M.q63_a4_speciesBoni = .sententiaIudicialis ∧
     M.q63_a4_statusSententiae = .iudiciumIniquum ∧
     disputatio_q63_a4 M := by
+  have hIP := resp_ip_0594 hB
   rcases hB with ⟨_, _, _, _, hQ63, hDisp, _⟩
   rcases hQ63 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, h1, h2, h3, h4, hSp, hSt⟩
-  exact ⟨h1, h2, h3, h4, hSp, hSt,
+  exact ⟨hIP, h1, h2, h3, h4, hSp, hSt,
     hDisp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
 /-! ### Non-Bijective Disputatio Landmark Theorems (6 Articles) -/
@@ -1290,12 +1381,12 @@ theorem disputatio_all_non_bijective_landmarks
     M.numResponsiones id_II_II_q62_a3 < M.numObiectiones id_II_II_q62_a3 ∧
     M.numResponsiones id_II_II_q62_a4 < M.numObiectiones id_II_II_q62_a4 ∧
     M.numResponsiones id_II_II_q63_a3 = 0 := by
-  have h59 := (thm_II_II_q59_a1 M hB).2.2.2.2.2.2.2
-  have h60 := (thm_II_II_q60_a5 M hB).2.2.2.2.2
-  have h61 := (thm_II_II_q61_a3 M hB).2.2.2.2
-  have h62_3 := (thm_II_II_q62_a3 M hB).2.2.2.2
-  have h62_4 := (thm_II_II_q62_a4 M hB).2.2.2.2
-  have h63 := (thm_II_II_q63_a3 M hB).2.2.2.2.2
+  have h59 := (thm_II_II_q59_a1 M hB).2.2.2.2.2.2.2.2.2
+  have h60 := (thm_II_II_q60_a5 M hB).2.2.2.2.2.2.2.2
+  have h61 := (thm_II_II_q61_a3 M hB).2.2.2.2.2
+  have h62_3 := (thm_II_II_q62_a3 M hB).2.2.2.2.2
+  have h62_4 := (thm_II_II_q62_a4 M hB).2.2.2.2.2
+  have h63 := (thm_II_II_q63_a3 M hB).2.2.2.2.2.2
   refine ⟨h59.1, h60.1, h61.1, h62_3.1, h62_4.1, h63.1, ?_, h61.2.2.2.2.2.1, ?_, ?_, h63.2.2.2.2.2.1⟩
   · have := h60.2.2.2.1; have := h60.2.2.2.2.2.1; omega
   · have := h62_3.2.2.2.1; have := h62_3.2.2.2.2.2.1; omega
@@ -1315,11 +1406,11 @@ theorem respondeoBody_refutes_key_mutants (M : II_II_Q59_Q63_DeIustitiaState) :
     (M.q62_a2_restitutioNecessariaAbsolute → ¬ RespondeoBody M) ∧
     (M.q60_a5_semperSecundumLitteramEtiamContraIus → ¬ RespondeoBody M) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · intro h hB; exact (thm_II_II_q59_a1 M hB).2.2.2.2.1 h
-  · intro h hB; exact (thm_II_II_q61_a4 M hB).2.2.2.1 h
-  · intro h hB; exact (thm_II_II_q62_a1 M hB).2.2.1 h
-  · intro h hB; exact (thm_II_II_q62_a2 M hB).2.2.2.1 h
-  · intro h hB; exact (thm_II_II_q60_a5 M hB).2.2.2.2.1 h
+  · intro h hB; exact (thm_II_II_q59_a1 M hB).2.2.2.2.2.1 h
+  · intro h hB; exact (thm_II_II_q61_a4 M hB).2.2.2.2.1 h
+  · intro h hB; exact (thm_II_II_q62_a1 M hB).2.2.2.1 h
+  · intro h hB; exact (thm_II_II_q62_a2 M hB).2.2.2.2.1 h
+  · intro h hB; exact (thm_II_II_q60_a5 M hB).2.2.2.2.2.1 h
 
 /--
 @provenance st_id="II-II.q60.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1335,6 +1426,6 @@ theorem respondeoBody_physics_invariant [C : PhysicalCosmology]
     (C.elementaQuattuorLocusNat → M.q62_a1_restitutioEstActusCommutativae) ∧
     (¬ C.elementaQuattuorLocusNat → M.q62_a1_restitutioEstActusCommutativae) :=
   (@invarians_cosmologia_de_iustitia C).ip_phys_0591_invarians_cosmologia
-    M.q62_a1_restitutioEstActusCommutativae (thm_II_II_q62_a1 M hB).1
+    M.q62_a1_restitutioEstActusCommutativae (thm_II_II_q62_a1 M hB).2.1
 
 end FormalSumma.Adjudicated.II_II_Q59_Q63_DeIustitia

@@ -491,7 +491,7 @@ theorem q27_a1_sanctificatio_ante_nativitatem :
 /--
 @provenance st_id="III.q27.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL
 @latin_terms ["Animatio", "Gratia", "PeccatumOriginale", "RedemptioUniversalis", "AnimaRationalis"]
-@english_summary "In III.q27.a2, Mary's sanctification could not precede animation because only a rational creature is the subject of grace, and prior to animation she could not have contracted original sin whose cleansing belongs universally to Christ's redemption."
+@english_summary "In III.q27.a2, Aquinas argues from his 13th-century premise of sanctificatio post animationem that Mary's sanctification could not precede animation because only a rational creature is the subject of grace, and prior to animation she could not have contracted original sin whose cleansing belongs universally to Christ's redemption. Historical-dogmatic bridge note: the subsequent Magisterial definition of the Immaculate Conception (Ineffabilis Deus, 1854; CCC 490-492) teaches that Mary was preserved immune from all stain of original sin from the very first instant of her conception by singular prevenient grace in view of the foreseen merits of Christ's universal redemption."
 -/
 structure SanctificatioPostAnimationemSpec where
   beforeAnimation        : Bool

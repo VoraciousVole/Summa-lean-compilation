@@ -53,6 +53,8 @@ private def baseState : I_II_Q19_Q21_DeActibusHumanisState where
   distinctioActusInteriorisEtExterioris :=
     { idemRe          := fun p1 p2 => (p1 = .actusInterior ∧ p2 = .actusExterior) ∨ p1 = p2
       differensRatione := fun p1 p2 => p1 ≠ p2 }
+  eademBonitasInteriorisEtExterioris := fun m => m = .bonitasExFineTantum
+  bonitasExteriorisOrdinataAdIntentionem := True
   actusExteriorAdditExFinePerSe := False
   actusExteriorAdditPerfectionemExMateria := True
   eventusSequensAdditBonitatemVelMalitiam := fun m => m = .praecogitatusVelPerSe
@@ -213,5 +215,34 @@ theorem MUT_SecularAutonomyWithoutMeritBeforeGod_counterfeit_sat :
   refine ⟨M_counter, hMut, ?_⟩
   intro hB
   exact MUT_SecularAutonomyWithoutMeritBeforeGod_refuted M_counter hB hMut
+
+/--
+`MUT_Q20A3_CollapseBonitasExMateriaEtFine` (`ST I-II, q. 20, a. 3`, obj. 1–3):
+Collapses the twofold distinction of goodness in external acts by asserting that the
+goodness according to matter and circumstances is unqualifiedly identical with the
+goodness of the interior will's intention, or denies that it is ordered to it.
+-/
+def MUT_Q20A3_CollapseBonitasExMateriaEtFine
+    (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
+  M.eademBonitasInteriorisEtExterioris .bonitasExMateriaEtCircumstantiis ∨
+  ¬ M.bonitasExteriorisOrdinataAdIntentionem
+
+theorem MUT_Q20A3_CollapseBonitasExMateriaEtFine_refuted :
+    ∀ M, RespondeoBody M → ¬ MUT_Q20A3_CollapseBonitasExMateriaEtFine M := by
+  intro M hB hMut
+  rcases hMut with hMat | hNoOrd
+  · exact (thm_I_II_q20_a3 M hB).2.2.2.1 hMat
+  · exact hNoOrd (thm_I_II_q20_a3 M hB).2.2.2.2.1
+
+theorem MUT_Q20A3_CollapseBonitasExMateriaEtFine_counterfeit_sat :
+    ∃ M_counter, MUT_Q20A3_CollapseBonitasExMateriaEtFine M_counter ∧
+      ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q19_Q21_DeActibusHumanisState :=
+    { baseState with
+      eademBonitasInteriorisEtExterioris := fun _ => True }
+  have hMut : MUT_Q20A3_CollapseBonitasExMateriaEtFine M_counter := Or.inl trivial
+  refine ⟨M_counter, hMut, ?_⟩
+  intro hB
+  exact MUT_Q20A3_CollapseBonitasExMateriaEtFine_refuted M_counter hB hMut
 
 end FormalSumma.Mutants.I_II_Q19_Q21_DeActibusHumanisMutants

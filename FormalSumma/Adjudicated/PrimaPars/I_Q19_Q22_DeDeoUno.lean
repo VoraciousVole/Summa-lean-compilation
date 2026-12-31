@@ -423,9 +423,10 @@ def CoreQ19_Voluntas (M : I_Q19_Q22_DeDeoUnoState) : Prop :=
   (∃ x : M.U, x ≠ M.deus ∧ M.ens x ∧ M.bonum x ∧ M.vult M.deus x) ∧
   -- a.3
   (M.necessariumAbsVolendi M.deus M.deus ∧
-   M.modalis.necessariumAbsolute (M.vult M.deus M.deus) ∧
+   M.modalis.necessariumExSuppositione (M.vult M.deus M.deus) ∧
    (∀ x : M.U, x ≠ M.deus → M.ens x →
      ¬ M.necessariumAbsVolendi M.deus x ∧
+     ¬ M.modalis.necessariumAbsolute (M.vult M.deus x) ∧
      (M.vult M.deus x →
        M.necessariumExSuppVolendi M.deus x ∧
        M.modalis.necessariumExSuppositione (M.vult M.deus x)))) ∧
@@ -617,24 +618,27 @@ theorem thm_I_q19_a3 (M : I_Q19_Q22_DeDeoUnoState) (hB : RespondeoBody M) :
     M.modalis.necessariumExSuppositione (M.vult M.deus M.deus) ∧
     (∀ x : M.U, x ≠ M.deus → M.ens x →
       ¬ M.necessariumAbsVolendi M.deus x ∧
+      ¬ M.modalis.necessariumAbsolute (M.vult M.deus x) ∧
       (M.vult M.deus x →
         M.necessariumExSuppVolendi M.deus x ∧
+        M.modalis.necessariumExSuppositione (M.vult M.deus x) ∧
         M.modalis.possibile (M.vult M.deus x))) ∧
     M.replyResolvesObjection .I_q19_a3 .res6 .obj6 .distinguishedSecundumQuid := by
   obtain ⟨hIP, hDisp, hQ19, _, _, _⟩ := hB
   obtain ⟨_, _, _, _, _, _, _, _, hMod, _⟩ := hQ19
-  obtain ⟨hAbsSelf, hAbsModalSelf, hCreatures⟩ := hMod
-  have hSuppSelf := M.modalis.abs_impl_supp (M.vult M.deus M.deus) hAbsModalSelf
+  obtain ⟨hAbsSelf, hSuppSelf, hCreatures⟩ := hMod
   have hCr : ∀ x : M.U, x ≠ M.deus → M.ens x →
       ¬ M.necessariumAbsVolendi M.deus x ∧
+      ¬ M.modalis.necessariumAbsolute (M.vult M.deus x) ∧
       (M.vult M.deus x →
         M.necessariumExSuppVolendi M.deus x ∧
+        M.modalis.necessariumExSuppositione (M.vult M.deus x) ∧
         M.modalis.possibile (M.vult M.deus x)) := by
     intro x hNe hEns
-    obtain ⟨hNotAbs, hImp⟩ := hCreatures x hNe hEns
-    refine ⟨hNotAbs, fun hV => ?_⟩
+    obtain ⟨hNotAbs, hNotAbsMod, hImp⟩ := hCreatures x hNe hEns
+    refine ⟨hNotAbs, hNotAbsMod, fun hV => ?_⟩
     obtain ⟨hSupp, hSuppM⟩ := hImp hV
-    exact ⟨hSupp, M.ip.bridge_IP_0192_modalis hIP.2.1 M.modalis (M.vult M.deus x) hSuppM⟩
+    exact ⟨hSupp, hSuppM, M.ip.bridge_IP_0192_modalis hIP.2.1 M.modalis (M.vult M.deus x) hSuppM⟩
   have h6 := hDisp.2.2.2.2 .I_q19_a3 .res6 .obj6 .distinguishedSecundumQuid (by simp [disputatioOf])
   exact ⟨hAbsSelf, hSuppSelf, hCr, h6⟩
 

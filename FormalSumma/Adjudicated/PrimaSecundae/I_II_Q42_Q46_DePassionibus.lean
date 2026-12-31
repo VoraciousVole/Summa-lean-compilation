@@ -591,9 +591,9 @@ def Thesis_I_II_q44_a2 (M : I_II_Q42_Q46_DePassionibusState) : Prop :=
   ¬ M.timorConsiliativusQual.simpliciter () ∧
   M.timorConsiliativusQual.secundumQuid .sollicitudoQuaerendiConsilium ()
 
-/-- Doctrinal theses of `I-II.q44.a3`: Inward contraction cools outer limbs, producing lack of motive control and trembling. -/
+/-- Doctrinal theses of `I-II.q44.a3`: Fear's failure of motive control and trembling are unconditional, while the 13th-century Galenic cooling mechanism (`contractioFrigidatExteriora`) is gated on `PhysicalCosmology.elementaQuattuorLocusNat` (`IP-PHYS-0421`). -/
 def Thesis_I_II_q44_a3 (M : I_II_Q42_Q46_DePassionibusState) : Prop :=
-  M.contractioFrigidatExteriora ∧
+  (∀ C : PhysicalCosmology, C.elementaQuattuorLocusNat → M.contractioFrigidatExteriora) ∧
   M.tremorExDefectuVirtutisMotivis ∧
   ¬ M.timorStabilitMembraExteriora
 
@@ -1033,7 +1033,7 @@ theorem thm_I_II_q44_a2 (M : I_II_Q42_Q46_DePassionibusState) (hB : RespondeoBod
 @english_summary "Inward contraction in fear cools outer bodily members, causing failure of motive control and involuntary trembling (IP-0423). Non-bijective Disputatio: 3 OBJ, 2 RES (RES_1->OBJ_1, RES_2->OBJ_3), DirectResp: OBJ_2."
 -/
 theorem thm_I_II_q44_a3 (M : I_II_Q42_Q46_DePassionibusState) (hB : RespondeoBody M) :
-    M.contractioFrigidatExteriora ∧
+    (∀ C : PhysicalCosmology, C.elementaQuattuorLocusNat → M.contractioFrigidatExteriora) ∧
     M.tremorExDefectuVirtutisMotivis ∧
     ¬ M.timorStabilitMembraExteriora ∧
     GenusActus.actusHumanus ≠ GenusActus.actusHominis ∧

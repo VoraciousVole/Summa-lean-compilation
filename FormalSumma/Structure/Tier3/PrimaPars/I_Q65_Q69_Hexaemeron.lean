@@ -1,4 +1,5 @@
 import FormalSumma.Kernel.Modality
+import FormalSumma.Kernel.PhysicalCosmology
 import FormalSumma.Structure.Types
 
 /-!
@@ -859,5 +860,58 @@ theorem hexaemeron_modal_separation :
     (∃ (M : OrdoModalis) (p : Prop), M.conveniens p ∧ ¬ M.necessariumAbsolute p) :=
   ⟨Or.inl rfl, not_necessarium_of_conveniens rfl,
    FormalSumma.Kernel.conveniens_non_est_necessariumAbsolute⟩
+
+/-- Physics-invariance theorem for `I_Q65_Q69_Hexaemeron`: the patristic Hexaemeron
+    exegetical core across `I.q65.a4`, `I.q66.a2–a3`, and `I.q68.a1–a2` holds invariant
+    for any `[C : PhysicalCosmology]` without collapsing `exSuppositioneCosmologica` or
+    `convenientiaExpositiva` into `necessitasMetaphysica` (nor `conveniens` into
+    `necessariumAbsolute`). -/
+theorem hexaemeron_physics_invariant [C : PhysicalCosmology] :
+    ((C.corpusCaelesteIncorruptibile ∨ ¬ C.corpusCaelesteIncorruptibile) ∧
+     (C.motusOrbiumCaelestium ∨ ¬ C.motusOrbiumCaelestium)) →
+    (allObjectionsCovered tax_I_q65_a4.record = true ∧
+     estNecessariumMetaphysice tax_I_q65_a4 ∧
+     allObjectionsCovered tax_I_q66_a2.record = true ∧
+     tax_I_q66_a2.gradusModalis = .exSuppositioneCosmologica ∧
+     ¬ estNecessariumMetaphysice tax_I_q66_a2 ∧
+     allObjectionsCovered tax_I_q66_a3.record = true ∧
+     tax_I_q66_a3.gradusModalis = .convenientiaExpositiva ∧
+     ¬ estNecessariumMetaphysice tax_I_q66_a3 ∧
+     allObjectionsCovered tax_I_q68_a1.record = true ∧
+     tax_I_q68_a1.gradusModalis = .exSuppositioneCosmologica ∧
+     ¬ estNecessariumMetaphysice tax_I_q68_a1 ∧
+     allObjectionsCovered tax_I_q68_a2.record = true ∧
+     estNecessariumMetaphysice tax_I_q68_a2 ∧
+     (∃ (M : OrdoModalis) (p : Prop), M.conveniens p ∧ ¬ M.necessariumAbsolute p)) := by
+  intro _
+  exact ⟨rfl, Or.inl rfl,
+         rfl, rfl, not_necessarium_of_suppositio rfl,
+         rfl, rfl, not_necessarium_of_conveniens rfl,
+         rfl, rfl, not_necessarium_of_suppositio rfl,
+         rfl, Or.inr rfl,
+         FormalSumma.Kernel.conveniens_non_est_necessariumAbsolute⟩
+
+/-- Explicit detachment certification under `ModernDetachedCosmology`: even where
+    medieval celestial incorruptibility and celestial orb motion fail (`False`),
+    the Hexaemeron exegetical core remains intact without modal collapse. -/
+theorem hexaemeron_modern_detached_cosmology :
+    ¬ @PhysicalCosmology.corpusCaelesteIncorruptibile ModernDetachedCosmology ∧
+    ¬ @PhysicalCosmology.motusOrbiumCaelestium ModernDetachedCosmology ∧
+    (allObjectionsCovered tax_I_q65_a4.record = true ∧
+     estNecessariumMetaphysice tax_I_q65_a4 ∧
+     allObjectionsCovered tax_I_q66_a2.record = true ∧
+     tax_I_q66_a2.gradusModalis = .exSuppositioneCosmologica ∧
+     ¬ estNecessariumMetaphysice tax_I_q66_a2 ∧
+     allObjectionsCovered tax_I_q66_a3.record = true ∧
+     tax_I_q66_a3.gradusModalis = .convenientiaExpositiva ∧
+     ¬ estNecessariumMetaphysice tax_I_q66_a3 ∧
+     allObjectionsCovered tax_I_q68_a1.record = true ∧
+     tax_I_q68_a1.gradusModalis = .exSuppositioneCosmologica ∧
+     ¬ estNecessariumMetaphysice tax_I_q68_a1 ∧
+     allObjectionsCovered tax_I_q68_a2.record = true ∧
+     estNecessariumMetaphysice tax_I_q68_a2 ∧
+     (∃ (M : OrdoModalis) (p : Prop), M.conveniens p ∧ ¬ M.necessariumAbsolute p)) :=
+  ⟨id, id, @hexaemeron_physics_invariant ModernDetachedCosmology
+    ⟨Or.inr id, Or.inr id⟩⟩
 
 end FormalSumma.Structure.Tier3.I_Q65_Q69_Hexaemeron

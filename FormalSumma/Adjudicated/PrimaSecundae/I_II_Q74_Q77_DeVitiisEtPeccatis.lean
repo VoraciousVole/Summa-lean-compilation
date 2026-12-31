@@ -3,6 +3,7 @@ import FormalSumma.Kernel.Distinctions
 import FormalSumma.Kernel.Metaphysics
 import FormalSumma.Kernel.Modality
 import FormalSumma.Kernel.ActionLaw
+import FormalSumma.Kernel.PhysicalCosmology
 import FormalSumma.ImplicitPremises.I_II_Q74_Q77_DeVitiisEtPeccatis
 
 /-!
@@ -980,5 +981,48 @@ theorem thm_cluster_all_26 (M : I_II_Q74_Q77_DeVitiisEtPeccatisState) (hB : Resp
    ⟨(thm_I_II_q77_a6 M hB).1, (thm_I_II_q77_a6 M hB).2.1⟩,
    ⟨(thm_I_II_q77_a7 M hB).1, (thm_I_II_q77_a7 M hB).2.1⟩,
    ⟨(thm_I_II_q77_a8 M hB).1, (thm_I_II_q77_a8 M hB).2.1⟩⟩
+
+/--
+Cosmology contrast witness (`IP-PHYS-0741`): 13th-century celestial-sphere and humoral-physics
+hypotheses hold under `AristotelianPtolemaicCosmology` and fail under `ModernDetachedCosmology`.
+-/
+theorem ip_phys_0741_cosmology_contrast
+    (P_hist : @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis AristotelianPtolemaicCosmology)
+    (P_mod  : @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis ModernDetachedCosmology) :
+    @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis.ip_phys_0741_sphaerae_caelestes_et_humores_corporis
+      AristotelianPtolemaicCosmology P_hist ∧
+    ¬ @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis.ip_phys_0741_sphaerae_caelestes_et_humores_corporis
+      ModernDetachedCosmology P_mod := by
+  refine ⟨(@PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis.ip_phys_0741_iff_cosmologia
+            AristotelianPtolemaicCosmology P_hist).mpr ⟨trivial, trivial, trivial⟩, ?_⟩
+  intro h
+  exact ((@PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis.ip_phys_0741_iff_cosmologia
+    ModernDetachedCosmology P_mod).mp h).1
+
+/--
+Physics-invariance witness (`I-II.q77.a1`, `I-II.q77.a3`): `RespondeoBody` and the core
+moral-psychological theorems on passion as cause of sin hold identically under
+`AristotelianPtolemaicCosmology` and `ModernDetachedCosmology`, while `IP-PHYS-0741` separates them.
+-/
+theorem respondeoBody_physics_invariant
+    (M : I_II_Q74_Q77_DeVitiisEtPeccatisState) (hB : RespondeoBody M)
+    (P_hist : @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis AristotelianPtolemaicCosmology)
+    (P_mod  : @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis ModernDetachedCosmology) :
+    (∀ (_ : @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis AristotelianPtolemaicCosmology),
+        RespondeoBody M) ∧
+    (∀ (_ : @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis ModernDetachedCosmology),
+        RespondeoBody M) ∧
+    (¬ M.passioMovetVoluntatem.simpliciter () ∧
+      M.passioMovetVoluntatem.secundumQuid .indirectePerDistractionemEtApprehensionem () ∧
+      M.peccatumExPassioneEstExInfirmitate) ∧
+    (@PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis.ip_phys_0741_sphaerae_caelestes_et_humores_corporis
+       AristotelianPtolemaicCosmology P_hist ∧
+      ¬ @PhysicalCosmologyPremisesI_II_Q74_Q77_DeVitiisEtPeccatis.ip_phys_0741_sphaerae_caelestes_et_humores_corporis
+        ModernDetachedCosmology P_mod) := by
+  have h77_1 := thm_I_II_q77_a1 M hB
+  have h77_3 := thm_I_II_q77_a3 M hB
+  exact ⟨fun _ => hB, fun _ => hB,
+    ⟨h77_1.1, h77_1.2.2.1, h77_3.2.1⟩,
+    ip_phys_0741_cosmology_contrast P_hist P_mod⟩
 
 end FormalSumma.Adjudicated.I_II_Q74_Q77_DeVitiisEtPeccatis

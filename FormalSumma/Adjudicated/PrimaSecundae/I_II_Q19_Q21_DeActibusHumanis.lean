@@ -48,6 +48,12 @@ inductive ParsActusHumani where
   | actusExterior
   deriving DecidableEq, Repr
 
+/-- Twofold source of goodness/malice in the external act when compared to the interior will (`ST I-II, q. 20, a. 3`). -/
+inductive ModusBonitatisComparataeQ20A3 where
+  | bonitasExFineTantum
+  | bonitasExMateriaEtCircumstantiis
+  deriving DecidableEq, Repr
+
 /-- Foreseen / *per se* vs. unforeseen / *per accidens* consequences (`ST I-II, q. 20, a. 5`). -/
 inductive ModusEventusSequentis where
   | praecogitatusVelPerSe
@@ -122,6 +128,8 @@ structure I_II_Q19_Q21_DeActibusHumanisState where
   totaBonitasExteriorisExVoluntateSimpliciter : Prop
   bonitasExteriorisExFineTotaliterExVoluntate : Prop
   distinctioActusInteriorisEtExterioris : DistinctioReEtRatione ParsActusHumani
+  eademBonitasInteriorisEtExterioris : ModusBonitatisComparataeQ20A3 → Prop
+  bonitasExteriorisOrdinataAdIntentionem : Prop
   actusExteriorAdditExFinePerSe : Prop
   actusExteriorAdditPerfectionemExMateria : Prop
   eventusSequensAdditBonitatemVelMalitiam : ModusEventusSequentis → Prop
@@ -246,11 +254,14 @@ def clause_q20_a2 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
     M.bonitasExteriorisExFineTotaliterExVoluntate) ∧
   disputatio_3obj_refuted M "I-II.q20.a2"
 
-/-- `I-II.q20.a3` core doctrinal clause: hylomorphic moral unity (*idem re*) with natural distinction (*differens ratione*) (`IP-0194`). -/
+/-- `I-II.q20.a3` core doctrinal clause: single goodness when external act has goodness/malice solely from its ordering to the end (`bonitasExFineTantum`), vs. distinct goodness ordered to the will's intention when external act has goodness/malice according to matter and circumstances (`bonitasExMateriaEtCircumstantiis`), grounded in hylomorphic unity (`IP-0194`). -/
 def clause_q20_a3 (M : I_II_Q19_Q21_DeActibusHumanisState) : Prop :=
   (M.ip.ip_0194_unio_actus_interioris_et_exterioris_et_eventus →
     M.distinctioActusInteriorisEtExterioris.idemRe .actusInterior .actusExterior ∧
-    M.distinctioActusInteriorisEtExterioris.differensRatione .actusInterior .actusExterior) ∧
+    M.distinctioActusInteriorisEtExterioris.differensRatione .actusInterior .actusExterior ∧
+    M.eademBonitasInteriorisEtExterioris .bonitasExFineTantum ∧
+    ¬ M.eademBonitasInteriorisEtExterioris .bonitasExMateriaEtCircumstantiis ∧
+    M.bonitasExteriorisOrdinataAdIntentionem) ∧
   disputatio_3obj_refuted M "I-II.q20.a3"
 
 /-- `I-II.q20.a4` core doctrinal clause (non-bijective *Disputatio*): external act adds perfection ex materia (`IP-0194`). -/
@@ -539,17 +550,20 @@ theorem thm_I_II_q20_a2 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : Respondeo
 
 /--
 @provenance st_id="I-II.q20.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
-@latin_terms ["ActusHumanus", "IdemRe", "DifferensRatione"]
-@english_summary "The interior act of the will and the commanded external act form one composite moral act (idem re as form to matter) while differing conceptually in natural genus (differens ratione) (IP-0194). [RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_2:REFUTED_PREMISE; RES_3->OBJ_3:REFUTED_PREMISE]"
+@latin_terms ["ActusHumanus", "IdemRe", "DifferensRatione", "Intentio"]
+@english_summary "When the external act has goodness or malice solely from its ordering to the end (bonitasExFineTantum), interior and exterior acts have a single goodness; when considered in itself according to matter and circumstances (bonitasExMateriaEtCircumstantiis), the external act's goodness is distinct from the will's intention yet ordered to it (IP-0194). [RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_2:REFUTED_PREMISE; RES_3->OBJ_3:REFUTED_PREMISE]"
 -/
 theorem thm_I_II_q20_a3 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : RespondeoBody M) :
     M.distinctioActusInteriorisEtExterioris.idemRe .actusInterior .actusExterior ∧
     M.distinctioActusInteriorisEtExterioris.differensRatione .actusInterior .actusExterior ∧
+    M.eademBonitasInteriorisEtExterioris .bonitasExFineTantum ∧
+    ¬ M.eademBonitasInteriorisEtExterioris .bonitasExMateriaEtCircumstantiis ∧
+    M.bonitasExteriorisOrdinataAdIntentionem ∧
     disputatio_3obj_refuted M "I-II.q20.a3" := by
   have hIP := hB.1.2.2.2.1
   have ⟨hCore, hDisp⟩ := hB.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have ⟨hIdem, hDiff⟩ := hCore hIP
-  exact ⟨hIdem, hDiff, hDisp⟩
+  have ⟨hIdem, hDiff, hFin, hMat, hOrd⟩ := hCore hIP
+  exact ⟨hIdem, hDiff, hFin, hMat, hOrd, hDisp⟩
 
 /--
 @provenance st_id="I-II.q20.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -713,7 +727,10 @@ theorem thm_cluster_all_20 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : Respon
     (¬ M.totaBonitasExteriorisExVoluntateSimpliciter ∧
       M.bonitasExteriorisExFineTotaliterExVoluntate) ∧
     (M.distinctioActusInteriorisEtExterioris.idemRe .actusInterior .actusExterior ∧
-      M.distinctioActusInteriorisEtExterioris.differensRatione .actusInterior .actusExterior) ∧
+      M.distinctioActusInteriorisEtExterioris.differensRatione .actusInterior .actusExterior ∧
+      M.eademBonitasInteriorisEtExterioris .bonitasExFineTantum ∧
+      ¬ M.eademBonitasInteriorisEtExterioris .bonitasExMateriaEtCircumstantiis ∧
+      M.bonitasExteriorisOrdinataAdIntentionem) ∧
     (¬ M.actusExteriorAdditExFinePerSe ∧
       M.actusExteriorAdditPerfectionemExMateria) ∧
     (M.eventusSequensAdditBonitatemVelMalitiam .praecogitatusVelPerSe ∧
@@ -738,7 +755,9 @@ theorem thm_cluster_all_20 (M : I_II_Q19_Q21_DeActibusHumanisState) (hB : Respon
          ⟨(thm_I_II_q19_a10 M hB).1, (thm_I_II_q19_a10 M hB).2.1⟩,
          (thm_I_II_q20_a1 M hB).2.2.1,
          ⟨(thm_I_II_q20_a2 M hB).1, (thm_I_II_q20_a2 M hB).2.1⟩,
-         ⟨(thm_I_II_q20_a3 M hB).1, (thm_I_II_q20_a3 M hB).2.1⟩,
+         ⟨(thm_I_II_q20_a3 M hB).1, (thm_I_II_q20_a3 M hB).2.1,
+           (thm_I_II_q20_a3 M hB).2.2.1, (thm_I_II_q20_a3 M hB).2.2.2.1,
+           (thm_I_II_q20_a3 M hB).2.2.2.2.1⟩,
          ⟨(thm_I_II_q20_a4 M hB).1, (thm_I_II_q20_a4 M hB).2.1⟩,
          ⟨(thm_I_II_q20_a5 M hB).1, (thm_I_II_q20_a5 M hB).2.1⟩,
          ⟨(thm_I_II_q20_a6 M hB).1, (thm_I_II_q20_a6 M hB).2.1⟩,

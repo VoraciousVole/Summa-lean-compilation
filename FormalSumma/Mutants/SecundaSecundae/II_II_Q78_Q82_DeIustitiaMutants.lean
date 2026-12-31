@@ -63,6 +63,8 @@ private def baseState : II_II_Q78_Q82_DeIustitiaState where
     | .pretiumPecuniaMensurabileExPacto  => False
     | .donumGratuitumSineObligatione     => True
     | .benevolentiaNonMensurabilisPecunia => True
+  compensatioDamniEmergentisLicita := True
+  pactumDeLucroCessanteLicitum := False
   teneturRestituereSortemUsurariam := True
   lucrumExPecuniaEstFructusIndustriae := True
   teneturRestituereLucrumIndustriaeDePecunia := False
@@ -367,5 +369,23 @@ theorem MUT_DisputatioBijectiveCollapse_counterfeit_sat :
   }
   have hMut : MUT_DisputatioBijectiveCollapse M_counter := Or.inl id
   exact ⟨M_counter, hMut, fun hB => MUT_DisputatioBijectiveCollapse_refuted M_counter hB hMut⟩
+
+/-- `ST II-II, q. 78, a. 2, ad 1`: Claims contracting to sell probable foregone gain (*lucrum cessans*) is lawful. -/
+def OBJ_q78_a2_LucrumCessansLicitum (M : II_II_Q78_Q82_DeIustitiaState) : Prop :=
+  M.pactumDeLucroCessanteLicitum
+
+theorem OBJ_q78_a2_LucrumCessansLicitum_refuted :
+    ∀ M, RespondeoBody M → ¬ OBJ_q78_a2_LucrumCessansLicitum M := by
+  intro M hB hM
+  exact (thm_II_II_q78_a2 M hB).2.2.2.2.2.2.2.2.2.1 hM
+
+theorem OBJ_q78_a2_LucrumCessansLicitum_counterfeit_sat :
+    ∃ M_counter, OBJ_q78_a2_LucrumCessansLicitum M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_counter : II_II_Q78_Q82_DeIustitiaState := {
+    baseState with
+    pactumDeLucroCessanteLicitum := True
+  }
+  have hMut : OBJ_q78_a2_LucrumCessansLicitum M_counter := trivial
+  exact ⟨M_counter, hMut, fun hB => OBJ_q78_a2_LucrumCessansLicitum_refuted M_counter hB hMut⟩
 
 end FormalSumma.Mutants.II_II_Q78_Q82_DeIustitiaMutants

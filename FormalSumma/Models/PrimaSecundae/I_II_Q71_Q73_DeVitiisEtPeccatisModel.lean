@@ -120,6 +120,14 @@ def witnessOntologiaDignitatisDivinae : OntologiaPrima Unit where
   inhaerens_actualis     := fun _ h => omega0Ontologia.inhaerens_actualis .deusActusPurus h
   species_sine_subiecto  := fun _ h => omega0Ontologia.species_sine_subiecto .deusActusPurus h
 
+/-- Concrete relational carrier type grounded in `Ω₀` for vice/act, harm/intention, and person/deliberation predicates. -/
+inductive CarrierQ71Q73 where
+  | persona (a : RationalAgentState)
+  | habitusVitii (a : RationalAgentState)
+  | actusPeccati (a : RationalAgentState) (deliberate : Bool)
+  | nocumentum (rel : RelatioNocumenti)
+  deriving DecidableEq, Repr
+
 /--
 @non_trivial_witness
 Canonical `Ω₀`-grounded witness state instantiating `I_II_Q71_Q73_DeVitiisEtPeccatisState`
@@ -127,6 +135,7 @@ using `petrusViator`, `paulusViator`, `stepActus`, `omega0Ontologia`, and `defau
 -/
 def witnessState : I_II_Q71_Q73_DeVitiisEtPeccatisState where
   ip := defaultIP
+  U := CarrierQ71Q73
   ordoModalis := witnessOrdoModalis
   disputatioEdge := witnessDisputatioEdge
   -- Q71 aa. 1-6: Nature of vice and sin
@@ -150,12 +159,26 @@ def witnessState : I_II_Q71_Q73_DeVitiisEtPeccatisState where
     petrusViator.graceAndHabits.acquiredJustice = true
   actusVitiosusPeiorVitioSimpliciter :=
     (stepActus petrusViator false true).graceAndHabits.sanctifyingGrace = false
+  estVitium := fun u => match u with
+    | .habitusVitii a => a ∈ Ω₀.agents
+    | _ => False
+  estActusPeccati := fun u => match u with
+    | .actusPeccati a _ => a ∈ Ω₀.agents
+    | _ => False
+  actusVitiiEiusdem := fun a v =>
+    ∃ ag ∈ Ω₀.agents, (a = .actusPeccati ag true ∨ a = .actusPeccati ag false) ∧ v = .habitusVitii ag
   vitiumPeiusActu := {
     simpliciter := fun _ => petrusViator = paulusViator
-    secundumQuid := fun r _ => match r with
+    secundumQuid := fun r p => match r with
       | .inActuEtPerfectione => petrusViator = paulusViator
-      | .inPermanentiDispositione => paulusViator.graceAndHabits.acquiredJustice = false
-      | .inInclinationeAdMalum => paulusViator.graceAndHabits.charity = false
+      | .inPermanentiDispositione =>
+          ∃ ag ∈ Ω₀.agents, p.1 = .habitusVitii ag ∧
+            (p.2 = .actusPeccati ag true ∨ p.2 = .actusPeccati ag false) ∧
+            paulusViator.graceAndHabits.acquiredJustice = false
+      | .inInclinationeAdMalum =>
+          ∃ ag ∈ Ω₀.agents, p.1 = .habitusVitii ag ∧
+            (p.2 = .actusPeccati ag true ∨ p.2 = .actusPeccati ag false) ∧
+            paulusViator.graceAndHabits.charity = false
   }
   simulCumVirtute := {
     simpliciter := fun m => m = .infusus ∧ petrusViator = paulusViator
@@ -306,9 +329,18 @@ def witnessState : I_II_Q71_Q73_DeVitiisEtPeccatisState where
   nocumentumAggravat := fun r => r ≠ .necPraevisumNecIntentumPerAccidens
   nocumentumPraevisumDirecte :=
     RespectusNocumenti.directe ≠ RespectusNocumenti.indirecte
+  estNocumentum := fun u => match u with
+    | .nocumentum _ => True
+    | _ => False
+  intentioNocumenti := fun _ n => n = .nocumentum .praevisumEtIntentum
+  relatioNocumentiDe := fun n _ => match n with
+    | .nocumentum r => r
+    | _ => .necPraevisumNecIntentumPerAccidens
   nocumentumImprovPerSe := {
     simpliciter  := fun _ => petrusViator = paulusViator
-    secundumQuid := fun r _ => r = .indirecte
+    secundumQuid := fun r p => match r with
+      | .directe   => p.1 = .nocumentum .praevisumEtIntentum ∨ p.1 = .nocumentum .praevisumNonIntentum
+      | .indirecte => p.1 = .nocumentum .necPraevisumNecIntentumPerSe
   }
   relatioIustitiaeOffensae := {
     ipsaResIusta := fun _ => petrusViator.graceAndHabits.acquiredJustice = true
@@ -321,9 +353,15 @@ def witnessState : I_II_Q71_Q73_DeVitiisEtPeccatisState where
   personaInQuamUtObiectum := petrusViator.personId ≠ paulusViator.personId
   dignitasVelVinculumPersonaeOffensaeAggravat :=
     omega0Ontologia.gradus .deusActusPurus ≠ omega0Ontologia.gradus (.homo paulusViator)
+  personaPeccans := fun p s =>
+    ∃ a ∈ Ω₀.agents, ∃ d : Bool, p = .persona a ∧ s = .actusPeccati a d
+  exDeliberationePeccans := fun s =>
+    ∃ a ∈ Ω₀.agents, s = .actusPeccati a true
   personaPeccansAggravat := {
     simpliciter  := fun _ => petrusViator = paulusViator
-    secundumQuid := fun r _ => r = .exDeliberatione
+    secundumQuid := fun r p => match r with
+      | .exDeliberatione        => ∃ a ∈ Ω₀.agents, p.2 = .actusPeccati a true
+      | .exSubreptionePassionis => petrusViator = paulusViator
   }
   aggravatioExObligationeGratitudineEtScandalo :=
     petrusViator.characters.orders = some .presbyter ∧ paulusViator.characters.orders = none
@@ -339,8 +377,13 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
       refine ⟨fun _ => ⟨by dsimp [witnessState]; decide, by dsimp [witnessState]; decide, rfl, rfl⟩,
               ⟨rfl, rfl, rfl, rfl⟩⟩
     · -- q71.a3
-      refine ⟨fun _ => ⟨rfl, rfl, omega0_non_trivial_agents, omega0_non_trivial_agents, rfl, rfl⟩,
-              rfl, rfl, rfl⟩
+      refine ⟨fun _ => ?_, rfl, rfl, rfl⟩
+      dsimp only [witnessState]
+      refine ⟨rfl, rfl, ⟨.habitusVitii petrusViator, .actusPeccati petrusViator true,
+        by simp [Ω₀], by simp [Ω₀], ⟨petrusViator, by simp [Ω₀], Or.inl rfl, rfl⟩⟩, ?_⟩
+      rintro v a _ _ ⟨ag, hag, ha, rfl⟩
+      exact ⟨omega0_non_trivial_agents, omega0_non_trivial_agents,
+        ⟨ag, hag, rfl, ha, rfl⟩, ⟨ag, hag, rfl, ha, rfl⟩⟩
     · -- q71.a4
       refine ⟨fun _ => ⟨fun h => omega0_non_trivial_agents h.2,
                         omega0_non_trivial_agents,
@@ -434,22 +477,43 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
       refine ⟨fun _ => ⟨rfl, rfl, rfl, fun h => ModusCircumstantiae.noConfusion h⟩,
               ⟨rfl, rfl, rfl⟩⟩
     · -- q73.a8
-      refine ⟨fun _ => ⟨fun h => RelatioNocumenti.noConfusion h,
-                        fun h => RelatioNocumenti.noConfusion h,
-                        fun h => RelatioNocumenti.noConfusion h,
-                        fun h => h rfl,
-                        fun h => RespectusNocumenti.noConfusion h,
-                        omega0_non_trivial_agents,
-                        rfl⟩,
-              rfl, rfl, rfl⟩
+      refine ⟨fun _ => ?_, rfl, rfl, rfl⟩
+      dsimp only [witnessState]
+      refine ⟨fun h => RelatioNocumenti.noConfusion h,
+              fun h => RelatioNocumenti.noConfusion h,
+              fun h => RelatioNocumenti.noConfusion h,
+              fun h => h rfl,
+              fun h => RespectusNocumenti.noConfusion h,
+              ⟨.nocumentum .necPraevisumNecIntentumPerSe, .actusPeccati petrusViator true,
+                trivial, by simp [Ω₀], rfl⟩,
+              ?_⟩
+      intro n s hn _
+      cases n with
+      | persona _ | habitusVitii _ | actusPeccati _ _ => exact False.elim hn
+      | nocumentum rel =>
+        refine ⟨fun hr => congrArg CarrierQ71Q73.nocumentum hr, fun hr => ?_, fun hr => ?_⟩
+        · rcases hr with hr | hr
+          · exact Or.inl (congrArg CarrierQ71Q73.nocumentum hr)
+          · exact Or.inr (congrArg CarrierQ71Q73.nocumentum hr)
+        · exact ⟨omega0_non_trivial_agents, congrArg CarrierQ71Q73.nocumentum hr⟩
     · -- q73.a9
       refine ⟨fun _ => ⟨rfl, omega0_non_trivial_agents,
                         by dsimp [witnessState]; decide,
                         fun h => GradusEntis.noConfusion h⟩,
               ⟨rfl, rfl, rfl⟩⟩
     · -- q73.a10
-      refine ⟨fun _ => ⟨omega0_non_trivial_agents, rfl, ⟨rfl, rfl⟩,
-                        fun h => RespectusDeliberationis.noConfusion h⟩,
-              ⟨rfl, rfl, rfl⟩⟩
+      refine ⟨fun _ => ?_, ⟨rfl, rfl, rfl⟩⟩
+      dsimp only [witnessState]
+      refine ⟨⟨.persona petrusViator, .actusPeccati petrusViator true,
+        ⟨petrusViator, by simp [Ω₀], true, rfl, rfl⟩,
+        ⟨petrusViator, by simp [Ω₀], rfl⟩⟩,
+        ⟨rfl, rfl⟩, ?_⟩
+      rintro p s ⟨a, ha, d, rfl, rfl⟩
+      refine ⟨omega0_non_trivial_agents, ?_, ?_⟩
+      · rintro ⟨a', _, hEq⟩
+        cases hEq
+        exact ⟨a, ha, rfl⟩
+      · intro _
+        exact omega0_non_trivial_agents
 
 end FormalSumma.Models.I_II_Q71_Q73_DeVitiisEtPeccatisModel

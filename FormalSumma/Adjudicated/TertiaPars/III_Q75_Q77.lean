@@ -317,6 +317,10 @@ def Body_III_q75_a5 (M : III_Q75_Q77State) : Prop :=
   M.deprehenditurSensu M.dimensioVini ∧
   M.predPraesentia.secundumQuid RespectusEucharisticus.quoadAccidentia M.dimensioPanis ∧
   M.ordoModalis.conveniens (M.accidentiaRemanentPost M.substantiaPanis) ∧
+  (∀ a : M.U, M.speciesSacramentalis a →
+    M.deprehenditurSensu a ∧
+    M.ontologia.gradus a = GradusEntis.speciesSacramentalisSineSubiecto ∧
+    ¬ M.ontologia.inhaerentiaActualis a) ∧
   M.respondeoHold id_III_q75_a5 ∧
   M.sedContraHold id_III_q75_a5 1 ∧
   M.nexusResolvit ⟨id_III_q75_a5, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -347,7 +351,7 @@ def Body_III_q75_a7 (M : III_Q75_Q77State) : Prop :=
   M.ratioInstantaneitatis RatioInstantaneitatis.exParteFormae ∧
   M.ratioInstantaneitatis RatioInstantaneitatis.exParteSubiecti ∧
   M.ratioInstantaneitatis RatioInstantaneitatis.exParteAgentisInfiniti ∧
-  ¬ M.predInstantaneitas.simpliciter M.sacramentum ∧
+  M.predInstantaneitas.simpliciter M.sacramentum ∧
   M.predInstantaneitas.secundumQuid RespectusEucharisticus.quoadTerminumInstantaneum M.sacramentum ∧
   ¬ M.predInstantaneitas.secundumQuid RespectusEucharisticus.quoadPronuntiationemVerborum M.sacramentum ∧
   M.respondeoHold id_III_q75_a7 ∧
@@ -660,6 +664,10 @@ theorem thm_III_q75_a5 (M : III_Q75_Q77State) (hB : RespondeoBody M) :
     M.deprehenditurSensu M.dimensioPanis ∧
     M.deprehenditurSensu M.dimensioVini ∧
     M.ordoModalis.possibile (M.accidentiaRemanentPost M.substantiaPanis) ∧
+    (∀ a : M.U, M.speciesSacramentalis a →
+      M.deprehenditurSensu a ∧
+      M.ontologia.gradus a = GradusEntis.speciesSacramentalisSineSubiecto ∧
+      ¬ M.ontologia.inhaerentiaActualis a) ∧
     M.respondeoHold id_III_q75_a5 ∧
     M.sedContraHold id_III_q75_a5 1 ∧
     M.nexusResolvit ⟨id_III_q75_a5, 3, none, ModusResolutionis.absorbedInRespondeo⟩ ∧
@@ -670,16 +678,16 @@ theorem thm_III_q75_a5 (M : III_Q75_Q77State) (hB : RespondeoBody M) :
     ¬ M.obiectioHold id_III_q75_a5 4 := by
   have hR := hB.2.1.1
   have hA := hB.2.1.2.2
-  have h := hB.2.2.2.2.2.2.1
-  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
-         M.ordoModalis.conv_impl_poss _ h.2.2.2.2.2.2.2.1,
-         h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
-         h.2.2.2.2.2.2.2.2.2.2.2.2.1,
-         h.2.2.2.2.2.2.2.2.2.2.2.2.2.2,
-         (hR id_III_q75_a5 1 1 h.2.2.2.2.2.2.2.2.2.2.1).2,
-         (hR id_III_q75_a5 2 2 h.2.2.2.2.2.2.2.2.2.2.2.1).2,
-         (hA id_III_q75_a5 3 h.2.2.2.2.2.2.2.2.2.2.2.2.1).2,
-         (hR id_III_q75_a5 4 3 h.2.2.2.2.2.2.2.2.2.2.2.2.2.1).2⟩
+  rcases hB.2.2.2.2.2.2.1 with
+    ⟨hPanR, hVinR, hAccPan, hAccVin, hSensPan, hSensVin, _hPred, hConv, hSpec,
+     hResp, hSC, e1, e2, e3, e4, hNoAd3⟩
+  exact ⟨hPanR, hVinR, hAccPan, hAccVin, hSensPan, hSensVin,
+         M.ordoModalis.conv_impl_poss _ hConv, hSpec,
+         hResp, hSC, e3, hNoAd3,
+         (hR id_III_q75_a5 1 1 e1).2,
+         (hR id_III_q75_a5 2 2 e2).2,
+         (hA id_III_q75_a5 3 e3).2,
+         (hR id_III_q75_a5 4 3 e4).2⟩
 
 /--
 @provenance st_id="III.q75.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S4_SACRAMENTAL
@@ -718,8 +726,8 @@ theorem thm_III_q75_a7 (M : III_Q75_Q77State) (hB : RespondeoBody M) :
     M.ratioInstantaneitatis RatioInstantaneitatis.exParteFormae ∧
     M.ratioInstantaneitatis RatioInstantaneitatis.exParteSubiecti ∧
     M.ratioInstantaneitatis RatioInstantaneitatis.exParteAgentisInfiniti ∧
-    (¬ M.predInstantaneitas.simpliciter M.sacramentum ∧
-     M.predInstantaneitas.secundumQuid RespectusEucharisticus.quoadTerminumInstantaneum M.sacramentum) ∧
+    M.predInstantaneitas.simpliciter M.sacramentum ∧
+    M.predInstantaneitas.secundumQuid RespectusEucharisticus.quoadTerminumInstantaneum M.sacramentum ∧
     ¬ M.predInstantaneitas.secundumQuid RespectusEucharisticus.quoadPronuntiationemVerborum M.sacramentum ∧
     M.sedContraHold id_III_q75_a7 1 ∧
     ¬ M.obiectioHold id_III_q75_a7 1 ∧
@@ -728,14 +736,13 @@ theorem thm_III_q75_a7 (M : III_Q75_Q77State) (hB : RespondeoBody M) :
   have hIP1 := hB.1.1
   have hR := hB.2.1.1
   have hD := hB.2.1.2.1
-  have h := hB.2.2.2.2.2.2.2.2.1
-  exact ⟨h.1, h.2.1, hIP1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1,
-         distinguo_simpliciter_secundumQuid M.predInstantaneitas M.sacramentum
-           RespectusEucharisticus.quoadTerminumInstantaneum h.2.2.2.2.2.1 h.2.2.2.2.2.2.1,
-         h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
-         (hD id_III_q75_a7 1 1 h.2.2.2.2.2.2.2.2.2.2.1).2,
-         (hR id_III_q75_a7 2 2 h.2.2.2.2.2.2.2.2.2.2.2.1).2,
-         (hR id_III_q75_a7 3 3 h.2.2.2.2.2.2.2.2.2.2.2.2).2⟩
+  rcases hB.2.2.2.2.2.2.2.2.1 with
+    ⟨hInst, hNotSucc, hRF, hRS, hRA, hSimp, hTerm, hNotPron, _hResp, hSC, e1, e2, e3⟩
+  exact ⟨hInst, hNotSucc, hIP1, hRF, hRS, hRA,
+         hSimp, hTerm, hNotPron, hSC,
+         (hD id_III_q75_a7 1 1 e1).2,
+         (hR id_III_q75_a7 2 2 e2).2,
+         (hR id_III_q75_a7 3 3 e3).2⟩
 
 /--
 @provenance st_id="III.q75.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S4_SACRAMENTAL
@@ -1063,22 +1070,19 @@ theorem landmark_disputatio_III_q75_a5_OBJ3_absorpta
     ¬ M.obiectioHold id_III_q75_a5 4 := by
   have hR := hB.2.1.1
   have h5 := thm_III_q75_a5 M hB
-  have hb := hB.2.2.2.2.2.2.1
-  have e1 := hb.2.2.2.2.2.2.2.2.2.2.1
-  have e2 := hb.2.2.2.2.2.2.2.2.2.2.2.1
-  have e3 := hb.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have e4 := hb.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  rcases hB.2.2.2.2.2.2.1 with
+    ⟨_, _, _, _, _, _, _, _, _, _, _, e1, e2, e3, e4, _⟩
   exact ⟨h5.1, h5.2.1, h5.2.2.2.2.1, h5.2.2.2.2.2.1,
          e1, e2, e3, e4,
-         h5.2.2.2.2.2.2.2.2.2.2.1,
-         h5.2.2.2.2.2.2.2.1,
+         h5.2.2.2.2.2.2.2.2.2.2.2.1,
+         h5.2.2.2.2.2.2.2.2.1,
          (hR id_III_q75_a5 1 1 e1).1,
          (hR id_III_q75_a5 2 2 e2).1,
          (hR id_III_q75_a5 4 3 e4).1,
-         h5.2.2.2.2.2.2.2.2.2.2.2.1,
          h5.2.2.2.2.2.2.2.2.2.2.2.2.1,
          h5.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
-         h5.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+         h5.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+         h5.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
 /-- **Landmark Theorem 3 (`III.q77.a1–a2`)**: Eucharistic accidents are sustained *divinitus
 sine subiecto* via `AptitudoAdSubiectum` (`IP-402`, `Kernel.species_retinet_aptitudinem`) and
@@ -1155,7 +1159,7 @@ theorem doctrina_III_Q75_Q77_completa (M : III_Q75_Q77State) (hB : RespondeoBody
   ⟨(thm_III_q75_a4 M hB).1,
    (thm_III_q75_a4 M hB).2.1,
    (thm_III_q75_a7 M hB).1,
-   (thm_III_q75_a5 M hB).2.2.2.2.2.2.2.2.2.1,
+   (thm_III_q75_a5 M hB).2.2.2.2.2.2.2.2.2.2.1,
    (thm_III_q77_a1 M hB).2.1,
    (thm_III_q77_a7 M hB).2.2.2.1,
    hB.1⟩

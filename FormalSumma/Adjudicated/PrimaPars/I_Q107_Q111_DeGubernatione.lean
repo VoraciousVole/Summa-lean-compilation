@@ -853,12 +853,13 @@ def Core_I_q111_a3 (M : I_Q107_Q111_DeGubernationeState) : Prop :=
   M.commixtioSpiritusPerEffectumNonEssentiam ∧
   ¬ M.angelusBonusEstCausaDeceptionis
 
-/-- Core Thomistic doctrine for `I.q111.a4`. -/
+/-- Core Thomistic doctrine for `I.q111.a4` (Galenic humoral physiology gated behind `PhysicalCosmology`). -/
 def Core_I_q111_a4 (M : I_Q107_Q111_DeGubernationeState) : Prop :=
   M.angelusImmutatSensum .abExterioriSensibile ∧
-  M.angelusImmutatSensum .abInterioriSpiritusEtHumores ∧
+  (∀ C : PhysicalCosmology, C.elementaQuattuorLocusNat →
+    M.angelusImmutatSensum .abInterioriSpiritusEtHumores ∧
+    M.immutatioSensusAbInterioriSpiritus) ∧
   M.immutatioSensusAbExterioriSensibile ∧
-  M.immutatioSensusAbInterioriSpiritus ∧
   ¬ M.angelusImmutatSensumPraeterTotamCreat ∧
   M.angelusImmutatSensumPraeterParticNaturam
 
@@ -1488,19 +1489,53 @@ theorem thm_I_q111_a3 (M : I_Q107_Q111_DeGubernationeState) (hB : RespondeoBody 
 -/
 theorem thm_I_q111_a4 (M : I_Q107_Q111_DeGubernationeState) (hB : RespondeoBody M) :
     M.angelusImmutatSensum .abExterioriSensibile ∧
-    M.angelusImmutatSensum .abInterioriSpiritusEtHumores ∧
+    (∀ C : PhysicalCosmology, C.elementaQuattuorLocusNat →
+      M.angelusImmutatSensum .abInterioriSpiritusEtHumores ∧
+      M.immutatioSensusAbInterioriSpiritus) ∧
     M.immutatioSensusAbExterioriSensibile ∧
-    M.immutatioSensusAbInterioriSpiritus ∧
     ¬ M.angelusImmutatSensumPraeterTotamCreat ∧
     M.angelusImmutatSensumPraeterParticNaturam ∧
     M.ip.ip_1075_conversio_ad_phantasmata_et_immunitas_intima_voluntatis ∧
     M.disputatioCounts .I_q111_a4 = (3, 1, 3) := by
   obtain ⟨hIP, hDisp, _, _, _, _, hQ111⟩ := hB
   obtain ⟨_, _, _, hA4⟩ := hQ111
-  obtain ⟨hExt, hInt, hAbExt, hAbInt, hNotTot, hPart⟩ := hA4
+  obtain ⟨hExt, hIntPhys, hAbExt, hNotTot, hPart⟩ := hA4
   have hCnt := hDisp.1 .I_q111_a4
-  exact ⟨hExt, hInt, hAbExt, hAbInt, hNotTot, hPart, hIP.2.2.2.2,
+  exact ⟨hExt, hIntPhys, hAbExt, hNotTot, hPart, hIP.2.2.2.2,
     by simpa [disputatioOf] using hCnt⟩
+
+/-- Physics-invariance certification connecting `RespondeoBody` across `AristotelianPtolemaicCosmology`
+and `ModernDetachedCosmology`: under `AristotelianPtolemaicCosmology` (`elementaQuattuorLocusNat`),
+Galenic humoral sense-change follows from `RespondeoBody`, whereas under `ModernDetachedCosmology`,
+`IP-PHYS-1071` fails while angelic illumination and non-coercion of the intellect and will remain
+unconditionally invariant. -/
+theorem respondeoBody_physics_invariant (M : I_Q107_Q111_DeGubernationeState) (hB : RespondeoBody M) :
+    (@PhysicalCosmology.elementaQuattuorLocusNat AristotelianPtolemaicCosmology →
+      M.angelusImmutatSensum .abInterioriSpiritusEtHumores ∧
+      M.immutatioSensusAbInterioriSpiritus) ∧
+    (¬ @PhysicalCosmology.elementaQuattuorLocusNat ModernDetachedCosmology →
+      M.homoInferiorAngeloIlluminaturAbAngelo ∧
+      ¬ M.angelusImmutatVoluntatemAbInteriori ∧
+      ¬ M.voluntasNecessitaturAbAngelo ∧
+      M.voluntasSemperRemanetLibera) ∧
+    (M.homoInferiorAngeloIlluminaturAbAngelo ∧
+     ¬ M.angelusImmutatVoluntatemAbInteriori ∧
+     ¬ M.voluntasNecessitaturAbAngelo ∧
+     M.voluntasSemperRemanetLibera) ∧
+    @PhysicalCosmologyPremisesI_Q107_Q111_DeGubernatione.ip_phys_1071_corpora_caelestia_et_humores_elementorum
+      AristotelianPtolemaicCosmology historicalPhysIP ∧
+    ¬ @PhysicalCosmologyPremisesI_Q107_Q111_DeGubernatione.ip_phys_1071_corpora_caelestia_et_humores_elementorum
+      ModernDetachedCosmology detachedPhysIP := by
+  have h111_1 := thm_I_q111_a1 M hB
+  have h111_2 := thm_I_q111_a2 M hB
+  have h111_4 := thm_I_q111_a4 M hB
+  have hCore : M.homoInferiorAngeloIlluminaturAbAngelo ∧
+      ¬ M.angelusImmutatVoluntatemAbInteriori ∧
+      ¬ M.voluntasNecessitaturAbAngelo ∧
+      M.voluntasSemperRemanetLibera :=
+    ⟨h111_1.2.1, h111_2.2.1, h111_2.2.2.2.2.2.1, h111_2.2.2.2.2.2.2.1⟩
+  exact ⟨h111_4.2.1 AristotelianPtolemaicCosmology, fun _ => hCore, hCore,
+    ip_phys_1071_mutabilis.1, ip_phys_1071_mutabilis.2⟩
 
 /-- Physics-invariance witness confirming that the core metaphysical and governance doctrines of
 `ST I, qq. 107-111` (including flagged `I.q109.a2` and `I.q111.a4`) remain invariant whether

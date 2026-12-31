@@ -113,6 +113,8 @@ structure II_II_Q110_Q114_DeIustitiaState where
   omneMendaciumEstPeccatum                  : Prop
   mendaciumExGenereInIndebitamMateriamFertur : Prop
   finisBonusExcusatMendaciumAPeccato        : Prop
+  licetMentiriAdLiberandumAPericulo         : Prop
+  licetVeritatemOccultarePrudenter          : Prop
   -- a4: Whether every lie is a mortal sin
   mendaciumPerniciosumEstMortalePerSe       : Prop
   mendaciumIocosumEtOfficiosumVenialiaPerSe : Prop
@@ -329,7 +331,9 @@ def body_q110 (M : II_II_Q110_Q114_DeIustitiaState) : Prop :=
   (M.omneMendaciumEstPeccatum ∧
    M.mendaciumExGenereInIndebitamMateriamFertur ∧
    ¬ M.finisBonusExcusatMendaciumAPeccato ∧
-   M.causalitasMendaciiPerSe = .perSe) ∧
+   M.causalitasMendaciiPerSe = .perSe ∧
+   ¬ M.licetMentiriAdLiberandumAPericulo ∧
+   M.licetVeritatemOccultarePrudenter) ∧
   -- q110.a4: Not every lie is a mortal sin
   (M.mendaciumPerniciosumEstMortalePerSe ∧
    M.mendaciumIocosumEtOfficiosumVenialiaPerSe ∧
@@ -466,7 +470,7 @@ theorem thm_II_II_q110_a2 (M : II_II_Q110_Q114_DeIustitiaState) (hB : RespondeoB
 /--
 @provenance st_id="II-II.q110.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Mendacium", "PerSe", "PerAccidens", "Intentio"]
-@english_summary "Every lie is intrinsically a sin per se because words naturally signify mental concepts and speaking against one's mind bears on undue matter, so no good intention can make a lie lawful (IP-1102)."
+@english_summary "Every lie is intrinsically a sin per se because words naturally signify mental concepts and speaking against one's mind bears on undue matter, so no good intention can make a lie lawful—not even to rescue another from danger or death, whereas prudent concealment without falsehood remains lawful (ad 4, IP-1102)."
 -/
 theorem thm_II_II_q110_a3 (M : II_II_Q110_Q114_DeIustitiaState) (hB : RespondeoBody M) :
     M.ip.ip_1102_teleologia_signi_et_criterium_caritatis ∧
@@ -474,9 +478,11 @@ theorem thm_II_II_q110_a3 (M : II_II_Q110_Q114_DeIustitiaState) (hB : RespondeoB
     M.mendaciumExGenereInIndebitamMateriamFertur ∧
     ¬ M.finisBonusExcusatMendaciumAPeccato ∧
     M.causalitasMendaciiPerSe = .perSe ∧
+    ¬ M.licetMentiriAdLiberandumAPericulo ∧
+    M.licetVeritatemOccultarePrudenter ∧
     (CausalitasModus.perSe ≠ CausalitasModus.perAccidens) := by
-  rcases hB with ⟨⟨_, hip2, _⟩, ⟨_, _, ⟨h1, h2, h3, h4⟩, _⟩, _⟩
-  exact ⟨hip2, h1, h2, h3, h4, (M.ip.bridge_ip_1102_signum_et_caritas hip2).1⟩
+  rcases hB with ⟨⟨_, hip2, _⟩, ⟨_, _, ⟨h1, h2, h3, h4, hNonLib, hOcc⟩, _⟩, _⟩
+  exact ⟨hip2, h1, h2, h3, h4, hNonLib, hOcc, (M.ip.bridge_ip_1102_signum_et_caritas hip2).1⟩
 
 /--
 @provenance st_id="II-II.q110.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -758,6 +764,8 @@ def canonicalWitness : II_II_Q110_Q114_DeIustitiaState where
   omneMendaciumEstPeccatum := True
   mendaciumExGenereInIndebitamMateriamFertur := True
   finisBonusExcusatMendaciumAPeccato := False
+  licetMentiriAdLiberandumAPericulo := False
+  licetVeritatemOccultarePrudenter := True
   mendaciumPerniciosumEstMortalePerSe := True
   mendaciumIocosumEtOfficiosumVenialiaPerSe := True
   omneMendaciumEstPeccatumMortale := False

@@ -49,6 +49,37 @@ structure ImplicitPremisesII_II_Q59_Q63_DeIustitia where
       salvation, rather than absolute necessity (since the owner may remit the debt). -/
   ip0595_restitutio_dominium_salus : Prop
 
+  /-- Bridge rule tying `IP-0591` to `DistinctioReEtRatione` separating legal from particular injustice. -/
+  bridge_ip0591_illegalitas :
+    ip0591_illegalitas_bonum_commune →
+    ∃ D : DistinctioReEtRatione Ratio,
+      D.differensRatione (Ratio.mk "iniustitia legalis (illegalitas)") (Ratio.mk "iniustitia particularis")
+
+  /-- Bridge rule tying `IP-0592` to `CausalitasModus` (*per se* vs. *per accidens*) and `QualifiedPred` for *volenti non fit iniuria*. -/
+  bridge_ip0592_volenti :
+    ip0592_volenti_non_fit_iniuria →
+    CausalitasModus.perSe ≠ CausalitasModus.perAccidens ∧
+    (∃ (P : QualifiedPred Ratio CausalitasModus),
+      ¬ P.simpliciter (Ratio.mk "patiIniustumVolens") ∧
+      P.secundumQuid CausalitasModus.perAccidens (Ratio.mk "patiNocumentumVolens"))
+
+  /-- Bridge rule tying `IP-0593` to `SpeciesIuris` (`iusNaturale` vs. `iusPositivum`) and `DerivatioLegis` (*epikeia*). -/
+  bridge_ip0593_epikeia :
+    ip0593_epikeia_defectus_legis_universalis →
+    SpeciesIuris.iusNaturale ≠ SpeciesIuris.iusPositivum ∧
+    DerivatioLegis.conclusioExPrincipiis ≠ DerivatioLegis.determinatio
+
+  /-- Bridge rule tying `IP-0594` to `MediumVirtutis` (`mediumRei` vs. `mediumRationis`). -/
+  bridge_ip0594_commensurabilitas :
+    ip0594_commensurabilitas_medii_rei →
+    MediumVirtutis.mediumRei ≠ MediumVirtutis.mediumRationis
+
+  /-- Bridge rule tying `IP-0595` to `OrdoModalis` separation of suppositional vs. absolute necessity in restitution. -/
+  bridge_ip0595_restitutio :
+    ip0595_restitutio_dominium_salus →
+    (∀ (O : OrdoModalis) (p : Prop), O.necessariumExSuppositione p → O.possibile p) ∧
+    (∃ (O : OrdoModalis) (p : Prop), O.necessariumExSuppositione p ∧ ¬ O.necessariumAbsolute p)
+
 /-- Physical-cosmology isolation structure for `ST II-II, qq. 59-63`.
     PhysicalCosmology flagged `st_id`s: none (0 of 26 articles). -/
 structure PhysicalCosmologyPremisesII_II_Q59_Q63_DeIustitia [C : PhysicalCosmology] where

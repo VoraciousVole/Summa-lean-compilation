@@ -273,7 +273,7 @@ def witnessState : I_II_Q109_Q112_DeGratiaState where
 
 /-- Verification that `witnessState` satisfies every conjunct of `BodyQ109`. -/
 theorem witness_satisfies_q109 : BodyQ109 witnessState := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_,
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
           ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
           ?_, ?_, ?_, ?_, ?_, ?_,
           ?_, ?_, ?_, ?_, ?_, ?_,
@@ -290,6 +290,7 @@ theorem witness_satisfies_q109 : BodyQ109 witnessState := by
   · rfl
   · exact fun _ => rfl
   · exact fun _ _ => Iff.rfl
+  · exact fun _ h => h
   · rfl
   · exact fun h => h rfl
   · intro h; cases h

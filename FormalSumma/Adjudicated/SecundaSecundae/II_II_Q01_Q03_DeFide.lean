@@ -277,6 +277,7 @@ structure II_II_Q01_Q03_DeFideState where
   lexDivina                                        : Lex GenusPraecepti
   statusArticulationis                             : PerSeNotumStatus
   distinctioTriplexActus                           : DistinctioReEtRatione RelatioActusFidei
+  cognitioFidei                                    : CognitioMedium RespectusObiecti Ratio
   -- Explicit implicit-premise bundle (IP-0011 .. IP-0015)
   ip                                               : ImplicitPremisesII_II_Q01_Q03_DeFide
   -- Non-bijective Disputatio records
@@ -381,6 +382,7 @@ structure II_II_Q01_Q03_DeFideState where
   -- q2.a10: human reason preceding vs. following assent
   ratioDiminuitMeritum                             : OrdoRationisHumanae → Prop
   ratioPraecedensCompellensDiminuit                : Prop
+  refutatCredereSineRatione                        : Prop
   ratioConsequensAugetMeritum                      : Prop
   ratioConsequensExAmoreVeritatis                  : Prop
   -- q3.a1: confession as an exterior act of faith
@@ -414,7 +416,9 @@ def RespondeoBody (M : II_II_Q01_Q03_DeFideState) : Prop :=
   M.disputatio_q1_a1 = disputatio_II_II_q1_a1 ∧
   M.disputatio_q2_a2 = disputatio_II_II_q2_a2 ∧
   -- q1.a1
-  (M.ip.ip_0012_habitusPerRationemFormalem → M.obiectumFormaleEstVeritasPrimaRevelata) ∧
+  (M.cognitioFidei.quoIntelligitur = M.ratioFidei ∧
+    M.cognitioFidei.quodIntelligitur = .obiectumMateriale ∧
+    (M.ip.ip_0012_habitusPerRationemFormalem → M.obiectumFormaleEstVeritasPrimaRevelata)) ∧
   M.obiectumMaterialeInOrdineAdDeum ∧
   M.nihilSubFideNisiPerVeritatemPrimam ∧
   -- q1.a2
@@ -435,7 +439,7 @@ def RespondeoBody (M : II_II_Q01_Q03_DeFideState) : Prop :=
   M.visioBeataExcluditFidem ∧
   -- q1.a5
   M.scientiaExPrincipiisVisis ∧
-  M.perSeNotumDemonstrabileQuoadNos ∧
+  ¬ M.perSeNotumDemonstrabileQuoadNos ∧
   ¬ M.scitumEtCreditumSimulEodemSubiecto ∧
   ¬ M.ordoModalis.possibile M.scitumEtCreditumSimulEodemSubiecto ∧
   M.scitumEtCreditumInDiversisSubiectis ∧
@@ -534,7 +538,11 @@ def RespondeoBody (M : II_II_Q01_Q03_DeFideState) : Prop :=
   ¬ M.ratioDiminuitMeritum .consequensAssensum ∧
   M.ratioPraecedensCompellensDiminuit ∧
   M.ratioConsequensAugetMeritum ∧
-  M.ratioConsequensExAmoreVeritatis ∧
+  (M.refutatCredereSineRatione ∧
+    (M.refutatCredereSineRatione → M.ratioDiminuitMeritum .praecedensAssensum) ∧
+    M.ratioConsequensExAmoreVeritatis ∧
+    (M.ratioConsequensExAmoreVeritatis →
+      ¬ M.ratioDiminuitMeritum .consequensAssensum ∧ M.ratioConsequensAugetMeritum)) ∧
   -- q3.a1
   M.confessioEstActusExterior ∧
   ¬ M.confessioEstActusInteriorCredere ∧
@@ -586,10 +594,12 @@ theorem thm_II_II_q1_a1 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
     M.disputatio_q1_a1.numRes = 2 ∧
     2 ∈ M.disputatio_q1_a1.directRespObj ∧
     M.disputatio_q1_a1.isNonBijective ∧
-    nonBijectivaQ1A1 := by
+    nonBijectivaQ1A1 ∧
+    M.cognitioFidei.quoIntelligitur = M.ratioFidei ∧
+    M.cognitioFidei.quodIntelligitur = .obiectumMateriale := by
   have h12 := resp_ip_0012 hB
-  rcases hB with ⟨_, _, _, _, _, hD1, _, hFormImp, hMat, hSub, _⟩
-  refine ⟨hFormImp h12, hMat, hSub, ?_, ?_, ?_, ?_, ?_, nonBijectivaQ1A1_holds⟩
+  rcases hB with ⟨_, _, _, _, _, hD1, _, ⟨hQuo, hQuod, hFormImp⟩, hMat, hSub, _⟩
+  refine ⟨hFormImp h12, hMat, hSub, ?_, ?_, ?_, ?_, ?_, nonBijectivaQ1A1_holds, hQuo, hQuod⟩
   · rw [hD1]; rfl
   · rw [hD1]; rfl
   · rw [hD1]; rfl
@@ -646,11 +656,11 @@ theorem thm_II_II_q1_a4 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
 /--
 @provenance st_id="II-II.q1.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["Scientia", "Fides", "PerSe", "QuoadNos", "Simpliciter", "SecundumQuid", "Possibile"]
-@english_summary "Because demonstrative science proceeds from self-evident and seen principles, the same person cannot simultaneously know by science and believe by faith the same object, though across distinct subjects one may demonstrate what another believes."
+@english_summary "Because demonstrative science proceeds from undemonstrated self-evident principles (per se nota quoad nos), the same person cannot simultaneously know by science and believe by faith the same object, though across distinct subjects one may demonstrate what another believes."
 -/
 theorem thm_II_II_q1_a5 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
     M.scientiaExPrincipiisVisis ∧
-    M.perSeNotumDemonstrabileQuoadNos ∧
+    ¬ M.perSeNotumDemonstrabileQuoadNos ∧
     ¬ M.ordoModalis.possibile M.scitumEtCreditumSimulEodemSubiecto ∧
     (let P : QualifiedPred Unit RespectusScientiae :=
       { simpliciter := fun _ => M.scitumEtCreditumSimulEodemSubiecto
@@ -659,8 +669,8 @@ theorem thm_II_II_q1_a5 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
           | .idemSubiectumEodemTempore => M.scitumEtCreditumSimulEodemSubiecto
           | .diversaSubiecta => M.scitumEtCreditumInDiversisSubiectis }
      ¬ P.simpliciter () ∧ P.secundumQuid .diversaSubiecta ()) := by
-  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSci, hPSN, hNSC, hNPSC, hDiv, _⟩
-  refine ⟨hSci, hPSN, hNPSC, ?_⟩
+  rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hSci, hNPSN, hNSC, hNPSC, hDiv, _⟩
+  refine ⟨hSci, hNPSN, hNPSC, ?_⟩
   exact distinguo_simpliciter_secundumQuid
     { simpliciter := fun _ => M.scitumEtCreditumSimulEodemSubiecto
       secundumQuid := fun r _ =>
@@ -972,12 +982,13 @@ theorem thm_II_II_q2_a9 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
 theorem thm_II_II_q2_a10 (M : II_II_Q01_Q03_DeFideState) (hB : RespondeoBody M) :
     (∀ o : OrdoRationisHumanae, M.ratioDiminuitMeritum o ↔ o = .praecedensAssensum) ∧
     M.ratioPraecedensCompellensDiminuit ∧
+    M.refutatCredereSineRatione ∧
     M.ratioConsequensAugetMeritum ∧
     M.ratioConsequensExAmoreVeritatis := by
   rcases hB with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, _, _, _, _, _, hDimP, hNDimC, hComp, hAug, hAmor, _⟩
-  refine ⟨?_, hComp, hAug, hAmor⟩
+    _, _, _, _, _, _, _, _, _, _, _, _, _, hDimP, hNDimC, hComp, hAug, ⟨hRef, _, hAmor, _⟩, _⟩
+  refine ⟨?_, hComp, hRef, hAug, hAmor⟩
   intro o
   cases o
   · exact ⟨fun _ => rfl, fun _ => hDimP⟩

@@ -377,4 +377,32 @@ theorem OBJ_q110_a4_collapsed_disputatio_bijection_counterfeit_sat :
   have hMut : OBJ_q110_a4_collapsed_disputatio_bijection M_counter := ⟨rfl, .res1, rfl⟩
   exact ⟨M_counter, hMut, fun hB => OBJ_q110_a4_collapsed_disputatio_bijection_refuted M_counter hB hMut⟩
 
+/-! ### Mutant 8: Denying `q109a1_exemplumMotusCaelestis` Under Ptolemaic Celestial Motion (`I-II.q109.a1`) -/
+
+/--
+@provenance st_id="I-II.q109.a1" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["CorpusCaeleste", "MotusOrbiumCaelestium", "Motus"]
+@english_summary "Asserts AristotelianPtolemaicCosmology celestial motion while denying the gated exemplumMotusCaelestis clause."
+-/
+def MUT_q109_a1_celestial_example_denied_under_ptolemaic
+    (M : I_II_Q109_Q112_DeGratiaState) : Prop :=
+  @PhysicalCosmology.motusOrbiumCaelestium AristotelianPtolemaicCosmology ∧
+  ¬ M.q109a1_exemplumMotusCaelestis AristotelianPtolemaicCosmology
+
+theorem MUT_q109_a1_celestial_example_denied_under_ptolemaic_refuted :
+    ∀ M, RespondeoBody M → ¬ MUT_q109_a1_celestial_example_denied_under_ptolemaic M := by
+  intro M hB hM
+  exact hM.2 ((thm_I_II_q109_a1 M hB).2.2.2.2.2.2.2.1 AristotelianPtolemaicCosmology hM.1)
+
+theorem MUT_q109_a1_celestial_example_denied_under_ptolemaic_counterfeit_sat :
+    ∃ M_counter, MUT_q109_a1_celestial_example_denied_under_ptolemaic M_counter ∧
+      ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q109_Q112_DeGratiaState :=
+    { baseState with
+      q109a1_exemplumMotusCaelestis := fun _ => False }
+  have hMut : MUT_q109_a1_celestial_example_denied_under_ptolemaic M_counter :=
+    ⟨trivial, id⟩
+  exact ⟨M_counter, hMut,
+    fun hB => MUT_q109_a1_celestial_example_denied_under_ptolemaic_refuted M_counter hB hMut⟩
+
 end FormalSumma.Mutants.I_II_Q109_Q112_DeGratiaMutants

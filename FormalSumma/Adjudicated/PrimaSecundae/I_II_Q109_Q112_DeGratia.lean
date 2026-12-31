@@ -443,6 +443,8 @@ def BodyQ109 (M : I_II_Q109_Q112_DeGratiaState) : Prop :=
   (∀ c : PhysicalCosmology, M.q109a1_requiritMotumDivinum c) ∧
   (∀ c₁ c₂ : PhysicalCosmology,
     M.q109a1_requiritMotumDivinum c₁ ↔ M.q109a1_requiritMotumDivinum c₂) ∧
+  (∀ C : PhysicalCosmology,
+    C.motusOrbiumCaelestium → M.q109a1_exemplumMotusCaelestis C) ∧
   -- a.2
   M.q109a2_integra_bonumTotaleSineHabitu ∧
   ¬ M.q109a2_integra_bonumTotaleSineMotu ∧
@@ -625,14 +627,31 @@ theorem thm_I_II_q109_a1 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
     (∀ c : PhysicalCosmology, M.q109a1_requiritMotumDivinum c) ∧
     (M.q109a1_requiritMotumDivinum AristotelianPtolemaicCosmology ↔
       M.q109a1_requiritMotumDivinum ModernDetachedCosmology) ∧
+    (∀ C : PhysicalCosmology,
+      C.motusOrbiumCaelestium → M.q109a1_exemplumMotusCaelestis C) ∧
+    (∀ (P_hist : @PhysicalCosmologyPremisesI_II_Q109_Q112_DeGratia AristotelianPtolemaicCosmology)
+       (P_mod  : @PhysicalCosmologyPremisesI_II_Q109_Q112_DeGratia ModernDetachedCosmology),
+      @PhysicalCosmologyPremisesI_II_Q109_Q112_DeGratia.ip_phys_1091_corpus_caeleste_et_elementa_ignis_aqua
+        AristotelianPtolemaicCosmology P_hist ∧
+      ¬ @PhysicalCosmologyPremisesI_II_Q109_Q112_DeGratia.ip_phys_1091_corpus_caeleste_et_elementa_ignis_aqua
+        ModernDetachedCosmology P_mod ∧
+      M.q109a1_requiritMotumDivinum AristotelianPtolemaicCosmology ∧
+      M.q109a1_requiritMotumDivinum ModernDetachedCosmology) ∧
     (∀ {U : Type} (O : OntologiaPrima U) (g : U),
       O.gradus g = GradusEntis.actusPurusDeus →
       O.esseIdemCumEssentia g ∧ ¬ O.habetPotentiamPass g ∧ ¬ O.materiaPrima g) := by
   rcases hB with ⟨_, hIP, hQ109, _, _, _, _, _⟩
   have h1091 := M.ip.bridge_ip_1091_motio_et_status_viae hIP.1
-  rcases hQ109 with ⟨hLum, hNat, hNoMot, hNoSup, hSup, hMotAll, hInv, _⟩
-  exact ⟨hLum, hNat, hNoMot, hNoSup, hSup, hMotAll,
-    hInv AristotelianPtolemaicCosmology ModernDetachedCosmology, h1091.2⟩
+  rcases hQ109 with ⟨hLum, hNat, hNoMot, hNoSup, hSup, hMotAll, hInv, hExemp, _⟩
+  refine ⟨hLum, hNat, hNoMot, hNoSup, hSup, hMotAll,
+    hInv AristotelianPtolemaicCosmology ModernDetachedCosmology, hExemp, ?_, h1091.2⟩
+  intro P_hist P_mod
+  refine ⟨(@PhysicalCosmologyPremisesI_II_Q109_Q112_DeGratia.ip_phys_1091_iff_cosmologia
+            AristotelianPtolemaicCosmology P_hist).mpr ⟨trivial, trivial⟩, ?_,
+    hMotAll AristotelianPtolemaicCosmology, hMotAll ModernDetachedCosmology⟩
+  intro hFalse
+  exact ((@PhysicalCosmologyPremisesI_II_Q109_Q112_DeGratia.ip_phys_1091_iff_cosmologia
+    ModernDetachedCosmology P_mod).mp hFalse).1
 
 /--
 @provenance st_id="I-II.q109.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -651,7 +670,7 @@ theorem thm_I_II_q109_a2 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
     M.q109a2_corrupta_requiritGratiamElev := by
   rcases hB with ⟨_, hIP, hQ109, _, _, _, _, _⟩
   have h1092 := M.ip.bridge_ip_1092_simpliciter_et_actus_humanus hIP.2.1
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, hIntTot, hIntNoMot, hIntNoSup,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, hIntTot, hIntNoMot, hIntNoSup,
     _, hCorNoSimp, hCorPart, hCorNoTot, hCorNoSup, hSan, hElev, _⟩
   exact ⟨hIntTot, hIntNoMot, hIntNoSup,
     h1092.1 M.q109a2_bonumSineHabitu .naturaCorrupta .bonumParticulareProportionatum
@@ -671,7 +690,7 @@ theorem thm_I_II_q109_a3 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
     ¬ M.q109a3_corrupta_dilectioCaritatisSineG ∧
     M.q109a3_requiritGratiamProCaritate := by
   rcases hB with ⟨_, _, hQ109, _, _, _, _, _⟩
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     hIntNat, hIntNoCar, hCorNoNat, hCorNatG, hCorNoCar, hReqCar, _⟩
   exact ⟨hIntNat, hIntNoCar, hCorNoNat, hCorNatG, hCorNoCar, hReqCar⟩
 
@@ -688,7 +707,7 @@ theorem thm_I_II_q109_a4 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
     M.q109a4_cumGratiaEtRectaIntentioneModus ∧
     M.q109a4_implereExCaritateRequiritGratiam := by
   rcases hB with ⟨_, _, hQ109, _, _, _, _, _⟩
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, hIntSub, hIntNoMod, hCorNoSub, hCorNoMod, hCumG, hReqG, _⟩
   exact ⟨hIntSub, hIntNoMod, hCorNoSub, hCorNoMod, hCumG, hReqG⟩
 
@@ -703,7 +722,7 @@ theorem thm_I_II_q109_a5 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
     ¬ M.q109a5_corrupta_mereturSineGratia ∧
     M.q109a5_cumGratia_mereturVitamAeternam := by
   rcases hB with ⟨_, _, hQ109, _, _, _, _, _⟩
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, hExc, hNoInt, hNoCor, hCumG, _⟩
   exact ⟨hExc, hNoInt, hNoCor, hCumG⟩
 
@@ -720,7 +739,7 @@ theorem thm_I_II_q109_a6 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
     (StatusViae.inVia ≠ StatusViae.comprehensorBeatus) := by
   rcases hB with ⟨_, hIP, hQ109, _, _, _, _, _⟩
   have h1091 := M.ip.bridge_ip_1091_motio_et_status_viae hIP.1
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNoHab, hNoAux, hAuxNec, hNoReg, _⟩
   exact ⟨hNoHab, hNoAux, hAuxNec, hNoReg, h1091.1⟩
 
@@ -741,7 +760,7 @@ theorem thm_I_II_q109_a7 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
     ¬ M.q109a7_cessatioActusSineGratia.secundumQuid .reparatioDefectus .naturaCorrupta := by
   rcases hB with ⟨_, hIP, hQ109, _, _, _, _, _⟩
   have h1092 := M.ip.bridge_ip_1092_simpliciter_et_actus_humanus hIP.2.1
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     hNoRes, hResG, hDef, hNoCessSimp, hCessSec, hNoRepDef, _⟩
   exact ⟨hNoRes, hResG,
@@ -766,7 +785,7 @@ theorem thm_I_II_q109_a8 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
       M.q109a8_reparata_vitatSingulumVenialeCumG ∧
       ¬ M.q109a8_reparata_vitatOmneVenialeCollVia) := by
   rcases hB with ⟨_, _, hQ109, _, _, _, _, _⟩
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, hIntM, hIntV, hIntNoMot, hCorNoOmne, hCorSing, hRepOmne, hRepSingV, hRepNoAllV, _⟩
   exact ⟨⟨hIntM, hIntV, hIntNoMot⟩, ⟨hCorNoOmne, hCorSing⟩, ⟨hRepOmne, hRepSingV, hRepNoAllV⟩⟩
@@ -783,7 +802,7 @@ theorem thm_I_II_q109_a9 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody 
     (StatusViae.inVia ≠ StatusViae.comprehensorBeatus) := by
   rcases hB with ⟨_, hIP, hQ109, _, _, _, _, _⟩
   have h1091 := M.ip.bridge_ip_1091_motio_et_status_viae hIP.1
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNoBon, hNoVit, hReqAux, _⟩
   exact ⟨hNoBon, hNoVit, hReqAux, h1091.1⟩
@@ -802,7 +821,7 @@ theorem thm_I_II_q109_a10 (M : I_II_Q109_Q112_DeGratiaState) (hB : RespondeoBody
     DisputatioQ109A10Sound M.disputatioQ109A10 ∧
     (∀ r : Res_q109_a10, M.disputatioQ109A10.targetOf r ≠ .obj2) := by
   rcases hB with ⟨_, _, hQ109, _, _, _, hDisp109, _⟩
-  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+  rcases hQ109 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
     _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hHab, hFirm, hNoFin, hFin, hDon⟩
   exact ⟨hHab, hFirm, hNoFin, hFin, hDon, hDisp109, hDisp109.2.2.2.2.2.2.2.2.1⟩

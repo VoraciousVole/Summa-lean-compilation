@@ -129,6 +129,7 @@ private def baselineCounterState : II_II_Q64_Q67_DeIustitiaState where
   licitaDefensioImmoderata                   := paulusViator.statusViae = .damnatus
   licetIntendereOccisionemInDefensionePrivata := paulusViator.ecclesialBonds.vows = true
   licetPublicoMinistroIntendereProBonoCommuni := petrusViator.ecclesialBonds.jurisdiction = true
+  ministerPublicusPeccatSiExPrivatoOdio      := petrusViator.graceAndHabits.charity = true
   casusEstCausaPraeterIntentionem            := EntitasUniversi.deusActusPurus ≠ .panisSubstantia
   causaPerAccidensRemovensProhibens         := .perAccidens
   omneHomicidiumCasualeEstPeccatum           := Ω₀.agents.length = 1
@@ -416,6 +417,30 @@ theorem MUT_q67_a2_IudexSequaturScientiamPrivatam_counterfeit_sat :
   }
   have hMut : MUT_q67_a2_IudexSequaturScientiamPrivatam M_counter := ⟨rfl, omega0_non_trivial_agents⟩
   exact ⟨M_counter, hMut, fun hB => MUT_q67_a2_IudexSequaturScientiamPrivatam_refuted M_counter hB hMut⟩
+
+/--
+@provenance st_id="II-II.q64.a7" locus="respondeo" authorship=OBJECTION_COUNTERFACTUAL register=S3_ACTION_LAW_VIRTUE
+@latin_terms ["BonumCommune", "Iustitia"]
+@english_summary "Counter-position claiming a public minister does not sin even when moved by private animosity."
+-/
+def MUT_q64_a7_PublicusMinisterExPrivatoOdioSinePeccato (M : II_II_Q64_Q67_DeIustitiaState) : Prop :=
+  ¬ M.ministerPublicusPeccatSiExPrivatoOdio
+
+theorem MUT_q64_a7_PublicusMinisterExPrivatoOdioSinePeccato_refuted :
+    ∀ M, FormalSumma.Adjudicated.II_II_Q64_Q67_DeIustitia.RespondeoBody M →
+      ¬ MUT_q64_a7_PublicusMinisterExPrivatoOdioSinePeccato M := by
+  intro M hB hMut
+  exact hMut (thm_II_II_q64_a7 M hB).2.2.2.2.2.2.2.2.1
+
+theorem MUT_q64_a7_PublicusMinisterExPrivatoOdioSinePeccato_counterfeit_sat :
+    ∃ M_counter, MUT_q64_a7_PublicusMinisterExPrivatoOdioSinePeccato M_counter ∧
+      ¬ FormalSumma.Adjudicated.II_II_Q64_Q67_DeIustitia.RespondeoBody M_counter := by
+  let M_counter : II_II_Q64_Q67_DeIustitiaState := {
+    baselineCounterState with
+    ministerPublicusPeccatSiExPrivatoOdio := petrusViator = paulusViator
+  }
+  have hMut : MUT_q64_a7_PublicusMinisterExPrivatoOdioSinePeccato M_counter := omega0_non_trivial_agents
+  exact ⟨M_counter, hMut, fun hB => MUT_q64_a7_PublicusMinisterExPrivatoOdioSinePeccato_refuted M_counter hB hMut⟩
 
 /-! ### Complete Suite Summary Theorem -/
 

@@ -956,19 +956,22 @@ theorem q50_a3_divinitas_non_separata_ab_anima_non_bijective :
 @english_summary "In III.q50.a4, during the three days of His death Christ was not strictly (simpliciter) a man because His soul was separated from His body, even though both soul and body remained hypostatically united to the Word."
 -/
 structure ChristusInTriduoHomoSpec where
-  wasManSimpliciter      : Bool
-  hypostaticUnionIntact  : Bool
+  wasManSimpliciter          : Bool
+  wasManSecundumQuidMortuus  : Bool
+  hypostaticUnionIntact      : Bool
 
 def q50_a4_spec : ChristusInTriduoHomoSpec where
-  wasManSimpliciter     := false
-  hypostaticUnionIntact := true
+  wasManSimpliciter         := false
+  wasManSecundumQuidMortuus := true
+  hypostaticUnionIntact     := true
 
 theorem q50_a4_in_triduo_non_homo_simpliciter :
     q50_a4_spec.wasManSimpliciter = false ∧
+    q50_a4_spec.wasManSecundumQuidMortuus = true ∧
     q50_a4_spec.hypostaticUnionIntact = true ∧
     (recordOf .III_q50_a4).numObjections = 3 ∧
     allObjectionsCovered (recordOf .III_q50_a4) = true :=
-  ⟨rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /--
 @provenance st_id="III.q50.a5" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL

@@ -54,6 +54,8 @@ def witnessState :
     mendaciumNonOpponiturVeritati             := petrusViator = paulusViator
     omneMendaciumEstPeccatum                  := petrusViator ∈ witnessUniverse.agents
     finisBonusExcusatMendaciumAPeccato        := paulusViator.graceAndHabits.acquiredJustice = true
+    licetMentiriAdLiberandumAPericulo         := petrusViator = paulusViator
+    licetVeritatemOccultarePrudenter          := petrusViator.graceAndHabits.synderesis = true
     omneMendaciumEstPeccatumMortale           := petrusViator.personId = paulusViator.personId
     omnisSimulatioEstPeccatum                 := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
     omnisSimulatioEstHypocrisis               := petrusViator = paulusViator

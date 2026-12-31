@@ -194,6 +194,8 @@ enabling faithful instantiation over `Ω₀` and single-field counterfactual mut
 structure I_II_Q71_Q73_DeVitiisEtPeccatisState where
   /-- Explicit Scholastic, Aristotelian, and Patristic bridge premises (`IP-0711`..`IP-0715`). -/
   ip : ImplicitPremisesI_II_Q71_Q73_DeVitiisEtPeccatis
+  /-- Carrier domain type for relational vice/act, harm/intention, and person/deliberation predicates. -/
+  U : Type
   /-- Three-tier Thomistic modality (`OrdoModalis`). -/
   ordoModalis : OrdoModalis
   /-- Many-to-many *Disputatio* edge graph indexed by article `stId`. -/
@@ -206,7 +208,10 @@ structure I_II_Q71_Q73_DeVitiisEtPeccatisState where
   virtusSecundumNaturamRationalem               : Prop
   habitusInterPotentiamEtActum                  : Prop
   actusVitiosusPeiorVitioSimpliciter            : Prop
-  vitiumPeiusActu                               : QualifiedPred Unit RespectusPeioris
+  estVitium                                     : U → Prop
+  estActusPeccati                               : U → Prop
+  actusVitiiEiusdem                             : U → U → Prop
+  vitiumPeiusActu                               : QualifiedPred (U × U) RespectusPeioris
   simulCumVirtute                               : QualifiedPred ModusHabitus RespectusCompatibilitatis
   peccatumCumInfusa                             : GenusReatus → Prop
   peccatumMortaleDestruitInfusamStatim          : Prop
@@ -267,13 +272,18 @@ structure I_II_Q71_Q73_DeVitiisEtPeccatisState where
   mutatioSpecieiExCondicioneObiecti             : Prop
   nocumentumAggravat                            : RelatioNocumenti → Prop
   nocumentumPraevisumDirecte                    : Prop
-  nocumentumImprovPerSe                         : QualifiedPred Unit RespectusNocumenti
+  estNocumentum                                 : U → Prop
+  intentioNocumenti                             : U → U → Prop
+  relatioNocumentiDe                            : U → U → RelatioNocumenti
+  nocumentumImprovPerSe                         : QualifiedPred (U × U) RespectusNocumenti
   relatioIustitiaeOffensae                      : RelatioIurisEtLegis Unit Unit
   ontologiaDignitatisDivinae                    : OntologiaPrima Unit
   deusGradusActusPurus                          : ontologiaDignitatisDivinae.gradus () = GradusEntis.actusPurusDeus
   personaInQuamUtObiectum                       : Prop
   dignitasVelVinculumPersonaeOffensaeAggravat   : Prop
-  personaPeccansAggravat                        : QualifiedPred Unit RespectusDeliberationis
+  personaPeccans                                : U → U → Prop
+  exDeliberationePeccans                        : U → Prop
+  personaPeccansAggravat                        : QualifiedPred (U × U) RespectusDeliberationis
   aggravatioExObligationeGratitudineEtScandalo  : Prop
 
 /-! ## Shared Disputatio Pattern Helpers -/
@@ -336,15 +346,17 @@ def clause_q71_a2 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
     M.virtusSecundumNaturamRationalem) ∧
   disputatio_q71_a2 M
 
-/-- `I-II.q71.a3`: vicious act is *simpliciter* worse than vice; habit is worse *secundum quid* in permanence and proneness (`IP-0711`). -/
+/-- `I-II.q71.a3`: vicious act is *simpliciter* worse than vice of the same species; habit is worse *secundum quid* in permanence and proneness (`IP-0711`). -/
 def clause_q71_a3 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
   (M.ip.ip_0711_contrarietas_natura_habitus_et_compatibilitas →
     M.habitusInterPotentiamEtActum ∧
     M.actusVitiosusPeiorVitioSimpliciter ∧
-    ¬ M.vitiumPeiusActu.simpliciter () ∧
-    ¬ M.vitiumPeiusActu.secundumQuid .inActuEtPerfectione () ∧
-    M.vitiumPeiusActu.secundumQuid .inPermanentiDispositione () ∧
-    M.vitiumPeiusActu.secundumQuid .inInclinationeAdMalum ()) ∧
+    (∃ v a : M.U, M.estVitium v ∧ M.estActusPeccati a ∧ M.actusVitiiEiusdem a v) ∧
+    (∀ v a : M.U, M.estVitium v → M.estActusPeccati a → M.actusVitiiEiusdem a v →
+      ¬ M.vitiumPeiusActu.simpliciter (v, a) ∧
+      ¬ M.vitiumPeiusActu.secundumQuid .inActuEtPerfectione (v, a) ∧
+      M.vitiumPeiusActu.secundumQuid .inPermanentiDispositione (v, a) ∧
+      M.vitiumPeiusActu.secundumQuid .inInclinationeAdMalum (v, a))) ∧
   M.disputatioEdge ⟨"I-II.q71.a3"⟩ .res1 .obj1 .distinguishedSecundumQuid ∧
   M.disputatioEdge ⟨"I-II.q71.a3"⟩ .res2 .obj2 .distinguishedSecundumQuid ∧
   M.disputatioEdge ⟨"I-II.q71.a3"⟩ .res3 .obj3 .refutedPremise
@@ -535,7 +547,7 @@ def clause_q73_a7 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
     M.mutatioSpecieiExCondicioneObiecti) ∧
   disputatio_3obj_refuted M "I-II.q73.a7"
 
-/-- `I-II.q73.a8`: direct vs. indirect vs. non-aggravating *per accidens* harm (`IP-0715`). -/
+/-- `I-II.q73.a8`: direct vs. indirect vs. non-aggravating *per accidens* harm linked to sin and intention (`IP-0715`). -/
 def clause_q73_a8 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
   (M.ip.ip_0715_inaequalitas_gravitatis_voluntarium_nocumentum_et_persona →
     M.nocumentumAggravat .praevisumEtIntentum ∧
@@ -543,8 +555,16 @@ def clause_q73_a8 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
     M.nocumentumAggravat .necPraevisumNecIntentumPerSe ∧
     ¬ M.nocumentumAggravat .necPraevisumNecIntentumPerAccidens ∧
     M.nocumentumPraevisumDirecte ∧
-    ¬ M.nocumentumImprovPerSe.simpliciter () ∧
-    M.nocumentumImprovPerSe.secundumQuid .indirecte ()) ∧
+    (∃ n s : M.U, M.estNocumentum n ∧ M.estActusPeccati s ∧
+      M.relatioNocumentiDe n s = .necPraevisumNecIntentumPerSe) ∧
+    (∀ n s : M.U, M.estNocumentum n → M.estActusPeccati s →
+      (M.relatioNocumentiDe n s = .praevisumEtIntentum → M.intentioNocumenti s n) ∧
+      ((M.relatioNocumentiDe n s = .praevisumEtIntentum ∨
+        M.relatioNocumentiDe n s = .praevisumNonIntentum) →
+        M.nocumentumImprovPerSe.secundumQuid .directe (n, s)) ∧
+      (M.relatioNocumentiDe n s = .necPraevisumNecIntentumPerSe →
+        ¬ M.nocumentumImprovPerSe.simpliciter (n, s) ∧
+        M.nocumentumImprovPerSe.secundumQuid .indirecte (n, s)))) ∧
   M.disputatioEdge ⟨"I-II.q73.a8"⟩ .res1 .obj1 .refutedPremise ∧
   M.disputatioEdge ⟨"I-II.q73.a8"⟩ .res2 .obj2 .distinguishedSecundumQuid ∧
   M.disputatioEdge ⟨"I-II.q73.a8"⟩ .res3 .obj3 .distinguishedSecundumQuid
@@ -561,10 +581,15 @@ def clause_q73_a9 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
 /-- `I-II.q73.a10`: excellence of the sinning person aggravates deliberate sin, with possible mitigation in sudden passion (`IP-0715`). -/
 def clause_q73_a10 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) : Prop :=
   (M.ip.ip_0715_inaequalitas_gravitatis_voluntarium_nocumentum_et_persona →
-    ¬ M.personaPeccansAggravat.simpliciter () ∧
-    M.personaPeccansAggravat.secundumQuid .exDeliberatione () ∧
+    (∃ p s : M.U, M.personaPeccans p s ∧ M.exDeliberationePeccans s) ∧
     M.aggravatioExObligationeGratitudineEtScandalo ∧
-    M.ordoModalis.possibile (¬ M.personaPeccansAggravat.secundumQuid .exSubreptionePassionis ())) ∧
+    (∀ p s : M.U, M.personaPeccans p s →
+      ¬ M.personaPeccansAggravat.simpliciter (p, s) ∧
+      (M.exDeliberationePeccans s →
+        M.personaPeccansAggravat.secundumQuid .exDeliberatione (p, s)) ∧
+      (¬ M.exDeliberationePeccans s →
+        M.ordoModalis.possibile
+          (¬ M.personaPeccansAggravat.secundumQuid .exSubreptionePassionis (p, s))))) ∧
   disputatio_3obj_refuted M "I-II.q73.a10"
 
 /-! ## Master Cluster Body (`RespondeoBody`) -/
@@ -643,22 +668,26 @@ theorem thm_I_II_q71_a2 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) (hB : Respond
 theorem thm_I_II_q71_a3 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) (hB : RespondeoBody M) :
     M.habitusInterPotentiamEtActum ∧
     M.actusVitiosusPeiorVitioSimpliciter ∧
-    (¬ M.vitiumPeiusActu.simpliciter () ∧
-      M.vitiumPeiusActu.secundumQuid .inPermanentiDispositione ()) ∧
-    (¬ M.vitiumPeiusActu.simpliciter () ∧
-      M.vitiumPeiusActu.secundumQuid .inInclinationeAdMalum ()) ∧
-    ¬ M.vitiumPeiusActu.secundumQuid .inActuEtPerfectione () ∧
+    (∃ v a : M.U, M.estVitium v ∧ M.estActusPeccati a ∧ M.actusVitiiEiusdem a v) ∧
+    (∀ v a : M.U, M.estVitium v → M.estActusPeccati a → M.actusVitiiEiusdem a v →
+      (¬ M.vitiumPeiusActu.simpliciter (v, a) ∧
+        M.vitiumPeiusActu.secundumQuid .inPermanentiDispositione (v, a)) ∧
+      (¬ M.vitiumPeiusActu.simpliciter (v, a) ∧
+        M.vitiumPeiusActu.secundumQuid .inInclinationeAdMalum (v, a)) ∧
+      ¬ M.vitiumPeiusActu.secundumQuid .inActuEtPerfectione (v, a)) ∧
     M.disputatioEdge ⟨"I-II.q71.a3"⟩ .res1 .obj1 .distinguishedSecundumQuid ∧
     M.disputatioEdge ⟨"I-II.q71.a3"⟩ .res2 .obj2 .distinguishedSecundumQuid ∧
     M.disputatioEdge ⟨"I-II.q71.a3"⟩ .res3 .obj3 .refutedPremise := by
   have hIP := hB.1.1
   have ⟨hCore, hR1, hR2, hR3⟩ := hB.2.1.2.2.1
-  have ⟨hMid, hAct, hNSimp, hNAct, hPerm, hIncl⟩ := hCore hIP
+  have ⟨hMid, hAct, hWit, hRel⟩ := hCore hIP
   have hBr := M.ip.bridge_ip_0711_qualificatio_et_modalitas hIP
-  exact ⟨hMid, hAct,
-    hBr.1 M.vitiumPeiusActu () .inPermanentiDispositione hNSimp hPerm,
-    hBr.1 M.vitiumPeiusActu () .inInclinationeAdMalum hNSimp hIncl,
-    hNAct, hR1, hR2, hR3⟩
+  refine ⟨hMid, hAct, hWit, ?_, hR1, hR2, hR3⟩
+  intro v a hv ha hav
+  have ⟨hNSimp, hNAct, hPerm, hIncl⟩ := hRel v a hv ha hav
+  exact ⟨hBr.1 M.vitiumPeiusActu (v, a) .inPermanentiDispositione hNSimp hPerm,
+         hBr.1 M.vitiumPeiusActu (v, a) .inInclinationeAdMalum hNSimp hIncl,
+         hNAct⟩
 
 /--
 @provenance st_id="I-II.q71.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1038,18 +1067,29 @@ theorem thm_I_II_q73_a8 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) (hB : Respond
     M.nocumentumAggravat .necPraevisumNecIntentumPerSe ∧
     ¬ M.nocumentumAggravat .necPraevisumNecIntentumPerAccidens ∧
     M.nocumentumPraevisumDirecte ∧
-    (¬ M.nocumentumImprovPerSe.simpliciter () ∧
-      M.nocumentumImprovPerSe.secundumQuid .indirecte ()) ∧
+    (∃ n s : M.U, M.estNocumentum n ∧ M.estActusPeccati s ∧
+      M.relatioNocumentiDe n s = .necPraevisumNecIntentumPerSe) ∧
+    (∀ n s : M.U, M.estNocumentum n → M.estActusPeccati s →
+      (M.relatioNocumentiDe n s = .praevisumEtIntentum → M.intentioNocumenti s n) ∧
+      ((M.relatioNocumentiDe n s = .praevisumEtIntentum ∨
+        M.relatioNocumentiDe n s = .praevisumNonIntentum) →
+        M.nocumentumImprovPerSe.secundumQuid .directe (n, s)) ∧
+      (M.relatioNocumentiDe n s = .necPraevisumNecIntentumPerSe →
+        ¬ M.nocumentumImprovPerSe.simpliciter (n, s) ∧
+        M.nocumentumImprovPerSe.secundumQuid .indirecte (n, s))) ∧
     M.disputatioEdge ⟨"I-II.q73.a8"⟩ .res1 .obj1 .refutedPremise ∧
     M.disputatioEdge ⟨"I-II.q73.a8"⟩ .res2 .obj2 .distinguishedSecundumQuid ∧
     M.disputatioEdge ⟨"I-II.q73.a8"⟩ .res3 .obj3 .distinguishedSecundumQuid := by
   have hIP := hB.1.2.2.2.2
   have hDistBr := M.ip.bridge_ip_0715_gravitas_iustitia_et_actus_purus hIP
   have ⟨hCore, hR1, hR2, hR3⟩ := hB.2.2.2.2.2.2.2.2.2.2.1
-  have ⟨hPI, hPNI, hNPSe, hNPAcc, hDir, hNSimp, hInd⟩ := hCore hIP
-  exact ⟨hPI, hPNI, hNPSe, hNPAcc, hDir,
-    hDistBr.1 M.nocumentumImprovPerSe () .indirecte hNSimp hInd,
-    hR1, hR2, hR3⟩
+  have ⟨hPI, hPNI, hNPSe, hNPAcc, hDir, hWit, hRel⟩ := hCore hIP
+  refine ⟨hPI, hPNI, hNPSe, hNPAcc, hDir, hWit, ?_, hR1, hR2, hR3⟩
+  intro n s hn hs
+  have ⟨hInt, hFor, hUnf⟩ := hRel n s hn hs
+  refine ⟨hInt, hFor, fun hRelNP => ?_⟩
+  have ⟨hNSimp, hInd⟩ := hUnf hRelNP
+  exact hDistBr.1 M.nocumentumImprovPerSe (n, s) .indirecte hNSimp hInd
 
 /--
 @provenance st_id="I-II.q73.a9" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1079,17 +1119,25 @@ theorem thm_I_II_q73_a9 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) (hB : Respond
 @english_summary "In deliberate sin, greater excellence of the sinning person aggravates guilt through greater obligation of state, ingratitude, and scandal, while in sudden sins of passion mitigation remains possible secundum quid (IP-0715). [RES_1->OBJ_1:REFUTED_PREMISE; RES_2->OBJ_2:REFUTED_PREMISE; RES_3->OBJ_3:REFUTED_PREMISE]"
 -/
 theorem thm_I_II_q73_a10 (M : I_II_Q71_Q73_DeVitiisEtPeccatisState) (hB : RespondeoBody M) :
-    (¬ M.personaPeccansAggravat.simpliciter () ∧
-      M.personaPeccansAggravat.secundumQuid .exDeliberatione ()) ∧
+    (∃ p s : M.U, M.personaPeccans p s ∧ M.exDeliberationePeccans s) ∧
     M.aggravatioExObligationeGratitudineEtScandalo ∧
-    M.ordoModalis.possibile
-      (¬ M.personaPeccansAggravat.secundumQuid .exSubreptionePassionis ()) ∧
+    (∀ p s : M.U, M.personaPeccans p s →
+      (M.exDeliberationePeccans s →
+        ¬ M.personaPeccansAggravat.simpliciter (p, s) ∧
+        M.personaPeccansAggravat.secundumQuid .exDeliberatione (p, s)) ∧
+      (¬ M.exDeliberationePeccans s →
+        ¬ M.personaPeccansAggravat.simpliciter (p, s) ∧
+        M.ordoModalis.possibile
+          (¬ M.personaPeccansAggravat.secundumQuid .exSubreptionePassionis (p, s)))) ∧
     disputatio_3obj_refuted M "I-II.q73.a10" := by
   have hIP := hB.1.2.2.2.2
   have hDistBr := M.ip.bridge_ip_0715_gravitas_iustitia_et_actus_purus hIP
   have ⟨hCore, hDisp⟩ := hB.2.2.2.2.2.2.2.2.2.2.2.2
-  have ⟨hNSimp, hDelib, hObl, hPossMit⟩ := hCore hIP
-  exact ⟨hDistBr.1 M.personaPeccansAggravat () .exDeliberatione hNSimp hDelib,
-    hObl, hPossMit, hDisp⟩
+  have ⟨hWit, hObl, hRel⟩ := hCore hIP
+  refine ⟨hWit, hObl, ?_, hDisp⟩
+  intro p s hps
+  have ⟨hNSimp, hDelib, hPass⟩ := hRel p s hps
+  exact ⟨fun hD => hDistBr.1 M.personaPeccansAggravat (p, s) .exDeliberatione hNSimp (hDelib hD),
+         fun hND => ⟨hNSimp, hPass hND⟩⟩
 
 end FormalSumma.Adjudicated.I_II_Q71_Q73_DeVitiisEtPeccatis

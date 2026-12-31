@@ -354,4 +354,29 @@ theorem MUT_BijectiveDisputatioCollapseQ42A4_counterfeit_sat :
   intro hB
   exact MUT_BijectiveDisputatioCollapseQ42A4_refuted M_counter hB rfl
 
+/--
+`MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics` (`ST I-II, q. 44, a. 3` & `IP-PHYS-0421`):
+Asserts 13th-century elemental physics (`elementaQuattuorLocusNat`) while denying that
+contraction chills outer bodily members (`contractioFrigidatExteriora`).
+-/
+def MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics
+    (M : I_II_Q42_Q46_DePassionibusState) : Prop :=
+  @PhysicalCosmology.elementaQuattuorLocusNat AristotelianPtolemaicCosmology ∧
+  ¬ M.contractioFrigidatExteriora
+
+theorem MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics_refuted :
+    ∀ M, RespondeoBody M → ¬ MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics M := by
+  intro M hB hMut
+  exact hMut.2 ((thm_I_II_q44_a3 M hB).1 AristotelianPtolemaicCosmology hMut.1)
+
+theorem MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics_counterfeit_sat :
+    ∃ M_counter, MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics M_counter ∧
+      ¬ RespondeoBody M_counter := by
+  let M_counter : I_II_Q42_Q46_DePassionibusState :=
+    { baseState with contractioFrigidatExteriora := False }
+  have hMut : MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics M_counter := ⟨trivial, id⟩
+  refine ⟨M_counter, hMut, ?_⟩
+  intro hB
+  exact MUT_Q44A3_GalenicCoolingDeniedUnderElementalPhysics_refuted M_counter hB hMut
+
 end FormalSumma.Mutants.I_II_Q42_Q46_DePassionibusMutants

@@ -55,6 +55,12 @@ inductive GenusPeccati where
   | actuale
   deriving DecidableEq, Repr
 
+/-- Two-case hypothetical status of humanity (`ST III, q. 1, a. 3`): had man persevered without sin vs. fallen after sin. -/
+inductive StatusHypotheticusHominis where
+  | antePeccatumSiPermansisset
+  | postPeccatumLapsus
+  deriving DecidableEq, Repr
+
 /-- Mode of abstraction separating mental consideration from real separation (`ST III, q. 3, a. 3`). -/
 inductive ModusAbstractionis where
   | abstractioIntellectus
@@ -194,6 +200,7 @@ structure III_Q01_Q03_DeIncarnationeState where
   peccatumActuale               : Prop
   ordinatioScripturae           : Prop
   incarnatioSiNonFuissetPeccatum : Prop
+  incarnatioExOrdinationeScripturae : StatusHypotheticusHominis → Prop
   remissioPeccatiOriginalis     : Prop
   remissioPeccatiActualis       : Prop
   ordinatioPrincipalis          : GenusPeccati → Prop
@@ -300,10 +307,13 @@ def Body_III_q1_a2 (M : III_Q01_Q03_DeIncarnationeState) : Prop :=
 /-- `III.q1.a3`: Had man not sinned, God would not have become incarnate (according to revelation). -/
 def Body_III_q1_a3 (M : III_Q01_Q03_DeIncarnationeState) : Prop :=
   M.ordinatioScripturae ∧
-  (M.ordinatioScripturae → (¬ M.peccatum → ¬ M.incarnatio)) ∧
-  ¬ M.incarnatioSiNonFuissetPeccatum ∧
-  ¬ M.ordoModalis.necessariumAbsolute (¬ M.peccatum → ¬ M.incarnatio) ∧
-  M.ordoModalis.possibile M.incarnatioSiNonFuissetPeccatum ∧
+  (M.ordinatioScripturae →
+    ¬ M.incarnatioExOrdinationeScripturae StatusHypotheticusHominis.antePeccatumSiPermansisset ∧
+    M.incarnatioExOrdinationeScripturae StatusHypotheticusHominis.postPeccatumLapsus) ∧
+  ¬ M.ordoModalis.necessariumAbsolute
+    (¬ M.incarnatioExOrdinationeScripturae StatusHypotheticusHominis.antePeccatumSiPermansisset) ∧
+  M.ordoModalis.possibile
+    (M.incarnatioExOrdinationeScripturae StatusHypotheticusHominis.antePeccatumSiPermansisset) ∧
   M.respondeoHold id_III_q1_a3 ∧
   M.sedContraHold id_III_q1_a3 1 ∧
   M.nexusResolvit ⟨id_III_q1_a3, 1, some 1, ModusResolutionis.refutedPremise⟩ ∧
@@ -679,17 +689,19 @@ theorem thm_III_q1_a2 (M : III_Q01_Q03_DeIncarnationeState) (hB : RespondeoBody 
 @english_summary "According to the divine ordination revealed in Scripture, if man had not sinned God would not have become incarnate, without implying absolute necessity or denying divine omnipotence to have done otherwise."
 -/
 theorem thm_III_q1_a3 (M : III_Q01_Q03_DeIncarnationeState) (hB : RespondeoBody M) :
-    (¬ M.peccatum → ¬ M.incarnatio) ∧
-    ¬ M.incarnatioSiNonFuissetPeccatum ∧
-    ¬ M.ordoModalis.necessariumAbsolute (¬ M.peccatum → ¬ M.incarnatio) ∧
-    M.ordoModalis.possibile M.incarnatioSiNonFuissetPeccatum ∧
+    (¬ M.incarnatioExOrdinationeScripturae StatusHypotheticusHominis.antePeccatumSiPermansisset ∧
+     M.incarnatioExOrdinationeScripturae StatusHypotheticusHominis.postPeccatumLapsus) ∧
+    ¬ M.ordoModalis.necessariumAbsolute
+      (¬ M.incarnatioExOrdinationeScripturae StatusHypotheticusHominis.antePeccatumSiPermansisset) ∧
+    M.ordoModalis.possibile
+      (M.incarnatioExOrdinationeScripturae StatusHypotheticusHominis.antePeccatumSiPermansisset) ∧
     (¬ M.obiectioHold id_III_q1_a3 1 ∧ ¬ M.obiectioHold id_III_q1_a3 5) := by
-  rcases q1a3Of M hB with ⟨hOrd, hImp, hNotSi, hNotAbs, hPoss, _, _, hN1, _, _, _, hN5⟩
+  rcases q1a3Of M hB with ⟨hOrd, hImp, hNotAbs, hPoss, _, _, hN1, _, _, _, hN5⟩
   have hD := dispOf M hB
   have hCond := hImp hOrd
   have hObj1 := (hD.1 id_III_q1_a3 1 1 hN1).2
   have hObj5 := (hD.1 id_III_q1_a3 5 5 hN5).2
-  exact ⟨hCond, hNotSi, hNotAbs, hPoss, ⟨hObj1, hObj5⟩⟩
+  exact ⟨hCond, hNotAbs, hPoss, ⟨hObj1, hObj5⟩⟩
 
 /--
 @provenance st_id="III.q1.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS

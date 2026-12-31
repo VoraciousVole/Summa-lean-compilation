@@ -64,7 +64,7 @@ private def counterfeitBase : III_Q66_Q67_DeBaptismoEtConfirmationeState where
   officiumBaptizandi := {
     simpliciter  := fun c => c = ConditioMinistri.presbyter ∨ c = ConditioMinistri.episcopus
     secundumQuid := fun g c =>
-      (g = GradusNecessitatisRitus.deNecessitateValiditatis ∧ c = ConditioMinistri.diaconus) ∨
+      (g = GradusNecessitatisRitus.exUrgentiNecessitateLiceitatis ∧ c = ConditioMinistri.diaconus) ∨
       (g = GradusNecessitatisRitus.deSolemnitate ∧ c = ConditioMinistri.episcopus)
   }
   deNecessitateSuscipientis := {
@@ -312,5 +312,29 @@ theorem OBJ_III_q67_a6_pluresSimulMinistri_counterfeit_sat :
     { counterfeitBase with pluresSimulPossuntBaptizareUnicum := omega0Simplex }
   have hMut : OBJ_III_q67_a6_pluresSimulMinistri M_c := omega0Simplex_holds
   exact ⟨M_c, hMut, fun hB => OBJ_III_q67_a6_pluresSimulMinistri_refuted M_c hB hMut⟩
+
+/-! ### Mutant 7 (`III.q67.a1`): Treating diaconal Baptism as *de necessitate validitatis* -/
+
+def MUT_DiaconusNecessitasValiditatis (M : III_Q66_Q67_DeBaptismoEtConfirmationeState) : Prop :=
+  M.officiumBaptizandi.secundumQuid GradusNecessitatisRitus.deNecessitateValiditatis ConditioMinistri.diaconus
+
+theorem MUT_DiaconusNecessitasValiditatis_refuted :
+    ∀ M, RespondeoBody M → ¬ MUT_DiaconusNecessitasValiditatis M := by
+  intro M hB hM
+  have h1 := thm_III_q67_a1 M hB
+  exact h1.2.2.2.2.2.2.1 hM
+
+theorem MUT_DiaconusNecessitasValiditatis_counterfeit_sat :
+    ∃ M_counter, MUT_DiaconusNecessitasValiditatis M_counter ∧ ¬ RespondeoBody M_counter := by
+  let M_c : III_Q66_Q67_DeBaptismoEtConfirmationeState :=
+    { counterfeitBase with
+      officiumBaptizandi := {
+        simpliciter := counterfeitBase.officiumBaptizandi.simpliciter
+        secundumQuid := fun g c =>
+          (g = GradusNecessitatisRitus.deNecessitateValiditatis ∧ c = ConditioMinistri.diaconus) ∨
+          counterfeitBase.officiumBaptizandi.secundumQuid g c
+      } }
+  have hMut : MUT_DiaconusNecessitasValiditatis M_c := Or.inl ⟨rfl, rfl⟩
+  exact ⟨M_c, hMut, fun hB => MUT_DiaconusNecessitasValiditatis_refuted M_c hB hMut⟩
 
 end FormalSumma.Mutants.III_Q66_Q67_DeBaptismoEtConfirmationeMutants

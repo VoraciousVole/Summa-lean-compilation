@@ -25,6 +25,20 @@ private def counterIP : ImplicitPremisesII_II_Q59_Q63_DeIustitia where
   ip0593_epikeia_defectus_legis_universalis := omega0Ontologia.habetPotentiamPass (.homo petrusViator)
   ip0594_commensurabilitas_medii_rei        := petrusViator.graceAndHabits.synderesis = true
   ip0595_restitutio_dominium_salus          := paulusViator.statusViae = .inVia
+  bridge_ip0591_illegalitas                 := fun _ => ⟨⟨fun _ _ => True, fun a b => a ≠ b⟩, by decide⟩
+  bridge_ip0592_volenti                     := fun _ =>
+    ⟨by decide, ⟨⟨fun _ => False, fun c _ => c = CausalitasModus.perAccidens⟩, id, rfl⟩⟩
+  bridge_ip0593_epikeia                     := fun _ => ⟨by decide, by decide⟩
+  bridge_ip0594_commensurabilitas           := fun _ => by decide
+  bridge_ip0595_restitutio                  := fun _ =>
+    ⟨fun O _ h => O.supp_impl_poss _ h,
+     ⟨{ necessariumAbsolute := fun _ => False
+        necessariumExSuppositione := fun p => p
+        conveniens := fun p => p
+        possibile := fun p => p
+        abs_impl_supp := fun _ h => False.elim h
+        supp_impl_poss := fun _ h => h
+        conv_impl_poss := fun _ h => h }, True, trivial, id⟩⟩
 
 private def counterOrdoModalis : OrdoModalis where
   necessariumAbsolute       := fun p => p ∧ counterFactNeg
@@ -221,7 +235,7 @@ def OBJ_q59_a1_iniustitiaTantumGenerale (M : II_II_Q59_Q63_DeIustitiaState) : Pr
 theorem OBJ_q59_a1_iniustitiaTantumGenerale_refuted :
     ∀ M, RespondeoBody M → ¬ OBJ_q59_a1_iniustitiaTantumGenerale M := by
   intro M hB hMut
-  exact (thm_II_II_q59_a1 M hB).2.2.2.2.1 hMut
+  exact (thm_II_II_q59_a1 M hB).2.2.2.2.2.1 hMut
 
 theorem OBJ_q59_a1_iniustitiaTantumGenerale_counterfeit_sat :
     ∃ M_counter, OBJ_q59_a1_iniustitiaTantumGenerale M_counter ∧ ¬ RespondeoBody M_counter := by
@@ -239,7 +253,7 @@ def OBJ_q59_a3_volensPatiturIniustum (M : II_II_Q59_Q63_DeIustitiaState) : Prop 
 theorem OBJ_q59_a3_volensPatiturIniustum_refuted :
     ∀ M, RespondeoBody M → ¬ OBJ_q59_a3_volensPatiturIniustum M := by
   intro M hB hMut
-  exact (thm_II_II_q59_a3 M hB).2.2.2.1 hMut
+  exact (thm_II_II_q59_a3 M hB).2.2.2.2.1 hMut
 
 theorem OBJ_q59_a3_volensPatiturIniustum_counterfeit_sat :
     ∃ M_counter, OBJ_q59_a3_volensPatiturIniustum M_counter ∧ ¬ RespondeoBody M_counter := by
@@ -257,7 +271,7 @@ def MUT_q60_a5_legalismStrictLetter (M : II_II_Q59_Q63_DeIustitiaState) : Prop :
 theorem MUT_q60_a5_legalismStrictLetter_refuted :
     ∀ M, RespondeoBody M → ¬ MUT_q60_a5_legalismStrictLetter M := by
   intro M hB hMut
-  exact (thm_II_II_q60_a5 M hB).2.2.2.2.1 hMut
+  exact (thm_II_II_q60_a5 M hB).2.2.2.2.2.1 hMut
 
 theorem MUT_q60_a5_legalismStrictLetter_counterfeit_sat :
     ∃ M_counter, MUT_q60_a5_legalismStrictLetter M_counter ∧ ¬ RespondeoBody M_counter := by
@@ -275,7 +289,7 @@ def MUT_q61_a4_pythagoreanContrapassum (M : II_II_Q59_Q63_DeIustitiaState) : Pro
 theorem MUT_q61_a4_pythagoreanContrapassum_refuted :
     ∀ M, RespondeoBody M → ¬ MUT_q61_a4_pythagoreanContrapassum M := by
   intro M hB hMut
-  exact (thm_II_II_q61_a4 M hB).2.2.2.1 hMut
+  exact (thm_II_II_q61_a4 M hB).2.2.2.2.1 hMut
 
 theorem MUT_q61_a4_pythagoreanContrapassum_counterfeit_sat :
     ∃ M_counter, MUT_q61_a4_pythagoreanContrapassum M_counter ∧ ¬ RespondeoBody M_counter := by
@@ -293,7 +307,7 @@ def MUT_q62_a1_restitutioDistributiva (M : II_II_Q59_Q63_DeIustitiaState) : Prop
 theorem MUT_q62_a1_restitutioDistributiva_refuted :
     ∀ M, RespondeoBody M → ¬ MUT_q62_a1_restitutioDistributiva M := by
   intro M hB hMut
-  exact (thm_II_II_q62_a1 M hB).2.2.1 hMut
+  exact (thm_II_II_q62_a1 M hB).2.2.2.1 hMut
 
 theorem MUT_q62_a1_restitutioDistributiva_counterfeit_sat :
     ∃ M_counter, MUT_q62_a1_restitutioDistributiva M_counter ∧ ¬ RespondeoBody M_counter := by
@@ -313,7 +327,7 @@ def OBJ_q62_a2_restitutioNecessariaAbsolute (M : II_II_Q59_Q63_DeIustitiaState) 
 theorem OBJ_q62_a2_restitutioNecessariaAbsolute_refuted :
     ∀ M, RespondeoBody M → ¬ OBJ_q62_a2_restitutioNecessariaAbsolute M := by
   intro M hB hMut
-  exact (thm_II_II_q62_a2 M hB).2.2.2.1 hMut
+  exact (thm_II_II_q62_a2 M hB).2.2.2.2.1 hMut
 
 theorem OBJ_q62_a2_restitutioNecessariaAbsolute_counterfeit_sat :
     ∃ M_counter, OBJ_q62_a2_restitutioNecessariaAbsolute M_counter ∧ ¬ RespondeoBody M_counter := by

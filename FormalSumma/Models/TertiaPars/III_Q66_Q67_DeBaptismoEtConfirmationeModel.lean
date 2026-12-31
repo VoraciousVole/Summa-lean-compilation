@@ -77,7 +77,7 @@ def witnessState : III_Q66_Q67_DeBaptismoEtConfirmationeState where
   officiumBaptizandi := {
     simpliciter  := fun c => c = ConditioMinistri.presbyter ∨ c = ConditioMinistri.episcopus
     secundumQuid := fun g c =>
-      (g = GradusNecessitatisRitus.deNecessitateValiditatis ∧ c = ConditioMinistri.diaconus) ∨
+      (g = GradusNecessitatisRitus.exUrgentiNecessitateLiceitatis ∧ c = ConditioMinistri.diaconus) ∨
       (g = GradusNecessitatisRitus.deSolemnitate ∧ c = ConditioMinistri.episcopus)
   }
   deNecessitateSuscipientis := {
@@ -358,9 +358,10 @@ theorem witness_satisfies_body : RespondeoBody witnessState := by
     · exact ⟨by omega, rfl⟩
   · -- Body_III_q67_a1
     refine ⟨rfl, Or.inr (Or.inr (Or.inl rfl)), ?_, Or.inr ⟨Or.inr (Or.inr (Or.inl rfl)), rfl⟩,
-      ?_, Or.inl ⟨rfl, rfl⟩, ?_, rfl, ?_, ?_, ?_⟩
+      ?_, Or.inl ⟨rfl, rfl⟩, ?_, ?_, rfl, ?_, ?_, ?_⟩
     · intro h; rcases h with h | h <;> cases h
     · intro h; rcases h with h | h <;> cases h
+    · intro h; rcases h with ⟨h, _⟩ | ⟨h, _⟩ <;> cases h
     · simp [witnessState, id_III_q67_a1]
     · exact ⟨by omega, rfl⟩
     · exact ⟨by omega, rfl⟩

@@ -411,11 +411,12 @@ def CoreQ115_ActioCreaturaeCorporeae (M : I_Q112_Q116_DeGubernationeState) : Pro
   M.formaSubstantialisAgitPerQualitates ∧
   M.occasionalismusEtAtomismusRefutati ∧
   (∀ s : StratumRationisSeminalis, M.rationesSeminalesInCorporibus s) ∧
-  -- a.3-a.6: Celestial causation, immunity of intellect/will and demons, non-necessitation
-  M.corporaCaelestiaCausaGenerationis ∧
-  M.corporaCaelestiaAguntPerMotumLocalem ∧
+  -- a.3-a.6: Celestial causation (gated behind PhysicalCosmology), immunity of intellect/will and demons, non-necessitation
+  (∀ C : PhysicalCosmology, C.motusOrbiumCaelestium ∧ C.corpusCaelesteIncorruptibile →
+    M.corporaCaelestiaCausaGenerationis ∧ M.corporaCaelestiaAguntPerMotumLocalem) ∧
   ¬ M.corporaCaelestiaCausaDirectaActusHum ∧
-  M.corporaCaelestiaAguntPerAccidensPass ∧
+  (∀ C : PhysicalCosmology, C.motusOrbiumCaelestium ∧ C.corpusCaelesteIncorruptibile →
+    M.corporaCaelestiaAguntPerAccidensPass) ∧
   M.intellectusEtVoluntasImmunitasACorpore ∧
   ¬ M.daemonesSubdunturActioniCaelesti ∧
   M.daemonesSuntSubstantiaeIncorporeae ∧
@@ -901,16 +902,16 @@ theorem thm_I_q115_a2 (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody 
 @english_summary "In Aquinas's physical synthesis (flagged for PhysicalCosmology isolation), heavenly bodies through local motion serve as universal physical causes of sublunary corporeal generation and alteration."
 -/
 theorem thm_I_q115_a3 (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody M) :
-    M.corporaCaelestiaCausaGenerationis ∧
-    M.corporaCaelestiaAguntPerMotumLocalem ∧
+    (∀ C : PhysicalCosmology, C.motusOrbiumCaelestium ∧ C.corpusCaelesteIncorruptibile →
+      M.corporaCaelestiaCausaGenerationis ∧ M.corporaCaelestiaAguntPerMotumLocalem) ∧
     M.replyResolvesObjection .I_q115_a3 .res1 .obj1 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a3 .res2 .obj2 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a3 .res3 .obj3 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a3 .res4 .obj4 .refutedPremise := by
   obtain ⟨_, hDisp, _, _, _, h115, _⟩ := hB
-  rcases h115 with ⟨_, _, _, _, _, _, hGen, hMot, _⟩
+  rcases h115 with ⟨_, _, _, _, _, _, hCael, _⟩
   have hRep := (hDisp.2 .I_q115_a3).2.2.2.1
-  refine ⟨hGen, hMot, ?_, ?_, ?_, ?_⟩
+  refine ⟨hCael, ?_, ?_, ?_, ?_⟩
   · exact (hRep .res1 .obj1 .refutedPremise).mpr (by decide)
   · exact (hRep .res2 .obj2 .refutedPremise).mpr (by decide)
   · exact (hRep .res3 .obj3 .refutedPremise).mpr (by decide)
@@ -919,17 +920,18 @@ theorem thm_I_q115_a3 (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody 
 /--
 @provenance st_id="I.q115.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S1_METAPHYSICS
 @latin_terms ["CorpusCaeleste", "PerSe", "PerAccidens", "Voluntarium"]
-@english_summary "Heavenly bodies cannot directly (per se) cause human intellectual or voluntary acts, acting only indirectly (per accidens) on sensitive passions through bodily organs while intellect and will remain immune."
+@english_summary "Heavenly bodies cannot directly (per se) cause human intellectual or voluntary acts, acting only indirectly (per accidens) on sensitive passions through bodily organs (gated behind PhysicalCosmology) while intellect and will remain unconditionally immune."
 -/
 theorem thm_I_q115_a4 (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody M) :
     ¬ M.corporaCaelestiaCausaDirectaActusHum ∧
-    M.corporaCaelestiaAguntPerAccidensPass ∧
+    (∀ C : PhysicalCosmology, C.motusOrbiumCaelestium ∧ C.corpusCaelesteIncorruptibile →
+      M.corporaCaelestiaAguntPerAccidensPass) ∧
     M.intellectusEtVoluntasImmunitasACorpore ∧
     M.replyResolvesObjection .I_q115_a4 .res1 .obj1 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a4 .res2 .obj2 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a4 .res3 .obj3 .refutedPremise := by
   obtain ⟨_, hDisp, _, _, _, h115, _⟩ := hB
-  rcases h115 with ⟨_, _, _, _, _, _, _, _, hNoDir, hPerAcc, hImm, _⟩
+  rcases h115 with ⟨_, _, _, _, _, _, _, hNoDir, hPerAcc, hImm, _⟩
   have hRep := (hDisp.2 .I_q115_a4).2.2.2.1
   refine ⟨hNoDir, hPerAcc, hImm, ?_, ?_, ?_⟩
   · exact (hRep .res1 .obj1 .refutedPremise).mpr (by decide)
@@ -949,7 +951,7 @@ theorem thm_I_q115_a5 (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody 
     M.replyResolvesObjection .I_q115_a5 .res2 .obj2 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a5 .res3 .obj3 .refutedPremise := by
   obtain ⟨_, hDisp, _, _, _, h115, _⟩ := hB
-  rcases h115 with ⟨_, _, _, _, _, _, _, _, _, _, _, hNoSub, hInc, hGrad, _⟩
+  rcases h115 with ⟨_, _, _, _, _, _, _, _, _, _, hNoSub, hInc, hGrad, _⟩
   have hRep := (hDisp.2 .I_q115_a5).2.2.2.1
   refine ⟨hNoSub, hInc, hGrad, ?_, ?_, ?_⟩
   · exact (hRep .res1 .obj1 .refutedPremise).mpr (by decide)
@@ -969,7 +971,7 @@ theorem thm_I_q115_a6 (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody 
     M.replyResolvesObjection .I_q115_a6 .res2 .obj2 .refutedPremise ∧
     M.replyResolvesObjection .I_q115_a6 .res3 .obj3 .distinguishedSecundumQuid := by
   obtain ⟨_, hDisp, _, _, _, h115, _⟩ := hB
-  rcases h115 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hNoNec, hCont, hNotAbs⟩
+  rcases h115 with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hNoNec, hCont, hNotAbs⟩
   have hRep := (hDisp.2 .I_q115_a6).2.2.2.1
   refine ⟨hNoNec, hCont, hNotAbs, ?_, ?_, ?_⟩
   · exact (hRep .res1 .obj1 .refutedPremise).mpr (by decide)
@@ -1262,9 +1264,46 @@ theorem respondeoBody_consistent : ∃ M : I_Q112_Q116_DeGubernationeState, Resp
       id, trivial, id, trivial, id, trivial⟩
   · -- CoreQ115_ActioCreaturaeCorporeae
     exact ⟨trivial, trivial, trivial, trivial, trivial, fun _ => trivial,
-      trivial, trivial, id, trivial, trivial, id, trivial, rfl, id, trivial, id⟩
+      fun _ _ => ⟨trivial, trivial⟩, id, fun _ _ => trivial, trivial, id, trivial, rfl, id, trivial, id⟩
   · -- CoreQ116_DeFato
     exact ⟨id, id, trivial, trivial, trivial, trivial, by decide,
       id, trivial, trivial, trivial, id, id, trivial, trivial⟩
+
+/-- Physics-invariance theorem connecting `RespondeoBody` across `AristotelianPtolemaicCosmology`
+and `ModernDetachedCosmology`:
+- Under `AristotelianPtolemaicCosmology`, `RespondeoBody M` yields both the gated celestial-physics
+  theses and the unconditional theological core;
+- Under `ModernDetachedCosmology`, the medieval celestial hypotheses fail (`IP-PHYS-1121` is false),
+  while `RespondeoBody M` and its unconditional theological core (`¬ corporaCaelestiaCausaDirectaActusHum`,
+  `¬ corporaCaelestiaImponuntNecessitatem`, `fatumUtOrdinatioCausarumSecundarumEst`) remain intact. -/
+theorem respondeoBody_physics_invariant (M : I_Q112_Q116_DeGubernationeState) (hB : RespondeoBody M) :
+    ((@PhysicalCosmology.motusOrbiumCaelestium AristotelianPtolemaicCosmology ∧
+      @PhysicalCosmology.corpusCaelesteIncorruptibile AristotelianPtolemaicCosmology) →
+        M.corporaCaelestiaCausaGenerationis ∧
+        M.corporaCaelestiaAguntPerMotumLocalem ∧
+        M.corporaCaelestiaAguntPerAccidensPass ∧
+        ¬ M.corporaCaelestiaCausaDirectaActusHum ∧
+        ¬ M.corporaCaelestiaImponuntNecessitatem ∧
+        M.fatumUtOrdinatioCausarumSecundarumEst) ∧
+    (¬ @PhysicalCosmology.motusOrbiumCaelestium ModernDetachedCosmology →
+        ¬ M.corporaCaelestiaCausaDirectaActusHum ∧
+        ¬ M.corporaCaelestiaImponuntNecessitatem ∧
+        M.fatumUtOrdinatioCausarumSecundarumEst) ∧
+    (∃ M₀ : I_Q112_Q116_DeGubernationeState, RespondeoBody M₀) ∧
+    @PhysicalCosmologyPremisesI_Q112_Q116_DeGubernatione.ip_phys_1121_corpora_caelestia_et_fatum_astrologicum
+      AristotelianPtolemaicCosmology historicalPhysIP ∧
+    ¬ @PhysicalCosmologyPremisesI_Q112_Q116_DeGubernatione.ip_phys_1121_corpora_caelestia_et_fatum_astrologicum
+      ModernDetachedCosmology detachedPhysIP := by
+  have h115_3 := (thm_I_q115_a3 M hB).1 AristotelianPtolemaicCosmology
+  have h115_4 := thm_I_q115_a4 M hB
+  have h115_6 := thm_I_q115_a6 M hB
+  have h116_1 := thm_I_q116_a1 M hB
+  refine ⟨?_, ?_, respondeoBody_consistent, ip_phys_1121_mutabilis.1, ip_phys_1121_mutabilis.2⟩
+  · intro hPhys
+    have hGenMot := h115_3 hPhys
+    have hPass := h115_4.2.1 AristotelianPtolemaicCosmology hPhys
+    exact ⟨hGenMot.1, hGenMot.2, hPass, h115_4.1, h115_6.1, h116_1.2.2.1⟩
+  · intro _
+    exact ⟨h115_4.1, h115_6.1, h116_1.2.2.1⟩
 
 end FormalSumma.Adjudicated.I_Q112_Q116_DeGubernatione

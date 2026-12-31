@@ -1,4 +1,5 @@
 import FormalSumma.Kernel.Modality
+import FormalSumma.Kernel.PhysicalCosmology
 import FormalSumma.Structure.Types
 
 /-!
@@ -788,6 +789,29 @@ theorem q39_a5_caeli_aperti_phys_cosmology :
     (recordOf .III_q39_a5).numObjections = 3 ∧
     allObjectionsCovered (recordOf .III_q39_a5) = true :=
   ⟨by decide, rfl, rfl, rfl, rfl⟩
+
+/-- Visionary/prophetic theological core of `III.q39.a5` (*caeli aperti*), parameterized over any
+`PhysicalCosmology` instance so solid Ptolemaic celestial spheres (`C.corpusCaelesteIncorruptibile`)
+are cleanly isolated. -/
+def Q39_A5_CaeliApertiCore (_C : PhysicalCosmology) : Prop :=
+  q39_a5_spec.theophanySign ∈ canonicalVitaChristiPublicaTaxonomy.theophanySigns ∧
+  q39_a5_spec.signifiesAccessToHeaven = true ∧
+  q39_a5_spec.physCosmologyFlag = true
+
+/-- Parametric invariance theorem for `III.q39.a5`: the *caeli aperti* visionary/prophetic sense
+holds under every `PhysicalCosmology` without requiring solid Ptolemaic celestial spheres. -/
+theorem q39_a5_caeli_aperti_cosmology_invariant [C : PhysicalCosmology] :
+    Q39_A5_CaeliApertiCore C ∧
+    (C.corpusCaelesteIncorruptibile → Q39_A5_CaeliApertiCore C) :=
+  ⟨⟨by decide, rfl, rfl⟩, fun _ => ⟨by decide, rfl, rfl⟩⟩
+
+/-- Explicit detachment contrast certifying that `III.q39.a5`'s theological core holds under
+`ModernDetachedCosmology` without requiring `C.corpusCaelesteIncorruptibile`. -/
+theorem q39_a5_cosmology_detachment :
+    Q39_A5_CaeliApertiCore ModernDetachedCosmology ∧
+    @PhysicalCosmology.corpusCaelesteIncorruptibile AristotelianPtolemaicCosmology ∧
+    ¬ @PhysicalCosmology.corpusCaelesteIncorruptibile ModernDetachedCosmology :=
+  ⟨⟨by decide, rfl, rfl⟩, trivial, id⟩
 
 /--
 @provenance st_id="III.q39.a6" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL

@@ -157,6 +157,7 @@ structure II_II_Q64_Q67_DeIustitiaState where
   licitaDefensioImmoderata                   : Prop
   licetIntendereOccisionemInDefensionePrivata : Prop
   licetPublicoMinistroIntendereProBonoCommuni : Prop
+  ministerPublicusPeccatSiExPrivatoOdio      : Prop
   casusEstCausaPraeterIntentionem            : Prop
   causaPerAccidensRemovensProhibens         : CausalitasModus
   omneHomicidiumCasualeEstPeccatum           : Prop
@@ -560,7 +561,7 @@ def clause_q64_a6 (M : II_II_Q64_Q67_DeIustitiaState) : Prop :=
   M.qualOccisioHominis.secundumQuid ratio_OccisioPerComparationemAdBonum .peccatorPericulosusCommunitati ∧
   disputatio_q64_a6 M
 
-/-- `II-II.q64.a7` clause: moderate self-defense is lawful when killing is *praeter intentionem*; private intent to kill or excess is unlawful. -/
+/-- `II-II.q64.a7` clause: moderate self-defense is lawful when killing is *praeter intentionem*; private intent to kill or excess is unlawful, and even a public minister intending lethal force for the common good sins if moved by private animosity. -/
 def clause_q64_a7 (M : II_II_Q64_Q67_DeIustitiaState) : Prop :=
   M.speciesActusExIntentionePerSe ∧
   M.genusActusDefensionis = .actusHumanus ∧
@@ -569,6 +570,7 @@ def clause_q64_a7 (M : II_II_Q64_Q67_DeIustitiaState) : Prop :=
   ¬ M.licitaDefensioImmoderata ∧
   ¬ M.licetIntendereOccisionemInDefensionePrivata ∧
   M.licetPublicoMinistroIntendereProBonoCommuni ∧
+  M.ministerPublicusPeccatSiExPrivatoOdio ∧
   disputatio_q64_a7 M
 
 /-- `II-II.q64.a8` clause: accidental killing as such is not a sin, unless linked to an unlawful act or lack of due diligence. -/
@@ -864,7 +866,7 @@ theorem thm_II_II_q64_a6 (M : II_II_Q64_Q67_DeIustitiaState) (hB : RespondeoBody
 /--
 @provenance st_id="II-II.q64.a7" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
 @latin_terms ["ActusHumanus", "PerSe", "PerAccidens", "BonumCommune"]
-@english_summary "Moderate self-defense is lawful when saving one's own life is intended per se and the aggressor's death occurs praeter intentionem (per accidens), whereas disproportionate violence or private intent to kill is unlawful; certifies the non-bijective Disputatio topology (5 OBJ, 1 SC, 4 RES, DirectResp OBJ_2) (IP-0643)."
+@english_summary "Moderate self-defense is lawful when saving one's own life is intended per se and the aggressor's death occurs praeter intentionem (per accidens), whereas disproportionate violence or private intent to kill is unlawful, and even a public minister intending lethal force for the common good sins if moved by private animosity; certifies the non-bijective Disputatio topology (5 OBJ, 1 SC, 4 RES, DirectResp OBJ_2) (IP-0643)."
 -/
 theorem thm_II_II_q64_a7 (M : II_II_Q64_Q67_DeIustitiaState) (hB : RespondeoBody M) :
     M.ip.ip_0643_intentio_per_se_et_imputatio_casualis ∧
@@ -875,10 +877,11 @@ theorem thm_II_II_q64_a7 (M : II_II_Q64_Q67_DeIustitiaState) (hB : RespondeoBody
     ¬ M.licitaDefensioImmoderata ∧
     ¬ M.licetIntendereOccisionemInDefensionePrivata ∧
     M.licetPublicoMinistroIntendereProBonoCommuni ∧
+    M.ministerPublicusPeccatSiExPrivatoOdio ∧
     disputatio_q64_a7 M := by
   rcases hB with ⟨⟨_, _, hIP3, _⟩, ⟨_, _, _, _, _, _, hA7, _⟩, _⟩
-  rcases hA7 with ⟨hSpec, hGen, hCaus, hMod, hNonIm, hNonInt, hPub, hDisp⟩
-  exact ⟨hIP3, hSpec, hGen, hCaus, hMod, hNonIm, hNonInt, hPub, hDisp⟩
+  rcases hA7 with ⟨hSpec, hGen, hCaus, hMod, hNonIm, hNonInt, hPub, hOdio, hDisp⟩
+  exact ⟨hIP3, hSpec, hGen, hCaus, hMod, hNonIm, hNonInt, hPub, hOdio, hDisp⟩
 
 /--
 @provenance st_id="II-II.q64.a8" locus="respondeo" authorship=AUTHENTIC_ST register=S3_ACTION_LAW_VIRTUE
@@ -1201,7 +1204,7 @@ theorem disputatio_II_II_q64_a7_non_bijective
     M.resolvit id_II_II_q64_a7 3 4 .refutedPremise ∧
     M.resolvit id_II_II_q64_a7 4 5 .refutedPremise := by
   have ha7 := thm_II_II_q64_a7 M hB
-  rcases ha7.2.2.2.2.2.2.2.2 with ⟨hNB, hObj, hSC, hRes, hDir, hR1, hR2, hR3, hR4⟩
+  rcases ha7.2.2.2.2.2.2.2.2.2 with ⟨hNB, hObj, hSC, hRes, hDir, hR1, hR2, hR3, hR4⟩
   refine ⟨hNB, hObj, hSC, hRes, ?_, hDir, hR1, hR2, hR3, hR4⟩
   omega
 
@@ -1321,6 +1324,7 @@ private def canonicalWitness : II_II_Q64_Q67_DeIustitiaState where
   licitaDefensioImmoderata := False
   licetIntendereOccisionemInDefensionePrivata := False
   licetPublicoMinistroIntendereProBonoCommuni := True
+  ministerPublicusPeccatSiExPrivatoOdio := True
   casusEstCausaPraeterIntentionem := True
   causaPerAccidensRemovensProhibens := .perAccidens
   omneHomicidiumCasualeEstPeccatum := False

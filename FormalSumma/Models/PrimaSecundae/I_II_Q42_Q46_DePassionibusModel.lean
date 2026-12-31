@@ -355,7 +355,7 @@ theorem witness_satisfies_body :
     -- q44.a2
     · exact ⟨omega0_paulus_passive, rfl, id, ⟨rfl, omega0_petrus_passive⟩⟩
     -- q44.a3
-    · exact ⟨omega0_paulus_passive, omega0_petrus_passive, omega0_paulus_not_charity⟩
+    · exact ⟨fun _ _ => omega0_paulus_passive, omega0_petrus_passive, omega0_paulus_not_charity⟩
     -- q44.a4
     · exact ⟨rfl, omega0_all_synderesis, id,
         ⟨Or.inl rfl, omega0_paulus_passive⟩, ⟨Or.inr rfl, omega0_paulus_passive⟩,

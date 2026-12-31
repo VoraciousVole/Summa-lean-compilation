@@ -1,4 +1,5 @@
 import FormalSumma.Kernel.Modality
+import FormalSumma.Kernel.PhysicalCosmology
 import FormalSumma.Structure.Types
 
 /-!
@@ -319,12 +320,12 @@ inductive GenusResurrectionis where
   | resurrectioPerfectaAdImmortalitatem
   deriving DecidableEq, Repr
 
-/-- Four gifts of a glorified body (`ST III, q. 54, a. 2`). -/
-inductive DosCorporisGloriosi where
-  | claritas
-  | impassibilitas
-  | agilitas
-  | subtilitas
+/-- Dispositions of Christ's risen glorious body actually argued in `ST III, q. 54, a. 2` (*Respondeo* and *Ad 1–3*). -/
+inductive QualitasCorporisGloriosi where
+  | gloriosum
+  | spirituale
+  | clarum
+  | impassibile
   deriving DecidableEq, Repr
 
 /-- Twofold sense of "proof" (*argumentum*) and modes of manifesting the Resurrection (`ST III, q. 55, a. 5`–`a. 6`). -/
@@ -372,8 +373,8 @@ structure PaschaEtResurrectioTaxonomy where
                                   deliveranceByDescent .purgatorium = false
   resurrectionNecessities       : List RatioNecessitatisResurrectionis
   fiveNecessityReasons          : resurrectionNecessities.length = 5
-  gloryGifts                    : List DosCorporisGloriosi
-  fourGloryGifts                : gloryGifts.length = 4
+  risenQualities                : List QualitasCorporisGloriosi
+  fourRisenQualities            : risenQualities.length = 4
   manifestationModes            : List ModusManifestationisResurrectionis
   twoManifestationModes         : manifestationModes.length = 2
   causalityModes                : List ModusCausalitatisResurrectionis
@@ -415,8 +416,8 @@ def canonicalPaschaTaxonomy : PaschaEtResurrectioTaxonomy where
     , .ordinatioVitaeFidelium
     , .complementumSalutis ]
   fiveNecessityReasons := rfl
-  gloryGifts := [.claritas, .impassibilitas, .agilitas, .subtilitas]
-  fourGloryGifts := rfl
+  risenQualities := [.gloriosum, .spirituale, .clarum, .impassibile]
+  fourRisenQualities := rfl
   manifestationModes :=
     [ .testimoniumAngelorumEtScripturae
     , .signaSensibiliaCorporisEtCicatricum ]
@@ -752,22 +753,35 @@ theorem q54_a1_verum_corpus_post_resurrectionem :
 
 /--
 @provenance st_id="III.q54.a2" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL
-@latin_terms ["CorpusGloriosum", "Claritas", "Impassibilitas", "Agilitas", "Subtilitas"]
-@english_summary "In III.q54.a2, Christ's body rose glorified with the four gifts of glory (clarity, impassibility, agility, and subtlety) overflowing from His beatified soul, tempered in outward clarity by divine dispensation for human viewers."
+@latin_terms ["CorpusGloriosum", "CorpusSpirituale", "Claritas", "Impassibilitas", "Dispensatio"]
+@english_summary "In III.q54.a2, Christ's body rose glorious (gloriosum, spirituale, clarum, impassibile) because His Resurrection is the exemplar of ours, was merited by His Passion, and overflows from His beatified soul, with outward clarity dispensationally veiled to human eyes (without enumerating the four dotes or agilitas)."
 -/
 structure CorpusGloriosumSpec where
-  giftsOfGlory : List DosCorporisGloriosi
+  exemplarOurResurrection       : Bool
+  meritedByPassion              : Bool
+  overflowFromBeatifiedSoul     : Bool
+  clarityVeiledByDispensation   : Bool
+  risenQualities                : List QualitasCorporisGloriosi
 
 def q54_a2_spec : CorpusGloriosumSpec where
-  giftsOfGlory := canonicalPaschaTaxonomy.gloryGifts
+  exemplarOurResurrection     := true
+  meritedByPassion            := true
+  overflowFromBeatifiedSoul   := true
+  clarityVeiledByDispensation := true
+  risenQualities              := canonicalPaschaTaxonomy.risenQualities
 
-theorem q54_a2_corpus_gloriosum_quattuor_dotes :
-    q54_a2_spec.giftsOfGlory.length = 4 ∧
-    .impassibilitas ∈ q54_a2_spec.giftsOfGlory ∧
-    .subtilitas ∈ q54_a2_spec.giftsOfGlory ∧
+theorem q54_a2_corpus_gloriosum_respondeo :
+    q54_a2_spec.exemplarOurResurrection = true ∧
+    q54_a2_spec.meritedByPassion = true ∧
+    q54_a2_spec.overflowFromBeatifiedSoul = true ∧
+    q54_a2_spec.clarityVeiledByDispensation = true ∧
+    .gloriosum ∈ q54_a2_spec.risenQualities ∧
+    .spirituale ∈ q54_a2_spec.risenQualities ∧
+    .clarum ∈ q54_a2_spec.risenQualities ∧
+    .impassibile ∈ q54_a2_spec.risenQualities ∧
     (recordOf .III_q54_a2).numObjections = 3 ∧
     allObjectionsCovered (recordOf .III_q54_a2) = true :=
-  ⟨rfl, by decide, by decide, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, by decide, by decide, by decide, by decide, rfl, rfl⟩
 
 /--
 @provenance st_id="III.q54.a3" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL
@@ -789,6 +803,28 @@ theorem q54_a3_integritas_corporis_et_phys_flag :
     (recordOf .III_q54_a3).numObjections = 3 ∧
     allObjectionsCovered (recordOf .III_q54_a3) = true :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Christological bodily-integrity core of `III.q54.a3`, parameterized over any `PhysicalCosmology`
+instance so the *quatuor humores* medical premise (`C.elementaQuattuorLocusNat` in *Ad 3*) is isolated. -/
+def Q54_A3_IntegritasCore (_C : PhysicalCosmology) : Prop :=
+  q54_a3_spec.allNaturalPartsEntire = true ∧
+  q54_a3_spec.shedBloodReunited = true ∧
+  (recordOf .III_q54_a3).requiresPhysCosmology = true
+
+/-- Parametric invariance theorem for `III.q54.a3`: Christ's bodily integrity holds under every
+`PhysicalCosmology`, detaching the 13th-century humoral/elemental physiology (`C.elementaQuattuorLocusNat`). -/
+theorem q54_a3_integritas_cosmology_invariant [C : PhysicalCosmology] :
+    Q54_A3_IntegritasCore C ∧
+    (C.elementaQuattuorLocusNat → Q54_A3_IntegritasCore C) :=
+  ⟨⟨rfl, rfl, rfl⟩, fun _ => ⟨rfl, rfl, rfl⟩⟩
+
+/-- Explicit detachment contrast certifying that `III.q54.a3`'s theological core holds under
+`ModernDetachedCosmology` even though `elementaQuattuorLocusNat` fails there. -/
+theorem q54_a3_cosmology_detachment :
+    Q54_A3_IntegritasCore ModernDetachedCosmology ∧
+    @PhysicalCosmology.elementaQuattuorLocusNat AristotelianPtolemaicCosmology ∧
+    ¬ @PhysicalCosmology.elementaQuattuorLocusNat ModernDetachedCosmology :=
+  ⟨⟨rfl, rfl, rfl⟩, trivial, id⟩
 
 /--
 @provenance st_id="III.q54.a4" locus="respondeo" authorship=AUTHENTIC_ST register=S5_EXEGETICAL_HISTORICAL

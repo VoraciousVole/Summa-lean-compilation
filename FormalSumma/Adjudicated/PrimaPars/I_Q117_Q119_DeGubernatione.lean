@@ -350,25 +350,27 @@ def Thesis_I_q117_a4 (M : I_Q117_Q119_DeGubernationeState) : Prop :=
   ¬ M.animaSeparataNaturaliVirtutePotestMovereCorpusLocaliter ∧
   ¬ M.daemonesVereSuntAnimaeMortuorumInNecromantia
 
-/-- Doctrinal theses of `I.q118.a1`: The non-subsistent sensitive soul of brutes is transmitted with the semen via instrumental active force. -/
+/-- Doctrinal theses of `I.q118.a1`: The non-subsistent sensitive soul of brutes is transmitted with the semen (seminal instrument physics gated behind `PhysicalCosmology`). -/
 def Thesis_I_q118_a1 (M : I_Q117_Q119_DeGubernationeState) : Prop :=
   M.ontologia.gradus M.animalBrutum = GradusEntis.substantiaCorporeaBruta ∧
   M.animaSensitivaTraduciturCumSemine ∧
   M.animaSensitivaNonEstFormaSubsistensPerSe ∧
   M.fieriProprieCompetitCompositisNonFormisInhaerentibus ∧
-  M.virtusActivaInSemineEstInstrumentumDerivatumAbAnimaGenerantis ∧
+  (∀ C : PhysicalCosmology, C.animatioSuccessivaEmbryonis ∧ C.elementaQuattuorLocusNat →
+    M.virtusActivaInSemineEstInstrumentumDerivatumAbAnimaGenerantis) ∧
   ¬ M.animaSensitivaBrutorumCreaturImmediateADeo ∧
   ¬ M.virtusSeminalisIpsaFitAnimaSensitiva ∧
   ¬ M.subsistentiaAnimaeSensitivae.simpliciter M.animalBrutum ∧
   M.subsistentiaAnimaeSensitivae.secundumQuid .virtualiterUtInstrumentum M.animalBrutum
 
-/-- Doctrinal theses of `I.q118.a2`: As a subsistent immaterial form, the intellectual soul cannot come from semen, but only by divine creation. -/
+/-- Doctrinal theses of `I.q118.a2`: As a subsistent immaterial form, the intellectual soul cannot come from semen, but only by divine creation (seminal disposition gated behind `PhysicalCosmology`). -/
 def Thesis_I_q118_a2 (M : I_Q117_Q119_DeGubernationeState) : Prop :=
   M.virtusActivaInMateriaNonProducitEffectumImmaterialem ∧
   M.animaIntellectivaTranscenditMateriamOperatioSineOrgano ∧
   M.animaIntellectivaEstFormaSubsistensCuiCompetitEsseEtFieri ∧
   M.animaIntellectivaProduciturSolumPerCreationemADeo ∧
-  M.virtusSeminalisDisponitMateriamUtAgensInferiusSubDeo ∧
+  (∀ C : PhysicalCosmology, C.animatioSuccessivaEmbryonis ∧ C.elementaQuattuorLocusNat →
+    M.virtusSeminalisDisponitMateriamUtAgensInferiusSubDeo) ∧
   ¬ M.animaIntellectivaTraduciturCumSemine ∧
   ¬ M.tresAnimaeDistinctaeSimultaneaeInHomine ∧
   ¬ M.animaVegetativaPerMutationemGradualemFitIntellectiva ∧
@@ -399,9 +401,10 @@ def Thesis_I_q119_a1 (M : I_Q117_Q119_DeGubernationeState) : Prop :=
   ¬ M.permanenciaAlimentiInCorpore.simpliciter M.homoDiscipulus ∧
   M.permanenciaAlimentiInCorpore.secundumQuid .secundumSpeciemPerConversionem M.homoDiscipulus
 
-/-- Doctrinal theses of `I.q119.a2`: Semen comes from surplus food potentially ordered to the whole body, not excised from formed limbs. -/
+/-- Doctrinal theses of `I.q119.a2`: Semen is potentially ordered to the whole body, not excised from formed limbs (surplus-nutrition physiology gated behind `PhysicalCosmology`). -/
 def Thesis_I_q119_a2 (M : I_Q117_Q119_DeGubernationeState) : Prop :=
-  M.semenEstDeSuperfluoAlimentiAnteConversionemInMembra ∧
+  (∀ C : PhysicalCosmology, C.animatioSuccessivaEmbryonis ∧ C.elementaQuattuorLocusNat →
+    M.semenEstDeSuperfluoAlimentiAnteConversionemInMembra) ∧
   M.semenEstTotumInPotentiaHabensVirtutemAdTotumCorpus ∧
   M.reductioDePotentiaAdActumFitGradatim ∧
   M.similitudoGeneratiSequiturFormamAgentisNonMateriam ∧
@@ -577,7 +580,8 @@ theorem thm_I_q118_a1 (M : I_Q117_Q119_DeGubernationeState) (hB : RespondeoBody 
     M.animaSensitivaTraduciturCumSemine ∧
     M.animaSensitivaNonEstFormaSubsistensPerSe ∧
     M.fieriProprieCompetitCompositisNonFormisInhaerentibus ∧
-    M.virtusActivaInSemineEstInstrumentumDerivatumAbAnimaGenerantis ∧
+    (∀ C : PhysicalCosmology, C.animatioSuccessivaEmbryonis ∧ C.elementaQuattuorLocusNat →
+      M.virtusActivaInSemineEstInstrumentumDerivatumAbAnimaGenerantis) ∧
     ¬ M.animaSensitivaBrutorumCreaturImmediateADeo ∧
     ¬ M.virtusSeminalisIpsaFitAnimaSensitiva ∧
     (¬ M.subsistentiaAnimaeSensitivae.simpliciter M.animalBrutum ∧
@@ -613,7 +617,8 @@ theorem thm_I_q118_a2 (M : I_Q117_Q119_DeGubernationeState) (hB : RespondeoBody 
     M.animaIntellectivaTranscenditMateriamOperatioSineOrgano ∧
     M.animaIntellectivaEstFormaSubsistensCuiCompetitEsseEtFieri ∧
     M.animaIntellectivaProduciturSolumPerCreationemADeo ∧
-    M.virtusSeminalisDisponitMateriamUtAgensInferiusSubDeo ∧
+    (∀ C : PhysicalCosmology, C.animatioSuccessivaEmbryonis ∧ C.elementaQuattuorLocusNat →
+      M.virtusSeminalisDisponitMateriamUtAgensInferiusSubDeo) ∧
     ¬ M.animaIntellectivaTraduciturCumSemine ∧
     ¬ M.tresAnimaeDistinctaeSimultaneaeInHomine ∧
     ¬ M.animaVegetativaPerMutationemGradualemFitIntellectiva ∧
@@ -711,7 +716,8 @@ theorem thm_I_q119_a1 (M : I_Q117_Q119_DeGubernationeState) (hB : RespondeoBody 
 @english_summary "Because natural reduction from potency to act proceeds gradually and likeness follows the form of the agent rather than matter (IP-1175), semen is not excised from formed members as a miniature animal in act, but is derived from surplus food as potentially the whole body."
 -/
 theorem thm_I_q119_a2 (M : I_Q117_Q119_DeGubernationeState) (hB : RespondeoBody M) :
-    M.semenEstDeSuperfluoAlimentiAnteConversionemInMembra ∧
+    (∀ C : PhysicalCosmology, C.animatioSuccessivaEmbryonis ∧ C.elementaQuattuorLocusNat →
+      M.semenEstDeSuperfluoAlimentiAnteConversionemInMembra) ∧
     M.semenEstTotumInPotentiaHabensVirtutemAdTotumCorpus ∧
     M.reductioDePotentiaAdActumFitGradatim ∧
     M.similitudoGeneratiSequiturFormamAgentisNonMateriam ∧
@@ -965,12 +971,12 @@ theorem respondeoBody_consistent : ∃ M : I_Q117_Q119_DeGubernationeState, Resp
       ⟨rfl, trivial, trivial, trivial, trivial, id, id⟩,
       ⟨rfl, trivial, trivial, trivial, trivial, id, id⟩⟩
   · -- CoreQ118_DeTraductioneAnimae
-    exact ⟨⟨rfl, trivial, trivial, trivial, trivial, id, id, id, rfl⟩,
-      ⟨trivial, trivial, trivial, trivial, trivial, id, id, id, id, rfl⟩,
+    exact ⟨⟨rfl, trivial, trivial, trivial, fun _ _ => trivial, id, id, id, rfl⟩,
+      ⟨trivial, trivial, trivial, trivial, fun _ _ => trivial, id, id, id, id, rfl⟩,
       ⟨trivial, trivial, trivial, trivial, trivial, id, id, id⟩⟩
   · -- CoreQ119_DePropagationeCorporis
     exact ⟨⟨trivial, by decide, trivial, trivial, trivial, trivial, id, id, id, rfl⟩,
-      ⟨trivial, trivial, trivial, trivial, trivial, id, id, id, rfl⟩⟩
+      ⟨fun _ _ => trivial, trivial, trivial, trivial, trivial, id, id, id, rfl⟩⟩
 
 /-- Metaphysical independence: `RespondeoBody` and all core doctrinal theses remain satisfiable even when `IP-PHYS-1171` fails under `ModernDetachedCosmology`. -/
 theorem respondeoBody_independent_of_phys_cosmology :
@@ -982,5 +988,46 @@ theorem respondeoBody_independent_of_phys_cosmology :
   rcases respondeoBody_consistent with ⟨M, hB⟩
   exact ⟨⟨M, hB, (thm_I_q118_a2 M hB).2.2.2.2.2.2.2.1, (thm_I_q119_a1 M hB).2.2.2.1⟩,
     core_ip_independent_of_phys_cosmology.2⟩
+
+/-- Physics-invariance certification connecting `RespondeoBody` across `AristotelianPtolemaicCosmology`
+and `ModernDetachedCosmology`: under `AristotelianPtolemaicCosmology`, the gated seminal and
+nutrition physiology predicates follow from `RespondeoBody`, whereas under `ModernDetachedCosmology`,
+`IP-PHYS-1171` fails while direct divine creation of the rational soul
+(`animaIntellectivaProduciturSolumPerCreationemADeo`) remains unconditionally invariant. -/
+theorem respondeoBody_physics_invariant (M : I_Q117_Q119_DeGubernationeState) (hB : RespondeoBody M) :
+    ((@PhysicalCosmology.animatioSuccessivaEmbryonis AristotelianPtolemaicCosmology ∧
+      @PhysicalCosmology.elementaQuattuorLocusNat AristotelianPtolemaicCosmology) →
+        M.virtusActivaInSemineEstInstrumentumDerivatumAbAnimaGenerantis ∧
+        M.virtusSeminalisDisponitMateriamUtAgensInferiusSubDeo ∧
+        M.semenEstDeSuperfluoAlimentiAnteConversionemInMembra ∧
+        M.animaIntellectivaProduciturSolumPerCreationemADeo) ∧
+    ((¬ @PhysicalCosmology.animatioSuccessivaEmbryonis ModernDetachedCosmology ∧
+      ¬ @PhysicalCosmology.elementaQuattuorLocusNat ModernDetachedCosmology) →
+        M.animaIntellectivaProduciturSolumPerCreationemADeo ∧
+        M.alimentumVereConvertiturInVeritatemHumanaeNaturae) ∧
+    (M.animaIntellectivaProduciturSolumPerCreationemADeo ∧
+     M.alimentumVereConvertiturInVeritatemHumanaeNaturae) ∧
+    @PhysicalCosmologyPremisesI_Q117_Q119_DeGubernatione.ip_phys_1171_animatio_successiva_et_influxus_caelestis
+      AristotelianPtolemaicCosmology historicalPhysIP ∧
+    ¬ @PhysicalCosmologyPremisesI_Q117_Q119_DeGubernatione.ip_phys_1171_animatio_successiva_et_influxus_caelestis
+      ModernDetachedCosmology detachedPhysIP := by
+  have h118_1 := thm_I_q118_a1 M hB
+  have h118_2 := thm_I_q118_a2 M hB
+  have h119_1 := thm_I_q119_a1 M hB
+  have h119_2 := thm_I_q119_a2 M hB
+  rcases h118_1 with ⟨_, _, _, _, hInst, _⟩
+  rcases h118_2 with ⟨_, _, _, _, _, _, _, hCreat, hSemDisp, _⟩
+  rcases h119_1 with ⟨_, _, _, hAlim, _⟩
+  rcases h119_2 with ⟨hSuperfl, _⟩
+  have hCore : M.animaIntellectivaProduciturSolumPerCreationemADeo ∧
+      M.alimentumVereConvertiturInVeritatemHumanaeNaturae :=
+    ⟨hCreat, hAlim⟩
+  refine ⟨?_, fun _ => hCore, hCore,
+    ip_phys_1171_cosmology_sensitive.1, ip_phys_1171_cosmology_sensitive.2⟩
+  intro hPhys
+  exact ⟨hInst AristotelianPtolemaicCosmology hPhys,
+    hSemDisp AristotelianPtolemaicCosmology hPhys,
+    hSuperfl AristotelianPtolemaicCosmology hPhys,
+    hCore.1⟩
 
 end FormalSumma.Adjudicated.I_Q117_Q119_DeGubernatione
